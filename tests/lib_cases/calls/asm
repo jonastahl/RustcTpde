@@ -920,27 +920,38 @@ Disassembly of section .text:
 	sub    $0x20,%rsp
 	mov    %rdi,%rbx
 	test   %rbx,%rbx
-	je     <is_even+0x45>
+	je     <is_even+0x77>
 	mov    %rbx,%r12
 	sub    $0x1,%r12
 	cmp    $0x1,%rbx
-	jb     <is_even+0x37>
-	mov    %r12,%rdi
-	call   <is_even+0x30>
+	jb     <is_even+0x69>
+	test   %r12,%r12
+	je     <is_even+0x5f>
+	mov    %r12,%rbx
+	sub    $0x1,%rbx
+	cmp    $0x1,%r12
+	jb     <is_even+0x51>
+	mov    %rbx,%rdi
+	call   <is_even+0x4a>
 	mov    %eax,%ebx
-	jmp    <is_even+0x4a>
-	lea    -0x8(%rip),%rdi        # <is_even+0x36>
-	call   <is_even+0x43>
+	jmp    <is_even+0x61>
+	lea    -0x8(%rip),%rdi        # <is_even+0x50>
+	call   <is_even+0x5d>
 	ud2
-	mov    $0x1,%ebx
-	mov    %ebx,%eax
+	xor    %ebx,%ebx
+	mov    %ebx,%r12d
+	jmp    <is_even+0x7d>
+	lea    -0x8(%rip),%rdi        # <is_even+0x68>
+	call   <is_even+0x75>
+	ud2
+	mov    $0x1,%r12d
+	mov    %r12d,%eax
 	add    $0x20,%rsp
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopw   0x0(%rax,%rax,1)
-	xchg   %ax,%ax
+	nopl   0x0(%rax)
 
 <is_odd>:
 	push   %rbp

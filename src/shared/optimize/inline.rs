@@ -25,19 +25,12 @@ impl ModuleTpde {
         //     }
         // }
 
-        let mut leaves: Vec<usize> = self
-            .functions
-            .iter()
-            .enumerate()
-            .filter(|(_, f)| f.calling == 0)
-            .map(|(i, _)| i)
-            .collect();
         let mut returns: Vec<ReturnSite> = vec![];
 
         // Used over hash set for determinism
         let mut to_optimize: BTreeSet<u32> = BTreeSet::new();
 
-        while let Some(f) = leaves.pop() {
+        for &f in self.postorder().iter().rev() {
             if to_optimize.remove(&(f as u32)) {
                 self.fold_constants(f as u32);
             }
@@ -46,10 +39,14 @@ impl ModuleTpde {
             let mut all_inlined = true;
 
             for site in std::mem::take(&mut self.functions[f].called_by) {
+                if site.func as usize == f {
+                    continue;
+                }
+
                 let [caller, callee] = self
                     .functions
                     .get_disjoint_mut([site.func as usize, f])
-                    .expect("Trying to inline function into itself");
+                    .expect("Self recursive function already skipped");
 
                 if inline {
                     all_inlined &= inline_call(caller, callee, &site, &mut returns, config.promote);
@@ -57,9 +54,6 @@ impl ModuleTpde {
                 }
 
                 caller.calling -= 1;
-                if caller.calling == 0 {
-                    leaves.push(site.func as usize);
-                }
             }
 
             if inline {
@@ -71,6 +65,36 @@ impl ModuleTpde {
         for f in to_optimize {
             self.fold_constants(f);
         }
+    }
+
+    /// build cheap postorder not taking into account cycles
+    fn postorder(&self) -> Vec<usize> {
+        let n = self.functions.len();
+
+        let mut order = Vec::with_capacity(n);
+        let mut visited = vec![false; n];
+        let mut stack: Vec<(usize, usize)> = vec![];
+
+        for root in 0..n {
+            if std::mem::replace(&mut visited[root], true) {
+                continue;
+            }
+            stack.push((root, 0));
+
+            while let Some((f, i)) = stack.last_mut() {
+                if let Some(InstructionReference { func, ..}) = self.functions[*f].called_by.get(*i) {
+                    *i += 1;
+                    if !std::mem::replace(&mut visited[*func as usize], true) {
+                        stack.push((*func as usize, 0));
+                    }
+                } else {
+                    order.push(*f);
+                    stack.pop();
+                }
+            }
+        }
+
+        order
     }
 }
 

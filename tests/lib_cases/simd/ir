@@ -28185,15 +28185,15 @@
       <GEP> (s3, 8, [i8 1]) -> s6: i64
       <GEP> (s4, 8, [i8 1]) -> s7: i64
       <Br> ()
-      -> bb6
+      -> bb12
     bb1:
       <Br> ()
-      -> bb9
+      -> bb6
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <CMPslt> (s22, s27) -> s14: v4i32
+      <CMPslt> (s27, s25) -> s14: v4i32
       <simd_splat> ([i32 0]) -> s15: v4i32
       <CMPeq> (s14, s15) -> s16: v4i32
       <simd_splat> ([i32 -1]) -> s17: v4i32
@@ -28203,33 +28203,33 @@
       <Br> ()
       -> bb2
     bb4:
-      <Br> ()
-      -> bb12
+      <Ret> (s23)
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <Call> (f223, a0) -> s22: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
+      <Cast> (s14) -> s22: v4i32
+      <simd_reduce_all> (s22) -> s23: bool
       <Br> ()
       -> bb5
     bb7:
-      <Ret> (s25)
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Cast> (s14) -> s24: v4i32
-      <simd_reduce_all> (s24) -> s25: bool
+      <simd_splat> (s1) -> s25: v4i32
       <Br> ()
       -> bb8
     bb10:
       <Br> ()
-      -> bb3
+      -> bb9
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <simd_splat> (s1) -> s27: v4i32
+      <Call> (f223, a0) -> s27: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb11
 }
@@ -28262,15 +28262,15 @@
       <GEP> (s9, 8, [i8 1]) -> s12: i64
       <GEP> (s10, 8, [i8 1]) -> s13: i64
       <Br> ()
-      -> bb6
+      -> bb12
     bb1:
       <Br> ()
-      -> bb9
+      -> bb6
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <CMPult> (s14, s37) -> s23: v32i8
+      <CMPult> (s14, s35) -> s23: v32i8
       <simd_splat> ([i8 0]) -> s24: v32i8
       <CMPeq> (s23, s24) -> s25: v32i8
       <simd_splat> ([i8 -1]) -> s26: v32i8
@@ -28280,33 +28280,33 @@
       <Br> ()
       -> bb2
     bb4:
-      <Load> (a0, 32) -> s14: v32i8
-      <Br> ()
-      -> bb12
+      <Ret> (s32)
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <Call> (f202, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj20_E4loadCslFJ5zlOYuKy_6source
+      <simd_reduce_all> (s23) -> s32: bool
       <Br> ()
       -> bb5
     bb7:
-      <Ret> (s34)
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_reduce_all> (s23) -> s34: bool
+      <simd_splat> (s1) -> s35: v32i8
       <Br> ()
       -> bb8
     bb10:
+      <Load> (a0, 32) -> s14: v32i8
       <Br> ()
-      -> bb3
+      -> bb9
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <simd_splat> (s1) -> s37: v32i8
+      <Call> (f202, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj20_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb11
 }
@@ -29157,15 +29157,15 @@
       <GEP> (s3, 8, [i8 1]) -> s6: i64
       <GEP> (s4, 8, [i8 1]) -> s7: i64
       <Br> ()
-      -> bb6
+      -> bb12
     bb1:
       <Br> ()
-      -> bb9
+      -> bb6
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <CMPeq> (s22, s27) -> s14: v16i8
+      <CMPeq> (s27, s25) -> s14: v16i8
       <simd_splat> ([i8 0]) -> s15: v16i8
       <CMPeq> (s14, s15) -> s16: v16i8
       <simd_splat> ([i8 -1]) -> s17: v16i8
@@ -29175,33 +29175,33 @@
       <Br> ()
       -> bb2
     bb4:
-      <Br> ()
-      -> bb12
+      <Ret> (s23)
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <Call> (f198, a0) -> s22: v16i8    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj10_E4loadCslFJ5zlOYuKy_6source
+      <Cast> (s14) -> s22: v16i8
+      <simd_reduce_any> (s22) -> s23: bool
       <Br> ()
       -> bb5
     bb7:
-      <Ret> (s25)
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Cast> (s14) -> s24: v16i8
-      <simd_reduce_any> (s24) -> s25: bool
+      <simd_splat> (s1) -> s25: v16i8
       <Br> ()
       -> bb8
     bb10:
       <Br> ()
-      -> bb3
+      -> bb9
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <simd_splat> (s1) -> s27: v16i8
+      <Call> (f198, a0) -> s27: v16i8    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb11
 }
@@ -29250,15 +29250,15 @@
       <GEP> (s21, 8, [i8 1]) -> s24: i64
       <GEP> (s22, 8, [i8 1]) -> s25: i64
       <Br> ()
-      -> bb6
+      -> bb12
     bb1:
       <Br> ()
-      -> bb9
+      -> bb6
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <CMPeq> (s26, s49) -> s35: v64i8
+      <CMPeq> (s26, s47) -> s35: v64i8
       <simd_splat> ([i8 0]) -> s36: v64i8
       <CMPeq> (s35, s36) -> s37: v64i8
       <simd_splat> ([i8 -1]) -> s38: v64i8
@@ -29268,33 +29268,33 @@
       <Br> ()
       -> bb2
     bb4:
-      <Load> (a0, 64) -> s26: v64i8
-      <Br> ()
-      -> bb12
+      <Ret> (s44)
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <Call> (f206, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj40_E4loadCslFJ5zlOYuKy_6source
+      <simd_reduce_any> (s35) -> s44: bool
       <Br> ()
       -> bb5
     bb7:
-      <Ret> (s46)
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_reduce_any> (s35) -> s46: bool
+      <simd_splat> (s1) -> s47: v64i8
       <Br> ()
       -> bb8
     bb10:
+      <Load> (a0, 64) -> s26: v64i8
       <Br> ()
-      -> bb3
+      -> bb9
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <simd_splat> (s1) -> s49: v64i8
+      <Call> (f206, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj40_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb11
 }
@@ -30098,7 +30098,7 @@
       <GEP> (s5, 8, [i8 1]) -> s8: i64
       <GEP> (s6, 8, [i8 1]) -> s9: i64
       <Br> ()
-      -> bb8
+      -> bb14
     bb1:
       <Call> (f226, s0, s47)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E8to_arrayCslFJ5zlOYuKy_6source
       <Ret> ()
@@ -30106,7 +30106,7 @@
       <Br> ()
       -> bb1
     bb3:
-      <CMPsle> (s51, s53) -> s18: v4i32
+      <CMPsle> (s49, s51) -> s18: v4i32
       <simd_splat> ([i32 0]) -> s19: v4i32
       <CMPeq> (s18, s19) -> s20: v4i32
       <simd_splat> ([i32 -1]) -> s21: v4i32
@@ -30126,22 +30126,22 @@
       <Call> (f1023, s26, s31, g521)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb5:
-      <CMPslt> (s49, s51) -> s32: v4i32
+      <CMPslt> (s53, s49) -> s32: v4i32
       <simd_splat> ([i32 0]) -> s33: v4i32
       <CMPeq> (s32, s33) -> s34: v4i32
       <simd_splat> ([i32 -1]) -> s35: v4i32
       <CMPeq> (s32, s35) -> s36: v4i32
       <Or> (s34, s36) -> s37: v4i32
       <simd_reduce_all> (s37) -> s38: bool
-      <Select> (s32, s51, s49) -> s39: v4i32
-      <CMPsgt> (s39, s53) -> s40: v4i32
+      <Select> (s32, s49, s53) -> s39: v4i32
+      <CMPsgt> (s39, s51) -> s40: v4i32
       <simd_splat> ([i32 0]) -> s41: v4i32
       <CMPeq> (s40, s41) -> s42: v4i32
       <simd_splat> ([i32 -1]) -> s43: v4i32
       <CMPeq> (s40, s43) -> s44: v4i32
       <Or> (s42, s44) -> s45: v4i32
       <simd_reduce_all> (s45) -> s46: bool
-      <Select> (s40, s53, s39) -> s47: v4i32
+      <Select> (s40, s51, s39) -> s47: v4i32
       <Br> ()
       -> bb2
     bb6:
@@ -30151,27 +30151,27 @@
       <Br> ()
       -> bb6
     bb8:
-      <Call> (f223, a0) -> s49: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> (s2) -> s49: v4i32
       <Br> ()
       -> bb7
     bb9:
       <Br> ()
-      -> bb14
+      -> bb3
     bb10:
       <Br> ()
       -> bb9
     bb11:
-      <simd_splat> (s2) -> s51: v4i32
+      <simd_splat> (s3) -> s51: v4i32
       <Br> ()
       -> bb10
     bb12:
       <Br> ()
-      -> bb3
+      -> bb8
     bb13:
       <Br> ()
       -> bb12
     bb14:
-      <simd_splat> (s3) -> s53: v4i32
+      <Call> (f223, a0) -> s53: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb13
 }
@@ -30305,62 +30305,8 @@
       <GEP> (s22, 8, [i8 1]) -> s25: i64
       <GEP> (s23, 8, [i8 1]) -> s26: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a3, 64) -> s27: v16i32
-      <Load> (s2, 4) -> s28: i64
-      <Store> (s28, a6, 4)
-      <GEP> (s2, 8, [i8 1]) -> s29: i64
-      <GEP> (a6, 8, [i8 1]) -> s30: i64
-      <Load> (s29, 4) -> s31: i64
-      <Store> (s31, s30, 4)
-      <GEP> (s29, 8, [i8 1]) -> s32: i64
-      <GEP> (s30, 8, [i8 1]) -> s33: i64
-      <Load> (s32, 4) -> s34: i64
-      <Store> (s34, s33, 4)
-      <GEP> (s32, 8, [i8 1]) -> s35: i64
-      <GEP> (s33, 8, [i8 1]) -> s36: i64
-      <Load> (s35, 4) -> s37: i64
-      <Store> (s37, s36, 4)
-      <GEP> (s35, 8, [i8 1]) -> s38: i64
-      <GEP> (s36, 8, [i8 1]) -> s39: i64
-      <Load> (s38, 4) -> s40: i64
-      <Store> (s40, s39, 4)
-      <GEP> (s38, 8, [i8 1]) -> s41: i64
-      <GEP> (s39, 8, [i8 1]) -> s42: i64
-      <Load> (s41, 4) -> s43: i64
-      <Store> (s43, s42, 4)
-      <GEP> (s41, 8, [i8 1]) -> s44: i64
-      <GEP> (s42, 8, [i8 1]) -> s45: i64
-      <Load> (s44, 4) -> s46: i64
-      <Store> (s46, s45, 4)
-      <GEP> (s44, 8, [i8 1]) -> s47: i64
-      <GEP> (s45, 8, [i8 1]) -> s48: i64
-      <Load> (s47, 4) -> s49: i64
-      <Store> (s49, s48, 4)
-      <GEP> (s47, 8, [i8 1]) -> s50: i64
-      <GEP> (s48, 8, [i8 1]) -> s51: i64
-      <Br> ()
       -> bb6
-    bb2:
-      <Br> ()
-      -> bb1
-    bb3:
-      <Call> (f217, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb2
-    bb4:
-      <Load> (a5, 64) -> s52: v16i32
-      <Br> ()
-      -> bb9
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Call> (f217, a5, a6)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb5
-    bb7:
+    bb1:
       <Load> (a0, 64) -> s53: v16i32
       <GEP> (a0, 1, [i64 64]) -> s54: i64
       <Load> (s54, 64) -> s55: v16i32
@@ -30434,15 +30380,69 @@
       <GEP> (s100, 8, [i8 1]) -> s103: i64
       <GEP> (s101, 8, [i8 1]) -> s104: i64
       <Ret> ()
+    bb2:
+      <Br> ()
+      -> bb1
+    bb3:
+      <simd_shuffle> (s27, s52, [v16i32 <0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30>]) -> s110: v16i32
+      <simd_shuffle> (s27, s52, [v16i32 <1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31>]) -> s113: v16i32
+      <Store> (s110, a0, 64)
+      <GEP> (a0, 1, [i64 64]) -> s114: i64
+      <Store> (s113, s114, 64)
+      <Br> ()
+      -> bb2
+    bb4:
+      <Load> (a3, 64) -> s27: v16i32
+      <Load> (s2, 4) -> s28: i64
+      <Store> (s28, a6, 4)
+      <GEP> (s2, 8, [i8 1]) -> s29: i64
+      <GEP> (a6, 8, [i8 1]) -> s30: i64
+      <Load> (s29, 4) -> s31: i64
+      <Store> (s31, s30, 4)
+      <GEP> (s29, 8, [i8 1]) -> s32: i64
+      <GEP> (s30, 8, [i8 1]) -> s33: i64
+      <Load> (s32, 4) -> s34: i64
+      <Store> (s34, s33, 4)
+      <GEP> (s32, 8, [i8 1]) -> s35: i64
+      <GEP> (s33, 8, [i8 1]) -> s36: i64
+      <Load> (s35, 4) -> s37: i64
+      <Store> (s37, s36, 4)
+      <GEP> (s35, 8, [i8 1]) -> s38: i64
+      <GEP> (s36, 8, [i8 1]) -> s39: i64
+      <Load> (s38, 4) -> s40: i64
+      <Store> (s40, s39, 4)
+      <GEP> (s38, 8, [i8 1]) -> s41: i64
+      <GEP> (s39, 8, [i8 1]) -> s42: i64
+      <Load> (s41, 4) -> s43: i64
+      <Store> (s43, s42, 4)
+      <GEP> (s41, 8, [i8 1]) -> s44: i64
+      <GEP> (s42, 8, [i8 1]) -> s45: i64
+      <Load> (s44, 4) -> s46: i64
+      <Store> (s46, s45, 4)
+      <GEP> (s44, 8, [i8 1]) -> s47: i64
+      <GEP> (s45, 8, [i8 1]) -> s48: i64
+      <Load> (s47, 4) -> s49: i64
+      <Store> (s49, s48, 4)
+      <GEP> (s47, 8, [i8 1]) -> s50: i64
+      <GEP> (s48, 8, [i8 1]) -> s51: i64
+      <Br> ()
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f217, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a5, 64) -> s52: v16i32
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_shuffle> (s27, s52, [v16i32 <0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30>]) -> s114: v16i32
-      <simd_shuffle> (s27, s52, [v16i32 <1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31>]) -> s117: v16i32
-      <Store> (s114, a0, 64)
-      <GEP> (a0, 1, [i64 64]) -> s118: i64
-      <Store> (s117, s118, 64)
+      <Call> (f217, a5, a6)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -32429,7 +32429,7 @@
       <Unreachable> ()
     bb5:
       phi [(bb17, s42), (bb47, [i64 0])] -> p0: i64
-      phi [(bb17, s83), (bb47, s85)] -> p1: v4f32
+      phi [(bb17, s57), (bb47, s85)] -> p1: v4f32
       <CMPult> (p0, s7) -> s11: bool
       <CondBr> (s11)
       -> bb7, bb6
@@ -32438,7 +32438,7 @@
       -> bb21
     bb7:
       <Br> ()
-      -> bb24
+      -> bb33
     bb8:
       phi [(bb15, s30), (bb19, p0)] -> p2: i64
       phi [(bb15, s28), (bb19, s45)] -> p3: f32
@@ -32494,96 +32494,96 @@
       <Br> ()
       -> bb20
     bb22:
-      <AddRet> ()
-      <Call> (f188, s58, s57, g569) -> s35: v4f32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj4_E10from_sliceCslFJ5zlOYuKy_6source
       <Br> ()
-      -> bb32
+      -> bb27
     bb23:
       <Br> ()
       -> bb22
     bb24:
-      <Br> ()
-      -> bb27
-    bb25:
-      <AddRet> ()
+      <fMul> (s35, s39) -> s49: v4f32
       <Br> ()
       -> bb23
-    bb26:
-      <Br> ()
-      -> bb25
-    bb27:
-      <CMPugt> (p0, s1) -> s56: bool
-      <CondBr> (s56)
-      -> bb29, bb28
-    bb28:
-      <Sub> (s1, p0) -> s57: i64
-      <GEP> (s0, 4, p0) -> s58: i64
-      <Br> ()
-      -> bb26
-    bb29:
-      <Call> (f1104, p0, s1, s1, g567)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb30:
-      <AddRet> ()
-      <Call> (f188, s71, s70, g573) -> s39: v4f32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj4_E10from_sliceCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb40
-    bb31:
-      <Br> ()
-      -> bb30
-    bb32:
-      <Br> ()
-      -> bb35
-    bb33:
-      <AddRet> ()
-      <Br> ()
-      -> bb31
-    bb34:
-      <Br> ()
-      -> bb33
-    bb35:
-      <CMPugt> (p0, s3) -> s69: bool
-      <CondBr> (s69)
-      -> bb37, bb36
-    bb36:
-      <Sub> (s3, p0) -> s70: i64
-      <GEP> (s2, 4, p0) -> s71: i64
-      <Br> ()
-      -> bb34
-    bb37:
-      <Call> (f1104, p0, s3, s3, g571)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb38:
-      <Br> ()
-      -> bb43
-    bb39:
-      <Br> ()
-      -> bb38
-    bb40:
-      <fMul> (s35, s39) -> s75: v4f32
-      <Br> ()
-      -> bb39
-    bb41:
+    bb25:
       <Add> (p0, [i64 4]) -> s42: i64
       <CMPult> (s42, p0) -> s43: bool
       <CondBr> (s43)
       -> bb18, bb17
-    bb42:
+    bb26:
+      <Br> ()
+      -> bb25
+    bb27:
+      <Br> ()
+      -> bb30
+    bb28:
+      <Br> ()
+      -> bb26
+    bb29:
+      <Br> ()
+      -> bb28
+    bb30:
+      <fAdd> (p1, s49) -> s57: v4f32
+      <Br> ()
+      -> bb29
+    bb31:
+      <AddRet> ()
+      <Call> (f188, s70, s69, g569) -> s35: v4f32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj4_E10from_sliceCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb41
-    bb43:
+    bb32:
       <Br> ()
-      -> bb46
-    bb44:
+      -> bb31
+    bb33:
       <Br> ()
-      -> bb42
-    bb45:
+      -> bb36
+    bb34:
+      <AddRet> ()
+      <Br> ()
+      -> bb32
+    bb35:
+      <Br> ()
+      -> bb34
+    bb36:
+      <CMPugt> (p0, s1) -> s68: bool
+      <CondBr> (s68)
+      -> bb38, bb37
+    bb37:
+      <Sub> (s1, p0) -> s69: i64
+      <GEP> (s0, 4, p0) -> s70: i64
+      <Br> ()
+      -> bb35
+    bb38:
+      <Call> (f1104, p0, s1, s1, g567)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
+    bb39:
+      <AddRet> ()
+      <Call> (f188, s83, s82, g573) -> s39: v4f32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj4_E10from_sliceCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb24
+    bb40:
+      <Br> ()
+      -> bb39
+    bb41:
       <Br> ()
       -> bb44
-    bb46:
-      <fAdd> (p1, s75) -> s83: v4f32
+    bb42:
+      <AddRet> ()
       <Br> ()
-      -> bb45
+      -> bb40
+    bb43:
+      <Br> ()
+      -> bb42
+    bb44:
+      <CMPugt> (p0, s3) -> s81: bool
+      <CondBr> (s81)
+      -> bb46, bb45
+    bb45:
+      <Sub> (s3, p0) -> s82: i64
+      <GEP> (s2, 4, p0) -> s83: i64
+      <Br> ()
+      -> bb43
+    bb46:
+      <Call> (f1104, p0, s3, s3, g571)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
     bb47:
       <Br> ()
       -> bb5
@@ -32720,7 +32720,7 @@
       <Unreachable> ()
     bb5:
       phi [(bb17, s41), (bb47, [i64 0])] -> p0: i64
-      phi [(bb17, s90), (bb47, s93)] -> p1: v16f32
+      phi [(bb17, s64), (bb47, s93)] -> p1: v16f32
       <CMPult> (p0, s7) -> s10: bool
       <CondBr> (s10)
       -> bb7, bb6
@@ -32729,7 +32729,7 @@
       -> bb21
     bb7:
       <Br> ()
-      -> bb24
+      -> bb33
     bb8:
       phi [(bb15, s29), (bb19, p0)] -> p2: i64
       phi [(bb15, s27), (bb19, s45)] -> p3: f32
@@ -32785,98 +32785,98 @@
       <Br> ()
       -> bb20
     bb22:
-      <AddRet> ()
-      <Call> (f182, a4, s58, s57, g591)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj10_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a4, 64) -> s34: v16f32
       <Br> ()
-      -> bb32
+      -> bb27
     bb23:
       <Br> ()
       -> bb22
     bb24:
-      <Br> ()
-      -> bb27
-    bb25:
-      <AddRet> ()
+      <fMul> (s34, s38) -> s52: v16f32
       <Br> ()
       -> bb23
-    bb26:
-      <Br> ()
-      -> bb25
-    bb27:
-      <CMPugt> (p0, s1) -> s56: bool
-      <CondBr> (s56)
-      -> bb29, bb28
-    bb28:
-      <Sub> (s1, p0) -> s57: i64
-      <GEP> (s0, 4, p0) -> s58: i64
-      <Br> ()
-      -> bb26
-    bb29:
-      <Call> (f1104, p0, s1, s1, g589)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb30:
-      <AddRet> ()
-      <Call> (f182, a5, s71, s70, g595)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj10_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a5, 64) -> s38: v16f32
-      <Br> ()
-      -> bb40
-    bb31:
-      <Br> ()
-      -> bb30
-    bb32:
-      <Br> ()
-      -> bb35
-    bb33:
-      <AddRet> ()
-      <Br> ()
-      -> bb31
-    bb34:
-      <Br> ()
-      -> bb33
-    bb35:
-      <CMPugt> (p0, s3) -> s69: bool
-      <CondBr> (s69)
-      -> bb37, bb36
-    bb36:
-      <Sub> (s3, p0) -> s70: i64
-      <GEP> (s2, 4, p0) -> s71: i64
-      <Br> ()
-      -> bb34
-    bb37:
-      <Call> (f1104, p0, s3, s3, g593)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb38:
-      <Br> ()
-      -> bb43
-    bb39:
-      <Br> ()
-      -> bb38
-    bb40:
-      <fMul> (s34, s38) -> s78: v16f32
-      <Br> ()
-      -> bb39
-    bb41:
+    bb25:
       <Add> (p0, [i64 16]) -> s41: i64
       <CMPult> (s41, p0) -> s42: bool
       <CondBr> (s42)
       -> bb18, bb17
-    bb42:
+    bb26:
+      <Br> ()
+      -> bb25
+    bb27:
+      <Br> ()
+      -> bb30
+    bb28:
+      <Br> ()
+      -> bb26
+    bb29:
+      <Br> ()
+      -> bb28
+    bb30:
+      <fAdd> (p1, s52) -> s64: v16f32
+      <Br> ()
+      -> bb29
+    bb31:
+      <AddRet> ()
+      <Call> (f182, a4, s77, s76, g591)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj10_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a4, 64) -> s34: v16f32
       <Br> ()
       -> bb41
-    bb43:
+    bb32:
       <Br> ()
-      -> bb46
-    bb44:
+      -> bb31
+    bb33:
       <Br> ()
-      -> bb42
-    bb45:
+      -> bb36
+    bb34:
+      <AddRet> ()
+      <Br> ()
+      -> bb32
+    bb35:
+      <Br> ()
+      -> bb34
+    bb36:
+      <CMPugt> (p0, s1) -> s75: bool
+      <CondBr> (s75)
+      -> bb38, bb37
+    bb37:
+      <Sub> (s1, p0) -> s76: i64
+      <GEP> (s0, 4, p0) -> s77: i64
+      <Br> ()
+      -> bb35
+    bb38:
+      <Call> (f1104, p0, s1, s1, g589)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
+    bb39:
+      <AddRet> ()
+      <Call> (f182, a5, s90, s89, g595)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj10_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a5, 64) -> s38: v16f32
+      <Br> ()
+      -> bb24
+    bb40:
+      <Br> ()
+      -> bb39
+    bb41:
       <Br> ()
       -> bb44
-    bb46:
-      <fAdd> (p1, s78) -> s90: v16f32
+    bb42:
+      <AddRet> ()
       <Br> ()
-      -> bb45
+      -> bb40
+    bb43:
+      <Br> ()
+      -> bb42
+    bb44:
+      <CMPugt> (p0, s3) -> s88: bool
+      <CondBr> (s88)
+      -> bb46, bb45
+    bb45:
+      <Sub> (s3, p0) -> s89: i64
+      <GEP> (s2, 4, p0) -> s90: i64
+      <Br> ()
+      -> bb43
+    bb46:
+      <Call> (f1104, p0, s3, s3, g593)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
     bb47:
       <Br> ()
       -> bb5
@@ -33013,7 +33013,7 @@
       <Unreachable> ()
     bb5:
       phi [(bb17, s41), (bb47, [i64 0])] -> p0: i64
-      phi [(bb17, s90), (bb47, s93)] -> p1: v8f32
+      phi [(bb17, s64), (bb47, s93)] -> p1: v8f32
       <CMPult> (p0, s7) -> s10: bool
       <CondBr> (s10)
       -> bb7, bb6
@@ -33022,7 +33022,7 @@
       -> bb21
     bb7:
       <Br> ()
-      -> bb24
+      -> bb33
     bb8:
       phi [(bb15, s29), (bb19, p0)] -> p2: i64
       phi [(bb15, s27), (bb19, s45)] -> p3: f32
@@ -33078,98 +33078,98 @@
       <Br> ()
       -> bb20
     bb22:
-      <AddRet> ()
-      <Call> (f193, a4, s58, s57, g613)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj8_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a4, 32) -> s34: v8f32
       <Br> ()
-      -> bb32
+      -> bb27
     bb23:
       <Br> ()
       -> bb22
     bb24:
-      <Br> ()
-      -> bb27
-    bb25:
-      <AddRet> ()
+      <fMul> (s34, s38) -> s52: v8f32
       <Br> ()
       -> bb23
-    bb26:
-      <Br> ()
-      -> bb25
-    bb27:
-      <CMPugt> (p0, s1) -> s56: bool
-      <CondBr> (s56)
-      -> bb29, bb28
-    bb28:
-      <Sub> (s1, p0) -> s57: i64
-      <GEP> (s0, 4, p0) -> s58: i64
-      <Br> ()
-      -> bb26
-    bb29:
-      <Call> (f1104, p0, s1, s1, g611)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb30:
-      <AddRet> ()
-      <Call> (f193, a5, s71, s70, g617)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj8_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a5, 32) -> s38: v8f32
-      <Br> ()
-      -> bb40
-    bb31:
-      <Br> ()
-      -> bb30
-    bb32:
-      <Br> ()
-      -> bb35
-    bb33:
-      <AddRet> ()
-      <Br> ()
-      -> bb31
-    bb34:
-      <Br> ()
-      -> bb33
-    bb35:
-      <CMPugt> (p0, s3) -> s69: bool
-      <CondBr> (s69)
-      -> bb37, bb36
-    bb36:
-      <Sub> (s3, p0) -> s70: i64
-      <GEP> (s2, 4, p0) -> s71: i64
-      <Br> ()
-      -> bb34
-    bb37:
-      <Call> (f1104, p0, s3, s3, g615)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb38:
-      <Br> ()
-      -> bb43
-    bb39:
-      <Br> ()
-      -> bb38
-    bb40:
-      <fMul> (s34, s38) -> s78: v8f32
-      <Br> ()
-      -> bb39
-    bb41:
+    bb25:
       <Add> (p0, [i64 8]) -> s41: i64
       <CMPult> (s41, p0) -> s42: bool
       <CondBr> (s42)
       -> bb18, bb17
-    bb42:
+    bb26:
+      <Br> ()
+      -> bb25
+    bb27:
+      <Br> ()
+      -> bb30
+    bb28:
+      <Br> ()
+      -> bb26
+    bb29:
+      <Br> ()
+      -> bb28
+    bb30:
+      <fAdd> (p1, s52) -> s64: v8f32
+      <Br> ()
+      -> bb29
+    bb31:
+      <AddRet> ()
+      <Call> (f193, a4, s77, s76, g613)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj8_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a4, 32) -> s34: v8f32
       <Br> ()
       -> bb41
-    bb43:
+    bb32:
       <Br> ()
-      -> bb46
-    bb44:
+      -> bb31
+    bb33:
       <Br> ()
-      -> bb42
-    bb45:
+      -> bb36
+    bb34:
+      <AddRet> ()
+      <Br> ()
+      -> bb32
+    bb35:
+      <Br> ()
+      -> bb34
+    bb36:
+      <CMPugt> (p0, s1) -> s75: bool
+      <CondBr> (s75)
+      -> bb38, bb37
+    bb37:
+      <Sub> (s1, p0) -> s76: i64
+      <GEP> (s0, 4, p0) -> s77: i64
+      <Br> ()
+      -> bb35
+    bb38:
+      <Call> (f1104, p0, s1, s1, g611)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
+    bb39:
+      <AddRet> ()
+      <Call> (f193, a5, s90, s89, g617)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj8_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a5, 32) -> s38: v8f32
+      <Br> ()
+      -> bb24
+    bb40:
+      <Br> ()
+      -> bb39
+    bb41:
       <Br> ()
       -> bb44
-    bb46:
-      <fAdd> (p1, s78) -> s90: v8f32
+    bb42:
+      <AddRet> ()
       <Br> ()
-      -> bb45
+      -> bb40
+    bb43:
+      <Br> ()
+      -> bb42
+    bb44:
+      <CMPugt> (p0, s3) -> s88: bool
+      <CondBr> (s88)
+      -> bb46, bb45
+    bb45:
+      <Sub> (s3, p0) -> s89: i64
+      <GEP> (s2, 4, p0) -> s90: i64
+      <Br> ()
+      -> bb43
+    bb46:
+      <Call> (f1104, p0, s3, s3, g615)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
     bb47:
       <Br> ()
       -> bb5
@@ -33306,19 +33306,19 @@
       <Unreachable> ()
     bb5:
       phi [(bb17, s41), (bb47, [i64 0])] -> p0: i64
-      phi [(bb17, s87), (bb47, s93)] -> p1: v4f64
+      phi [(bb17, s64), (bb47, s93)] -> p1: v4f64
       <CMPult> (p0, s7) -> s10: bool
       <CondBr> (s10)
       -> bb7, bb6
     bb6:
       <Br> ()
-      -> bb46
+      -> bb24
     bb7:
       <Br> ()
-      -> bb21
+      -> bb33
     bb8:
-      phi [(bb15, s29), (bb44, p0)] -> p2: i64
-      phi [(bb15, s27), (bb44, s90)] -> p3: f64
+      phi [(bb15, s29), (bb22, p0)] -> p2: i64
+      phi [(bb15, s27), (bb22, s52)] -> p3: f64
       <Br> ()
       -> bb63
     bb9:
@@ -33361,108 +33361,108 @@
       <Call> (f1084, g643)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb19:
-      <AddRet> ()
-      <Call> (f172, a4, s55, s54, g635)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj4_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a4, 32) -> s34: v4f64
       <Br> ()
-      -> bb29
+      -> bb27
     bb20:
       <Br> ()
       -> bb19
     bb21:
-      <Br> ()
-      -> bb24
-    bb22:
-      <AddRet> ()
+      <fMul> (s34, s38) -> s49: v4f64
       <Br> ()
       -> bb20
+    bb22:
+      <Br> ()
+      -> bb8
     bb23:
       <Br> ()
       -> bb22
     bb24:
-      <CMPugt> (p0, s1) -> s53: bool
-      <CondBr> (s53)
-      -> bb26, bb25
-    bb25:
-      <Sub> (s1, p0) -> s54: i64
-      <GEP> (s0, 8, p0) -> s55: i64
+      <simd_reduce_add_ordered> (p1, [f64 -0]) -> s52: f64
       <Br> ()
       -> bb23
-    bb26:
-      <Call> (f1104, p0, s1, s1, g633)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb27:
-      <AddRet> ()
-      <Call> (f172, a5, s68, s67, g639)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj4_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a5, 32) -> s38: v4f64
-      <Br> ()
-      -> bb37
-    bb28:
-      <Br> ()
-      -> bb27
-    bb29:
-      <Br> ()
-      -> bb32
-    bb30:
-      <AddRet> ()
-      <Br> ()
-      -> bb28
-    bb31:
-      <Br> ()
-      -> bb30
-    bb32:
-      <CMPugt> (p0, s3) -> s66: bool
-      <CondBr> (s66)
-      -> bb34, bb33
-    bb33:
-      <Sub> (s3, p0) -> s67: i64
-      <GEP> (s2, 8, p0) -> s68: i64
-      <Br> ()
-      -> bb31
-    bb34:
-      <Call> (f1104, p0, s3, s3, g637)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb35:
-      <Br> ()
-      -> bb40
-    bb36:
-      <Br> ()
-      -> bb35
-    bb37:
-      <fMul> (s34, s38) -> s75: v4f64
-      <Br> ()
-      -> bb36
-    bb38:
+    bb25:
       <Add> (p0, [i64 4]) -> s41: i64
       <CMPult> (s41, p0) -> s42: bool
       <CondBr> (s42)
       -> bb18, bb17
-    bb39:
+    bb26:
       <Br> ()
-      -> bb38
-    bb40:
+      -> bb25
+    bb27:
       <Br> ()
-      -> bb43
-    bb41:
+      -> bb30
+    bb28:
       <Br> ()
-      -> bb39
-    bb42:
+      -> bb26
+    bb29:
+      <Br> ()
+      -> bb28
+    bb30:
+      <fAdd> (p1, s49) -> s64: v4f64
+      <Br> ()
+      -> bb29
+    bb31:
+      <AddRet> ()
+      <Call> (f172, a4, s77, s76, g635)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj4_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a4, 32) -> s34: v4f64
       <Br> ()
       -> bb41
+    bb32:
+      <Br> ()
+      -> bb31
+    bb33:
+      <Br> ()
+      -> bb36
+    bb34:
+      <AddRet> ()
+      <Br> ()
+      -> bb32
+    bb35:
+      <Br> ()
+      -> bb34
+    bb36:
+      <CMPugt> (p0, s1) -> s75: bool
+      <CondBr> (s75)
+      -> bb38, bb37
+    bb37:
+      <Sub> (s1, p0) -> s76: i64
+      <GEP> (s0, 8, p0) -> s77: i64
+      <Br> ()
+      -> bb35
+    bb38:
+      <Call> (f1104, p0, s1, s1, g633)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
+    bb39:
+      <AddRet> ()
+      <Call> (f172, a5, s90, s89, g639)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj4_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a5, 32) -> s38: v4f64
+      <Br> ()
+      -> bb21
+    bb40:
+      <Br> ()
+      -> bb39
+    bb41:
+      <Br> ()
+      -> bb44
+    bb42:
+      <AddRet> ()
+      <Br> ()
+      -> bb40
     bb43:
-      <fAdd> (p1, s75) -> s87: v4f64
       <Br> ()
       -> bb42
     bb44:
-      <Br> ()
-      -> bb8
+      <CMPugt> (p0, s3) -> s88: bool
+      <CondBr> (s88)
+      -> bb46, bb45
     bb45:
+      <Sub> (s3, p0) -> s89: i64
+      <GEP> (s2, 8, p0) -> s90: i64
       <Br> ()
-      -> bb44
+      -> bb43
     bb46:
-      <simd_reduce_add_ordered> (p1, [f64 -0]) -> s90: f64
-      <Br> ()
-      -> bb45
+      <Call> (f1104, p0, s3, s3, g637)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
     bb47:
       <Br> ()
       -> bb5
@@ -33599,19 +33599,19 @@
       <Unreachable> ()
     bb5:
       phi [(bb17, s41), (bb47, [i64 0])] -> p0: i64
-      phi [(bb17, s87), (bb47, s93)] -> p1: v8f64
+      phi [(bb17, s64), (bb47, s93)] -> p1: v8f64
       <CMPult> (p0, s7) -> s10: bool
       <CondBr> (s10)
       -> bb7, bb6
     bb6:
       <Br> ()
-      -> bb46
+      -> bb24
     bb7:
       <Br> ()
-      -> bb21
+      -> bb33
     bb8:
-      phi [(bb15, s29), (bb44, p0)] -> p2: i64
-      phi [(bb15, s27), (bb44, s90)] -> p3: f64
+      phi [(bb15, s29), (bb22, p0)] -> p2: i64
+      phi [(bb15, s27), (bb22, s52)] -> p3: f64
       <Br> ()
       -> bb63
     bb9:
@@ -33654,108 +33654,108 @@
       <Call> (f1084, g665)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb19:
-      <AddRet> ()
-      <Call> (f177, a4, s55, s54, g657)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj8_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a4, 64) -> s34: v8f64
       <Br> ()
-      -> bb29
+      -> bb27
     bb20:
       <Br> ()
       -> bb19
     bb21:
-      <Br> ()
-      -> bb24
-    bb22:
-      <AddRet> ()
+      <fMul> (s34, s38) -> s49: v8f64
       <Br> ()
       -> bb20
+    bb22:
+      <Br> ()
+      -> bb8
     bb23:
       <Br> ()
       -> bb22
     bb24:
-      <CMPugt> (p0, s1) -> s53: bool
-      <CondBr> (s53)
-      -> bb26, bb25
-    bb25:
-      <Sub> (s1, p0) -> s54: i64
-      <GEP> (s0, 8, p0) -> s55: i64
+      <simd_reduce_add_ordered> (p1, [f64 -0]) -> s52: f64
       <Br> ()
       -> bb23
-    bb26:
-      <Call> (f1104, p0, s1, s1, g655)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb27:
-      <AddRet> ()
-      <Call> (f177, a5, s68, s67, g661)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj8_E10from_sliceCslFJ5zlOYuKy_6source
-      <Load> (a5, 64) -> s38: v8f64
-      <Br> ()
-      -> bb37
-    bb28:
-      <Br> ()
-      -> bb27
-    bb29:
-      <Br> ()
-      -> bb32
-    bb30:
-      <AddRet> ()
-      <Br> ()
-      -> bb28
-    bb31:
-      <Br> ()
-      -> bb30
-    bb32:
-      <CMPugt> (p0, s3) -> s66: bool
-      <CondBr> (s66)
-      -> bb34, bb33
-    bb33:
-      <Sub> (s3, p0) -> s67: i64
-      <GEP> (s2, 8, p0) -> s68: i64
-      <Br> ()
-      -> bb31
-    bb34:
-      <Call> (f1104, p0, s3, s3, g659)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
-      <Unreachable> ()
-    bb35:
-      <Br> ()
-      -> bb40
-    bb36:
-      <Br> ()
-      -> bb35
-    bb37:
-      <fMul> (s34, s38) -> s75: v8f64
-      <Br> ()
-      -> bb36
-    bb38:
+    bb25:
       <Add> (p0, [i64 8]) -> s41: i64
       <CMPult> (s41, p0) -> s42: bool
       <CondBr> (s42)
       -> bb18, bb17
-    bb39:
+    bb26:
       <Br> ()
-      -> bb38
-    bb40:
+      -> bb25
+    bb27:
       <Br> ()
-      -> bb43
-    bb41:
+      -> bb30
+    bb28:
       <Br> ()
-      -> bb39
-    bb42:
+      -> bb26
+    bb29:
+      <Br> ()
+      -> bb28
+    bb30:
+      <fAdd> (p1, s49) -> s64: v8f64
+      <Br> ()
+      -> bb29
+    bb31:
+      <AddRet> ()
+      <Call> (f177, a4, s77, s76, g657)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj8_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a4, 64) -> s34: v8f64
       <Br> ()
       -> bb41
+    bb32:
+      <Br> ()
+      -> bb31
+    bb33:
+      <Br> ()
+      -> bb36
+    bb34:
+      <AddRet> ()
+      <Br> ()
+      -> bb32
+    bb35:
+      <Br> ()
+      -> bb34
+    bb36:
+      <CMPugt> (p0, s1) -> s75: bool
+      <CondBr> (s75)
+      -> bb38, bb37
+    bb37:
+      <Sub> (s1, p0) -> s76: i64
+      <GEP> (s0, 8, p0) -> s77: i64
+      <Br> ()
+      -> bb35
+    bb38:
+      <Call> (f1104, p0, s1, s1, g655)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
+    bb39:
+      <AddRet> ()
+      <Call> (f177, a5, s90, s89, g661)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj8_E10from_sliceCslFJ5zlOYuKy_6source
+      <Load> (a5, 64) -> s38: v8f64
+      <Br> ()
+      -> bb21
+    bb40:
+      <Br> ()
+      -> bb39
+    bb41:
+      <Br> ()
+      -> bb44
+    bb42:
+      <AddRet> ()
+      <Br> ()
+      -> bb40
     bb43:
-      <fAdd> (p1, s75) -> s87: v8f64
       <Br> ()
       -> bb42
     bb44:
-      <Br> ()
-      -> bb8
+      <CMPugt> (p0, s3) -> s88: bool
+      <CondBr> (s88)
+      -> bb46, bb45
     bb45:
+      <Sub> (s3, p0) -> s89: i64
+      <GEP> (s2, 8, p0) -> s90: i64
       <Br> ()
-      -> bb44
+      -> bb43
     bb46:
-      <simd_reduce_add_ordered> (p1, [f64 -0]) -> s90: f64
-      <Br> ()
-      -> bb45
+      <Call> (f1104, p0, s3, s3, g659)    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      <Unreachable> ()
     bb47:
       <Br> ()
       -> bb5
@@ -34559,51 +34559,51 @@
       <GEP> (s11, 8, [i8 1]) -> s14: i64
       <GEP> (s12, 8, [i8 1]) -> s15: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 32) -> s16: v4i64
-      <Br> ()
       -> bb9
+    bb1:
+      <Call> (f226, s0, s40)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f212, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj4_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i64 -1]) -> s23: v4i64
+      <simd_splat> (s2) -> s24: v4i64
+      <CMPult> (s16, s24) -> s26: v4i64
+      <simd_splat> ([i64 0]) -> s27: v4i64
+      <CMPeq> (s26, s27) -> s28: v4i64
+      <simd_splat> ([i64 -1]) -> s29: v4i64
+      <CMPeq> (s26, s29) -> s30: v4i64
+      <Or> (s28, s30) -> s31: v4i64
+      <simd_reduce_all> (s31) -> s32: bool
+      <And> (s23, s26) -> s33: v4i64
+      <simd_splat> (s1) -> s34: v4i64
+      <Cast> (s16) -> s36: v4i64
+      <simd_splat> ([i64 4]) -> s37: v4i64
+      <Mul> (s36, s37) -> s38: v4i64
+      <Add> (s34, s38) -> s39: v4i64
+      <simd_gather> (s42, s39, s33, 4) -> s40: v4i32
       <Br> ()
       -> bb2
     bb4:
-      <Call> (f226, s0, s42)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_splat> ([i64 -1]) -> s25: v4i64
-      <simd_splat> (s2) -> s26: v4i64
-      <CMPult> (s16, s26) -> s28: v4i64
-      <simd_splat> ([i64 0]) -> s29: v4i64
-      <CMPeq> (s28, s29) -> s30: v4i64
-      <simd_splat> ([i64 -1]) -> s31: v4i64
-      <CMPeq> (s28, s31) -> s32: v4i64
-      <Or> (s30, s32) -> s33: v4i64
-      <simd_reduce_all> (s33) -> s34: bool
-      <And> (s25, s28) -> s35: v4i64
-      <simd_splat> (s1) -> s36: v4i64
-      <Cast> (s16) -> s38: v4i64
-      <simd_splat> ([i64 4]) -> s39: v4i64
-      <Mul> (s38, s39) -> s40: v4i64
-      <Add> (s36, s40) -> s41: v4i64
-      <simd_gather> (s44, s41, s35, 4) -> s42: v4i32
+      <simd_splat> ([i32 -1]) -> s42: v4i32
       <Br> ()
       -> bb5
     bb7:
+      <Load> (a0, 32) -> s16: v4i64
       <Br> ()
       -> bb6
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_splat> ([i32 -1]) -> s44: v4i32
+      <Call> (f212, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -34652,52 +34652,52 @@
       <GEP> (s23, 8, [i8 1]) -> s26: i64
       <GEP> (s24, 8, [i8 1]) -> s27: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 64) -> s28: v8i64
-      <Br> ()
       -> bb9
+    bb1:
+      <Store> (s54, a6, 32)
+      <Call> (f231, s0, a6)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f214, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj8_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i64 -1]) -> s36: v8i64
+      <simd_splat> (s2) -> s37: v8i64
+      <CMPult> (s28, s37) -> s39: v8i64
+      <simd_splat> ([i64 0]) -> s40: v8i64
+      <CMPeq> (s39, s40) -> s41: v8i64
+      <simd_splat> ([i64 -1]) -> s42: v8i64
+      <CMPeq> (s39, s42) -> s43: v8i64
+      <Or> (s41, s43) -> s44: v8i64
+      <simd_reduce_all> (s44) -> s45: bool
+      <And> (s36, s39) -> s46: v8i64
+      <simd_splat> (s1) -> s47: v8i64
+      <Cast> (s28) -> s49: v8i64
+      <simd_splat> ([i64 4]) -> s50: v8i64
+      <Mul> (s49, s50) -> s51: v8i64
+      <Add> (s47, s51) -> s52: v8i64
+      <simd_gather> (s57, s52, s46, 4) -> s54: v8i32
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s56, a6, 32)
-      <Call> (f231, s0, a6)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_splat> ([i64 -1]) -> s38: v8i64
-      <simd_splat> (s2) -> s39: v8i64
-      <CMPult> (s28, s39) -> s41: v8i64
-      <simd_splat> ([i64 0]) -> s42: v8i64
-      <CMPeq> (s41, s42) -> s43: v8i64
-      <simd_splat> ([i64 -1]) -> s44: v8i64
-      <CMPeq> (s41, s44) -> s45: v8i64
-      <Or> (s43, s45) -> s46: v8i64
-      <simd_reduce_all> (s46) -> s47: bool
-      <And> (s38, s41) -> s48: v8i64
-      <simd_splat> (s1) -> s49: v8i64
-      <Cast> (s28) -> s51: v8i64
-      <simd_splat> ([i64 4]) -> s52: v8i64
-      <Mul> (s51, s52) -> s53: v8i64
-      <Add> (s49, s53) -> s54: v8i64
-      <simd_gather> (s59, s54, s48, 4) -> s56: v8i32
+      <simd_splat> ([i32 -1]) -> s57: v8i32
       <Br> ()
       -> bb5
     bb7:
+      <Load> (a0, 64) -> s28: v8i64
       <Br> ()
       -> bb6
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_splat> ([i32 -1]) -> s59: v8i32
+      <Call> (f214, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -35626,36 +35626,8 @@
       <GEP> (s4, 8, [i8 1]) -> s7: i64
       <GEP> (s5, 8, [i8 1]) -> s8: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (s2, 4) -> s10: i64
-      <Store> (s10, a4, 4)
-      <GEP> (s2, 8, [i8 1]) -> s11: i64
-      <GEP> (a4, 8, [i8 1]) -> s12: i64
-      <Load> (s11, 4) -> s13: i64
-      <Store> (s13, s12, 4)
-      <GEP> (s11, 8, [i8 1]) -> s14: i64
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <Br> ()
       -> bb6
-    bb2:
-      <Br> ()
-      -> bb1
-    bb3:
-      <Call> (f223, a3) -> s34: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb2
-    bb4:
-      <Br> ()
-      -> bb9
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Call> (f223, a4) -> s36: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb5
-    bb7:
+    bb1:
       <Load> (a0, 16) -> s17: v4i32
       <GEP> (a0, 1, [i64 16]) -> s18: i64
       <Load> (s18, 16) -> s19: v4i32
@@ -35679,15 +35651,43 @@
       <GEP> (s28, 8, [i8 1]) -> s31: i64
       <GEP> (s29, 8, [i8 1]) -> s32: i64
       <Ret> ()
+    bb2:
+      <Br> ()
+      -> bb1
+    bb3:
+      <simd_shuffle> (s40, s42, [v4i32 <0, 4, 1, 5>]) -> s36: v4i32
+      <simd_shuffle> (s40, s42, [v4i32 <2, 6, 3, 7>]) -> s37: v4i32
+      <Store> (s36, a0, 16)
+      <GEP> (a0, 1, [i64 16]) -> s38: i64
+      <Store> (s37, s38, 16)
+      <Br> ()
+      -> bb2
+    bb4:
+      <Load> (s2, 4) -> s10: i64
+      <Store> (s10, a4, 4)
+      <GEP> (s2, 8, [i8 1]) -> s11: i64
+      <GEP> (a4, 8, [i8 1]) -> s12: i64
+      <Load> (s11, 4) -> s13: i64
+      <Store> (s13, s12, 4)
+      <GEP> (s11, 8, [i8 1]) -> s14: i64
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <Br> ()
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f223, a3) -> s40: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_shuffle> (s34, s36, [v4i32 <0, 4, 1, 5>]) -> s40: v4i32
-      <simd_shuffle> (s34, s36, [v4i32 <2, 6, 3, 7>]) -> s41: v4i32
-      <Store> (s40, a0, 16)
-      <GEP> (a0, 1, [i64 16]) -> s42: i64
-      <Store> (s41, s42, 16)
+      <Call> (f223, a4) -> s42: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -35724,46 +35724,8 @@
       <GEP> (s10, 8, [i8 1]) -> s13: i64
       <GEP> (s11, 8, [i8 1]) -> s14: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a3, 32) -> s15: v8i32
-      <Load> (s2, 4) -> s16: i64
-      <Store> (s16, a6, 4)
-      <GEP> (s2, 8, [i8 1]) -> s17: i64
-      <GEP> (a6, 8, [i8 1]) -> s18: i64
-      <Load> (s17, 4) -> s19: i64
-      <Store> (s19, s18, 4)
-      <GEP> (s17, 8, [i8 1]) -> s20: i64
-      <GEP> (s18, 8, [i8 1]) -> s21: i64
-      <Load> (s20, 4) -> s22: i64
-      <Store> (s22, s21, 4)
-      <GEP> (s20, 8, [i8 1]) -> s23: i64
-      <GEP> (s21, 8, [i8 1]) -> s24: i64
-      <Load> (s23, 4) -> s25: i64
-      <Store> (s25, s24, 4)
-      <GEP> (s23, 8, [i8 1]) -> s26: i64
-      <GEP> (s24, 8, [i8 1]) -> s27: i64
-      <Br> ()
       -> bb6
-    bb2:
-      <Br> ()
-      -> bb1
-    bb3:
-      <Call> (f229, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb2
-    bb4:
-      <Load> (a5, 32) -> s28: v8i32
-      <Br> ()
-      -> bb9
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Call> (f229, a5, a6)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb5
-    bb7:
+    bb1:
       <Load> (a0, 32) -> s29: v8i32
       <GEP> (a0, 1, [i64 32]) -> s30: i64
       <Load> (s30, 32) -> s31: v8i32
@@ -35805,15 +35767,53 @@
       <GEP> (s52, 8, [i8 1]) -> s55: i64
       <GEP> (s53, 8, [i8 1]) -> s56: i64
       <Ret> ()
+    bb2:
+      <Br> ()
+      -> bb1
+    bb3:
+      <simd_shuffle> (s15, s28, [v8i32 <0, 8, 1, 9, 2, 10, 3, 11>]) -> s62: v8i32
+      <simd_shuffle> (s15, s28, [v8i32 <4, 12, 5, 13, 6, 14, 7, 15>]) -> s65: v8i32
+      <Store> (s62, a0, 32)
+      <GEP> (a0, 1, [i64 32]) -> s66: i64
+      <Store> (s65, s66, 32)
+      <Br> ()
+      -> bb2
+    bb4:
+      <Load> (a3, 32) -> s15: v8i32
+      <Load> (s2, 4) -> s16: i64
+      <Store> (s16, a6, 4)
+      <GEP> (s2, 8, [i8 1]) -> s17: i64
+      <GEP> (a6, 8, [i8 1]) -> s18: i64
+      <Load> (s17, 4) -> s19: i64
+      <Store> (s19, s18, 4)
+      <GEP> (s17, 8, [i8 1]) -> s20: i64
+      <GEP> (s18, 8, [i8 1]) -> s21: i64
+      <Load> (s20, 4) -> s22: i64
+      <Store> (s22, s21, 4)
+      <GEP> (s20, 8, [i8 1]) -> s23: i64
+      <GEP> (s21, 8, [i8 1]) -> s24: i64
+      <Load> (s23, 4) -> s25: i64
+      <Store> (s25, s24, 4)
+      <GEP> (s23, 8, [i8 1]) -> s26: i64
+      <GEP> (s24, 8, [i8 1]) -> s27: i64
+      <Br> ()
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f229, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a5, 32) -> s28: v8i32
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_shuffle> (s15, s28, [v8i32 <0, 8, 1, 9, 2, 10, 3, 11>]) -> s66: v8i32
-      <simd_shuffle> (s15, s28, [v8i32 <4, 12, 5, 13, 6, 14, 7, 15>]) -> s69: v8i32
-      <Store> (s66, a0, 32)
-      <GEP> (a0, 1, [i64 32]) -> s70: i64
-      <Store> (s69, s70, 32)
+      <Call> (f229, a5, a6)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -44360,27 +44360,27 @@
       <GEP> (s9, 8, [i8 1]) -> s12: i64
       <GEP> (s10, 8, [i8 1]) -> s13: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 32) -> s14: v16i16
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s20, a4, 32)
+      <Call> (f245, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f243, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s14, s14, [v16i32 <15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s20: v16i16
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s22, a4, 32)
-      <Call> (f245, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 32) -> s14: v16i16
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s14, s14, [v16i32 <15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s22: v16i16
+      <Call> (f243, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44427,27 +44427,27 @@
       <GEP> (s21, 8, [i8 1]) -> s24: i64
       <GEP> (s22, 8, [i8 1]) -> s25: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 64) -> s26: v32i16
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s32, a4, 64)
+      <Call> (f249, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f247, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s26, s26, [v32i32 <31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s32: v32i16
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s34, a4, 64)
-      <Call> (f249, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 64) -> s26: v32i16
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s26, s26, [v32i32 <31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s34: v32i16
+      <Call> (f247, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44494,27 +44494,27 @@
       <GEP> (s21, 8, [i8 1]) -> s24: i64
       <GEP> (s22, 8, [i8 1]) -> s25: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 64) -> s26: v16i32
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s32, a4, 64)
+      <Call> (f220, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f217, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s26, s26, [v16i32 <15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s32: v16i32
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s34, a4, 64)
-      <Call> (f220, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 64) -> s26: v16i32
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s26, s26, [v16i32 <15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s34: v16i32
+      <Call> (f217, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44533,25 +44533,25 @@
       <GEP> (s3, 8, [i8 1]) -> s6: i64
       <GEP> (s4, 8, [i8 1]) -> s7: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Br> ()
       -> bb6
+    bb1:
+      <Call> (f226, s0, s11)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f223, a0) -> s11: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s13, s13, [v4i32 <3, 2, 1, 0>]) -> s11: v4i32
       <Br> ()
       -> bb2
     bb4:
-      <Call> (f226, s0, s13)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s11, s11, [v4i32 <3, 2, 1, 0>]) -> s13: v4i32
+      <Call> (f223, a0) -> s13: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44582,27 +44582,27 @@
       <GEP> (s9, 8, [i8 1]) -> s12: i64
       <GEP> (s10, 8, [i8 1]) -> s13: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 32) -> s14: v8i32
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s20, a4, 32)
+      <Call> (f231, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f229, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s14, s14, [v8i32 <7, 6, 5, 4, 3, 2, 1, 0>]) -> s20: v8i32
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s22, a4, 32)
-      <Call> (f231, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 32) -> s14: v8i32
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s14, s14, [v8i32 <7, 6, 5, 4, 3, 2, 1, 0>]) -> s22: v8i32
+      <Call> (f229, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44633,27 +44633,27 @@
       <GEP> (s9, 8, [i8 1]) -> s12: i64
       <GEP> (s10, 8, [i8 1]) -> s13: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 32) -> s14: v4i64
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s20, a4, 32)
+      <Call> (f260, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f258, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s14, s14, [v4i32 <3, 2, 1, 0>]) -> s20: v4i64
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s22, a4, 32)
-      <Call> (f260, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 32) -> s14: v4i64
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s14, s14, [v4i32 <3, 2, 1, 0>]) -> s22: v4i64
+      <Call> (f258, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44700,27 +44700,27 @@
       <GEP> (s21, 8, [i8 1]) -> s24: i64
       <GEP> (s22, 8, [i8 1]) -> s25: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 64) -> s26: v8i64
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s32, a4, 64)
+      <Call> (f264, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f262, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s26, s26, [v8i32 <7, 6, 5, 4, 3, 2, 1, 0>]) -> s32: v8i64
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s34, a4, 64)
-      <Call> (f264, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 64) -> s26: v8i64
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s26, s26, [v8i32 <7, 6, 5, 4, 3, 2, 1, 0>]) -> s34: v8i64
+      <Call> (f262, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44751,27 +44751,27 @@
       <GEP> (s9, 8, [i8 1]) -> s12: i64
       <GEP> (s10, 8, [i8 1]) -> s13: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 32) -> s14: v32i8
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s20, a4, 32)
+      <Call> (f160, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f158, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s14, s14, [v32i32 <31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s20: v32i8
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s22, a4, 32)
-      <Call> (f160, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 32) -> s14: v32i8
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s14, s14, [v32i32 <31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s22: v32i8
+      <Call> (f158, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -44818,27 +44818,27 @@
       <GEP> (s21, 8, [i8 1]) -> s24: i64
       <GEP> (s22, 8, [i8 1]) -> s25: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 64) -> s26: v64i8
-      <Br> ()
       -> bb6
+    bb1:
+      <Store> (s32, a4, 64)
+      <Call> (f164, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f162, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
+      <simd_shuffle> (s26, s26, [v64i32 <63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s32: v64i8
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s34, a4, 64)
-      <Call> (f164, s0, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
+      <Load> (a0, 64) -> s26: v64i8
+      <Br> ()
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <simd_shuffle> (s26, s26, [v64i32 <63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0>]) -> s34: v64i8
+      <Call> (f162, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
 }
@@ -45701,52 +45701,52 @@
       <GEP> (s23, 8, [i8 1]) -> s26: i64
       <GEP> (s24, 8, [i8 1]) -> s27: i64
       <Br> ()
-      -> bb3
-    bb1:
-      <Load> (a0, 64) -> s28: v16i32
-      <Call> (f1034, a3, s2, [i64 128])    @memcpy
-      <Br> ()
       -> bb6
+    bb1:
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f217, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i64 -1]) -> s34: v16i64
+      <simd_splat> (s1) -> s35: v16i64
+      <CMPult> (s29, s35) -> s37: v16i64
+      <simd_splat> ([i64 0]) -> s38: v16i64
+      <CMPeq> (s37, s38) -> s39: v16i64
+      <simd_splat> ([i64 -1]) -> s40: v16i64
+      <CMPeq> (s37, s40) -> s41: v16i64
+      <Or> (s39, s41) -> s42: v16i64
+      <simd_reduce_all> (s42) -> s43: bool
+      <And> (s34, s37) -> s44: v16i64
+      <simd_splat> (s0) -> s45: v16i64
+      <Cast> (s29) -> s47: v16i64
+      <simd_splat> ([i64 4]) -> s48: v16i64
+      <Mul> (s47, s48) -> s49: v16i64
+      <Add> (s45, s49) -> s50: v16i64
+      <simd_scatter> (s28, s50, s44, 4)
       <Br> ()
       -> bb2
     bb4:
-      <Load> (a2, 128) -> s29: v16i64
+      <Load> (a0, 64) -> s28: v16i32
+      <Call> (f1034, a3, s2, [i64 128])    @memcpy
       <Br> ()
       -> bb9
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <Call> (f210, a2, a3)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj10_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f217, a0, a1)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
     bb7:
-      <Ret> ()
+      <Load> (a2, 128) -> s29: v16i64
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_splat> ([i64 -1]) -> s38: v16i64
-      <simd_splat> (s1) -> s39: v16i64
-      <CMPult> (s29, s39) -> s41: v16i64
-      <simd_splat> ([i64 0]) -> s42: v16i64
-      <CMPeq> (s41, s42) -> s43: v16i64
-      <simd_splat> ([i64 -1]) -> s44: v16i64
-      <CMPeq> (s41, s44) -> s45: v16i64
-      <Or> (s43, s45) -> s46: v16i64
-      <simd_reduce_all> (s46) -> s47: bool
-      <And> (s38, s41) -> s48: v16i64
-      <simd_splat> (s0) -> s49: v16i64
-      <Cast> (s29) -> s51: v16i64
-      <simd_splat> ([i64 4]) -> s52: v16i64
-      <Mul> (s51, s52) -> s53: v16i64
-      <Add> (s49, s53) -> s54: v16i64
-      <simd_scatter> (s28, s54, s48, 4)
+      <Call> (f210, a2, a3)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -45768,8 +45768,32 @@
       <GEP> (s5, 8, [i8 1]) -> s8: i64
       <GEP> (s6, 8, [i8 1]) -> s9: i64
       <Br> ()
-      -> bb3
+      -> bb6
     bb1:
+      <Ret> ()
+    bb2:
+      <Br> ()
+      -> bb1
+    bb3:
+      <simd_splat> ([i64 -1]) -> s28: v4i64
+      <simd_splat> (s1) -> s29: v4i64
+      <CMPult> (s23, s29) -> s31: v4i64
+      <simd_splat> ([i64 0]) -> s32: v4i64
+      <CMPeq> (s31, s32) -> s33: v4i64
+      <simd_splat> ([i64 -1]) -> s34: v4i64
+      <CMPeq> (s31, s34) -> s35: v4i64
+      <Or> (s33, s35) -> s36: v4i64
+      <simd_reduce_all> (s36) -> s37: bool
+      <And> (s28, s31) -> s38: v4i64
+      <simd_splat> (s0) -> s39: v4i64
+      <Cast> (s23) -> s41: v4i64
+      <simd_splat> ([i64 4]) -> s42: v4i64
+      <Mul> (s41, s42) -> s43: v4i64
+      <Add> (s39, s43) -> s44: v4i64
+      <simd_scatter> (s46, s44, s38, 4)
+      <Br> ()
+      -> bb2
+    bb4:
       <Load> (s2, 8) -> s11: i64
       <Store> (s11, a2, 8)
       <GEP> (s2, 8, [i8 1]) -> s12: i64
@@ -45787,47 +45811,23 @@
       <GEP> (s18, 8, [i8 1]) -> s21: i64
       <GEP> (s19, 8, [i8 1]) -> s22: i64
       <Br> ()
-      -> bb6
-    bb2:
-      <Br> ()
-      -> bb1
-    bb3:
-      <Call> (f223, a0) -> s25: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
-      <Br> ()
-      -> bb2
-    bb4:
-      <Load> (a1, 32) -> s23: v4i64
-      <Br> ()
       -> bb9
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <Call> (f212, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj4_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f223, a0) -> s46: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb5
     bb7:
-      <Ret> ()
+      <Load> (a1, 32) -> s23: v4i64
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_splat> ([i64 -1]) -> s32: v4i64
-      <simd_splat> (s1) -> s33: v4i64
-      <CMPult> (s23, s33) -> s35: v4i64
-      <simd_splat> ([i64 0]) -> s36: v4i64
-      <CMPeq> (s35, s36) -> s37: v4i64
-      <simd_splat> ([i64 -1]) -> s38: v4i64
-      <CMPeq> (s35, s38) -> s39: v4i64
-      <Or> (s37, s39) -> s40: v4i64
-      <simd_reduce_all> (s40) -> s41: bool
-      <And> (s32, s35) -> s42: v4i64
-      <simd_splat> (s0) -> s43: v4i64
-      <Cast> (s23) -> s45: v4i64
-      <simd_splat> ([i64 4]) -> s46: v4i64
-      <Mul> (s45, s46) -> s47: v4i64
-      <Add> (s43, s47) -> s48: v4i64
-      <simd_scatter> (s25, s48, s42, 4)
+      <Call> (f212, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdjKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -45850,50 +45850,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 2) -> s5: i64
-      <Store> (s5, a2, 2)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 2) -> s8: i64
-      <Store> (s8, s7, 2)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 2) -> s11: i64
-      <Store> (s11, s10, 2)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 2) -> s14: i64
-      <Store> (s14, s13, 2)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Br> ()
-      -> bb9
+      <Store> (s39, a9, 32)
+      <Call> (f245, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i16 -1]) -> s34: v16i16
-      <simd_splat> ([i16 0]) -> s35: v16i16
-      <Store> (s34, a11, 32)
-      <Store> (s35, a12, 32)
-      <Call> (f572, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdsKj10_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 32) -> s36: v16i16
+      <Select> (s48, s17, s30) -> s39: v16i16
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s44, a9, 32)
-      <Call> (f245, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s36, s17, s30) -> s44: v16i16
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 32) -> s17: v16i16
       <Load> (s3, 2) -> s18: i64
       <Store> (s18, a4, 2)
@@ -45912,23 +45881,54 @@
       <GEP> (s25, 8, [i8 1]) -> s28: i64
       <GEP> (s26, 8, [i8 1]) -> s29: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f243, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 32) -> s30: v16i16
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f243, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f243, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 32) -> s30: v16i16
+      <Load> (s2, 2) -> s5: i64
+      <Store> (s5, a2, 2)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 2) -> s8: i64
+      <Store> (s8, s7, 2)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 2) -> s11: i64
+      <Store> (s11, s10, 2)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 2) -> s14: i64
+      <Store> (s14, s13, 2)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f243, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i16 -1]) -> s46: v16i16
+      <simd_splat> ([i16 0]) -> s47: v16i16
+      <Store> (s46, a11, 32)
+      <Store> (s47, a12, 32)
+      <Call> (f572, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdsKj10_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 32) -> s48: v16i16
       <Br> ()
       -> bb11
 }
@@ -45951,66 +45951,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 2) -> s5: i64
-      <Store> (s5, a2, 2)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 2) -> s8: i64
-      <Store> (s8, s7, 2)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 2) -> s11: i64
-      <Store> (s11, s10, 2)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 2) -> s14: i64
-      <Store> (s14, s13, 2)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Load> (s15, 2) -> s17: i64
-      <Store> (s17, s16, 2)
-      <GEP> (s15, 8, [i8 1]) -> s18: i64
-      <GEP> (s16, 8, [i8 1]) -> s19: i64
-      <Load> (s18, 2) -> s20: i64
-      <Store> (s20, s19, 2)
-      <GEP> (s18, 8, [i8 1]) -> s21: i64
-      <GEP> (s19, 8, [i8 1]) -> s22: i64
-      <Load> (s21, 2) -> s23: i64
-      <Store> (s23, s22, 2)
-      <GEP> (s21, 8, [i8 1]) -> s24: i64
-      <GEP> (s22, 8, [i8 1]) -> s25: i64
-      <Load> (s24, 2) -> s26: i64
-      <Store> (s26, s25, 2)
-      <GEP> (s24, 8, [i8 1]) -> s27: i64
-      <GEP> (s25, 8, [i8 1]) -> s28: i64
-      <Br> ()
-      -> bb9
+      <Store> (s63, a9, 64)
+      <Call> (f249, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i16 -1]) -> s58: v32i16
-      <simd_splat> ([i16 0]) -> s59: v32i16
-      <Store> (s58, a11, 64)
-      <Store> (s59, a12, 64)
-      <Call> (f573, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdsKj20_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 64) -> s60: v32i16
+      <Select> (s72, s29, s54) -> s63: v32i16
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s68, a9, 64)
-      <Call> (f249, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s60, s29, s54) -> s68: v32i16
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 64) -> s29: v32i16
       <Load> (s3, 2) -> s30: i64
       <Store> (s30, a4, 2)
@@ -46045,23 +45998,70 @@
       <GEP> (s49, 8, [i8 1]) -> s52: i64
       <GEP> (s50, 8, [i8 1]) -> s53: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f247, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 64) -> s54: v32i16
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f247, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f247, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 64) -> s54: v32i16
+      <Load> (s2, 2) -> s5: i64
+      <Store> (s5, a2, 2)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 2) -> s8: i64
+      <Store> (s8, s7, 2)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 2) -> s11: i64
+      <Store> (s11, s10, 2)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 2) -> s14: i64
+      <Store> (s14, s13, 2)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
+      <Load> (s15, 2) -> s17: i64
+      <Store> (s17, s16, 2)
+      <GEP> (s15, 8, [i8 1]) -> s18: i64
+      <GEP> (s16, 8, [i8 1]) -> s19: i64
+      <Load> (s18, 2) -> s20: i64
+      <Store> (s20, s19, 2)
+      <GEP> (s18, 8, [i8 1]) -> s21: i64
+      <GEP> (s19, 8, [i8 1]) -> s22: i64
+      <Load> (s21, 2) -> s23: i64
+      <Store> (s23, s22, 2)
+      <GEP> (s21, 8, [i8 1]) -> s24: i64
+      <GEP> (s22, 8, [i8 1]) -> s25: i64
+      <Load> (s24, 2) -> s26: i64
+      <Store> (s26, s25, 2)
+      <GEP> (s24, 8, [i8 1]) -> s27: i64
+      <GEP> (s25, 8, [i8 1]) -> s28: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f247, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i16 -1]) -> s70: v32i16
+      <simd_splat> ([i16 0]) -> s71: v32i16
+      <Store> (s70, a11, 64)
+      <Store> (s71, a12, 64)
+      <Call> (f573, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdsKj20_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 64) -> s72: v32i16
       <Br> ()
       -> bb11
 }
@@ -46084,66 +46084,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 4) -> s5: i64
-      <Store> (s5, a2, 4)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 4) -> s8: i64
-      <Store> (s8, s7, 4)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 4) -> s11: i64
-      <Store> (s11, s10, 4)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 4) -> s14: i64
-      <Store> (s14, s13, 4)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Load> (s15, 4) -> s17: i64
-      <Store> (s17, s16, 4)
-      <GEP> (s15, 8, [i8 1]) -> s18: i64
-      <GEP> (s16, 8, [i8 1]) -> s19: i64
-      <Load> (s18, 4) -> s20: i64
-      <Store> (s20, s19, 4)
-      <GEP> (s18, 8, [i8 1]) -> s21: i64
-      <GEP> (s19, 8, [i8 1]) -> s22: i64
-      <Load> (s21, 4) -> s23: i64
-      <Store> (s23, s22, 4)
-      <GEP> (s21, 8, [i8 1]) -> s24: i64
-      <GEP> (s22, 8, [i8 1]) -> s25: i64
-      <Load> (s24, 4) -> s26: i64
-      <Store> (s26, s25, 4)
-      <GEP> (s24, 8, [i8 1]) -> s27: i64
-      <GEP> (s25, 8, [i8 1]) -> s28: i64
-      <Br> ()
-      -> bb9
+      <Store> (s63, a9, 64)
+      <Call> (f220, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i32 -1]) -> s58: v16i32
-      <simd_splat> ([i32 0]) -> s59: v16i32
-      <Store> (s58, a11, 64)
-      <Store> (s59, a12, 64)
-      <Call> (f569, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdlKj10_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 64) -> s60: v16i32
+      <Select> (s72, s29, s54) -> s63: v16i32
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s68, a9, 64)
-      <Call> (f220, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s60, s29, s54) -> s68: v16i32
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 64) -> s29: v16i32
       <Load> (s3, 4) -> s30: i64
       <Store> (s30, a4, 4)
@@ -46178,23 +46131,70 @@
       <GEP> (s49, 8, [i8 1]) -> s52: i64
       <GEP> (s50, 8, [i8 1]) -> s53: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f217, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 64) -> s54: v16i32
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f217, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f217, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 64) -> s54: v16i32
+      <Load> (s2, 4) -> s5: i64
+      <Store> (s5, a2, 4)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 4) -> s8: i64
+      <Store> (s8, s7, 4)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 4) -> s11: i64
+      <Store> (s11, s10, 4)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 4) -> s14: i64
+      <Store> (s14, s13, 4)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
+      <Load> (s15, 4) -> s17: i64
+      <Store> (s17, s16, 4)
+      <GEP> (s15, 8, [i8 1]) -> s18: i64
+      <GEP> (s16, 8, [i8 1]) -> s19: i64
+      <Load> (s18, 4) -> s20: i64
+      <Store> (s20, s19, 4)
+      <GEP> (s18, 8, [i8 1]) -> s21: i64
+      <GEP> (s19, 8, [i8 1]) -> s22: i64
+      <Load> (s21, 4) -> s23: i64
+      <Store> (s23, s22, 4)
+      <GEP> (s21, 8, [i8 1]) -> s24: i64
+      <GEP> (s22, 8, [i8 1]) -> s25: i64
+      <Load> (s24, 4) -> s26: i64
+      <Store> (s26, s25, 4)
+      <GEP> (s24, 8, [i8 1]) -> s27: i64
+      <GEP> (s25, 8, [i8 1]) -> s28: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f217, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i32 -1]) -> s70: v16i32
+      <simd_splat> ([i32 0]) -> s71: v16i32
+      <Store> (s70, a11, 64)
+      <Store> (s71, a12, 64)
+      <Call> (f569, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdlKj10_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 64) -> s72: v16i32
       <Br> ()
       -> bb11
 }
@@ -46217,50 +46217,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 4) -> s5: i64
-      <Store> (s5, a2, 4)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 4) -> s8: i64
-      <Store> (s8, s7, 4)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 4) -> s11: i64
-      <Store> (s11, s10, 4)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 4) -> s14: i64
-      <Store> (s14, s13, 4)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Br> ()
-      -> bb9
+      <Store> (s39, a9, 32)
+      <Call> (f231, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i32 -1]) -> s34: v8i32
-      <simd_splat> ([i32 0]) -> s35: v8i32
-      <Store> (s34, a11, 32)
-      <Store> (s35, a12, 32)
-      <Call> (f571, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdlKj8_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 32) -> s36: v8i32
+      <Select> (s48, s17, s30) -> s39: v8i32
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s44, a9, 32)
-      <Call> (f231, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s36, s17, s30) -> s44: v8i32
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 32) -> s17: v8i32
       <Load> (s3, 4) -> s18: i64
       <Store> (s18, a4, 4)
@@ -46279,23 +46248,54 @@
       <GEP> (s25, 8, [i8 1]) -> s28: i64
       <GEP> (s26, 8, [i8 1]) -> s29: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f229, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 32) -> s30: v8i32
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f229, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f229, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 32) -> s30: v8i32
+      <Load> (s2, 4) -> s5: i64
+      <Store> (s5, a2, 4)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 4) -> s8: i64
+      <Store> (s8, s7, 4)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 4) -> s11: i64
+      <Store> (s11, s10, 4)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 4) -> s14: i64
+      <Store> (s14, s13, 4)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f229, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i32 -1]) -> s46: v8i32
+      <simd_splat> ([i32 0]) -> s47: v8i32
+      <Store> (s46, a11, 32)
+      <Store> (s47, a12, 32)
+      <Call> (f571, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdlKj8_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 32) -> s48: v8i32
       <Br> ()
       -> bb11
 }
@@ -46318,50 +46318,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 8) -> s5: i64
-      <Store> (s5, a2, 8)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 8) -> s8: i64
-      <Store> (s8, s7, 8)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 8) -> s11: i64
-      <Store> (s11, s10, 8)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 8) -> s14: i64
-      <Store> (s14, s13, 8)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Br> ()
-      -> bb9
+      <Store> (s39, a9, 32)
+      <Call> (f260, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i64 -1]) -> s34: v4i64
-      <simd_splat> ([i64 0]) -> s35: v4i64
-      <Store> (s34, a11, 32)
-      <Store> (s35, a12, 32)
-      <Call> (f574, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdxKj4_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 32) -> s36: v4i64
+      <Select> (s48, s17, s30) -> s39: v4i64
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s44, a9, 32)
-      <Call> (f260, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s36, s17, s30) -> s44: v4i64
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 32) -> s17: v4i64
       <Load> (s3, 8) -> s18: i64
       <Store> (s18, a4, 8)
@@ -46380,23 +46349,54 @@
       <GEP> (s25, 8, [i8 1]) -> s28: i64
       <GEP> (s26, 8, [i8 1]) -> s29: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f258, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 32) -> s30: v4i64
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f258, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f258, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 32) -> s30: v4i64
+      <Load> (s2, 8) -> s5: i64
+      <Store> (s5, a2, 8)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 8) -> s8: i64
+      <Store> (s8, s7, 8)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 8) -> s11: i64
+      <Store> (s11, s10, 8)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 8) -> s14: i64
+      <Store> (s14, s13, 8)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f258, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i64 -1]) -> s46: v4i64
+      <simd_splat> ([i64 0]) -> s47: v4i64
+      <Store> (s46, a11, 32)
+      <Store> (s47, a12, 32)
+      <Call> (f574, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdxKj4_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 32) -> s48: v4i64
       <Br> ()
       -> bb11
 }
@@ -46419,66 +46419,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 8) -> s5: i64
-      <Store> (s5, a2, 8)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 8) -> s8: i64
-      <Store> (s8, s7, 8)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 8) -> s11: i64
-      <Store> (s11, s10, 8)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 8) -> s14: i64
-      <Store> (s14, s13, 8)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Load> (s15, 8) -> s17: i64
-      <Store> (s17, s16, 8)
-      <GEP> (s15, 8, [i8 1]) -> s18: i64
-      <GEP> (s16, 8, [i8 1]) -> s19: i64
-      <Load> (s18, 8) -> s20: i64
-      <Store> (s20, s19, 8)
-      <GEP> (s18, 8, [i8 1]) -> s21: i64
-      <GEP> (s19, 8, [i8 1]) -> s22: i64
-      <Load> (s21, 8) -> s23: i64
-      <Store> (s23, s22, 8)
-      <GEP> (s21, 8, [i8 1]) -> s24: i64
-      <GEP> (s22, 8, [i8 1]) -> s25: i64
-      <Load> (s24, 8) -> s26: i64
-      <Store> (s26, s25, 8)
-      <GEP> (s24, 8, [i8 1]) -> s27: i64
-      <GEP> (s25, 8, [i8 1]) -> s28: i64
-      <Br> ()
-      -> bb9
+      <Store> (s63, a9, 64)
+      <Call> (f264, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i64 -1]) -> s58: v8i64
-      <simd_splat> ([i64 0]) -> s59: v8i64
-      <Store> (s58, a11, 64)
-      <Store> (s59, a12, 64)
-      <Call> (f575, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdxKj8_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 64) -> s60: v8i64
+      <Select> (s72, s29, s54) -> s63: v8i64
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s68, a9, 64)
-      <Call> (f264, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s60, s29, s54) -> s68: v8i64
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 64) -> s29: v8i64
       <Load> (s3, 8) -> s30: i64
       <Store> (s30, a4, 8)
@@ -46513,23 +46466,70 @@
       <GEP> (s49, 8, [i8 1]) -> s52: i64
       <GEP> (s50, 8, [i8 1]) -> s53: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f262, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 64) -> s54: v8i64
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f262, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f262, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 64) -> s54: v8i64
+      <Load> (s2, 8) -> s5: i64
+      <Store> (s5, a2, 8)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 8) -> s8: i64
+      <Store> (s8, s7, 8)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 8) -> s11: i64
+      <Store> (s11, s10, 8)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 8) -> s14: i64
+      <Store> (s14, s13, 8)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
+      <Load> (s15, 8) -> s17: i64
+      <Store> (s17, s16, 8)
+      <GEP> (s15, 8, [i8 1]) -> s18: i64
+      <GEP> (s16, 8, [i8 1]) -> s19: i64
+      <Load> (s18, 8) -> s20: i64
+      <Store> (s20, s19, 8)
+      <GEP> (s18, 8, [i8 1]) -> s21: i64
+      <GEP> (s19, 8, [i8 1]) -> s22: i64
+      <Load> (s21, 8) -> s23: i64
+      <Store> (s23, s22, 8)
+      <GEP> (s21, 8, [i8 1]) -> s24: i64
+      <GEP> (s22, 8, [i8 1]) -> s25: i64
+      <Load> (s24, 8) -> s26: i64
+      <Store> (s26, s25, 8)
+      <GEP> (s24, 8, [i8 1]) -> s27: i64
+      <GEP> (s25, 8, [i8 1]) -> s28: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f262, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i64 -1]) -> s70: v8i64
+      <simd_splat> ([i64 0]) -> s71: v8i64
+      <Store> (s70, a11, 64)
+      <Store> (s71, a12, 64)
+      <Call> (f575, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdxKj8_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 64) -> s72: v8i64
       <Br> ()
       -> bb11
 }
@@ -46552,50 +46552,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 1) -> s5: i64
-      <Store> (s5, a2, 1)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 1) -> s8: i64
-      <Store> (s8, s7, 1)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 1) -> s11: i64
-      <Store> (s11, s10, 1)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 1) -> s14: i64
-      <Store> (s14, s13, 1)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Br> ()
-      -> bb9
+      <Store> (s39, a9, 32)
+      <Call> (f160, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i8 -1]) -> s34: v32i8
-      <simd_splat> ([i8 0]) -> s35: v32i8
-      <Store> (s34, a11, 32)
-      <Store> (s35, a12, 32)
-      <Call> (f567, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdaKj20_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 32) -> s36: v32i8
+      <Select> (s48, s17, s30) -> s39: v32i8
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s44, a9, 32)
-      <Call> (f160, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s36, s17, s30) -> s44: v32i8
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 32) -> s17: v32i8
       <Load> (s3, 1) -> s18: i64
       <Store> (s18, a4, 1)
@@ -46614,23 +46583,54 @@
       <GEP> (s25, 8, [i8 1]) -> s28: i64
       <GEP> (s26, 8, [i8 1]) -> s29: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f158, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 32) -> s30: v32i8
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f158, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f158, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 32) -> s30: v32i8
+      <Load> (s2, 1) -> s5: i64
+      <Store> (s5, a2, 1)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 1) -> s8: i64
+      <Store> (s8, s7, 1)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 1) -> s11: i64
+      <Store> (s11, s10, 1)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 1) -> s14: i64
+      <Store> (s14, s13, 1)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f158, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i8 -1]) -> s46: v32i8
+      <simd_splat> ([i8 0]) -> s47: v32i8
+      <Store> (s46, a11, 32)
+      <Store> (s47, a12, 32)
+      <Call> (f567, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdaKj20_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 32) -> s48: v32i8
       <Br> ()
       -> bb11
 }
@@ -46653,66 +46653,19 @@
   basic blocks:
     bb0:
       <Br> ()
-      -> bb3
+      -> bb12
     bb1:
-      <Load> (s2, 1) -> s5: i64
-      <Store> (s5, a2, 1)
-      <GEP> (s2, 8, [i8 1]) -> s6: i64
-      <GEP> (a2, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 1) -> s8: i64
-      <Store> (s8, s7, 1)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 1) -> s11: i64
-      <Store> (s11, s10, 1)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 1) -> s14: i64
-      <Store> (s14, s13, 1)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Load> (s15, 1) -> s17: i64
-      <Store> (s17, s16, 1)
-      <GEP> (s15, 8, [i8 1]) -> s18: i64
-      <GEP> (s16, 8, [i8 1]) -> s19: i64
-      <Load> (s18, 1) -> s20: i64
-      <Store> (s20, s19, 1)
-      <GEP> (s18, 8, [i8 1]) -> s21: i64
-      <GEP> (s19, 8, [i8 1]) -> s22: i64
-      <Load> (s21, 1) -> s23: i64
-      <Store> (s23, s22, 1)
-      <GEP> (s21, 8, [i8 1]) -> s24: i64
-      <GEP> (s22, 8, [i8 1]) -> s25: i64
-      <Load> (s24, 1) -> s26: i64
-      <Store> (s26, s25, 1)
-      <GEP> (s24, 8, [i8 1]) -> s27: i64
-      <GEP> (s25, 8, [i8 1]) -> s28: i64
-      <Br> ()
-      -> bb9
+      <Store> (s63, a9, 64)
+      <Call> (f164, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E8to_arrayCslFJ5zlOYuKy_6source
+      <Ret> ()
     bb2:
       <Br> ()
       -> bb1
     bb3:
-      <simd_splat> ([i8 -1]) -> s58: v64i8
-      <simd_splat> ([i8 0]) -> s59: v64i8
-      <Store> (s58, a11, 64)
-      <Store> (s59, a12, 64)
-      <Call> (f568, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdaKj40_EE6selectCslFJ5zlOYuKy_6source
-      <Load> (a10, 64) -> s60: v64i8
+      <Select> (s72, s29, s54) -> s63: v64i8
       <Br> ()
       -> bb2
     bb4:
-      <Store> (s68, a9, 64)
-      <Call> (f164, s0, a9)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E8to_arrayCslFJ5zlOYuKy_6source
-      <Ret> ()
-    bb5:
-      <Br> ()
-      -> bb4
-    bb6:
-      <Select> (s60, s29, s54) -> s68: v64i8
-      <Br> ()
-      -> bb5
-    bb7:
       <Load> (a1, 64) -> s29: v64i8
       <Load> (s3, 1) -> s30: i64
       <Store> (s30, a4, 1)
@@ -46747,23 +46700,70 @@
       <GEP> (s49, 8, [i8 1]) -> s52: i64
       <GEP> (s50, 8, [i8 1]) -> s53: i64
       <Br> ()
-      -> bb12
+      -> bb9
+    bb5:
+      <Br> ()
+      -> bb4
+    bb6:
+      <Call> (f162, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
+      <Br> ()
+      -> bb5
+    bb7:
+      <Load> (a3, 64) -> s54: v64i8
+      <Br> ()
+      -> bb3
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <Call> (f162, a1, a2)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
+      <Call> (f162, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
     bb10:
-      <Load> (a3, 64) -> s54: v64i8
+      <Load> (s2, 1) -> s5: i64
+      <Store> (s5, a2, 1)
+      <GEP> (s2, 8, [i8 1]) -> s6: i64
+      <GEP> (a2, 8, [i8 1]) -> s7: i64
+      <Load> (s6, 1) -> s8: i64
+      <Store> (s8, s7, 1)
+      <GEP> (s6, 8, [i8 1]) -> s9: i64
+      <GEP> (s7, 8, [i8 1]) -> s10: i64
+      <Load> (s9, 1) -> s11: i64
+      <Store> (s11, s10, 1)
+      <GEP> (s9, 8, [i8 1]) -> s12: i64
+      <GEP> (s10, 8, [i8 1]) -> s13: i64
+      <Load> (s12, 1) -> s14: i64
+      <Store> (s14, s13, 1)
+      <GEP> (s12, 8, [i8 1]) -> s15: i64
+      <GEP> (s13, 8, [i8 1]) -> s16: i64
+      <Load> (s15, 1) -> s17: i64
+      <Store> (s17, s16, 1)
+      <GEP> (s15, 8, [i8 1]) -> s18: i64
+      <GEP> (s16, 8, [i8 1]) -> s19: i64
+      <Load> (s18, 1) -> s20: i64
+      <Store> (s20, s19, 1)
+      <GEP> (s18, 8, [i8 1]) -> s21: i64
+      <GEP> (s19, 8, [i8 1]) -> s22: i64
+      <Load> (s21, 1) -> s23: i64
+      <Store> (s23, s22, 1)
+      <GEP> (s21, 8, [i8 1]) -> s24: i64
+      <GEP> (s22, 8, [i8 1]) -> s25: i64
+      <Load> (s24, 1) -> s26: i64
+      <Store> (s26, s25, 1)
+      <GEP> (s24, 8, [i8 1]) -> s27: i64
+      <GEP> (s25, 8, [i8 1]) -> s28: i64
       <Br> ()
       -> bb6
     bb11:
       <Br> ()
       -> bb10
     bb12:
-      <Call> (f162, a3, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i8 -1]) -> s70: v64i8
+      <simd_splat> ([i8 0]) -> s71: v64i8
+      <Store> (s70, a11, 64)
+      <Store> (s71, a12, 64)
+      <Call> (f568, a10, s1, a11, a12)    @_RNvXs_NtNtCs5bICpQ07Uc4_4core9core_simd6selectyINtB4_6SelectINtNtB6_6vector4SimdaKj40_EE6selectCslFJ5zlOYuKy_6source
+      <Load> (a10, 64) -> s72: v64i8
       <Br> ()
       -> bb11
 }
@@ -47705,7 +47705,7 @@
       <GEP> (s4, 8, [i8 1]) -> s7: i64
       <GEP> (s5, 8, [i8 1]) -> s8: i64
       <Br> ()
-      -> bb6
+      -> bb9
     bb1:
       <Call> (f200, s0, s17)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj10_E8to_arrayCslFJ5zlOYuKy_6source
       <Ret> ()
@@ -47714,28 +47714,28 @@
       -> bb1
     bb3:
       <simd_splat> ([i8 7]) -> s15: v16i8
-      <And> (s21, s15) -> s16: v16i8
-      <Shl> (s19, s16) -> s17: v16i8
+      <And> (s19, s15) -> s16: v16i8
+      <Shl> (s21, s16) -> s17: v16i8
       <Br> ()
       -> bb2
     bb4:
       <Br> ()
-      -> bb9
+      -> bb3
     bb5:
       <Br> ()
       -> bb4
     bb6:
-      <Call> (f198, a0) -> s19: v16i8    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj10_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> (s2) -> s19: v16i8
       <Br> ()
       -> bb5
     bb7:
       <Br> ()
-      -> bb3
+      -> bb6
     bb8:
       <Br> ()
       -> bb7
     bb9:
-      <simd_splat> (s2) -> s21: v16i8
+      <Call> (f198, a0) -> s21: v16i8    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdhKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb8
 }
@@ -49280,9 +49280,9 @@
       <GEP> (a2, 8, [i64 8]) -> s18: i64
       <Store> (s9, s18, 8)
       <Br> ()
-      -> bb25
+      -> bb15
     bb1:
-      phi [(bb9, s31), (bb23, s0)] -> p0: v2f32
+      phi [(bb9, s31), (bb13, s0)] -> p0: v2f32
       <Invoke> (f498, a4, a3)    @_RNvXs3_NtNtCs5bICpQ07Uc4_4core5array4iterINtB5_8IntoIterINtNtNtB9_9core_simd6vector4SimdfKj2_EKj9_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source
       -> bb4, bb3
     bb2:
@@ -49308,7 +49308,7 @@
       -> bb7, bb3
     bb6:
       <Br> ()
-      -> bb15
+      -> bb18
     bb7:
       <Invoke> (f427, p0, s29, g797) -> s30: v2f32    @_RNvXs1G_NtNtCs5bICpQ07Uc4_4core9core_simd3opsINtNtB8_6vector4SimdfKj2_ENtNtNtBa_3ops5arith3Mul3mulCslFJ5zlOYuKy_6source
       -> bb8, bb3
@@ -49330,50 +49330,50 @@
       <Load> (s35, 8) -> s36: i32
       <Resume> (s34)
     bb13:
-      <Ret> (p0)
+      <Call> (f1034, a3, a1, [i64 88])    @memcpy
+      <Br> ()
+      -> bb1
     bb14:
       <Br> ()
       -> bb13
     bb15:
-      <Br> ()
-      -> bb18
-    bb16:
+      <Call> (f1034, a6, a2, [i64 72])    @memcpy
+      <Store> ([i64 0], a7, 8)
+      <GEP> (a7, 1, [i64 8]) -> s39: i64
+      <Store> ([i64 9], s39, 8)
+      <GEP> (a7, 1, [i64 16]) -> s40: i64
+      <Call> (f1034, s40, a6, [i64 72])    @memcpy
+      <Call> (f1034, a8, a7, [i64 88])    @memcpy
+      <Call> (f1034, a1, a8, [i64 88])    @memcpy
       <Br> ()
       -> bb14
+    bb16:
+      <Ret> (p0)
     bb17:
       <Br> ()
       -> bb16
     bb18:
       <Br> ()
-      -> bb19
+      -> bb21
     bb19:
       <Br> ()
-      -> bb20
+      -> bb17
     bb20:
       <Br> ()
-      -> bb17
+      -> bb19
     bb21:
-      <Unreachable> ()
-    bb22:
-      <Unreachable> ()
-    bb23:
-      <Call> (f1034, a3, a1, [i64 88])    @memcpy
       <Br> ()
-      -> bb1
-    bb24:
+      -> bb22
+    bb22:
       <Br> ()
       -> bb23
-    bb25:
-      <Call> (f1034, a6, a2, [i64 72])    @memcpy
-      <Store> ([i64 0], a7, 8)
-      <GEP> (a7, 1, [i64 8]) -> s41: i64
-      <Store> ([i64 9], s41, 8)
-      <GEP> (a7, 1, [i64 16]) -> s42: i64
-      <Call> (f1034, s42, a6, [i64 72])    @memcpy
-      <Call> (f1034, a8, a7, [i64 88])    @memcpy
-      <Call> (f1034, a1, a8, [i64 88])    @memcpy
+    bb23:
       <Br> ()
-      -> bb24
+      -> bb20
+    bb24:
+      <Unreachable> ()
+    bb25:
+      <Unreachable> ()
 }
 
 [f981] stack_args_i8x4(s0: v4i8, s1: v4i8, s2: v4i8, s3: v4i8, s4: v4i8, s5: v4i8, s6: v4i8, s7: v4i8, s8: v4i8, s9: v4i8) -> v4i8 !got {
@@ -49547,9 +49547,9 @@
       <GEP> (a2, 8, [i64 8]) -> s18: i64
       <Store> (s9, s18, 8)
       <Br> ()
-      -> bb25
+      -> bb15
     bb1:
-      phi [(bb9, s30), (bb23, s0)] -> p0: v8i8
+      phi [(bb9, s30), (bb13, s0)] -> p0: v8i8
       <Invoke> (f497, a4, a3)    @_RNvXs3_NtNtCs5bICpQ07Uc4_4core5array4iterINtB5_8IntoIterINtNtNtB9_9core_simd6vector4SimdaKj8_EKj9_ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source
       -> bb4, bb3
     bb2:
@@ -49574,7 +49574,7 @@
       -> bb7, bb3
     bb6:
       <Br> ()
-      -> bb15
+      -> bb18
     bb7:
       <Invoke> (f608, p0, s28, g805) -> s29: v8i8    @_RNvXsa_NtNtCs5bICpQ07Uc4_4core9core_simd3opsINtNtB7_6vector4SimdaKj8_ENtNtNtB9_3ops5arith3Mul3mulCslFJ5zlOYuKy_6source
       -> bb8, bb3
@@ -49596,50 +49596,50 @@
       <Load> (s34, 8) -> s35: i32
       <Resume> (s33)
     bb13:
-      <Ret> (p0)
+      <Call> (f1034, a3, a1, [i64 88])    @memcpy
+      <Br> ()
+      -> bb1
     bb14:
       <Br> ()
       -> bb13
     bb15:
-      <Br> ()
-      -> bb18
-    bb16:
+      <Call> (f1034, a6, a2, [i64 72])    @memcpy
+      <Store> ([i64 0], a7, 8)
+      <GEP> (a7, 1, [i64 8]) -> s38: i64
+      <Store> ([i64 9], s38, 8)
+      <GEP> (a7, 1, [i64 16]) -> s39: i64
+      <Call> (f1034, s39, a6, [i64 72])    @memcpy
+      <Call> (f1034, a8, a7, [i64 88])    @memcpy
+      <Call> (f1034, a1, a8, [i64 88])    @memcpy
       <Br> ()
       -> bb14
+    bb16:
+      <Ret> (p0)
     bb17:
       <Br> ()
       -> bb16
     bb18:
       <Br> ()
-      -> bb19
+      -> bb21
     bb19:
       <Br> ()
-      -> bb20
+      -> bb17
     bb20:
       <Br> ()
-      -> bb17
+      -> bb19
     bb21:
-      <Unreachable> ()
-    bb22:
-      <Unreachable> ()
-    bb23:
-      <Call> (f1034, a3, a1, [i64 88])    @memcpy
       <Br> ()
-      -> bb1
-    bb24:
+      -> bb22
+    bb22:
       <Br> ()
       -> bb23
-    bb25:
-      <Call> (f1034, a6, a2, [i64 72])    @memcpy
-      <Store> ([i64 0], a7, 8)
-      <GEP> (a7, 1, [i64 8]) -> s40: i64
-      <Store> ([i64 9], s40, 8)
-      <GEP> (a7, 1, [i64 16]) -> s41: i64
-      <Call> (f1034, s41, a6, [i64 72])    @memcpy
-      <Call> (f1034, a8, a7, [i64 88])    @memcpy
-      <Call> (f1034, a1, a8, [i64 88])    @memcpy
+    bb23:
       <Br> ()
-      -> bb24
+      -> bb20
+    bb24:
+      <Unreachable> ()
+    bb25:
+      <Unreachable> ()
 }
 
 [f983] store_const_i32x4(s0: ptr) !got {
@@ -50703,9 +50703,9 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb51
+      -> bb39
     bb1:
-      phi [(bb8, s94), (bb28, s73)] -> p0: v16i16
+      phi [(bb8, s79), (bb28, s73)] -> p0: v16i16
       <Br> ()
       -> bb16
     bb2:
@@ -50726,7 +50726,7 @@
       <GEP> (s32, 8, [i8 1]) -> s35: i64
       <GEP> (s33, 8, [i8 1]) -> s36: i64
       <Br> ()
-      -> bb36
+      -> bb42
     bb3:
       <Br> ()
       -> bb7
@@ -50734,7 +50734,7 @@
       <Unreachable> ()
     bb5:
       <Br> ()
-      -> bb42
+      -> bb45
     bb6:
       <Br> ()
       -> bb5
@@ -50843,70 +50843,70 @@
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 32) -> s37: v16i16
-      <Br> ()
-      -> bb30
+      <Ret> (s76)
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f243, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
+      <Add> (s40, s22) -> s76: i16
       <Br> ()
       -> bb35
     bb37:
-      <Ret> (s78)
+      <Br> ()
+      -> bb10
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Add> (s40, s22) -> s78: i16
+      <simd_splat> ([i16 0]) -> s79: v16i16
       <Br> ()
       -> bb38
     bb40:
-      <AddRet> ()
-      <Call> (f91, s87, s90, [i16 0]) -> s22: i16    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4foldsNCNvCslFJ5zlOYuKy_6source16sum_slice_i16x160EB1H_
+      <Load> (a6, 32) -> s37: v16i16
       <Br> ()
-      -> bb39
+      -> bb30
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Br> ()
-      -> bb45
-    bb43:
-      <AddRet> ()
+      <Call> (f243, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb41
+    bb43:
+      <AddRet> ()
+      <Call> (f91, s90, s93, [i16 0]) -> s22: i16    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4foldsNCNvCslFJ5zlOYuKy_6source16sum_slice_i16x160EB1H_
+      <Br> ()
+      -> bb36
     bb44:
       <Br> ()
       -> bb43
     bb45:
-      <Cast> (s6) -> s85: ptr
-      <Cast> (s85) -> s86: ptr
-      <Cast> (s86) -> s87: ptr
       <Br> ()
-      -> bb46
+      -> bb48
     bb46:
-      <Cast> (s87) -> s88: ptr
-      <GEP> (s88, 2, s8) -> s89: i64
-      <Cast> (s89) -> s90: ptr
-      <Br> ()
-      -> bb47
-    bb47:
+      <AddRet> ()
       <Br> ()
       -> bb44
-    bb48:
-      <Unreachable> ()
-    bb49:
+    bb47:
       <Br> ()
-      -> bb10
-    bb50:
+      -> bb46
+    bb48:
+      <Cast> (s6) -> s88: ptr
+      <Cast> (s88) -> s89: ptr
+      <Cast> (s89) -> s90: ptr
       <Br> ()
       -> bb49
-    bb51:
-      <simd_splat> ([i16 0]) -> s94: v16i16
+    bb49:
+      <Cast> (s90) -> s91: ptr
+      <GEP> (s91, 2, s8) -> s92: i64
+      <Cast> (s92) -> s93: ptr
       <Br> ()
       -> bb50
+    bb50:
+      <Br> ()
+      -> bb47
+    bb51:
+      <Unreachable> ()
 }
 
 [f997] sum_slice_i16x32(s0: ptr, s1: i64) -> i16 !got {
@@ -50936,9 +50936,9 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb51
+      -> bb39
     bb1:
-      phi [(bb8, s106), (bb28, s85)] -> p0: v32i16
+      phi [(bb8, s91), (bb28, s85)] -> p0: v32i16
       <Br> ()
       -> bb16
     bb2:
@@ -50975,7 +50975,7 @@
       <GEP> (s44, 8, [i8 1]) -> s47: i64
       <GEP> (s45, 8, [i8 1]) -> s48: i64
       <Br> ()
-      -> bb36
+      -> bb42
     bb3:
       <Br> ()
       -> bb7
@@ -50983,7 +50983,7 @@
       <Unreachable> ()
     bb5:
       <Br> ()
-      -> bb42
+      -> bb45
     bb6:
       <Br> ()
       -> bb5
@@ -51092,70 +51092,70 @@
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 64) -> s49: v32i16
-      <Br> ()
-      -> bb30
+      <Ret> (s88)
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f247, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
+      <Add> (s52, s22) -> s88: i16
       <Br> ()
       -> bb35
     bb37:
-      <Ret> (s90)
+      <Br> ()
+      -> bb10
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Add> (s52, s22) -> s90: i16
+      <simd_splat> ([i16 0]) -> s91: v32i16
       <Br> ()
       -> bb38
     bb40:
-      <AddRet> ()
-      <Call> (f92, s99, s102, [i16 0]) -> s22: i16    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4foldsNCNvCslFJ5zlOYuKy_6source16sum_slice_i16x320EB1H_
+      <Load> (a6, 64) -> s49: v32i16
       <Br> ()
-      -> bb39
+      -> bb30
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Br> ()
-      -> bb45
-    bb43:
-      <AddRet> ()
+      <Call> (f247, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdsKj20_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb41
+    bb43:
+      <AddRet> ()
+      <Call> (f92, s102, s105, [i16 0]) -> s22: i16    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4foldsNCNvCslFJ5zlOYuKy_6source16sum_slice_i16x320EB1H_
+      <Br> ()
+      -> bb36
     bb44:
       <Br> ()
       -> bb43
     bb45:
-      <Cast> (s6) -> s97: ptr
-      <Cast> (s97) -> s98: ptr
-      <Cast> (s98) -> s99: ptr
       <Br> ()
-      -> bb46
+      -> bb48
     bb46:
-      <Cast> (s99) -> s100: ptr
-      <GEP> (s100, 2, s8) -> s101: i64
-      <Cast> (s101) -> s102: ptr
-      <Br> ()
-      -> bb47
-    bb47:
+      <AddRet> ()
       <Br> ()
       -> bb44
-    bb48:
-      <Unreachable> ()
-    bb49:
+    bb47:
       <Br> ()
-      -> bb10
-    bb50:
+      -> bb46
+    bb48:
+      <Cast> (s6) -> s100: ptr
+      <Cast> (s100) -> s101: ptr
+      <Cast> (s101) -> s102: ptr
       <Br> ()
       -> bb49
-    bb51:
-      <simd_splat> ([i16 0]) -> s106: v32i16
+    bb49:
+      <Cast> (s102) -> s103: ptr
+      <GEP> (s103, 2, s8) -> s104: i64
+      <Cast> (s104) -> s105: ptr
       <Br> ()
       -> bb50
+    bb50:
+      <Br> ()
+      -> bb47
+    bb51:
+      <Unreachable> ()
 }
 
 [f998] sum_slice_i32(s0: ptr, s1: i64) -> i32 !got {
@@ -51179,11 +51179,11 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb50
+      -> bb38
     bb1:
-      phi [(bb7, s81), (bb13, s50)] -> p0: v4i32
+      phi [(bb7, s66), (bb30, s64)] -> p0: v4i32
       <Br> ()
-      -> bb21
+      -> bb15
     bb2:
       <Load> (p1, 4) -> s27: i64
       <Store> (s27, a4, 4)
@@ -51194,10 +51194,10 @@
       <GEP> (s28, 8, [i8 1]) -> s31: i64
       <GEP> (s29, 8, [i8 1]) -> s32: i64
       <Br> ()
-      -> bb38
+      -> bb41
     bb3:
       <Br> ()
-      -> bb35
+      -> bb29
     bb4:
       <Ret> (s24)
     bb5:
@@ -51233,144 +51233,144 @@
     bb12:
       <Unreachable> ()
     bb13:
-      <Br> ()
-      -> bb1
-    bb14:
-      <Br> ()
-      -> bb13
-    bb15:
-      <Br> ()
-      -> bb18
-    bb16:
-      <Br> ()
-      -> bb14
-    bb17:
-      <Br> ()
-      -> bb16
-    bb18:
-      <Add> (p2, s66) -> s50: v4i32
-      <Br> ()
-      -> bb17
-    bb19:
       <Cast> (p1) -> s15: i64
       <CMPeq> (s15, [i64 0]) -> s16: bool
       <Select> (s16, [i64 0], [i64 1]) -> s17: i64
       <Trunc> (s17) -> s18: bool
       <CondBr> (s18)
       -> bb2, bb3
-    bb20:
+    bb14:
+      <Br> ()
+      -> bb13
+    bb15:
+      <Load> (a2, 8) -> s44: ptr
+      <GEP> (a2, 1, [i64 8]) -> s45: i64
+      <Load> (s45, 8) -> s46: ptr
+      <Br> ()
+      -> bb16
+    bb16:
+      <Cast> (s46) -> s47: ptr
+      <Cast> (s44) -> s48: ptr
+      <Cast> (s47) -> s49: ptr
+      <CMPeq> (s48, s49) -> s50: bool
+      <CondBr> (s50)
+      -> bb18, bb17
+    bb17:
+      <GEP> (s48, 16, [i64 1]) -> s51: i64
+      <Cast> (s51) -> s52: ptr
+      <Store> (s52, a2, 8)
       <Br> ()
       -> bb19
-    bb21:
-      <Load> (a2, 8) -> s52: ptr
-      <GEP> (a2, 1, [i64 8]) -> s53: i64
-      <Load> (s53, 8) -> s54: ptr
+    bb18:
       <Br> ()
-      -> bb22
-    bb22:
-      <Cast> (s54) -> s55: ptr
-      <Cast> (s52) -> s56: ptr
-      <Cast> (s55) -> s57: ptr
-      <CMPeq> (s56, s57) -> s58: bool
-      <CondBr> (s58)
-      -> bb24, bb23
-    bb23:
-      <GEP> (s56, 16, [i64 1]) -> s59: i64
-      <Cast> (s59) -> s60: ptr
-      <Store> (s60, a2, 8)
-      <Br> ()
-      -> bb25
-    bb24:
-      <Br> ()
-      -> bb27
-    bb25:
-      <Cast> (s52) -> s61: ptr
-      <Br> ()
-      -> bb26
-    bb26:
-      phi [(bb25, s61), (bb27, [ptr 0x0])] -> p1: ptr
-      phi [(bb25, p0), (bb27, p0)] -> p2: v4i32
+      -> bb21
+    bb19:
+      <Cast> (s44) -> s53: ptr
       <Br> ()
       -> bb20
+    bb20:
+      phi [(bb19, s53), (bb21, [ptr 0x0])] -> p1: ptr
+      phi [(bb19, p0), (bb21, p0)] -> p2: v4i32
+      <Br> ()
+      -> bb14
+    bb21:
+      <Br> ()
+      -> bb20
+    bb22:
+      <Unreachable> ()
+    bb23:
+      <Unreachable> ()
+    bb24:
+      <Unreachable> ()
+    bb25:
+      <Unreachable> ()
+    bb26:
+      <Unreachable> ()
     bb27:
       <Br> ()
-      -> bb26
+      -> bb44
     bb28:
-      <Unreachable> ()
+      <Br> ()
+      -> bb27
     bb29:
-      <Unreachable> ()
+      <simd_reduce_add_ordered> (p2, [i32 0]) -> s56: i32
+      <Br> ()
+      -> bb28
     bb30:
-      <Unreachable> ()
+      <Br> ()
+      -> bb1
     bb31:
-      <Unreachable> ()
+      <Br> ()
+      -> bb30
     bb32:
-      <Unreachable> ()
+      <Br> ()
+      -> bb35
     bb33:
       <Br> ()
-      -> bb41
+      -> bb31
     bb34:
       <Br> ()
       -> bb33
     bb35:
-      <simd_reduce_add_ordered> (p2, [i32 0]) -> s64: i32
+      <Add> (p2, s68) -> s64: v4i32
       <Br> ()
       -> bb34
     bb36:
       <Br> ()
-      -> bb15
+      -> bb9
     bb37:
       <Br> ()
       -> bb36
     bb38:
-      <Call> (f223, a4) -> s66: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i32 0]) -> s66: v4i32
       <Br> ()
       -> bb37
     bb39:
-      <AddRet> ()
       <Br> ()
-      -> bb53
+      -> bb32
     bb40:
       <Br> ()
       -> bb39
     bb41:
+      <Call> (f223, a4) -> s68: v4i32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
-      -> bb44
+      -> bb40
     bb42:
       <AddRet> ()
       <Br> ()
-      -> bb40
+      -> bb53
     bb43:
       <Br> ()
       -> bb42
     bb44:
-      <Cast> (s6) -> s73: ptr
-      <Cast> (s73) -> s74: ptr
-      <Cast> (s74) -> s75: ptr
       <Br> ()
-      -> bb45
+      -> bb47
     bb45:
-      <Cast> (s75) -> s76: ptr
-      <GEP> (s76, 4, s8) -> s77: i64
-      <Cast> (s77) -> s78: ptr
-      <Br> ()
-      -> bb46
-    bb46:
+      <AddRet> ()
       <Br> ()
       -> bb43
-    bb47:
-      <Unreachable> ()
-    bb48:
+    bb46:
       <Br> ()
-      -> bb9
-    bb49:
+      -> bb45
+    bb47:
+      <Cast> (s6) -> s75: ptr
+      <Cast> (s75) -> s76: ptr
+      <Cast> (s76) -> s77: ptr
       <Br> ()
       -> bb48
-    bb50:
-      <simd_splat> ([i32 0]) -> s81: v4i32
+    bb48:
+      <Cast> (s77) -> s78: ptr
+      <GEP> (s78, 4, s8) -> s79: i64
+      <Cast> (s79) -> s80: ptr
       <Br> ()
       -> bb49
+    bb49:
+      <Br> ()
+      -> bb46
+    bb50:
+      <Unreachable> ()
     bb51:
-      <Add> (s64, s87) -> s24: i32
+      <Add> (s56, s87) -> s24: i32
       <OverflowCheck> (1) -> s25: bool
       <CondBr> (s25)
       -> bb5, bb4
@@ -51387,7 +51387,7 @@
       <Br> ()
       -> bb54
     bb56:
-      <Call> (f88, s75, s78, [i32 0]) -> s87: i32    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4foldlNCINvXsc_NtBW_5accumlINtB1M_3SumRlE3sumBF_E0ECslFJ5zlOYuKy_6source
+      <Call> (f88, s77, s80, [i32 0]) -> s87: i32    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4foldlNCINvXsc_NtBW_5accumlINtB1M_3SumRlE3sumBF_E0ECslFJ5zlOYuKy_6source
       <Br> ()
       -> bb55
 }
@@ -51403,10 +51403,10 @@
     a6 = size: 64, align: 64
     a7 = size: 64, align: 64
     a8 = size: 8, align: 8
-    a9 = size: 64, align: 64
+    a9 = size: 8, align: 8
     a10 = size: 64, align: 64
     a11 = size: 64, align: 64
-    a12 = size: 8, align: 8
+    a12 = size: 64, align: 64
     a13 = size: 8, align: 8
   basic blocks:
     bb0:
@@ -51419,11 +51419,11 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb51
+      -> bb39
     bb1:
-      phi [(bb5, s106), (bb11, s70)] -> p0: v16i32
+      phi [(bb5, s91), (bb28, s85)] -> p0: v16i32
       <Br> ()
-      -> bb19
+      -> bb13
     bb2:
       <Load> (p1, 4) -> s25: i64
       <Store> (s25, a4, 4)
@@ -51458,10 +51458,10 @@
       <GEP> (s44, 8, [i8 1]) -> s47: i64
       <GEP> (s45, 8, [i8 1]) -> s48: i64
       <Br> ()
-      -> bb36
+      -> bb42
     bb3:
       <Br> ()
-      -> bb33
+      -> bb27
     bb4:
       <Unreachable> ()
     bb5:
@@ -51492,153 +51492,153 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Br> ()
-      -> bb1
-    bb12:
-      <Br> ()
-      -> bb11
-    bb13:
-      <Br> ()
-      -> bb16
-    bb14:
-      <Br> ()
-      -> bb12
-    bb15:
-      <Br> ()
-      -> bb14
-    bb16:
-      <Add> (p2, s49) -> s70: v16i32
-      <Br> ()
-      -> bb15
-    bb17:
       <Cast> (p1) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
       <CondBr> (s17)
       -> bb2, bb3
-    bb18:
+    bb12:
+      <Br> ()
+      -> bb11
+    bb13:
+      <Load> (a2, 8) -> s60: ptr
+      <GEP> (a2, 1, [i64 8]) -> s61: i64
+      <Load> (s61, 8) -> s62: ptr
+      <Br> ()
+      -> bb14
+    bb14:
+      <Cast> (s62) -> s63: ptr
+      <Cast> (s60) -> s64: ptr
+      <Cast> (s63) -> s65: ptr
+      <CMPeq> (s64, s65) -> s66: bool
+      <CondBr> (s66)
+      -> bb16, bb15
+    bb15:
+      <GEP> (s64, 64, [i64 1]) -> s67: i64
+      <Cast> (s67) -> s68: ptr
+      <Store> (s68, a2, 8)
       <Br> ()
       -> bb17
-    bb19:
-      <Load> (a2, 8) -> s72: ptr
-      <GEP> (a2, 1, [i64 8]) -> s73: i64
-      <Load> (s73, 8) -> s74: ptr
+    bb16:
       <Br> ()
-      -> bb20
-    bb20:
-      <Cast> (s74) -> s75: ptr
-      <Cast> (s72) -> s76: ptr
-      <Cast> (s75) -> s77: ptr
-      <CMPeq> (s76, s77) -> s78: bool
-      <CondBr> (s78)
-      -> bb22, bb21
-    bb21:
-      <GEP> (s76, 64, [i64 1]) -> s79: i64
-      <Cast> (s79) -> s80: ptr
-      <Store> (s80, a2, 8)
-      <Br> ()
-      -> bb23
-    bb22:
-      <Br> ()
-      -> bb25
-    bb23:
-      <Cast> (s72) -> s81: ptr
-      <Br> ()
-      -> bb24
-    bb24:
-      phi [(bb23, s81), (bb25, [ptr 0x0])] -> p1: ptr
-      phi [(bb23, p0), (bb25, p0)] -> p2: v16i32
+      -> bb19
+    bb17:
+      <Cast> (s60) -> s69: ptr
       <Br> ()
       -> bb18
+    bb18:
+      phi [(bb17, s69), (bb19, [ptr 0x0])] -> p1: ptr
+      phi [(bb17, p0), (bb19, p0)] -> p2: v16i32
+      <Br> ()
+      -> bb12
+    bb19:
+      <Br> ()
+      -> bb18
+    bb20:
+      <Unreachable> ()
+    bb21:
+      <Unreachable> ()
+    bb22:
+      <Unreachable> ()
+    bb23:
+      <Unreachable> ()
+    bb24:
+      <Unreachable> ()
     bb25:
       <Br> ()
-      -> bb24
+      -> bb45
     bb26:
-      <Unreachable> ()
+      <Br> ()
+      -> bb25
     bb27:
-      <Unreachable> ()
+      <simd_reduce_add_ordered> (p2, [i32 0]) -> s73: i32
+      <Br> ()
+      -> bb26
     bb28:
-      <Unreachable> ()
+      <Br> ()
+      -> bb1
     bb29:
-      <Unreachable> ()
+      <Br> ()
+      -> bb28
     bb30:
-      <Unreachable> ()
+      <Br> ()
+      -> bb33
     bb31:
       <Br> ()
-      -> bb39
+      -> bb29
     bb32:
       <Br> ()
       -> bb31
     bb33:
-      <simd_reduce_add_ordered> (p2, [i32 0]) -> s85: i32
+      <Add> (p2, s49) -> s85: v16i32
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 64) -> s49: v16i32
-      <Br> ()
-      -> bb13
+      <Ret> (s88)
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f217, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
+      <Add> (s73, s22) -> s88: i32
       <Br> ()
       -> bb35
     bb37:
-      <AddRet> ()
-      <Call> (f90, s96, s99, [i32 0]) -> s22: i32    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4foldlNCNvCslFJ5zlOYuKy_6source16sum_slice_i32x160EB1H_
       <Br> ()
-      -> bb48
+      -> bb7
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Br> ()
-      -> bb42
-    bb40:
-      <AddRet> ()
+      <simd_splat> ([i32 0]) -> s91: v16i32
       <Br> ()
       -> bb38
+    bb40:
+      <Load> (a6, 64) -> s49: v16i32
+      <Br> ()
+      -> bb30
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Cast> (s6) -> s94: ptr
-      <Cast> (s94) -> s95: ptr
-      <Cast> (s95) -> s96: ptr
-      <Br> ()
-      -> bb43
-    bb43:
-      <Cast> (s96) -> s97: ptr
-      <GEP> (s97, 4, s8) -> s98: i64
-      <Cast> (s98) -> s99: ptr
-      <Br> ()
-      -> bb44
-    bb44:
+      <Call> (f217, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj10_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb41
+    bb43:
+      <AddRet> ()
+      <Call> (f90, s102, s105, [i32 0]) -> s22: i32    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4foldlNCNvCslFJ5zlOYuKy_6source16sum_slice_i32x160EB1H_
+      <Br> ()
+      -> bb36
+    bb44:
+      <Br> ()
+      -> bb43
     bb45:
-      <Unreachable> ()
+      <Br> ()
+      -> bb48
     bb46:
-      <Ret> (s103)
+      <AddRet> ()
+      <Br> ()
+      -> bb44
     bb47:
       <Br> ()
       -> bb46
     bb48:
-      <Add> (s85, s22) -> s103: i32
-      <Br> ()
-      -> bb47
-    bb49:
-      <Br> ()
-      -> bb7
-    bb50:
+      <Cast> (s6) -> s100: ptr
+      <Cast> (s100) -> s101: ptr
+      <Cast> (s101) -> s102: ptr
       <Br> ()
       -> bb49
-    bb51:
-      <simd_splat> ([i32 0]) -> s106: v16i32
+    bb49:
+      <Cast> (s102) -> s103: ptr
+      <GEP> (s103, 4, s8) -> s104: i64
+      <Cast> (s104) -> s105: ptr
       <Br> ()
       -> bb50
+    bb50:
+      <Br> ()
+      -> bb47
+    bb51:
+      <Unreachable> ()
 }
 
 [f1000] sum_slice_i32x8(s0: ptr, s1: i64) -> i32 !got {
@@ -51652,10 +51652,10 @@
     a6 = size: 32, align: 32
     a7 = size: 32, align: 32
     a8 = size: 8, align: 8
-    a9 = size: 32, align: 32
+    a9 = size: 8, align: 8
     a10 = size: 32, align: 32
     a11 = size: 32, align: 32
-    a12 = size: 8, align: 8
+    a12 = size: 32, align: 32
     a13 = size: 8, align: 8
   basic blocks:
     bb0:
@@ -51668,11 +51668,11 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb51
+      -> bb39
     bb1:
-      phi [(bb5, s94), (bb11, s58)] -> p0: v8i32
+      phi [(bb5, s79), (bb28, s73)] -> p0: v8i32
       <Br> ()
-      -> bb19
+      -> bb13
     bb2:
       <Load> (p1, 4) -> s25: i64
       <Store> (s25, a4, 4)
@@ -51691,10 +51691,10 @@
       <GEP> (s32, 8, [i8 1]) -> s35: i64
       <GEP> (s33, 8, [i8 1]) -> s36: i64
       <Br> ()
-      -> bb36
+      -> bb42
     bb3:
       <Br> ()
-      -> bb33
+      -> bb27
     bb4:
       <Unreachable> ()
     bb5:
@@ -51725,153 +51725,153 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Br> ()
-      -> bb1
-    bb12:
-      <Br> ()
-      -> bb11
-    bb13:
-      <Br> ()
-      -> bb16
-    bb14:
-      <Br> ()
-      -> bb12
-    bb15:
-      <Br> ()
-      -> bb14
-    bb16:
-      <Add> (p2, s37) -> s58: v8i32
-      <Br> ()
-      -> bb15
-    bb17:
       <Cast> (p1) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
       <CondBr> (s17)
       -> bb2, bb3
-    bb18:
+    bb12:
+      <Br> ()
+      -> bb11
+    bb13:
+      <Load> (a2, 8) -> s48: ptr
+      <GEP> (a2, 1, [i64 8]) -> s49: i64
+      <Load> (s49, 8) -> s50: ptr
+      <Br> ()
+      -> bb14
+    bb14:
+      <Cast> (s50) -> s51: ptr
+      <Cast> (s48) -> s52: ptr
+      <Cast> (s51) -> s53: ptr
+      <CMPeq> (s52, s53) -> s54: bool
+      <CondBr> (s54)
+      -> bb16, bb15
+    bb15:
+      <GEP> (s52, 32, [i64 1]) -> s55: i64
+      <Cast> (s55) -> s56: ptr
+      <Store> (s56, a2, 8)
       <Br> ()
       -> bb17
-    bb19:
-      <Load> (a2, 8) -> s60: ptr
-      <GEP> (a2, 1, [i64 8]) -> s61: i64
-      <Load> (s61, 8) -> s62: ptr
+    bb16:
       <Br> ()
-      -> bb20
-    bb20:
-      <Cast> (s62) -> s63: ptr
-      <Cast> (s60) -> s64: ptr
-      <Cast> (s63) -> s65: ptr
-      <CMPeq> (s64, s65) -> s66: bool
-      <CondBr> (s66)
-      -> bb22, bb21
-    bb21:
-      <GEP> (s64, 32, [i64 1]) -> s67: i64
-      <Cast> (s67) -> s68: ptr
-      <Store> (s68, a2, 8)
-      <Br> ()
-      -> bb23
-    bb22:
-      <Br> ()
-      -> bb25
-    bb23:
-      <Cast> (s60) -> s69: ptr
-      <Br> ()
-      -> bb24
-    bb24:
-      phi [(bb23, s69), (bb25, [ptr 0x0])] -> p1: ptr
-      phi [(bb23, p0), (bb25, p0)] -> p2: v8i32
+      -> bb19
+    bb17:
+      <Cast> (s48) -> s57: ptr
       <Br> ()
       -> bb18
+    bb18:
+      phi [(bb17, s57), (bb19, [ptr 0x0])] -> p1: ptr
+      phi [(bb17, p0), (bb19, p0)] -> p2: v8i32
+      <Br> ()
+      -> bb12
+    bb19:
+      <Br> ()
+      -> bb18
+    bb20:
+      <Unreachable> ()
+    bb21:
+      <Unreachable> ()
+    bb22:
+      <Unreachable> ()
+    bb23:
+      <Unreachable> ()
+    bb24:
+      <Unreachable> ()
     bb25:
       <Br> ()
-      -> bb24
+      -> bb45
     bb26:
-      <Unreachable> ()
+      <Br> ()
+      -> bb25
     bb27:
-      <Unreachable> ()
+      <simd_reduce_add_ordered> (p2, [i32 0]) -> s61: i32
+      <Br> ()
+      -> bb26
     bb28:
-      <Unreachable> ()
+      <Br> ()
+      -> bb1
     bb29:
-      <Unreachable> ()
+      <Br> ()
+      -> bb28
     bb30:
-      <Unreachable> ()
+      <Br> ()
+      -> bb33
     bb31:
       <Br> ()
-      -> bb39
+      -> bb29
     bb32:
       <Br> ()
       -> bb31
     bb33:
-      <simd_reduce_add_ordered> (p2, [i32 0]) -> s73: i32
+      <Add> (p2, s37) -> s73: v8i32
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 32) -> s37: v8i32
-      <Br> ()
-      -> bb13
+      <Ret> (s76)
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f229, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
+      <Add> (s61, s22) -> s76: i32
       <Br> ()
       -> bb35
     bb37:
-      <AddRet> ()
-      <Call> (f89, s84, s87, [i32 0]) -> s22: i32    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4foldlNCNvCslFJ5zlOYuKy_6source15sum_slice_i32x80EB1H_
       <Br> ()
-      -> bb48
+      -> bb7
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Br> ()
-      -> bb42
-    bb40:
-      <AddRet> ()
+      <simd_splat> ([i32 0]) -> s79: v8i32
       <Br> ()
       -> bb38
+    bb40:
+      <Load> (a6, 32) -> s37: v8i32
+      <Br> ()
+      -> bb30
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Cast> (s6) -> s82: ptr
-      <Cast> (s82) -> s83: ptr
-      <Cast> (s83) -> s84: ptr
-      <Br> ()
-      -> bb43
-    bb43:
-      <Cast> (s84) -> s85: ptr
-      <GEP> (s85, 4, s8) -> s86: i64
-      <Cast> (s86) -> s87: ptr
-      <Br> ()
-      -> bb44
-    bb44:
+      <Call> (f229, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdlKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb41
+    bb43:
+      <AddRet> ()
+      <Call> (f89, s90, s93, [i32 0]) -> s22: i32    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4foldlNCNvCslFJ5zlOYuKy_6source15sum_slice_i32x80EB1H_
+      <Br> ()
+      -> bb36
+    bb44:
+      <Br> ()
+      -> bb43
     bb45:
-      <Unreachable> ()
+      <Br> ()
+      -> bb48
     bb46:
-      <Ret> (s91)
+      <AddRet> ()
+      <Br> ()
+      -> bb44
     bb47:
       <Br> ()
       -> bb46
     bb48:
-      <Add> (s73, s22) -> s91: i32
-      <Br> ()
-      -> bb47
-    bb49:
-      <Br> ()
-      -> bb7
-    bb50:
+      <Cast> (s6) -> s88: ptr
+      <Cast> (s88) -> s89: ptr
+      <Cast> (s89) -> s90: ptr
       <Br> ()
       -> bb49
-    bb51:
-      <simd_splat> ([i32 0]) -> s94: v8i32
+    bb49:
+      <Cast> (s90) -> s91: ptr
+      <GEP> (s91, 4, s8) -> s92: i64
+      <Cast> (s92) -> s93: ptr
       <Br> ()
       -> bb50
+    bb50:
+      <Br> ()
+      -> bb47
+    bb51:
+      <Unreachable> ()
 }
 
 [f1001] sum_slice_i64x4(s0: ptr, s1: i64) -> i64 !got {
@@ -51885,10 +51885,10 @@
     a6 = size: 32, align: 32
     a7 = size: 32, align: 32
     a8 = size: 8, align: 8
-    a9 = size: 32, align: 32
+    a9 = size: 8, align: 8
     a10 = size: 32, align: 32
     a11 = size: 32, align: 32
-    a12 = size: 8, align: 8
+    a12 = size: 32, align: 32
     a13 = size: 8, align: 8
   basic blocks:
     bb0:
@@ -51901,11 +51901,11 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb51
+      -> bb39
     bb1:
-      phi [(bb5, s94), (bb11, s58)] -> p0: v4i64
+      phi [(bb5, s79), (bb28, s73)] -> p0: v4i64
       <Br> ()
-      -> bb19
+      -> bb13
     bb2:
       <Load> (p1, 8) -> s25: i64
       <Store> (s25, a4, 8)
@@ -51924,10 +51924,10 @@
       <GEP> (s32, 8, [i8 1]) -> s35: i64
       <GEP> (s33, 8, [i8 1]) -> s36: i64
       <Br> ()
-      -> bb36
+      -> bb42
     bb3:
       <Br> ()
-      -> bb33
+      -> bb27
     bb4:
       <Unreachable> ()
     bb5:
@@ -51958,153 +51958,153 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Br> ()
-      -> bb1
-    bb12:
-      <Br> ()
-      -> bb11
-    bb13:
-      <Br> ()
-      -> bb16
-    bb14:
-      <Br> ()
-      -> bb12
-    bb15:
-      <Br> ()
-      -> bb14
-    bb16:
-      <Add> (p2, s37) -> s58: v4i64
-      <Br> ()
-      -> bb15
-    bb17:
       <Cast> (p1) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
       <CondBr> (s17)
       -> bb2, bb3
-    bb18:
+    bb12:
+      <Br> ()
+      -> bb11
+    bb13:
+      <Load> (a2, 8) -> s48: ptr
+      <GEP> (a2, 1, [i64 8]) -> s49: i64
+      <Load> (s49, 8) -> s50: ptr
+      <Br> ()
+      -> bb14
+    bb14:
+      <Cast> (s50) -> s51: ptr
+      <Cast> (s48) -> s52: ptr
+      <Cast> (s51) -> s53: ptr
+      <CMPeq> (s52, s53) -> s54: bool
+      <CondBr> (s54)
+      -> bb16, bb15
+    bb15:
+      <GEP> (s52, 32, [i64 1]) -> s55: i64
+      <Cast> (s55) -> s56: ptr
+      <Store> (s56, a2, 8)
       <Br> ()
       -> bb17
-    bb19:
-      <Load> (a2, 8) -> s60: ptr
-      <GEP> (a2, 1, [i64 8]) -> s61: i64
-      <Load> (s61, 8) -> s62: ptr
+    bb16:
       <Br> ()
-      -> bb20
-    bb20:
-      <Cast> (s62) -> s63: ptr
-      <Cast> (s60) -> s64: ptr
-      <Cast> (s63) -> s65: ptr
-      <CMPeq> (s64, s65) -> s66: bool
-      <CondBr> (s66)
-      -> bb22, bb21
-    bb21:
-      <GEP> (s64, 32, [i64 1]) -> s67: i64
-      <Cast> (s67) -> s68: ptr
-      <Store> (s68, a2, 8)
-      <Br> ()
-      -> bb23
-    bb22:
-      <Br> ()
-      -> bb25
-    bb23:
-      <Cast> (s60) -> s69: ptr
-      <Br> ()
-      -> bb24
-    bb24:
-      phi [(bb23, s69), (bb25, [ptr 0x0])] -> p1: ptr
-      phi [(bb23, p0), (bb25, p0)] -> p2: v4i64
+      -> bb19
+    bb17:
+      <Cast> (s48) -> s57: ptr
       <Br> ()
       -> bb18
+    bb18:
+      phi [(bb17, s57), (bb19, [ptr 0x0])] -> p1: ptr
+      phi [(bb17, p0), (bb19, p0)] -> p2: v4i64
+      <Br> ()
+      -> bb12
+    bb19:
+      <Br> ()
+      -> bb18
+    bb20:
+      <Unreachable> ()
+    bb21:
+      <Unreachable> ()
+    bb22:
+      <Unreachable> ()
+    bb23:
+      <Unreachable> ()
+    bb24:
+      <Unreachable> ()
     bb25:
       <Br> ()
-      -> bb24
+      -> bb45
     bb26:
-      <Unreachable> ()
+      <Br> ()
+      -> bb25
     bb27:
-      <Unreachable> ()
+      <simd_reduce_add_ordered> (p2, [i64 0]) -> s61: i64
+      <Br> ()
+      -> bb26
     bb28:
-      <Unreachable> ()
+      <Br> ()
+      -> bb1
     bb29:
-      <Unreachable> ()
+      <Br> ()
+      -> bb28
     bb30:
-      <Unreachable> ()
+      <Br> ()
+      -> bb33
     bb31:
       <Br> ()
-      -> bb39
+      -> bb29
     bb32:
       <Br> ()
       -> bb31
     bb33:
-      <simd_reduce_add_ordered> (p2, [i64 0]) -> s73: i64
+      <Add> (p2, s37) -> s73: v4i64
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 32) -> s37: v4i64
-      <Br> ()
-      -> bb13
+      <Ret> (s76)
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f258, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
+      <Add> (s61, s22) -> s76: i64
       <Br> ()
       -> bb35
     bb37:
-      <AddRet> ()
-      <Call> (f93, s84, s87, [i64 0]) -> s22: i64    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4foldxNCNvCslFJ5zlOYuKy_6source15sum_slice_i64x40EB1H_
       <Br> ()
-      -> bb48
+      -> bb7
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Br> ()
-      -> bb42
-    bb40:
-      <AddRet> ()
+      <simd_splat> ([i64 0]) -> s79: v4i64
       <Br> ()
       -> bb38
+    bb40:
+      <Load> (a6, 32) -> s37: v4i64
+      <Br> ()
+      -> bb30
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Cast> (s6) -> s82: ptr
-      <Cast> (s82) -> s83: ptr
-      <Cast> (s83) -> s84: ptr
-      <Br> ()
-      -> bb43
-    bb43:
-      <Cast> (s84) -> s85: ptr
-      <GEP> (s85, 8, s8) -> s86: i64
-      <Cast> (s86) -> s87: ptr
-      <Br> ()
-      -> bb44
-    bb44:
+      <Call> (f258, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj4_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb41
+    bb43:
+      <AddRet> ()
+      <Call> (f93, s90, s93, [i64 0]) -> s22: i64    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4foldxNCNvCslFJ5zlOYuKy_6source15sum_slice_i64x40EB1H_
+      <Br> ()
+      -> bb36
+    bb44:
+      <Br> ()
+      -> bb43
     bb45:
-      <Unreachable> ()
+      <Br> ()
+      -> bb48
     bb46:
-      <Ret> (s91)
+      <AddRet> ()
+      <Br> ()
+      -> bb44
     bb47:
       <Br> ()
       -> bb46
     bb48:
-      <Add> (s73, s22) -> s91: i64
-      <Br> ()
-      -> bb47
-    bb49:
-      <Br> ()
-      -> bb7
-    bb50:
+      <Cast> (s6) -> s88: ptr
+      <Cast> (s88) -> s89: ptr
+      <Cast> (s89) -> s90: ptr
       <Br> ()
       -> bb49
-    bb51:
-      <simd_splat> ([i64 0]) -> s94: v4i64
+    bb49:
+      <Cast> (s90) -> s91: ptr
+      <GEP> (s91, 8, s8) -> s92: i64
+      <Cast> (s92) -> s93: ptr
       <Br> ()
       -> bb50
+    bb50:
+      <Br> ()
+      -> bb47
+    bb51:
+      <Unreachable> ()
 }
 
 [f1002] sum_slice_i64x8(s0: ptr, s1: i64) -> i64 !got {
@@ -52118,10 +52118,10 @@
     a6 = size: 64, align: 64
     a7 = size: 64, align: 64
     a8 = size: 8, align: 8
-    a9 = size: 64, align: 64
+    a9 = size: 8, align: 8
     a10 = size: 64, align: 64
     a11 = size: 64, align: 64
-    a12 = size: 8, align: 8
+    a12 = size: 64, align: 64
     a13 = size: 8, align: 8
   basic blocks:
     bb0:
@@ -52134,11 +52134,11 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb51
+      -> bb39
     bb1:
-      phi [(bb5, s106), (bb11, s70)] -> p0: v8i64
+      phi [(bb5, s91), (bb28, s85)] -> p0: v8i64
       <Br> ()
-      -> bb19
+      -> bb13
     bb2:
       <Load> (p1, 8) -> s25: i64
       <Store> (s25, a4, 8)
@@ -52173,10 +52173,10 @@
       <GEP> (s44, 8, [i8 1]) -> s47: i64
       <GEP> (s45, 8, [i8 1]) -> s48: i64
       <Br> ()
-      -> bb36
+      -> bb42
     bb3:
       <Br> ()
-      -> bb33
+      -> bb27
     bb4:
       <Unreachable> ()
     bb5:
@@ -52207,153 +52207,153 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Br> ()
-      -> bb1
-    bb12:
-      <Br> ()
-      -> bb11
-    bb13:
-      <Br> ()
-      -> bb16
-    bb14:
-      <Br> ()
-      -> bb12
-    bb15:
-      <Br> ()
-      -> bb14
-    bb16:
-      <Add> (p2, s49) -> s70: v8i64
-      <Br> ()
-      -> bb15
-    bb17:
       <Cast> (p1) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
       <CondBr> (s17)
       -> bb2, bb3
-    bb18:
+    bb12:
+      <Br> ()
+      -> bb11
+    bb13:
+      <Load> (a2, 8) -> s60: ptr
+      <GEP> (a2, 1, [i64 8]) -> s61: i64
+      <Load> (s61, 8) -> s62: ptr
+      <Br> ()
+      -> bb14
+    bb14:
+      <Cast> (s62) -> s63: ptr
+      <Cast> (s60) -> s64: ptr
+      <Cast> (s63) -> s65: ptr
+      <CMPeq> (s64, s65) -> s66: bool
+      <CondBr> (s66)
+      -> bb16, bb15
+    bb15:
+      <GEP> (s64, 64, [i64 1]) -> s67: i64
+      <Cast> (s67) -> s68: ptr
+      <Store> (s68, a2, 8)
       <Br> ()
       -> bb17
-    bb19:
-      <Load> (a2, 8) -> s72: ptr
-      <GEP> (a2, 1, [i64 8]) -> s73: i64
-      <Load> (s73, 8) -> s74: ptr
+    bb16:
       <Br> ()
-      -> bb20
-    bb20:
-      <Cast> (s74) -> s75: ptr
-      <Cast> (s72) -> s76: ptr
-      <Cast> (s75) -> s77: ptr
-      <CMPeq> (s76, s77) -> s78: bool
-      <CondBr> (s78)
-      -> bb22, bb21
-    bb21:
-      <GEP> (s76, 64, [i64 1]) -> s79: i64
-      <Cast> (s79) -> s80: ptr
-      <Store> (s80, a2, 8)
-      <Br> ()
-      -> bb23
-    bb22:
-      <Br> ()
-      -> bb25
-    bb23:
-      <Cast> (s72) -> s81: ptr
-      <Br> ()
-      -> bb24
-    bb24:
-      phi [(bb23, s81), (bb25, [ptr 0x0])] -> p1: ptr
-      phi [(bb23, p0), (bb25, p0)] -> p2: v8i64
+      -> bb19
+    bb17:
+      <Cast> (s60) -> s69: ptr
       <Br> ()
       -> bb18
+    bb18:
+      phi [(bb17, s69), (bb19, [ptr 0x0])] -> p1: ptr
+      phi [(bb17, p0), (bb19, p0)] -> p2: v8i64
+      <Br> ()
+      -> bb12
+    bb19:
+      <Br> ()
+      -> bb18
+    bb20:
+      <Unreachable> ()
+    bb21:
+      <Unreachable> ()
+    bb22:
+      <Unreachable> ()
+    bb23:
+      <Unreachable> ()
+    bb24:
+      <Unreachable> ()
     bb25:
       <Br> ()
-      -> bb24
+      -> bb45
     bb26:
-      <Unreachable> ()
+      <Br> ()
+      -> bb25
     bb27:
-      <Unreachable> ()
+      <simd_reduce_add_ordered> (p2, [i64 0]) -> s73: i64
+      <Br> ()
+      -> bb26
     bb28:
-      <Unreachable> ()
+      <Br> ()
+      -> bb1
     bb29:
-      <Unreachable> ()
+      <Br> ()
+      -> bb28
     bb30:
-      <Unreachable> ()
+      <Br> ()
+      -> bb33
     bb31:
       <Br> ()
-      -> bb39
+      -> bb29
     bb32:
       <Br> ()
       -> bb31
     bb33:
-      <simd_reduce_add_ordered> (p2, [i64 0]) -> s85: i64
+      <Add> (p2, s49) -> s85: v8i64
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 64) -> s49: v8i64
-      <Br> ()
-      -> bb13
+      <Ret> (s88)
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f262, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
+      <Add> (s73, s22) -> s88: i64
       <Br> ()
       -> bb35
     bb37:
-      <AddRet> ()
-      <Call> (f94, s96, s99, [i64 0]) -> s22: i64    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4foldxNCNvCslFJ5zlOYuKy_6source15sum_slice_i64x80EB1H_
       <Br> ()
-      -> bb48
+      -> bb7
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Br> ()
-      -> bb42
-    bb40:
-      <AddRet> ()
+      <simd_splat> ([i64 0]) -> s91: v8i64
       <Br> ()
       -> bb38
+    bb40:
+      <Load> (a6, 64) -> s49: v8i64
+      <Br> ()
+      -> bb30
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Cast> (s6) -> s94: ptr
-      <Cast> (s94) -> s95: ptr
-      <Cast> (s95) -> s96: ptr
-      <Br> ()
-      -> bb43
-    bb43:
-      <Cast> (s96) -> s97: ptr
-      <GEP> (s97, 8, s8) -> s98: i64
-      <Cast> (s98) -> s99: ptr
-      <Br> ()
-      -> bb44
-    bb44:
+      <Call> (f262, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdxKj8_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb41
+    bb43:
+      <AddRet> ()
+      <Call> (f94, s102, s105, [i64 0]) -> s22: i64    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4foldxNCNvCslFJ5zlOYuKy_6source15sum_slice_i64x80EB1H_
+      <Br> ()
+      -> bb36
+    bb44:
+      <Br> ()
+      -> bb43
     bb45:
-      <Unreachable> ()
+      <Br> ()
+      -> bb48
     bb46:
-      <Ret> (s103)
+      <AddRet> ()
+      <Br> ()
+      -> bb44
     bb47:
       <Br> ()
       -> bb46
     bb48:
-      <Add> (s85, s22) -> s103: i64
-      <Br> ()
-      -> bb47
-    bb49:
-      <Br> ()
-      -> bb7
-    bb50:
+      <Cast> (s6) -> s100: ptr
+      <Cast> (s100) -> s101: ptr
+      <Cast> (s101) -> s102: ptr
       <Br> ()
       -> bb49
-    bb51:
-      <simd_splat> ([i64 0]) -> s106: v8i64
+    bb49:
+      <Cast> (s102) -> s103: ptr
+      <GEP> (s103, 8, s8) -> s104: i64
+      <Cast> (s104) -> s105: ptr
       <Br> ()
       -> bb50
+    bb50:
+      <Br> ()
+      -> bb47
+    bb51:
+      <Unreachable> ()
 }
 
 [f1003] sum_slice_i8x32(s0: ptr, s1: i64) -> i8 !got {
@@ -52383,9 +52383,9 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb48
+      -> bb36
     bb1:
-      phi [(bb5, s91), (bb25, s70)] -> p0: v32i8
+      phi [(bb5, s76), (bb28, s73)] -> p0: v32i8
       <Br> ()
       -> bb13
     bb2:
@@ -52406,10 +52406,10 @@
       <GEP> (s32, 8, [i8 1]) -> s35: i64
       <GEP> (s33, 8, [i8 1]) -> s36: i64
       <Br> ()
-      -> bb36
+      -> bb39
     bb3:
       <Br> ()
-      -> bb33
+      -> bb27
     bb4:
       <Unreachable> ()
     bb5:
@@ -52495,96 +52495,96 @@
       <Unreachable> ()
     bb25:
       <Br> ()
-      -> bb1
+      -> bb42
     bb26:
       <Br> ()
       -> bb25
     bb27:
-      <Br> ()
-      -> bb30
-    bb28:
+      <simd_reduce_add_ordered> (p2, [i8 0]) -> s61: i8
       <Br> ()
       -> bb26
+    bb28:
+      <Br> ()
+      -> bb1
     bb29:
       <Br> ()
       -> bb28
     bb30:
-      <Add> (p2, s37) -> s70: v32i8
       <Br> ()
-      -> bb29
+      -> bb33
     bb31:
       <Br> ()
-      -> bb39
+      -> bb29
     bb32:
       <Br> ()
       -> bb31
     bb33:
-      <simd_reduce_add_ordered> (p2, [i8 0]) -> s73: i8
+      <Add> (p2, s37) -> s73: v32i8
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 32) -> s37: v32i8
       <Br> ()
-      -> bb27
+      -> bb7
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f158, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i8 0]) -> s76: v32i8
       <Br> ()
       -> bb35
     bb37:
-      <AddRet> ()
-      <Call> (f84, s84, s87, [i8 0]) -> s22: i8    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IteraENtNtNtNtBb_4iter6traits8iterator8Iterator4foldaNCNvCslFJ5zlOYuKy_6source15sum_slice_i8x320EB1H_
+      <Load> (a6, 32) -> s37: v32i8
       <Br> ()
-      -> bb51
+      -> bb30
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Br> ()
-      -> bb42
-    bb40:
-      <AddRet> ()
+      <Call> (f158, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj20_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb38
+    bb40:
+      <AddRet> ()
+      <Call> (f84, s87, s90, [i8 0]) -> s22: i8    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IteraENtNtNtNtBb_4iter6traits8iterator8Iterator4foldaNCNvCslFJ5zlOYuKy_6source15sum_slice_i8x320EB1H_
+      <Br> ()
+      -> bb51
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Cast> (s6) -> s82: ptr
-      <Cast> (s82) -> s83: ptr
-      <Cast> (s83) -> s84: ptr
       <Br> ()
-      -> bb43
+      -> bb45
     bb43:
-      <Cast> (s84) -> s85: ptr
-      <GEP> (s85, 1, s8) -> s86: i64
-      <Cast> (s86) -> s87: ptr
-      <Br> ()
-      -> bb44
-    bb44:
+      <AddRet> ()
       <Br> ()
       -> bb41
-    bb45:
-      <Unreachable> ()
-    bb46:
+    bb44:
       <Br> ()
-      -> bb7
-    bb47:
+      -> bb43
+    bb45:
+      <Cast> (s6) -> s85: ptr
+      <Cast> (s85) -> s86: ptr
+      <Cast> (s86) -> s87: ptr
       <Br> ()
       -> bb46
-    bb48:
-      <simd_splat> ([i8 0]) -> s91: v32i8
+    bb46:
+      <Cast> (s87) -> s88: ptr
+      <GEP> (s88, 1, s8) -> s89: i64
+      <Cast> (s89) -> s90: ptr
       <Br> ()
       -> bb47
+    bb47:
+      <Br> ()
+      -> bb44
+    bb48:
+      <Unreachable> ()
     bb49:
       <Ret> (s94)
     bb50:
       <Br> ()
       -> bb49
     bb51:
-      <Add> (s73, s22) -> s94: i8
+      <Add> (s61, s22) -> s94: i8
       <Br> ()
       -> bb50
 }
@@ -52616,9 +52616,9 @@
       <PairGEP> (s5, 8, [i64 1]) -> s7: i64
       <Load> (s7, 8) -> s8: i64
       <Br> ()
-      -> bb48
+      -> bb36
     bb1:
-      phi [(bb5, s103), (bb25, s82)] -> p0: v64i8
+      phi [(bb5, s88), (bb28, s85)] -> p0: v64i8
       <Br> ()
       -> bb13
     bb2:
@@ -52655,10 +52655,10 @@
       <GEP> (s44, 8, [i8 1]) -> s47: i64
       <GEP> (s45, 8, [i8 1]) -> s48: i64
       <Br> ()
-      -> bb36
+      -> bb39
     bb3:
       <Br> ()
-      -> bb33
+      -> bb27
     bb4:
       <Unreachable> ()
     bb5:
@@ -52744,96 +52744,96 @@
       <Unreachable> ()
     bb25:
       <Br> ()
-      -> bb1
+      -> bb42
     bb26:
       <Br> ()
       -> bb25
     bb27:
-      <Br> ()
-      -> bb30
-    bb28:
+      <simd_reduce_add_ordered> (p2, [i8 0]) -> s73: i8
       <Br> ()
       -> bb26
+    bb28:
+      <Br> ()
+      -> bb1
     bb29:
       <Br> ()
       -> bb28
     bb30:
-      <Add> (p2, s49) -> s82: v64i8
       <Br> ()
-      -> bb29
+      -> bb33
     bb31:
       <Br> ()
-      -> bb39
+      -> bb29
     bb32:
       <Br> ()
       -> bb31
     bb33:
-      <simd_reduce_add_ordered> (p2, [i8 0]) -> s85: i8
+      <Add> (p2, s49) -> s85: v64i8
       <Br> ()
       -> bb32
     bb34:
-      <Load> (a6, 64) -> s49: v64i8
       <Br> ()
-      -> bb27
+      -> bb7
     bb35:
       <Br> ()
       -> bb34
     bb36:
-      <Call> (f162, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
+      <simd_splat> ([i8 0]) -> s88: v64i8
       <Br> ()
       -> bb35
     bb37:
-      <AddRet> ()
-      <Call> (f85, s96, s99, [i8 0]) -> s22: i8    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IteraENtNtNtNtBb_4iter6traits8iterator8Iterator4foldaNCNvCslFJ5zlOYuKy_6source15sum_slice_i8x640EB1H_
+      <Load> (a6, 64) -> s49: v64i8
       <Br> ()
-      -> bb51
+      -> bb30
     bb38:
       <Br> ()
       -> bb37
     bb39:
-      <Br> ()
-      -> bb42
-    bb40:
-      <AddRet> ()
+      <Call> (f162, a6, a4)    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdaKj40_E4loadCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb38
+    bb40:
+      <AddRet> ()
+      <Call> (f85, s99, s102, [i8 0]) -> s22: i8    @_RINvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB7_4IteraENtNtNtNtBb_4iter6traits8iterator8Iterator4foldaNCNvCslFJ5zlOYuKy_6source15sum_slice_i8x640EB1H_
+      <Br> ()
+      -> bb51
     bb41:
       <Br> ()
       -> bb40
     bb42:
-      <Cast> (s6) -> s94: ptr
-      <Cast> (s94) -> s95: ptr
-      <Cast> (s95) -> s96: ptr
       <Br> ()
-      -> bb43
+      -> bb45
     bb43:
-      <Cast> (s96) -> s97: ptr
-      <GEP> (s97, 1, s8) -> s98: i64
-      <Cast> (s98) -> s99: ptr
-      <Br> ()
-      -> bb44
-    bb44:
+      <AddRet> ()
       <Br> ()
       -> bb41
-    bb45:
-      <Unreachable> ()
-    bb46:
+    bb44:
       <Br> ()
-      -> bb7
-    bb47:
+      -> bb43
+    bb45:
+      <Cast> (s6) -> s97: ptr
+      <Cast> (s97) -> s98: ptr
+      <Cast> (s98) -> s99: ptr
       <Br> ()
       -> bb46
-    bb48:
-      <simd_splat> ([i8 0]) -> s103: v64i8
+    bb46:
+      <Cast> (s99) -> s100: ptr
+      <GEP> (s100, 1, s8) -> s101: i64
+      <Cast> (s101) -> s102: ptr
       <Br> ()
       -> bb47
+    bb47:
+      <Br> ()
+      -> bb44
+    bb48:
+      <Unreachable> ()
     bb49:
       <Ret> (s106)
     bb50:
       <Br> ()
       -> bb49
     bb51:
-      <Add> (s85, s22) -> s106: i8
+      <Add> (s73, s22) -> s106: i8
       <Br> ()
       -> bb50
 }

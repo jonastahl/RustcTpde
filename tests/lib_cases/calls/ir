@@ -785,6 +785,7 @@
 [f24] is_even(s0: i64) -> bool !got {
   allocas:
     a0 = size: 1, align: 1
+    a1 = size: 1, align: 1
   basic blocks:
     bb0:
       <CMPeq> (s0, [i64 0]) -> s1: bool
@@ -799,15 +800,43 @@
       <Br> ()
       -> bb5
     bb3:
-      <Call> (f25, s2) -> s4: bool    @is_odd
       <Br> ()
-      -> bb5
+      -> bb8
     bb4:
       <Call> (f56, g94)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb5:
-      phi [(bb2, [bool true]), (bb3, s4)] -> p0: bool
+      phi [(bb2, [bool true]), (bb6, p1)] -> p0: bool
       <Ret> (p0)
+    bb6:
+      <Br> ()
+      -> bb5
+    bb7:
+      <Br> ()
+      -> bb6
+    bb8:
+      <CMPeq> (s2, [i64 0]) -> s7: bool
+      <CondBr> (s7)
+      -> bb10, bb9
+    bb9:
+      <Sub> (s2, [i64 1]) -> s8: i64
+      <CMPult> (s2, [i64 1]) -> s9: bool
+      <CondBr> (s9)
+      -> bb12, bb11
+    bb10:
+      <Br> ()
+      -> bb13
+    bb11:
+      <Call> (f24, s8) -> s10: bool    @is_even
+      <Br> ()
+      -> bb13
+    bb12:
+      <Call> (f56, g96)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Unreachable> ()
+    bb13:
+      phi [(bb10, [bool false]), (bb11, s10)] -> p1: bool
+      <Br> ()
+      -> bb7
 }
 
 [f25] is_odd(s0: i64) -> bool !got {
