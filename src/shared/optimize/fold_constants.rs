@@ -58,7 +58,7 @@ impl ModuleTpde {
                 let mut instr = func.instructions[read];
                 read += 1;
                 let ops = instr.ops_start as usize;
-                let ops_end = ops + instr.ops_len as usize;
+                let mut ops_end = ops + instr.ops_len as usize;
 
                 for op in &mut func.operands[ops..ops_end] {
                     if let Value::Slot(_, v) = Value::from_ffi(*op)
@@ -68,15 +68,27 @@ impl ModuleTpde {
                     }
                 }
 
-                let func = &self.functions[function as usize];
-                if instr.kind == InstructionKind::Mov {
-                    known[instr.result as usize] = Some(func.operands[ops]);
-                    continue;
-                }
-                if instr.kind == InstructionKind::Noop {
-                    continue;
+                let func = &mut self.functions[function as usize];
+                match instr.kind {
+                    InstructionKind::Mov => {
+                        known[instr.result as usize] = Some(func.operands[ops]);
+                        continue;
+                    }
+                    InstructionKind::Noop => {
+                        continue;
+                    }
+                    InstructionKind::Call | InstructionKind::Invoke
+                    if instr.ops_len > 1
+                    && let Value::Func(_) = Value::from_ffi(func.operands[ops])
+                    && matches!(Value::from_ffi(func.operands[ops + 1]), Value::Raw(_)) => {
+                        func.operands.copy_within(ops + 2..ops_end, ops + 1);
+                        instr.ops_len -= 1;
+                        ops_end -= 1;
+                    }
+                    _ => {}
                 }
 
+                let func = &self.functions[function as usize];
                 if instr.has_result & all_const(&func.operands[ops..ops_end])
                     && let Some(value) = self.eval_const(instr.kind, &func.operands[ops..ops_end])
                 {

@@ -1,0 +1,66 @@
+ModuleTpde {
+    functions: [
+        Function {
+            name: "test",
+            has_ret: true,
+            args: [
+                ArgInfo {
+                    kind: Direct,
+                    extension: zExt,
+                    size: 0,
+                    align: 0,
+                    access_info: AccessInfo {
+                        state: Complex,
+                        call_forwards: 0,
+                        size_a: 0,
+                        ty_a: Void,
+                        size_b: 0,
+                        ty_b: Void,
+                        offset_b: 0,
+                    },
+                },
+            ],
+            slots: [
+                Bool,
+                i32,
+            ],
+            flags: Flags {
+                extern_link: false,
+                only_local: false,
+                weak_link: false,
+                always_inline: false,
+                never_delete: false,
+                dead: false,
+            },
+            has_personality: false,
+            personality: 0,
+            allocas: [
+                size: 4, align: 4, state: Promotable, size_a: 4, offset_b: 0, size_b: 0, call_forwards: 0,
+            ],
+            basic_blocks: [
+                BasicBlock: [
+                    <CondBr> ([val: 0]),
+                    successors: [2, 1],
+                ],
+                BasicBlock: [
+                    <Br> (),
+                    successors: [3],
+                ],
+                BasicBlock: [
+                    <Br> (),
+                    successors: [3],
+                ],
+                BasicBlock: [
+                    <Phi> ([raw: 0], [const: i32 3], [raw: 1], [const: i32 2]) -> [phi: 0] i32,
+                    <Ret> ([phi: 0]),
+                    successors: [],
+                ],
+            ],
+            callee_infos: [],
+        },
+    ],
+    consts: [],
+    globals: [],
+    global_ptrs: [],
+    const_vectors: [],
+}
