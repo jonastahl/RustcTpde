@@ -496,8 +496,8 @@
       <Br> ()
       -> bb10
     bb4:
-      <Add> (p4, [i8 1]) -> s10: i8
-      <CMPult> (s10, p4) -> s11: bool
+      <Add> (p0, [i8 1]) -> s10: i8
+      <CMPult> (s10, p0) -> s11: bool
       <CondBr> (s11)
       -> bb7, bb6
     bb5:
@@ -510,14 +510,12 @@
       <Call> (f19, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb8:
-      <Add> (p3, p2) -> s7: i32
+      <Add> (p1, p2) -> s7: i32
       <OverflowCheck> (1) -> s8: bool
       <CondBr> (s8)
       -> bb5, bb4
     bb9:
       phi [(bb11, [i32 -1]), (bb12, [i32 0]), (bb13, [i32 1])] -> p2: i32
-      phi [(bb11, p1), (bb12, p1), (bb13, p1)] -> p3: i32
-      phi [(bb11, p0), (bb12, p0), (bb13, p0)] -> p4: i8
       <Br> ()
       -> bb8
     bb10:

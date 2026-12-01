@@ -27,6 +27,19 @@ fn remove_phi_incoming(func: &mut ffi::Function, to: u32, from: u32) {
     }
 }
 
+fn rename(value: u32, known: &[Option<u32>], phis: &[u32], blocks: &[ffi::BasicBlock]) -> u32 {
+    let value = match Value::from_ffi(value) {
+        Value::Phi(_, block, index) if !phis.is_empty() => {
+            phis[(blocks[block as usize].phi_start + index) as usize]
+        }
+        _ => value,
+    };
+    match Value::from_ffi(value) {
+        Value::Slot(_, v) => known[v as usize].unwrap_or(value),
+        _ => value,
+    }
+}
+
 fn mask(bits: u32) -> u128 {
     u128::MAX >> (128 - bits)
 }
@@ -36,7 +49,7 @@ impl ModuleTpde {
     /// - condbr to br
     /// - gets rid of overflow checks
     /// - replaces results of mov
-    pub(crate) fn fold_constants(&mut self, function: u32) {
+    pub(crate) fn fold_constants(&mut self, function: u32, phis: &[u32]) {
         let mut stack = vec![0];
 
         let func = &self.functions[function as usize];
@@ -61,11 +74,7 @@ impl ModuleTpde {
                 let mut ops_end = ops + instr.ops_len as usize;
 
                 for op in &mut func.operands[ops..ops_end] {
-                    if let Value::Slot(_, v) = Value::from_ffi(*op)
-                        && let Some(c) = known[v as usize]
-                    {
-                        *op = c;
-                    }
+                    *op = rename(*op, &known, phis, &func.basic_blocks);
                 }
 
                 let func = &mut self.functions[function as usize];
@@ -154,14 +163,10 @@ impl ModuleTpde {
 
         // The incoming values of a phi can be defined after it, so these are mapped last
         let func = &mut self.functions[function as usize];
-        for phi in &func.phis {
-            let start = phi.incoming_start as usize;
-            let incoming = &mut func.operands[start..start + phi.incoming_len as usize * 2];
-            for value in incoming.iter_mut().skip(1).step_by(2) {
-                if let Value::Slot(_, v) = Value::from_ffi(*value)
-                    && let Some(c) = known[v as usize]
-                {
-                    *value = c;
+        for bb in &func.basic_blocks {
+            for phi in &func.phis[bb.phis()] {
+                for value in func.operands[phi.values()].iter_mut().skip(1).step_by(2) {
+                    *value = rename(*value, &known, phis, &func.basic_blocks);
                 }
             }
         }

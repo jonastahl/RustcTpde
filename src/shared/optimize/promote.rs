@@ -1,6 +1,6 @@
-use crate::shared::ffi;
 use crate::shared::ffi::Function;
 use crate::shared::ir::{BasicBlock, InstructionKind, ModuleTpde, Type, Value, size_of_type};
+use crate::shared::{ffi, ir};
 
 const PART_COUNT: usize = 4;
 #[derive(Clone)]
@@ -70,7 +70,8 @@ impl ModuleTpde {
             fill_current_def(func, &order, &promoted, &mut current_def);
             let preds = func.build_predecessor();
             self.promote(func_id, &order, &promoted, preds, current_def);
-            self.fold_constants(func_id as u32);
+            let renamed = remove_trivial_phis(&mut self.functions[func_id], &order);
+            self.fold_constants(func_id as u32, &renamed);
         }
     }
 
@@ -279,7 +280,7 @@ fn add_phi_operands(c: &mut Context, bb: usize, phi: Value) -> u32 {
         c.func
             .set_phi_incoming(phi, pred_ind as u32, BasicBlock::dummy(pred as usize), var);
     }
-    // we don't remove trivial phis for now
+    // we don't have use lists, so we do it afterwards
     phi.to_ffi()
 }
 
@@ -388,6 +389,85 @@ fn fill_current_def(
             }
         }
     }
+}
+
+fn phi_index(func: &ffi::Function, value: u32) -> Option<usize> {
+    let Value::Phi(_, block, index) = Value::from_ffi(value) else {
+        return None;
+    };
+    Some((func.basic_blocks[block as usize].phi_start + index) as usize)
+}
+
+fn resolve(func: &ffi::Function, replaced: &[u32], mut value: u32) -> u32 {
+    while let Some(phi) = phi_index(func, value)
+        && replaced[phi] != NO_PHI
+    {
+        value = replaced[phi];
+    }
+    value
+}
+
+const NO_PHI: u32 = u32::MAX;
+fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
+    let mut replaced = vec![NO_PHI; func.phis.len()];
+    let mut changed = true;
+    let mut any = false;
+    while changed {
+        changed = false;
+        for &bb_ind in order {
+            let bb = &func.basic_blocks[bb_ind];
+            for phi_ind in bb.phis() {
+                if replaced[phi_ind] != NO_PHI {
+                    continue;
+                }
+                let phi = &func.phis[phi_ind];
+                let mut trivial = true;
+                let mut same = None;
+                for [_, value] in func.operands[phi.values()].as_chunks().0 {
+                    let value = resolve(func, &replaced, *value);
+                    if Some(value) == same || phi_index(func, value) == Some(phi_ind) {
+                        continue;
+                    }
+                    if same.is_some() {
+                        trivial = false;
+                        break;
+                    }
+                    same = Some(value);
+                }
+
+                if trivial {
+                    // just use a default value if it's just self referencing
+                    replaced[phi_ind] =
+                        same.unwrap_or_else(|| Value::new_inline_const(phi.ty, 0).to_ffi());
+                    changed = true;
+                    any = true;
+                }
+            }
+        }
+    }
+    if !any {
+        // nothing changed
+        return vec![];
+    }
+
+    let mut renamed = vec![NO_PHI; func.phis.len()];
+    for bb_ind in order {
+        let bb = &mut func.basic_blocks[*bb_ind];
+        let start = bb.phi_start as usize;
+        let mut kept = 0;
+        for index in bb.phis() {
+            if replaced[index] == NO_PHI {
+                renamed[index] = Value::Phi(ir::Function(0), *bb_ind as u32, kept as u32).to_ffi();
+                func.phis[start + kept] = func.phis[index];
+                kept += 1;
+            } else {
+                let value = resolve(func, &replaced, replaced[index]);
+                renamed[index] = phi_index(func, value).map_or(value, |kept| renamed[kept]);
+            }
+        }
+        func.basic_blocks[*bb_ind].phi_len = kept as u32;
+    }
+    renamed
 }
 
 fn dominating_order(func: &ffi::Function) -> Vec<usize> {

@@ -201,7 +201,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s21: ptr
       <Invoke> (f7, s21, [i64 1]) -> s22: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -215,7 +214,7 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
+      <CondBr> (p0)
       -> bb23, bb22
     bb21:
       <Br> ()
@@ -312,7 +311,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s21: ptr
       <Invoke> (f7, s21, [i64 8]) -> s22: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -326,7 +324,7 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
+      <CondBr> (p0)
       -> bb23, bb22
     bb21:
       <Br> ()

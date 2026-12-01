@@ -16,7 +16,7 @@
       <Br> ()
       -> bb2
     bb2:
-      phi [(bb1, p6), (bb7, s19)] -> p0: i32
+      phi [(bb1, p5), (bb7, s19)] -> p0: i32
       <Br> ()
       -> bb15
     bb3:
@@ -26,7 +26,7 @@
       -> bb4, bb5
     bb4:
       <Cast> (s0) -> s16: ptr
-      <Call> (f18, s16, p5, p4, s1, s2) -> s18: i32, s19: i32    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source
+      <Call> (f18, s16, p0, p4, s1, s2) -> s18: i32, s19: i32    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source
       <Br> ()
       -> bb6
     bb5:
@@ -45,7 +45,7 @@
       -> bb9
     bb9:
       phi [(bb5, [i32 1]), (bb8, s18)] -> p1: i32
-      phi [(bb5, p5), (bb8, s19)] -> p2: i32
+      phi [(bb5, p0), (bb8, s19)] -> p2: i32
       <Ret> (p1, p2)
     bb10:
       <Unreachable> ()
@@ -85,7 +85,6 @@
     bb21:
       phi [(bb19, [i32 1]), (bb20, s42)] -> p3: i32
       phi [(bb19, s39), (bb20, s44)] -> p4: i32
-      phi [(bb19, p0), (bb20, p0)] -> p5: i32
       <Br> ()
       -> bb17
     bb22:
@@ -131,7 +130,7 @@
       <Br> ()
       -> bb31
     bb31:
-      phi [(bb26, s52), (bb28, s59), (bb30, s66)] -> p6: i32
+      phi [(bb26, s52), (bb28, s59), (bb30, s66)] -> p5: i32
       <Br> ()
       -> bb23
 }
@@ -722,8 +721,7 @@
       -> bb26
     bb26:
       phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
-      phi [(bb24, p0), (bb25, p0)] -> p3: ptr
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g89) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -853,8 +851,7 @@
       -> bb26
     bb26:
       phi [(bb24, [bool true]), (bb25, [bool false])] -> p2: bool
-      phi [(bb24, p0), (bb25, p0)] -> p3: i8
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g97) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -984,8 +981,7 @@
       -> bb26
     bb26:
       phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
-      phi [(bb24, p0), (bb25, p0)] -> p3: i32
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g105) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1115,8 +1111,7 @@
       -> bb26
     bb26:
       phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
-      phi [(bb24, p0), (bb25, p0)] -> p3: i32
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g113) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1246,8 +1241,7 @@
       -> bb26
     bb26:
       phi [(bb24, [i16 1]), (bb25, [i16 0])] -> p2: i16
-      phi [(bb24, p0), (bb25, p0)] -> p3: i16
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g121) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1377,8 +1371,7 @@
       -> bb26
     bb26:
       phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
-      phi [(bb24, p0), (bb25, p0)] -> p3: i64
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g129) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1508,8 +1501,7 @@
       -> bb26
     bb26:
       phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
-      phi [(bb24, p0), (bb25, p0)] -> p3: i32
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g137) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1639,8 +1631,7 @@
       -> bb26
     bb26:
       phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
-      phi [(bb24, p0), (bb25, p0)] -> p3: i64
-      <Ret> (p2, p3)
+      <Ret> (p2, p0)
     bb27:
       <Cast> (g145) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -4603,9 +4594,8 @@
       <Br> ()
       -> bb11
     bb1:
-      phi [(bb9, [i64 0]), (bb34, p3)] -> p0: i64
-      phi [(bb9, s1), (bb34, p4)] -> p1: i64
-      phi [(bb9, [i64 0]), (bb34, p5)] -> p2: i64
+      phi [(bb9, [i64 0]), (bb34, p4)] -> p0: i64
+      phi [(bb9, [i64 0]), (bb34, p6)] -> p1: i64
       <Br> ()
       -> bb14
     bb2:
@@ -4614,13 +4604,10 @@
     bb3:
       <Ret> ()
     bb4:
-      phi [(bb7, p3), (bb37, p12)] -> p3: i64
-      phi [(bb7, p4), (bb37, p13)] -> p4: i64
-      phi [(bb7, p5), (bb37, p14)] -> p5: i64
-      phi [(bb7, s62), (bb37, p15)] -> p6: i64
-      phi [(bb7, s62), (bb37, p15)] -> p7: i64
-      <Add> (p7, [i64 1]) -> s11: i64
-      <CMPult> (s11, p7) -> s12: bool
+      phi [(bb7, s62), (bb37, p7)] -> p2: i64
+      phi [(bb7, s62), (bb37, p7)] -> p3: i64
+      <Add> (p3, [i64 1]) -> s11: i64
+      <CMPult> (s11, p3) -> s12: bool
       <CondBr> (s12)
       -> bb6, bb5
     bb5:
@@ -4644,7 +4631,7 @@
       <Br> ()
       -> bb10
     bb12:
-      <Trunc> (p10) -> s7: bool
+      <Trunc> (p5) -> s7: bool
       <CondBr> (s7)
       -> bb2, bb3
     bb13:
@@ -4669,10 +4656,9 @@
       <Br> ()
       -> bb26
     bb20:
-      phi [(bb18, p0), (bb24, s43)] -> p8: i64
-      phi [(bb18, p1), (bb24, p1)] -> p9: i64
-      phi [(bb18, [i64 0]), (bb24, [i64 1])] -> p10: i64
-      phi [(bb18, p2), (bb24, p0)] -> p11: i64
+      phi [(bb18, p0), (bb24, s43)] -> p4: i64
+      phi [(bb18, [i64 0]), (bb24, [i64 1])] -> p5: i64
+      phi [(bb18, p1), (bb24, p0)] -> p6: i64
       <Br> ()
       -> bb16
     bb21:
@@ -4682,7 +4668,7 @@
       <Br> ()
       -> bb21
     bb23:
-      <CMPult> (p0, p1) -> s40: bool
+      <CMPult> (p0, s1) -> s40: bool
       <Br> ()
       -> bb22
     bb24:
@@ -4733,7 +4719,7 @@
       -> bb34
     bb36:
       <Cast> (s0) -> s60: ptr
-      <Call> (f19, s60, p6, s11, [i8 3], [i8 0]) -> s61: i64, s62: i64    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source
+      <Call> (f19, s60, p2, s11, [i8 3], [i8 0]) -> s61: i64, s62: i64    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source
       <Br> ()
       -> bb35
     bb37:
@@ -4789,10 +4775,7 @@
       <Br> ()
       -> bb49
     bb49:
-      phi [(bb44, p8), (bb46, p8), (bb48, p8)] -> p12: i64
-      phi [(bb44, p9), (bb46, p9), (bb48, p9)] -> p13: i64
-      phi [(bb44, p11), (bb46, p11), (bb48, p11)] -> p14: i64
-      phi [(bb44, s70), (bb46, s77), (bb48, s84)] -> p15: i64
+      phi [(bb44, s70), (bb46, s77), (bb48, s84)] -> p7: i64
       <Br> ()
       -> bb41
 }
@@ -5016,7 +4999,7 @@
       -> bb6
     bb3:
       phi [(bb1, [i64 0]), (bb14, [i64 1])] -> p0: i64
-      phi [(bb1, p4), (bb14, p2)] -> p1: i64
+      phi [(bb1, [i64 0]), (bb14, p2)] -> p1: i64
       <Ret> (p0, p1)
     bb4:
       <Br> ()
@@ -5170,7 +5153,6 @@
       -> bb39
     bb39:
       phi [(bb34, s48), (bb36, s55), (bb38, s62)] -> p3: i8
-      phi [(bb34, [i64 0]), (bb36, [i64 0]), (bb38, [i64 0])] -> p4: i64
       <Br> ()
       -> bb31
 }
@@ -7392,9 +7374,8 @@
       <Br> ()
       -> bb9
     bb1:
-      phi [(bb7, [i64 0]), (bb64, p17)] -> p0: i64
-      phi [(bb7, s2), (bb64, p18)] -> p1: i64
-      phi [(bb7, [i64 0]), (bb64, p19)] -> p2: i64
+      phi [(bb7, [i64 0]), (bb64, p2)] -> p0: i64
+      phi [(bb7, [i64 0]), (bb64, p4)] -> p1: i64
       <Br> ()
       -> bb12
     bb2:
@@ -7420,7 +7401,7 @@
       <Br> ()
       -> bb8
     bb10:
-      <Trunc> (p5) -> s8: bool
+      <Trunc> (p3) -> s8: bool
       <CondBr> (s8)
       -> bb2, bb3
     bb11:
@@ -7445,10 +7426,9 @@
       <Br> ()
       -> bb24
     bb18:
-      phi [(bb16, p0), (bb22, s33)] -> p3: i64
-      phi [(bb16, p1), (bb22, p1)] -> p4: i64
-      phi [(bb16, [i64 0]), (bb22, [i64 1])] -> p5: i64
-      phi [(bb16, p2), (bb22, p0)] -> p6: i64
+      phi [(bb16, p0), (bb22, s33)] -> p2: i64
+      phi [(bb16, [i64 0]), (bb22, [i64 1])] -> p3: i64
+      phi [(bb16, p1), (bb22, p0)] -> p4: i64
       <Br> ()
       -> bb14
     bb19:
@@ -7458,7 +7438,7 @@
       <Br> ()
       -> bb19
     bb21:
-      <CMPult> (p0, p1) -> s30: bool
+      <CMPult> (p0, s2) -> s30: bool
       <Br> ()
       -> bb20
     bb22:
@@ -7510,9 +7490,6 @@
       <Br> ()
       -> bb35
     bb35:
-      phi [(bb34, p3), (bb38, p10)] -> p7: i64
-      phi [(bb34, p4), (bb38, p11)] -> p8: i64
-      phi [(bb34, p6), (bb38, p12)] -> p9: i64
       <Br> ()
       -> bb43
     bb36:
@@ -7567,11 +7544,8 @@
       <Br> ()
       -> bb50
     bb50:
-      phi [(bb45, p7), (bb46, p7), (bb47, p7), (bb48, p7), (bb49, p7)] -> p10: i64
-      phi [(bb45, p8), (bb46, p8), (bb47, p8), (bb48, p8), (bb49, p8)] -> p11: i64
-      phi [(bb45, p9), (bb46, p9), (bb47, p9), (bb48, p9), (bb49, p9)] -> p12: i64
-      phi [(bb45, s55), (bb46, s56), (bb47, s57), (bb48, s58), (bb49, s59)] -> p13: i8
-      <CMPne> (p13, [i8 0]) -> s61: bool
+      phi [(bb45, s55), (bb46, s56), (bb47, s57), (bb48, s58), (bb49, s59)] -> p5: i8
+      <CMPne> (p5, [i8 0]) -> s61: bool
       <Br> ()
       -> bb42
     bb51:
@@ -7627,9 +7601,6 @@
       <Br> ()
       -> bb63
     bb63:
-      phi [(bb58, p20), (bb59, p20), (bb62, p20)] -> p14: i64
-      phi [(bb58, p21), (bb59, p21), (bb62, p21)] -> p15: i64
-      phi [(bb58, p22), (bb59, p22), (bb62, p22)] -> p16: i64
       <Br> ()
       -> bb55
     bb64:
@@ -7696,14 +7667,11 @@
       <Br> ()
       -> bb79
     bb79:
-      phi [(bb74, p14), (bb75, p14), (bb78, p14)] -> p17: i64
-      phi [(bb74, p15), (bb75, p15), (bb78, p15)] -> p18: i64
-      phi [(bb74, p16), (bb75, p16), (bb78, p16)] -> p19: i64
       <Br> ()
       -> bb71
     bb80:
-      <Add> (p23, [i64 1]) -> s10: i64
-      <CMPult> (s10, p23) -> s11: bool
+      <Add> (p6, [i64 1]) -> s10: i64
+      <CMPult> (s10, p6) -> s11: bool
       <CondBr> (s11)
       -> bb5, bb4
     bb81:
@@ -7756,10 +7724,7 @@
       <Br> ()
       -> bb92
     bb92:
-      phi [(bb87, p10), (bb89, p10), (bb91, p10)] -> p20: i64
-      phi [(bb87, p11), (bb89, p11), (bb91, p11)] -> p21: i64
-      phi [(bb87, p12), (bb89, p12), (bb91, p12)] -> p22: i64
-      phi [(bb87, s112), (bb89, s119), (bb91, s126)] -> p23: i64
+      phi [(bb87, s112), (bb89, s119), (bb91, s126)] -> p6: i64
       <Br> ()
       -> bb84
 }
@@ -8255,9 +8220,8 @@
       <Br> ()
       -> bb7
     bb1:
-      phi [(bb5, [i64 0]), (bb30, p7)] -> p0: i64
-      phi [(bb5, s1), (bb30, p8)] -> p1: i64
-      phi [(bb5, [i64 0]), (bb30, p9)] -> p2: i64
+      phi [(bb5, [i64 0]), (bb30, p2)] -> p0: i64
+      phi [(bb5, [i64 0]), (bb30, p4)] -> p1: i64
       <Br> ()
       -> bb10
     bb2:
@@ -8277,7 +8241,7 @@
       <Br> ()
       -> bb6
     bb8:
-      <Trunc> (p5) -> s7: bool
+      <Trunc> (p3) -> s7: bool
       <CondBr> (s7)
       -> bb2, bb3
     bb9:
@@ -8302,10 +8266,9 @@
       <Br> ()
       -> bb22
     bb16:
-      phi [(bb14, p0), (bb20, s30)] -> p3: i64
-      phi [(bb14, p1), (bb20, p1)] -> p4: i64
-      phi [(bb14, [i64 0]), (bb20, [i64 1])] -> p5: i64
-      phi [(bb14, p2), (bb20, p0)] -> p6: i64
+      phi [(bb14, p0), (bb20, s30)] -> p2: i64
+      phi [(bb14, [i64 0]), (bb20, [i64 1])] -> p3: i64
+      phi [(bb14, p1), (bb20, p0)] -> p4: i64
       <Br> ()
       -> bb12
     bb17:
@@ -8315,7 +8278,7 @@
       <Br> ()
       -> bb17
     bb19:
-      <CMPult> (p0, p1) -> s27: bool
+      <CMPult> (p0, s1) -> s27: bool
       <Br> ()
       -> bb18
     bb20:
@@ -8391,10 +8354,7 @@
       <Br> ()
       -> bb39
     bb39:
-      phi [(bb34, p3), (bb35, p3), (bb36, p3), (bb37, p3), (bb38, p3)] -> p7: i64
-      phi [(bb34, p4), (bb35, p4), (bb36, p4), (bb37, p4), (bb38, p4)] -> p8: i64
-      phi [(bb34, p6), (bb35, p6), (bb36, p6), (bb37, p6), (bb38, p6)] -> p9: i64
-      phi [(bb34, s47), (bb35, s48), (bb36, s49), (bb37, s50), (bb38, s51)] -> p10: i64
+      phi [(bb34, s47), (bb35, s48), (bb36, s49), (bb37, s50), (bb38, s51)] -> p5: i64
       <Br> ()
       -> bb31
 }

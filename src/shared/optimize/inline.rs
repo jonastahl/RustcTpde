@@ -30,7 +30,7 @@ impl ModuleTpde {
 
         for &f in self.postorder().iter().rev() {
             if to_optimize.remove(&(f as u32)) {
-                self.fold_constants(f as u32);
+                self.fold_constants(f as u32, &[]);
             }
 
             let inline = is_inlinable(&self.functions[f], config.inline_cost);
@@ -61,7 +61,7 @@ impl ModuleTpde {
         }
 
         for f in to_optimize {
-            self.fold_constants(f);
+            self.fold_constants(f, &[]);
         }
     }
 

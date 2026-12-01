@@ -2168,7 +2168,6 @@
       <Br> ()
       -> bb15
     bb15:
-      phi [(bb13, [bool false]), (bb14, [bool false])] -> p0: bool
       <Invoke> (f150, s7, [i64 8]) -> s29: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb17, bb16
     bb16:
@@ -2182,8 +2181,8 @@
       <Br> ()
       -> bb20
     bb19:
-      <CondBr> (p0)
-      -> bb22, bb21
+      <Br> ()
+      -> bb21
     bb20:
       <Br> ()
       -> bb24
@@ -2197,7 +2196,6 @@
       <Br> ()
       -> bb23
     bb23:
-      phi [(bb21, p0), (bb22, p0)] -> p1: bool
       <Cast> (s8) -> s33: ptr
       <Invoke> (f150, s33, [i64 8]) -> s34: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb25, bb16
@@ -2211,8 +2209,8 @@
       <Br> ()
       -> bb28
     bb27:
-      <CondBr> (p1)
-      -> bb30, bb29
+      <Br> ()
+      -> bb29
     bb28:
       <Br> ()
       -> bb24
@@ -2344,7 +2342,6 @@
       <Br> ()
       -> bb15
     bb15:
-      phi [(bb13, [bool false]), (bb14, [bool false])] -> p0: bool
       <Invoke> (f150, s7, [i64 8]) -> s29: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb17, bb16
     bb16:
@@ -2358,8 +2355,8 @@
       <Br> ()
       -> bb20
     bb19:
-      <CondBr> (p0)
-      -> bb22, bb21
+      <Br> ()
+      -> bb21
     bb20:
       <Br> ()
       -> bb24
@@ -2373,7 +2370,6 @@
       <Br> ()
       -> bb23
     bb23:
-      phi [(bb21, p0), (bb22, p0)] -> p1: bool
       <Cast> (s8) -> s33: ptr
       <Invoke> (f150, s33, [i64 8]) -> s34: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb25, bb16
@@ -2387,8 +2383,8 @@
       <Br> ()
       -> bb28
     bb27:
-      <CondBr> (p1)
-      -> bb30, bb29
+      <Br> ()
+      -> bb29
     bb28:
       <Br> ()
       -> bb24
@@ -4241,7 +4237,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i8
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 1, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -4256,7 +4251,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -4266,8 +4261,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i8
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i8
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -4413,7 +4408,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i8
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 1, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -4428,7 +4422,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -4438,8 +4432,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i8
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i8
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -4586,7 +4580,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s71)] -> p0: f64
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 8, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -4601,7 +4594,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -4611,8 +4604,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s71)] -> p3: f64
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s71)] -> p2: f64
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -4768,7 +4761,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s71)] -> p0: f32
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 4, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -4783,7 +4775,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -4793,8 +4785,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s71)] -> p3: f32
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s71)] -> p2: f32
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -4949,7 +4941,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s60)] -> p0: i32
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 4, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -4964,7 +4955,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -4974,8 +4965,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s60)] -> p3: i32
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s60)] -> p2: i32
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -5119,7 +5110,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i32
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 4, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -5134,7 +5124,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -5144,8 +5134,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i32
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i32
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -5291,7 +5281,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i32
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 4, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -5306,7 +5295,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -5316,8 +5305,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i32
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i32
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -5463,7 +5452,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i16
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 2, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -5478,7 +5466,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -5488,8 +5476,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i16
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i16
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -5635,7 +5623,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i16
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 2, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -5650,7 +5637,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -5660,8 +5647,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i16
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i16
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -5807,7 +5794,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i64
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 8, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -5822,7 +5808,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -5832,8 +5818,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i64
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i64
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -5979,7 +5965,6 @@
     bb11:
       phi [(bb10, s2), (bb15, s63)] -> p0: i64
       phi [(bb10, [i64 0]), (bb15, s29)] -> p1: i64
-      phi [(bb10, s19), (bb15, p2)] -> p2: i64
       <Cast> (s0) -> s22: ptr
       <GEP> (s22, 8, p1) -> s23: i64
       <Cast> (s23) -> s24: ptr
@@ -5994,7 +5979,7 @@
       -> bb28
     bb14:
       <Add> (p1, [i64 1]) -> s29: i64
-      <CMPeq> (s29, p2) -> s32: bool
+      <CMPeq> (s29, s19) -> s32: bool
       <CondBr> (s32)
       -> bb16, bb15
     bb15:
@@ -6004,8 +5989,8 @@
       <Br> ()
       -> bb17
     bb17:
-      phi [(bb4, s2), (bb16, s63)] -> p3: i64
-      <Ret> (p3)
+      phi [(bb4, s2), (bb16, s63)] -> p2: i64
+      <Ret> (p2)
     bb18:
       <Unreachable> ()
     bb19:
@@ -8078,7 +8063,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8092,8 +8076,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8107,7 +8091,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8121,8 +8104,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -8196,7 +8179,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 1]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8210,8 +8192,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8225,7 +8207,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 1]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8239,8 +8220,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -8318,7 +8299,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8332,8 +8312,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8347,7 +8327,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8361,8 +8340,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -8445,7 +8424,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8459,8 +8437,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8474,7 +8452,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8488,8 +8465,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -8567,7 +8544,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8581,8 +8557,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8596,7 +8572,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8610,8 +8585,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -8694,7 +8669,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8708,8 +8682,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8723,7 +8697,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8737,8 +8710,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -8821,7 +8794,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 1]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8835,8 +8807,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8850,7 +8822,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s22: ptr
       <Invoke> (f150, s22, [i64 1]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8864,8 +8835,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -8950,7 +8921,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -8964,8 +8934,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -8979,7 +8949,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -8993,8 +8962,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -9068,7 +9037,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -9082,8 +9050,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -9097,7 +9065,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 8]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -9111,8 +9078,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -9202,7 +9169,6 @@
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb8, [bool false]), (bb9, [bool false])] -> p0: bool
       <Invoke> (f150, s1, [i64 8]) -> s27: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb12, bb11
     bb11:
@@ -9216,8 +9182,8 @@
       <Br> ()
       -> bb15
     bb14:
-      <CondBr> (p0)
-      -> bb17, bb16
+      <Br> ()
+      -> bb16
     bb15:
       <Br> ()
       -> bb19
@@ -9231,7 +9197,6 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb16, p0), (bb17, p0)] -> p1: bool
       <Cast> (s13) -> s31: ptr
       <Invoke> (f150, s31, [i64 8]) -> s32: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb20, bb11
@@ -9245,8 +9210,8 @@
       <Br> ()
       -> bb23
     bb22:
-      <CondBr> (p1)
-      -> bb25, bb24
+      <Br> ()
+      -> bb24
     bb23:
       <Br> ()
       -> bb19
@@ -9317,7 +9282,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -9331,8 +9295,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -9346,7 +9310,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -9360,8 +9323,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -9444,7 +9407,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -9458,8 +9420,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -9473,7 +9435,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -9487,8 +9448,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -9578,7 +9539,6 @@
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb8, [bool false]), (bb9, [bool false])] -> p0: bool
       <Invoke> (f150, s1, [i64 8]) -> s27: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb12, bb11
     bb11:
@@ -9592,8 +9552,8 @@
       <Br> ()
       -> bb15
     bb14:
-      <CondBr> (p0)
-      -> bb17, bb16
+      <Br> ()
+      -> bb16
     bb15:
       <Br> ()
       -> bb19
@@ -9607,7 +9567,6 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb16, p0), (bb17, p0)] -> p1: bool
       <Cast> (s13) -> s31: ptr
       <Invoke> (f150, s31, [i64 8]) -> s32: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb20, bb11
@@ -9621,8 +9580,8 @@
       <Br> ()
       -> bb23
     bb22:
-      <CondBr> (p1)
-      -> bb25, bb24
+      <Br> ()
+      -> bb24
     bb23:
       <Br> ()
       -> bb19
@@ -9693,7 +9652,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -9707,8 +9665,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -9722,7 +9680,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -9736,8 +9693,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -9820,7 +9777,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -9834,8 +9790,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -9849,7 +9805,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -9863,8 +9818,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -9954,7 +9909,6 @@
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb8, [bool false]), (bb9, [bool false])] -> p0: bool
       <Invoke> (f150, s1, [i64 4]) -> s27: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb12, bb11
     bb11:
@@ -9968,8 +9922,8 @@
       <Br> ()
       -> bb15
     bb14:
-      <CondBr> (p0)
-      -> bb17, bb16
+      <Br> ()
+      -> bb16
     bb15:
       <Br> ()
       -> bb19
@@ -9983,7 +9937,6 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb16, p0), (bb17, p0)] -> p1: bool
       <Cast> (s13) -> s31: ptr
       <Invoke> (f150, s31, [i64 4]) -> s32: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb20, bb11
@@ -9997,8 +9950,8 @@
       <Br> ()
       -> bb23
     bb22:
-      <CondBr> (p1)
-      -> bb25, bb24
+      <Br> ()
+      -> bb24
     bb23:
       <Br> ()
       -> bb19
@@ -10069,7 +10022,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -10083,8 +10035,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -10098,7 +10050,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -10112,8 +10063,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -10196,7 +10147,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -10210,8 +10160,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -10225,7 +10175,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -10239,8 +10188,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -10337,7 +10286,6 @@
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb8, [bool false]), (bb9, [bool false])] -> p0: bool
       <Invoke> (f150, s0, [i64 4]) -> s27: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb12, bb11
     bb11:
@@ -10351,8 +10299,8 @@
       <Br> ()
       -> bb15
     bb14:
-      <CondBr> (p0)
-      -> bb17, bb16
+      <Br> ()
+      -> bb16
     bb15:
       <Br> ()
       -> bb19
@@ -10366,7 +10314,6 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb16, p0), (bb17, p0)] -> p1: bool
       <Cast> (s12) -> s31: ptr
       <Invoke> (f150, s31, [i64 4]) -> s32: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb20, bb11
@@ -10380,8 +10327,8 @@
       <Br> ()
       -> bb23
     bb22:
-      <CondBr> (p1)
-      -> bb25, bb24
+      <Br> ()
+      -> bb24
     bb23:
       <Br> ()
       -> bb19
@@ -10452,7 +10399,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -10466,8 +10412,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -10481,7 +10427,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -10495,8 +10440,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -10577,7 +10522,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -10591,8 +10535,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -10606,7 +10550,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 4]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -10620,8 +10563,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -10711,7 +10654,6 @@
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb8, [bool false]), (bb9, [bool false])] -> p0: bool
       <Invoke> (f150, s1, [i64 4]) -> s27: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb12, bb11
     bb11:
@@ -10725,8 +10667,8 @@
       <Br> ()
       -> bb15
     bb14:
-      <CondBr> (p0)
-      -> bb17, bb16
+      <Br> ()
+      -> bb16
     bb15:
       <Br> ()
       -> bb19
@@ -10740,7 +10682,6 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb16, p0), (bb17, p0)] -> p1: bool
       <Cast> (s13) -> s31: ptr
       <Invoke> (f150, s31, [i64 4]) -> s32: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb20, bb11
@@ -10754,8 +10695,8 @@
       <Br> ()
       -> bb23
     bb22:
-      <CondBr> (p1)
-      -> bb25, bb24
+      <Br> ()
+      -> bb24
     bb23:
       <Br> ()
       -> bb19
@@ -10826,7 +10767,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -10840,8 +10780,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -10855,7 +10795,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -10869,8 +10808,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -10953,7 +10892,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -10967,8 +10905,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -10982,7 +10920,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -10996,8 +10933,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11075,7 +11012,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11089,8 +11025,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11104,7 +11040,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11118,8 +11053,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11200,7 +11135,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 1]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11214,8 +11148,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11229,7 +11163,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 1]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11243,8 +11176,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11322,7 +11255,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11336,8 +11268,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11351,7 +11283,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11365,8 +11296,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11449,7 +11380,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11463,8 +11393,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11478,7 +11408,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11492,8 +11421,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11571,7 +11500,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11585,8 +11513,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11600,7 +11528,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11614,8 +11541,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11698,7 +11625,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 1]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11712,8 +11638,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11727,7 +11653,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 1]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11741,8 +11666,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11820,7 +11745,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11834,8 +11758,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11849,7 +11773,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11863,8 +11786,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -11942,7 +11865,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -11956,8 +11878,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -11971,7 +11893,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -11985,8 +11906,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -12064,7 +11985,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -12078,8 +11998,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -12093,7 +12013,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -12107,8 +12026,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -12212,7 +12131,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -12226,8 +12144,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -12241,7 +12159,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -12255,8 +12172,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -12364,7 +12281,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -12378,8 +12294,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -12393,7 +12309,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -12407,8 +12322,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -12509,7 +12424,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -12523,8 +12437,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -12538,7 +12452,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -12552,8 +12465,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -12658,7 +12571,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -12672,8 +12584,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -12687,7 +12599,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 4]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -12701,8 +12612,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -12804,7 +12715,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -12818,8 +12728,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -12833,7 +12743,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -12847,8 +12756,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -12931,7 +12840,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -12945,8 +12853,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -12960,7 +12868,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -12974,8 +12881,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13079,7 +12986,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13093,8 +12999,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13108,7 +13014,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13122,8 +13027,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13198,7 +13103,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13212,8 +13116,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13227,7 +13131,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13241,8 +13144,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13320,7 +13223,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13334,8 +13236,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13349,7 +13251,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13363,8 +13264,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13438,7 +13339,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13452,8 +13352,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13467,7 +13367,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 4]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13481,8 +13380,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13560,7 +13459,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13574,8 +13472,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13589,7 +13487,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13603,8 +13500,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13679,7 +13576,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 4]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13693,8 +13589,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13708,7 +13604,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 4]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13722,8 +13617,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13801,7 +13696,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 2]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13815,8 +13709,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13830,7 +13724,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 2]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13844,8 +13737,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -13928,7 +13821,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 2]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -13942,8 +13834,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -13957,7 +13849,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 2]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -13971,8 +13862,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14050,7 +13941,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 2]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14064,8 +13954,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14079,7 +13969,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 2]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14093,8 +13982,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14177,7 +14066,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 2]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14191,8 +14079,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14206,7 +14094,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 2]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14220,8 +14107,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14299,7 +14186,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 2]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14313,8 +14199,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14328,7 +14214,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 2]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14342,8 +14227,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14417,7 +14302,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 2]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14431,8 +14315,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14446,7 +14330,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 2]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14460,8 +14343,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14539,7 +14422,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s3, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14553,8 +14435,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14568,7 +14450,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s4) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14582,8 +14463,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14664,7 +14545,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s18: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14678,8 +14558,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14693,7 +14573,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s22: ptr
       <Invoke> (f150, s22, [i64 8]) -> s23: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14707,8 +14586,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14786,7 +14665,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14800,8 +14678,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14815,7 +14693,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14829,8 +14706,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -14913,7 +14790,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -14927,8 +14803,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -14942,7 +14818,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -14956,8 +14831,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -15035,7 +14910,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s4, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -15049,8 +14923,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -15064,7 +14938,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s5) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -15078,8 +14951,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -15162,7 +15035,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -15176,8 +15048,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -15191,7 +15063,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -15205,8 +15076,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -15281,7 +15152,6 @@
       <Br> ()
       -> bb8
     bb8:
-      phi [(bb6, [bool false]), (bb7, [bool false])] -> p0: bool
       <Invoke> (f150, s5, [i64 8]) -> s19: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb9
     bb9:
@@ -15295,8 +15165,8 @@
       <Br> ()
       -> bb13
     bb12:
-      <CondBr> (p0)
-      -> bb15, bb14
+      <Br> ()
+      -> bb14
     bb13:
       <Br> ()
       -> bb17
@@ -15310,7 +15180,6 @@
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb14, p0), (bb15, p0)] -> p1: bool
       <Cast> (s6) -> s23: ptr
       <Invoke> (f150, s23, [i64 8]) -> s24: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb18, bb9
@@ -15324,8 +15193,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <CondBr> (p1)
-      -> bb23, bb22
+      <Br> ()
+      -> bb22
     bb21:
       <Br> ()
       -> bb17
@@ -17897,7 +17766,6 @@
       <Br> ()
       -> bb11
     bb11:
-      phi [(bb9, p0), (bb10, p0)] -> p1: bool
       <Cast> (s1) -> s15: ptr
       <Invoke> (f150, s15, s3) -> s16: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb13, bb4
@@ -17911,7 +17779,7 @@
       <Br> ()
       -> bb16
     bb15:
-      <CondBr> (p1)
+      <CondBr> (p0)
       -> bb18, bb17
     bb16:
       <Br> ()
@@ -28607,31 +28475,31 @@
       <Br> ()
       -> bb63
     bb9:
-      <Ret> (p6)
+      <Ret> (p3)
     bb10:
-      <CMPult> (p7, s1) -> s19: bool
+      <CMPult> (p2, s1) -> s19: bool
       <CondBr> (s19)
       -> bb11, bb12
     bb11:
-      <GEP> (s0, 4, p7) -> s20: i64
+      <GEP> (s0, 4, p2) -> s20: i64
       <Load> (s20, 4) -> s21: f32
-      <CMPult> (p7, s3) -> s23: bool
+      <CMPult> (p2, s3) -> s23: bool
       <CondBr> (s23)
       -> bb13, bb14
     bb12:
-      <Call> (f1035, p7, s1, g561)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s1, g561)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb13:
-      <GEP> (s2, 4, p7) -> s24: i64
+      <GEP> (s2, 4, p2) -> s24: i64
       <Load> (s24, 4) -> s25: f32
       <fMul> (s21, s25) -> s26: f32
-      <fAdd> (p6, s26) -> s28: f32
-      <Add> (p7, [i64 1]) -> s30: i64
-      <CMPult> (s30, p7) -> s31: bool
+      <fAdd> (p3, s26) -> s28: f32
+      <Add> (p2, [i64 1]) -> s30: i64
+      <CMPult> (s30, p2) -> s31: bool
       <CondBr> (s31)
       -> bb16, bb15
     bb14:
-      <Call> (f1035, p7, s3, g563)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s3, g563)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb15:
       <Br> ()
@@ -28829,8 +28697,6 @@
       -> bb71
     bb71:
       phi [(bb69, s105), (bb70, s106)] -> p5: i64
-      phi [(bb69, p3), (bb70, p3)] -> p6: f32
-      phi [(bb69, p2), (bb70, p2)] -> p7: i64
       <Br> ()
       -> bb65
 }
@@ -28894,31 +28760,31 @@
       <Br> ()
       -> bb63
     bb9:
-      <Ret> (p6)
+      <Ret> (p3)
     bb10:
-      <CMPult> (p7, s1) -> s18: bool
+      <CMPult> (p2, s1) -> s18: bool
       <CondBr> (s18)
       -> bb11, bb12
     bb11:
-      <GEP> (s0, 4, p7) -> s19: i64
+      <GEP> (s0, 4, p2) -> s19: i64
       <Load> (s19, 4) -> s20: f32
-      <CMPult> (p7, s3) -> s22: bool
+      <CMPult> (p2, s3) -> s22: bool
       <CondBr> (s22)
       -> bb13, bb14
     bb12:
-      <Call> (f1035, p7, s1, g583)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s1, g583)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb13:
-      <GEP> (s2, 4, p7) -> s23: i64
+      <GEP> (s2, 4, p2) -> s23: i64
       <Load> (s23, 4) -> s24: f32
       <fMul> (s20, s24) -> s25: f32
-      <fAdd> (p6, s25) -> s27: f32
-      <Add> (p7, [i64 1]) -> s29: i64
-      <CMPult> (s29, p7) -> s30: bool
+      <fAdd> (p3, s25) -> s27: f32
+      <Add> (p2, [i64 1]) -> s29: i64
+      <CMPult> (s29, p2) -> s30: bool
       <CondBr> (s30)
       -> bb16, bb15
     bb14:
-      <Call> (f1035, p7, s3, g585)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s3, g585)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb15:
       <Br> ()
@@ -29118,8 +28984,6 @@
       -> bb71
     bb71:
       phi [(bb69, s113), (bb70, s114)] -> p5: i64
-      phi [(bb69, p3), (bb70, p3)] -> p6: f32
-      phi [(bb69, p2), (bb70, p2)] -> p7: i64
       <Br> ()
       -> bb65
 }
@@ -29183,31 +29047,31 @@
       <Br> ()
       -> bb63
     bb9:
-      <Ret> (p6)
+      <Ret> (p3)
     bb10:
-      <CMPult> (p7, s1) -> s18: bool
+      <CMPult> (p2, s1) -> s18: bool
       <CondBr> (s18)
       -> bb11, bb12
     bb11:
-      <GEP> (s0, 4, p7) -> s19: i64
+      <GEP> (s0, 4, p2) -> s19: i64
       <Load> (s19, 4) -> s20: f32
-      <CMPult> (p7, s3) -> s22: bool
+      <CMPult> (p2, s3) -> s22: bool
       <CondBr> (s22)
       -> bb13, bb14
     bb12:
-      <Call> (f1035, p7, s1, g605)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s1, g605)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb13:
-      <GEP> (s2, 4, p7) -> s23: i64
+      <GEP> (s2, 4, p2) -> s23: i64
       <Load> (s23, 4) -> s24: f32
       <fMul> (s20, s24) -> s25: f32
-      <fAdd> (p6, s25) -> s27: f32
-      <Add> (p7, [i64 1]) -> s29: i64
-      <CMPult> (s29, p7) -> s30: bool
+      <fAdd> (p3, s25) -> s27: f32
+      <Add> (p2, [i64 1]) -> s29: i64
+      <CMPult> (s29, p2) -> s30: bool
       <CondBr> (s30)
       -> bb16, bb15
     bb14:
-      <Call> (f1035, p7, s3, g607)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s3, g607)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb15:
       <Br> ()
@@ -29407,8 +29271,6 @@
       -> bb71
     bb71:
       phi [(bb69, s113), (bb70, s114)] -> p5: i64
-      phi [(bb69, p3), (bb70, p3)] -> p6: f32
-      phi [(bb69, p2), (bb70, p2)] -> p7: i64
       <Br> ()
       -> bb65
 }
@@ -29472,31 +29334,31 @@
       <Br> ()
       -> bb63
     bb9:
-      <Ret> (p6)
+      <Ret> (p3)
     bb10:
-      <CMPult> (p7, s1) -> s18: bool
+      <CMPult> (p2, s1) -> s18: bool
       <CondBr> (s18)
       -> bb11, bb12
     bb11:
-      <GEP> (s0, 8, p7) -> s19: i64
+      <GEP> (s0, 8, p2) -> s19: i64
       <Load> (s19, 8) -> s20: f64
-      <CMPult> (p7, s3) -> s22: bool
+      <CMPult> (p2, s3) -> s22: bool
       <CondBr> (s22)
       -> bb13, bb14
     bb12:
-      <Call> (f1035, p7, s1, g627)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s1, g627)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb13:
-      <GEP> (s2, 8, p7) -> s23: i64
+      <GEP> (s2, 8, p2) -> s23: i64
       <Load> (s23, 8) -> s24: f64
       <fMul> (s20, s24) -> s25: f64
-      <fAdd> (p6, s25) -> s27: f64
-      <Add> (p7, [i64 1]) -> s29: i64
-      <CMPult> (s29, p7) -> s30: bool
+      <fAdd> (p3, s25) -> s27: f64
+      <Add> (p2, [i64 1]) -> s29: i64
+      <CMPult> (s29, p2) -> s30: bool
       <CondBr> (s30)
       -> bb16, bb15
     bb14:
-      <Call> (f1035, p7, s3, g629)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s3, g629)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb15:
       <Br> ()
@@ -29696,8 +29558,6 @@
       -> bb71
     bb71:
       phi [(bb69, s113), (bb70, s114)] -> p5: i64
-      phi [(bb69, p3), (bb70, p3)] -> p6: f64
-      phi [(bb69, p2), (bb70, p2)] -> p7: i64
       <Br> ()
       -> bb65
 }
@@ -29761,31 +29621,31 @@
       <Br> ()
       -> bb63
     bb9:
-      <Ret> (p6)
+      <Ret> (p3)
     bb10:
-      <CMPult> (p7, s1) -> s18: bool
+      <CMPult> (p2, s1) -> s18: bool
       <CondBr> (s18)
       -> bb11, bb12
     bb11:
-      <GEP> (s0, 8, p7) -> s19: i64
+      <GEP> (s0, 8, p2) -> s19: i64
       <Load> (s19, 8) -> s20: f64
-      <CMPult> (p7, s3) -> s22: bool
+      <CMPult> (p2, s3) -> s22: bool
       <CondBr> (s22)
       -> bb13, bb14
     bb12:
-      <Call> (f1035, p7, s1, g649)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s1, g649)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb13:
-      <GEP> (s2, 8, p7) -> s23: i64
+      <GEP> (s2, 8, p2) -> s23: i64
       <Load> (s23, 8) -> s24: f64
       <fMul> (s20, s24) -> s25: f64
-      <fAdd> (p6, s25) -> s27: f64
-      <Add> (p7, [i64 1]) -> s29: i64
-      <CMPult> (s29, p7) -> s30: bool
+      <fAdd> (p3, s25) -> s27: f64
+      <Add> (p2, [i64 1]) -> s29: i64
+      <CMPult> (s29, p2) -> s30: bool
       <CondBr> (s30)
       -> bb16, bb15
     bb14:
-      <Call> (f1035, p7, s3, g651)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f1035, p2, s3, g651)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb15:
       <Br> ()
@@ -29985,8 +29845,6 @@
       -> bb71
     bb71:
       phi [(bb69, s113), (bb70, s114)] -> p5: i64
-      phi [(bb69, p3), (bb70, p3)] -> p6: f64
-      phi [(bb69, p2), (bb70, p2)] -> p7: i64
       <Br> ()
       -> bb65
 }
@@ -40630,13 +40488,12 @@
       <Br> ()
       -> bb39
     bb1:
-      phi [(bb8, s33), (bb28, p3)] -> p0: ptr
-      phi [(bb8, s36), (bb28, p4)] -> p1: ptr
-      phi [(bb8, s67), (bb28, s61)] -> p2: v16i16
+      phi [(bb8, s33), (bb28, p2)] -> p0: ptr
+      phi [(bb8, s67), (bb28, s61)] -> p1: v16i16
       <Br> ()
       -> bb16
     bb2:
-      <Copy> (a4, p5, [i64 32])
+      <Copy> (a4, p3, [i64 32])
       <Br> ()
       -> bb42
     bb3:
@@ -40651,7 +40508,7 @@
       <Br> ()
       -> bb5
     bb7:
-      <simd_reduce_add_ordered> (p6, [i16 0]) -> s28: i16
+      <simd_reduce_add_ordered> (p1, [i16 0]) -> s28: i16
       <Br> ()
       -> bb6
     bb8:
@@ -40678,7 +40535,7 @@
     bb13:
       <Unreachable> ()
     bb14:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -40691,7 +40548,7 @@
       <Br> ()
       -> bb17
     bb17:
-      <Cast> (p1) -> s42: ptr
+      <Cast> (s36) -> s42: ptr
       <Cast> (p0) -> s43: ptr
       <Cast> (s42) -> s44: ptr
       <CMPeq> (s43, s44) -> s45: bool
@@ -40710,10 +40567,8 @@
       <Br> ()
       -> bb21
     bb21:
-      phi [(bb20, s47), (bb22, p0)] -> p3: ptr
-      phi [(bb20, p1), (bb22, p1)] -> p4: ptr
-      phi [(bb20, s48), (bb22, [ptr 0x0])] -> p5: ptr
-      phi [(bb20, p2), (bb22, p2)] -> p6: v16i16
+      phi [(bb20, s47), (bb22, p0)] -> p2: ptr
+      phi [(bb20, s48), (bb22, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb15
     bb22:
@@ -40745,7 +40600,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v16i16
+      <Add> (p1, s25) -> s61: v16i16
       <Br> ()
       -> bb32
     bb34:
@@ -40842,13 +40697,12 @@
       <Br> ()
       -> bb39
     bb1:
-      phi [(bb8, s33), (bb28, p3)] -> p0: ptr
-      phi [(bb8, s36), (bb28, p4)] -> p1: ptr
-      phi [(bb8, s67), (bb28, s61)] -> p2: v32i16
+      phi [(bb8, s33), (bb28, p2)] -> p0: ptr
+      phi [(bb8, s67), (bb28, s61)] -> p1: v32i16
       <Br> ()
       -> bb16
     bb2:
-      <Copy> (a4, p5, [i64 64])
+      <Copy> (a4, p3, [i64 64])
       <Br> ()
       -> bb42
     bb3:
@@ -40863,7 +40717,7 @@
       <Br> ()
       -> bb5
     bb7:
-      <simd_reduce_add_ordered> (p6, [i16 0]) -> s28: i16
+      <simd_reduce_add_ordered> (p1, [i16 0]) -> s28: i16
       <Br> ()
       -> bb6
     bb8:
@@ -40890,7 +40744,7 @@
     bb13:
       <Unreachable> ()
     bb14:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -40903,7 +40757,7 @@
       <Br> ()
       -> bb17
     bb17:
-      <Cast> (p1) -> s42: ptr
+      <Cast> (s36) -> s42: ptr
       <Cast> (p0) -> s43: ptr
       <Cast> (s42) -> s44: ptr
       <CMPeq> (s43, s44) -> s45: bool
@@ -40922,10 +40776,8 @@
       <Br> ()
       -> bb21
     bb21:
-      phi [(bb20, s47), (bb22, p0)] -> p3: ptr
-      phi [(bb20, p1), (bb22, p1)] -> p4: ptr
-      phi [(bb20, s48), (bb22, [ptr 0x0])] -> p5: ptr
-      phi [(bb20, p2), (bb22, p2)] -> p6: v32i16
+      phi [(bb20, s47), (bb22, p0)] -> p2: ptr
+      phi [(bb20, s48), (bb22, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb15
     bb22:
@@ -40957,7 +40809,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v32i16
+      <Add> (p1, s25) -> s61: v32i16
       <Br> ()
       -> bb32
     bb34:
@@ -41048,13 +40900,12 @@
       <Br> ()
       -> bb38
     bb1:
-      phi [(bb7, s32), (bb30, p3)] -> p0: ptr
-      phi [(bb7, s35), (bb30, p4)] -> p1: ptr
-      phi [(bb7, s60), (bb30, s58)] -> p2: v4i32
+      phi [(bb7, s32), (bb30, p2)] -> p0: ptr
+      phi [(bb7, s60), (bb30, s58)] -> p1: v4i32
       <Br> ()
       -> bb15
     bb2:
-      <Copy> (a4, p5, [i64 16])
+      <Copy> (a4, p3, [i64 16])
       <Br> ()
       -> bb41
     bb3:
@@ -41091,7 +40942,7 @@
     bb12:
       <Unreachable> ()
     bb13:
-      <Cast> (p5) -> s15: i64
+      <Cast> (p3) -> s15: i64
       <CMPeq> (s15, [i64 0]) -> s16: bool
       <Select> (s16, [i64 0], [i64 1]) -> s17: i64
       <Trunc> (s17) -> s18: bool
@@ -41104,7 +40955,7 @@
       <Br> ()
       -> bb16
     bb16:
-      <Cast> (p1) -> s41: ptr
+      <Cast> (s35) -> s41: ptr
       <Cast> (p0) -> s42: ptr
       <Cast> (s41) -> s43: ptr
       <CMPeq> (s42, s43) -> s44: bool
@@ -41123,10 +40974,8 @@
       <Br> ()
       -> bb20
     bb20:
-      phi [(bb19, s46), (bb21, p0)] -> p3: ptr
-      phi [(bb19, p1), (bb21, p1)] -> p4: ptr
-      phi [(bb19, s47), (bb21, [ptr 0x0])] -> p5: ptr
-      phi [(bb19, p2), (bb21, p2)] -> p6: v4i32
+      phi [(bb19, s46), (bb21, p0)] -> p2: ptr
+      phi [(bb19, s47), (bb21, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb14
     bb21:
@@ -41149,7 +40998,7 @@
       <Br> ()
       -> bb27
     bb29:
-      <simd_reduce_add_ordered> (p6, [i32 0]) -> s50: i32
+      <simd_reduce_add_ordered> (p1, [i32 0]) -> s50: i32
       <Br> ()
       -> bb28
     bb30:
@@ -41168,7 +41017,7 @@
       <Br> ()
       -> bb33
     bb35:
-      <Add> (p6, s62) -> s58: v4i32
+      <Add> (p1, s62) -> s58: v4i32
       <Br> ()
       -> bb34
     bb36:
@@ -41275,13 +41124,12 @@
       <Br> ()
       -> bb39
     bb1:
-      phi [(bb5, s30), (bb28, p3)] -> p0: ptr
-      phi [(bb5, s33), (bb28, p4)] -> p1: ptr
-      phi [(bb5, s67), (bb28, s61)] -> p2: v16i32
+      phi [(bb5, s30), (bb28, p2)] -> p0: ptr
+      phi [(bb5, s67), (bb28, s61)] -> p1: v16i32
       <Br> ()
       -> bb13
     bb2:
-      <Copy> (a4, p5, [i64 64])
+      <Copy> (a4, p3, [i64 64])
       <Br> ()
       -> bb42
     bb3:
@@ -41313,7 +41161,7 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -41326,7 +41174,7 @@
       <Br> ()
       -> bb14
     bb14:
-      <Cast> (p1) -> s39: ptr
+      <Cast> (s33) -> s39: ptr
       <Cast> (p0) -> s40: ptr
       <Cast> (s39) -> s41: ptr
       <CMPeq> (s40, s41) -> s42: bool
@@ -41345,10 +41193,8 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb17, s44), (bb19, p0)] -> p3: ptr
-      phi [(bb17, p1), (bb19, p1)] -> p4: ptr
-      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p5: ptr
-      phi [(bb17, p2), (bb19, p2)] -> p6: v16i32
+      phi [(bb17, s44), (bb19, p0)] -> p2: ptr
+      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb12
     bb19:
@@ -41371,7 +41217,7 @@
       <Br> ()
       -> bb25
     bb27:
-      <simd_reduce_add_ordered> (p6, [i32 0]) -> s49: i32
+      <simd_reduce_add_ordered> (p1, [i32 0]) -> s49: i32
       <Br> ()
       -> bb26
     bb28:
@@ -41390,7 +41236,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v16i32
+      <Add> (p1, s25) -> s61: v16i32
       <Br> ()
       -> bb32
     bb34:
@@ -41487,13 +41333,12 @@
       <Br> ()
       -> bb39
     bb1:
-      phi [(bb5, s30), (bb28, p3)] -> p0: ptr
-      phi [(bb5, s33), (bb28, p4)] -> p1: ptr
-      phi [(bb5, s67), (bb28, s61)] -> p2: v8i32
+      phi [(bb5, s30), (bb28, p2)] -> p0: ptr
+      phi [(bb5, s67), (bb28, s61)] -> p1: v8i32
       <Br> ()
       -> bb13
     bb2:
-      <Copy> (a4, p5, [i64 32])
+      <Copy> (a4, p3, [i64 32])
       <Br> ()
       -> bb42
     bb3:
@@ -41525,7 +41370,7 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -41538,7 +41383,7 @@
       <Br> ()
       -> bb14
     bb14:
-      <Cast> (p1) -> s39: ptr
+      <Cast> (s33) -> s39: ptr
       <Cast> (p0) -> s40: ptr
       <Cast> (s39) -> s41: ptr
       <CMPeq> (s40, s41) -> s42: bool
@@ -41557,10 +41402,8 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb17, s44), (bb19, p0)] -> p3: ptr
-      phi [(bb17, p1), (bb19, p1)] -> p4: ptr
-      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p5: ptr
-      phi [(bb17, p2), (bb19, p2)] -> p6: v8i32
+      phi [(bb17, s44), (bb19, p0)] -> p2: ptr
+      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb12
     bb19:
@@ -41583,7 +41426,7 @@
       <Br> ()
       -> bb25
     bb27:
-      <simd_reduce_add_ordered> (p6, [i32 0]) -> s49: i32
+      <simd_reduce_add_ordered> (p1, [i32 0]) -> s49: i32
       <Br> ()
       -> bb26
     bb28:
@@ -41602,7 +41445,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v8i32
+      <Add> (p1, s25) -> s61: v8i32
       <Br> ()
       -> bb32
     bb34:
@@ -41699,13 +41542,12 @@
       <Br> ()
       -> bb39
     bb1:
-      phi [(bb5, s30), (bb28, p3)] -> p0: ptr
-      phi [(bb5, s33), (bb28, p4)] -> p1: ptr
-      phi [(bb5, s67), (bb28, s61)] -> p2: v4i64
+      phi [(bb5, s30), (bb28, p2)] -> p0: ptr
+      phi [(bb5, s67), (bb28, s61)] -> p1: v4i64
       <Br> ()
       -> bb13
     bb2:
-      <Copy> (a4, p5, [i64 32])
+      <Copy> (a4, p3, [i64 32])
       <Br> ()
       -> bb42
     bb3:
@@ -41737,7 +41579,7 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -41750,7 +41592,7 @@
       <Br> ()
       -> bb14
     bb14:
-      <Cast> (p1) -> s39: ptr
+      <Cast> (s33) -> s39: ptr
       <Cast> (p0) -> s40: ptr
       <Cast> (s39) -> s41: ptr
       <CMPeq> (s40, s41) -> s42: bool
@@ -41769,10 +41611,8 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb17, s44), (bb19, p0)] -> p3: ptr
-      phi [(bb17, p1), (bb19, p1)] -> p4: ptr
-      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p5: ptr
-      phi [(bb17, p2), (bb19, p2)] -> p6: v4i64
+      phi [(bb17, s44), (bb19, p0)] -> p2: ptr
+      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb12
     bb19:
@@ -41795,7 +41635,7 @@
       <Br> ()
       -> bb25
     bb27:
-      <simd_reduce_add_ordered> (p6, [i64 0]) -> s49: i64
+      <simd_reduce_add_ordered> (p1, [i64 0]) -> s49: i64
       <Br> ()
       -> bb26
     bb28:
@@ -41814,7 +41654,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v4i64
+      <Add> (p1, s25) -> s61: v4i64
       <Br> ()
       -> bb32
     bb34:
@@ -41911,13 +41751,12 @@
       <Br> ()
       -> bb39
     bb1:
-      phi [(bb5, s30), (bb28, p3)] -> p0: ptr
-      phi [(bb5, s33), (bb28, p4)] -> p1: ptr
-      phi [(bb5, s67), (bb28, s61)] -> p2: v8i64
+      phi [(bb5, s30), (bb28, p2)] -> p0: ptr
+      phi [(bb5, s67), (bb28, s61)] -> p1: v8i64
       <Br> ()
       -> bb13
     bb2:
-      <Copy> (a4, p5, [i64 64])
+      <Copy> (a4, p3, [i64 64])
       <Br> ()
       -> bb42
     bb3:
@@ -41949,7 +41788,7 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -41962,7 +41801,7 @@
       <Br> ()
       -> bb14
     bb14:
-      <Cast> (p1) -> s39: ptr
+      <Cast> (s33) -> s39: ptr
       <Cast> (p0) -> s40: ptr
       <Cast> (s39) -> s41: ptr
       <CMPeq> (s40, s41) -> s42: bool
@@ -41981,10 +41820,8 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb17, s44), (bb19, p0)] -> p3: ptr
-      phi [(bb17, p1), (bb19, p1)] -> p4: ptr
-      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p5: ptr
-      phi [(bb17, p2), (bb19, p2)] -> p6: v8i64
+      phi [(bb17, s44), (bb19, p0)] -> p2: ptr
+      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb12
     bb19:
@@ -42007,7 +41844,7 @@
       <Br> ()
       -> bb25
     bb27:
-      <simd_reduce_add_ordered> (p6, [i64 0]) -> s49: i64
+      <simd_reduce_add_ordered> (p1, [i64 0]) -> s49: i64
       <Br> ()
       -> bb26
     bb28:
@@ -42026,7 +41863,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v8i64
+      <Add> (p1, s25) -> s61: v8i64
       <Br> ()
       -> bb32
     bb34:
@@ -42123,13 +41960,12 @@
       <Br> ()
       -> bb36
     bb1:
-      phi [(bb5, s30), (bb28, p3)] -> p0: ptr
-      phi [(bb5, s33), (bb28, p4)] -> p1: ptr
-      phi [(bb5, s64), (bb28, s61)] -> p2: v32i8
+      phi [(bb5, s30), (bb28, p2)] -> p0: ptr
+      phi [(bb5, s64), (bb28, s61)] -> p1: v32i8
       <Br> ()
       -> bb13
     bb2:
-      <Copy> (a4, p5, [i64 32])
+      <Copy> (a4, p3, [i64 32])
       <Br> ()
       -> bb39
     bb3:
@@ -42161,7 +41997,7 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -42174,7 +42010,7 @@
       <Br> ()
       -> bb14
     bb14:
-      <Cast> (p1) -> s39: ptr
+      <Cast> (s33) -> s39: ptr
       <Cast> (p0) -> s40: ptr
       <Cast> (s39) -> s41: ptr
       <CMPeq> (s40, s41) -> s42: bool
@@ -42193,10 +42029,8 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb17, s44), (bb19, p0)] -> p3: ptr
-      phi [(bb17, p1), (bb19, p1)] -> p4: ptr
-      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p5: ptr
-      phi [(bb17, p2), (bb19, p2)] -> p6: v32i8
+      phi [(bb17, s44), (bb19, p0)] -> p2: ptr
+      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb12
     bb19:
@@ -42219,7 +42053,7 @@
       <Br> ()
       -> bb25
     bb27:
-      <simd_reduce_add_ordered> (p6, [i8 0]) -> s49: i8
+      <simd_reduce_add_ordered> (p1, [i8 0]) -> s49: i8
       <Br> ()
       -> bb26
     bb28:
@@ -42238,7 +42072,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v32i8
+      <Add> (p1, s25) -> s61: v32i8
       <Br> ()
       -> bb32
     bb34:
@@ -42335,13 +42169,12 @@
       <Br> ()
       -> bb36
     bb1:
-      phi [(bb5, s30), (bb28, p3)] -> p0: ptr
-      phi [(bb5, s33), (bb28, p4)] -> p1: ptr
-      phi [(bb5, s64), (bb28, s61)] -> p2: v64i8
+      phi [(bb5, s30), (bb28, p2)] -> p0: ptr
+      phi [(bb5, s64), (bb28, s61)] -> p1: v64i8
       <Br> ()
       -> bb13
     bb2:
-      <Copy> (a4, p5, [i64 64])
+      <Copy> (a4, p3, [i64 64])
       <Br> ()
       -> bb39
     bb3:
@@ -42373,7 +42206,7 @@
     bb10:
       <Unreachable> ()
     bb11:
-      <Cast> (p5) -> s14: i64
+      <Cast> (p3) -> s14: i64
       <CMPeq> (s14, [i64 0]) -> s15: bool
       <Select> (s15, [i64 0], [i64 1]) -> s16: i64
       <Trunc> (s16) -> s17: bool
@@ -42386,7 +42219,7 @@
       <Br> ()
       -> bb14
     bb14:
-      <Cast> (p1) -> s39: ptr
+      <Cast> (s33) -> s39: ptr
       <Cast> (p0) -> s40: ptr
       <Cast> (s39) -> s41: ptr
       <CMPeq> (s40, s41) -> s42: bool
@@ -42405,10 +42238,8 @@
       <Br> ()
       -> bb18
     bb18:
-      phi [(bb17, s44), (bb19, p0)] -> p3: ptr
-      phi [(bb17, p1), (bb19, p1)] -> p4: ptr
-      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p5: ptr
-      phi [(bb17, p2), (bb19, p2)] -> p6: v64i8
+      phi [(bb17, s44), (bb19, p0)] -> p2: ptr
+      phi [(bb17, s45), (bb19, [ptr 0x0])] -> p3: ptr
       <Br> ()
       -> bb12
     bb19:
@@ -42431,7 +42262,7 @@
       <Br> ()
       -> bb25
     bb27:
-      <simd_reduce_add_ordered> (p6, [i8 0]) -> s49: i8
+      <simd_reduce_add_ordered> (p1, [i8 0]) -> s49: i8
       <Br> ()
       -> bb26
     bb28:
@@ -42450,7 +42281,7 @@
       <Br> ()
       -> bb31
     bb33:
-      <Add> (p6, s25) -> s61: v64i8
+      <Add> (p1, s25) -> s61: v64i8
       <Br> ()
       -> bb32
     bb34:

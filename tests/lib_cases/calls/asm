@@ -272,7 +272,7 @@ Disassembly of section .text:
 	mov    %rdi,%rbx
 	lea    (%rsi,%rdx,1),%r12
 	cmp    %rsi,%r12
-	jb     <big_struct_from_args+0x182>
+	jb     <big_struct_from_args+0x1a2>
 	cvttsd2si %xmm0,%rax
 	mov    %rax,%rcx
 	sar    $0x3f,%rcx
@@ -290,28 +290,28 @@ Disassembly of section .text:
 	cmovbe %rcx,%rax
 	lea    (%r12,%rax,1),%r13
 	cmp    %r12,%r13
-	jb     <big_struct_from_args+0x174>
+	jb     <big_struct_from_args+0x194>
 	lea    0x1(%r13),%r12
 	cmp    %r13,%r12
-	jb     <big_struct_from_args+0x166>
+	jb     <big_struct_from_args+0x186>
 	lea    0x2(%r13),%r14
 	cmp    %r13,%r14
-	jb     <big_struct_from_args+0x158>
+	jb     <big_struct_from_args+0x178>
 	lea    0x3(%r13),%rax
 	cmp    %r13,%rax
-	jb     <big_struct_from_args+0x14a>
+	jb     <big_struct_from_args+0x16a>
 	lea    0x4(%r13),%rcx
 	cmp    %r13,%rcx
-	jb     <big_struct_from_args+0x13c>
+	jb     <big_struct_from_args+0x15c>
 	lea    0x5(%r13),%rdx
 	cmp    %r13,%rdx
-	jb     <big_struct_from_args+0x12e>
+	jb     <big_struct_from_args+0x14e>
 	lea    0x6(%r13),%rsi
 	cmp    %r13,%rsi
-	jb     <big_struct_from_args+0x120>
+	jb     <big_struct_from_args+0x140>
 	lea    0x7(%r13),%rdi
 	cmp    %r13,%rdi
-	jb     <big_struct_from_args+0x112>
+	jb     <big_struct_from_args+0x132>
 	mov    %r13,-0x70(%rbp)
 	mov    %r12,-0x68(%rbp)
 	mov    %r14,-0x60(%rbp)
@@ -321,41 +321,49 @@ Disassembly of section .text:
 	mov    %rsi,-0x40(%rbp)
 	mov    %rdi,-0x38(%rbp)
 	lea    -0x70(%rbp),%rax
-	movups (%rax),%xmm0
-	movups %xmm0,(%rbx)
-	movups 0x10(%rax),%xmm0
-	movups %xmm0,0x10(%rbx)
-	movups 0x20(%rax),%xmm0
-	movups %xmm0,0x20(%rbx)
-	movups 0x30(%rax),%xmm0
-	movups %xmm0,0x30(%rbx)
-	jmp    <big_struct_from_args+0x190>
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x111>
-	call   <big_struct_from_args+0x11e>
+	mov    (%rax),%rcx
+	mov    %rcx,(%rbx)
+	mov    0x8(%rax),%rcx
+	mov    %rcx,0x8(%rbx)
+	mov    0x10(%rax),%rcx
+	mov    %rcx,0x10(%rbx)
+	mov    0x18(%rax),%rcx
+	mov    %rcx,0x18(%rbx)
+	mov    0x20(%rax),%rcx
+	mov    %rcx,0x20(%rbx)
+	mov    0x28(%rax),%rcx
+	mov    %rcx,0x28(%rbx)
+	mov    0x30(%rax),%rcx
+	mov    %rcx,0x30(%rbx)
+	mov    0x38(%rax),%rcx
+	mov    %rcx,0x38(%rbx)
+	jmp    <big_struct_from_args+0x1b0>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x131>
+	call   <big_struct_from_args+0x13e>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x11f>
-	call   <big_struct_from_args+0x12c>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x13f>
+	call   <big_struct_from_args+0x14c>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x12d>
-	call   <big_struct_from_args+0x13a>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x14d>
+	call   <big_struct_from_args+0x15a>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x13b>
-	call   <big_struct_from_args+0x148>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x15b>
+	call   <big_struct_from_args+0x168>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x149>
-	call   <big_struct_from_args+0x156>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x169>
+	call   <big_struct_from_args+0x176>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x157>
-	call   <big_struct_from_args+0x164>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x177>
+	call   <big_struct_from_args+0x184>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x165>
-	call   <big_struct_from_args+0x172>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x185>
+	call   <big_struct_from_args+0x192>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x173>
-	call   <big_struct_from_args+0x180>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x193>
+	call   <big_struct_from_args+0x1a0>
 	ud2
-	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x181>
-	call   <big_struct_from_args+0x18e>
+	lea    -0x8(%rip),%rdi        # <big_struct_from_args+0x1a1>
+	call   <big_struct_from_args+0x1ae>
 	ud2
 	add    $0x50,%rsp
 	pop    %r14
@@ -1510,25 +1518,25 @@ Disassembly of section .text:
 	mov    %rsi,%r12
 	lea    0x1(%r12),%r13
 	cmp    %r12,%r13
-	jb     <return_big_struct+0x112>
+	jb     <return_big_struct+0x132>
 	lea    0x2(%r12),%r14
 	cmp    %r12,%r14
-	jb     <return_big_struct+0x104>
+	jb     <return_big_struct+0x124>
 	lea    0x3(%r12),%rax
 	cmp    %r12,%rax
-	jb     <return_big_struct+0xf6>
+	jb     <return_big_struct+0x116>
 	lea    0x4(%r12),%rcx
 	cmp    %r12,%rcx
-	jb     <return_big_struct+0xe8>
+	jb     <return_big_struct+0x108>
 	lea    0x5(%r12),%rdx
 	cmp    %r12,%rdx
-	jb     <return_big_struct+0xda>
+	jb     <return_big_struct+0xfa>
 	lea    0x6(%r12),%rsi
 	cmp    %r12,%rsi
-	jb     <return_big_struct+0xcc>
+	jb     <return_big_struct+0xec>
 	lea    0x7(%r12),%rdi
 	cmp    %r12,%rdi
-	jb     <return_big_struct+0xbe>
+	jb     <return_big_struct+0xde>
 	mov    %r12,-0x70(%rbp)
 	mov    %r13,-0x68(%rbp)
 	mov    %r14,-0x60(%rbp)
@@ -1538,35 +1546,43 @@ Disassembly of section .text:
 	mov    %rsi,-0x40(%rbp)
 	mov    %rdi,-0x38(%rbp)
 	lea    -0x70(%rbp),%rax
-	movups (%rax),%xmm0
-	movups %xmm0,(%rbx)
-	movups 0x10(%rax),%xmm0
-	movups %xmm0,0x10(%rbx)
-	movups 0x20(%rax),%xmm0
-	movups %xmm0,0x20(%rbx)
-	movups 0x30(%rax),%xmm0
-	movups %xmm0,0x30(%rbx)
-	jmp    <return_big_struct+0x120>
-	lea    -0x8(%rip),%rdi        # <return_big_struct+0xbd>
-	call   <return_big_struct+0xca>
+	mov    (%rax),%rcx
+	mov    %rcx,(%rbx)
+	mov    0x8(%rax),%rcx
+	mov    %rcx,0x8(%rbx)
+	mov    0x10(%rax),%rcx
+	mov    %rcx,0x10(%rbx)
+	mov    0x18(%rax),%rcx
+	mov    %rcx,0x18(%rbx)
+	mov    0x20(%rax),%rcx
+	mov    %rcx,0x20(%rbx)
+	mov    0x28(%rax),%rcx
+	mov    %rcx,0x28(%rbx)
+	mov    0x30(%rax),%rcx
+	mov    %rcx,0x30(%rbx)
+	mov    0x38(%rax),%rcx
+	mov    %rcx,0x38(%rbx)
+	jmp    <return_big_struct+0x140>
+	lea    -0x8(%rip),%rdi        # <return_big_struct+0xdd>
+	call   <return_big_struct+0xea>
 	ud2
-	lea    -0x8(%rip),%rdi        # <return_big_struct+0xcb>
-	call   <return_big_struct+0xd8>
+	lea    -0x8(%rip),%rdi        # <return_big_struct+0xeb>
+	call   <return_big_struct+0xf8>
 	ud2
-	lea    -0x8(%rip),%rdi        # <return_big_struct+0xd9>
-	call   <return_big_struct+0xe6>
+	lea    -0x8(%rip),%rdi        # <return_big_struct+0xf9>
+	call   <return_big_struct+0x106>
 	ud2
-	lea    -0x8(%rip),%rdi        # <return_big_struct+0xe7>
-	call   <return_big_struct+0xf4>
+	lea    -0x8(%rip),%rdi        # <return_big_struct+0x107>
+	call   <return_big_struct+0x114>
 	ud2
-	lea    -0x8(%rip),%rdi        # <return_big_struct+0xf5>
-	call   <return_big_struct+0x102>
+	lea    -0x8(%rip),%rdi        # <return_big_struct+0x115>
+	call   <return_big_struct+0x122>
 	ud2
-	lea    -0x8(%rip),%rdi        # <return_big_struct+0x103>
-	call   <return_big_struct+0x110>
+	lea    -0x8(%rip),%rdi        # <return_big_struct+0x123>
+	call   <return_big_struct+0x130>
 	ud2
-	lea    -0x8(%rip),%rdi        # <return_big_struct+0x111>
-	call   <return_big_struct+0x11e>
+	lea    -0x8(%rip),%rdi        # <return_big_struct+0x131>
+	call   <return_big_struct+0x13e>
 	ud2
 	add    $0x50,%rsp
 	pop    %r14

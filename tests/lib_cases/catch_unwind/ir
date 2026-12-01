@@ -587,7 +587,7 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Ret> (p1)
+      <Ret> (p0)
     bb6:
       <Br> ()
       -> bb5
@@ -600,7 +600,6 @@
       <CondBr> (s14)
       -> bb8, bb9
     bb8:
-      phi [(bb7, p0), (bb10, p2)] -> p1: i32
       <Br> ()
       -> bb6
     bb9:
@@ -626,7 +625,6 @@
       <Invoke> (s21, ci0, s19)
       -> bb14, bb16
     bb14:
-      phi [(bb12, p0), (bb13, p0)] -> p2: i32
       <Call> (f16, a2)    @_RNvXsh_NtCs2J69gggMDAQ_5alloc5boxedINtB5_3BoxDNtNtCs5bICpQ07Uc4_4core3any3AnyNtNtBM_6marker4SendEL_ENtNtNtBM_3ops4drop4Drop4dropCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb11
@@ -680,7 +678,7 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Ret> (p1)
+      <Ret> (p0)
     bb6:
       <Br> ()
       -> bb5
@@ -693,7 +691,6 @@
       <CondBr> (s14)
       -> bb8, bb9
     bb8:
-      phi [(bb7, p0), (bb10, p2)] -> p1: i32
       <Br> ()
       -> bb6
     bb9:
@@ -719,7 +716,6 @@
       <Invoke> (s21, ci0, s19)
       -> bb14, bb16
     bb14:
-      phi [(bb12, p0), (bb13, p0)] -> p2: i32
       <Call> (f16, a2)    @_RNvXsh_NtCs2J69gggMDAQ_5alloc5boxedINtB5_3BoxDNtNtCs5bICpQ07Uc4_4core3any3AnyNtNtBM_6marker4SendEL_ENtNtNtBM_3ops4drop4Drop4dropCslFJ5zlOYuKy_6source
       <Br> ()
       -> bb11
