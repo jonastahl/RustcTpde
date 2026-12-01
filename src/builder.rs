@@ -867,42 +867,14 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         flags: MemFlags,
         tt: Option<FncTree>,
     ) {
-        // Avoid having memcpy calls for small constant sizes
+        // Avoid having memcpy calls for small constant sizes, will be split up in backend
         match self.const_to_opt_uint(size) {
             Some(i) if i <= 64 => {
-                let mut i = i;
-                let mut src = src;
-                let mut dst = dst;
-
-                let const_1 = self.const_u8(1);
-                while i >= 8 {
-                    let tmp = self.load(FullType::Single(Type::i64), src, src_align);
-                    self.store(tmp, dst, dst_align);
-                    i -= 8;
-                    let stride = Size::from_bytes(size_of_type(Type::i64));
-                    src = self.gep(stride, src, const_1);
-                    dst = self.gep(stride, dst, const_1);
-                }
-                if i >= 4 {
-                    let tmp = self.load(FullType::Single(Type::i32), src, src_align);
-                    self.store(tmp, dst, dst_align);
-                    i -= 4;
-                    let stride = Size::from_bytes(size_of_type(Type::i32));
-                    src = self.gep(stride, src, const_1);
-                    dst = self.gep(stride, dst, const_1);
-                }
-                if i >= 2 {
-                    let tmp = self.load(FullType::Single(Type::i16), src, src_align);
-                    self.store(tmp, dst, dst_align);
-                    i -= 2;
-                    let stride = Size::from_bytes(size_of_type(Type::i16));
-                    src = self.gep(stride, src, const_1);
-                    dst = self.gep(stride, dst, const_1);
-                }
-                if i >= 1 {
-                    let tmp = self.load(FullType::Single(Type::i8), src, src_align);
-                    self.store(tmp, dst, dst_align);
-                }
+                self.module.borrow_mut().add_instruction(
+                    self.basic_block,
+                    InstructionKind::Copy,
+                    &[dst, src, size],
+                );
                 return;
             }
             _ => {}

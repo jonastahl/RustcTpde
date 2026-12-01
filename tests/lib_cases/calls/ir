@@ -299,38 +299,7 @@
       <Store> (s19, s29, 8)
       <GEP> (a0, 8, [i64 7]) -> s30: i64
       <Store> (s21, s30, 8)
-      <Load> (a0, 8) -> s31: i64
-      <Store> (s31, s0, 8)
-      <GEP> (a0, 8, [i8 1]) -> s32: i64
-      <GEP> (s0, 8, [i8 1]) -> s33: i64
-      <Load> (s32, 8) -> s34: i64
-      <Store> (s34, s33, 8)
-      <GEP> (s32, 8, [i8 1]) -> s35: i64
-      <GEP> (s33, 8, [i8 1]) -> s36: i64
-      <Load> (s35, 8) -> s37: i64
-      <Store> (s37, s36, 8)
-      <GEP> (s35, 8, [i8 1]) -> s38: i64
-      <GEP> (s36, 8, [i8 1]) -> s39: i64
-      <Load> (s38, 8) -> s40: i64
-      <Store> (s40, s39, 8)
-      <GEP> (s38, 8, [i8 1]) -> s41: i64
-      <GEP> (s39, 8, [i8 1]) -> s42: i64
-      <Load> (s41, 8) -> s43: i64
-      <Store> (s43, s42, 8)
-      <GEP> (s41, 8, [i8 1]) -> s44: i64
-      <GEP> (s42, 8, [i8 1]) -> s45: i64
-      <Load> (s44, 8) -> s46: i64
-      <Store> (s46, s45, 8)
-      <GEP> (s44, 8, [i8 1]) -> s47: i64
-      <GEP> (s45, 8, [i8 1]) -> s48: i64
-      <Load> (s47, 8) -> s49: i64
-      <Store> (s49, s48, 8)
-      <GEP> (s47, 8, [i8 1]) -> s50: i64
-      <GEP> (s48, 8, [i8 1]) -> s51: i64
-      <Load> (s50, 8) -> s52: i64
-      <Store> (s52, s51, 8)
-      <GEP> (s50, 8, [i8 1]) -> s53: i64
-      <GEP> (s51, 8, [i8 1]) -> s54: i64
+      <Copy> (s0, a0, [i64 64])
       <Ret> ()
     bb18:
       <Call> (f57, g42)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
@@ -1432,38 +1401,7 @@
       <Store> (s12, s22, 8)
       <GEP> (a0, 8, [i64 7]) -> s23: i64
       <Store> (s14, s23, 8)
-      <Load> (a0, 8) -> s24: i64
-      <Store> (s24, s0, 8)
-      <GEP> (a0, 8, [i8 1]) -> s25: i64
-      <GEP> (s0, 8, [i8 1]) -> s26: i64
-      <Load> (s25, 8) -> s27: i64
-      <Store> (s27, s26, 8)
-      <GEP> (s25, 8, [i8 1]) -> s28: i64
-      <GEP> (s26, 8, [i8 1]) -> s29: i64
-      <Load> (s28, 8) -> s30: i64
-      <Store> (s30, s29, 8)
-      <GEP> (s28, 8, [i8 1]) -> s31: i64
-      <GEP> (s29, 8, [i8 1]) -> s32: i64
-      <Load> (s31, 8) -> s33: i64
-      <Store> (s33, s32, 8)
-      <GEP> (s31, 8, [i8 1]) -> s34: i64
-      <GEP> (s32, 8, [i8 1]) -> s35: i64
-      <Load> (s34, 8) -> s36: i64
-      <Store> (s36, s35, 8)
-      <GEP> (s34, 8, [i8 1]) -> s37: i64
-      <GEP> (s35, 8, [i8 1]) -> s38: i64
-      <Load> (s37, 8) -> s39: i64
-      <Store> (s39, s38, 8)
-      <GEP> (s37, 8, [i8 1]) -> s40: i64
-      <GEP> (s38, 8, [i8 1]) -> s41: i64
-      <Load> (s40, 8) -> s42: i64
-      <Store> (s42, s41, 8)
-      <GEP> (s40, 8, [i8 1]) -> s43: i64
-      <GEP> (s41, 8, [i8 1]) -> s44: i64
-      <Load> (s43, 8) -> s45: i64
-      <Store> (s45, s44, 8)
-      <GEP> (s43, 8, [i8 1]) -> s46: i64
-      <GEP> (s44, 8, [i8 1]) -> s47: i64
+      <Copy> (s0, a0, [i64 64])
       <Ret> ()
     bb14:
       <Call> (f57, g154)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow

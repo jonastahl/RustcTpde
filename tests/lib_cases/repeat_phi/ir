@@ -548,30 +548,15 @@
       <Br> ()
       -> bb6
     bb1:
-      phi [(bb4, [i64 0]), (bb2, s17)] -> p0: i64
+      phi [(bb4, [i64 0]), (bb2, s5)] -> p0: i64
       <CMPult> (p0, [i64 3]) -> s2: bool
       <CondBr> (s2)
       -> bb2, bb3
     bb2:
       <Mul> (p0, [i64 32]) -> s3: i64
       <GEP> (s0, 1, s3) -> s4: i64
-      <Load> (a0, 8) -> s5: i64
-      <Store> (s5, s4, 8)
-      <GEP> (a0, 8, [i8 1]) -> s6: i64
-      <GEP> (s4, 8, [i8 1]) -> s7: i64
-      <Load> (s6, 8) -> s8: i64
-      <Store> (s8, s7, 8)
-      <GEP> (s6, 8, [i8 1]) -> s9: i64
-      <GEP> (s7, 8, [i8 1]) -> s10: i64
-      <Load> (s9, 8) -> s11: i64
-      <Store> (s11, s10, 8)
-      <GEP> (s9, 8, [i8 1]) -> s12: i64
-      <GEP> (s10, 8, [i8 1]) -> s13: i64
-      <Load> (s12, 8) -> s14: i64
-      <Store> (s14, s13, 8)
-      <GEP> (s12, 8, [i8 1]) -> s15: i64
-      <GEP> (s13, 8, [i8 1]) -> s16: i64
-      <Add> (p0, [i64 1]) -> s17: i64
+      <Copy> (s4, a0, [i64 32])
+      <Add> (p0, [i64 1]) -> s5: i64
       <Br> ()
       -> bb1
     bb3:
@@ -583,35 +568,35 @@
       <Br> ()
       -> bb4
     bb6:
-      <Add> (s1, [i64 1]) -> s20: i64
-      <CMPult> (s20, s1) -> s21: bool
-      <CondBr> (s21)
+      <Add> (s1, [i64 1]) -> s8: i64
+      <CMPult> (s8, s1) -> s9: bool
+      <CondBr> (s9)
       -> bb8, bb7
     bb7:
-      <Add> (s1, [i64 2]) -> s22: i64
-      <CMPult> (s22, s1) -> s23: bool
-      <CondBr> (s23)
+      <Add> (s1, [i64 2]) -> s10: i64
+      <CMPult> (s10, s1) -> s11: bool
+      <CondBr> (s11)
       -> bb10, bb9
     bb8:
       <Call> (f13, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
-      <Trunc> (s1) -> s24: i32
-      <Add> (s24, [i32 3]) -> s25: i32
-      <CMPult> (s25, s24) -> s26: bool
-      <CondBr> (s26)
+      <Trunc> (s1) -> s12: i32
+      <Add> (s12, [i32 3]) -> s13: i32
+      <CMPult> (s13, s12) -> s14: bool
+      <CondBr> (s14)
       -> bb12, bb11
     bb10:
       <Call> (f13, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb11:
       <Store> (s1, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s27: i64
-      <Store> (s20, s27, 8)
-      <GEP> (a0, 1, [i64 16]) -> s28: i64
-      <Store> (s22, s28, 8)
-      <GEP> (a0, 1, [i64 24]) -> s29: i64
-      <Store> (s25, s29, 8)
+      <GEP> (a0, 1, [i64 8]) -> s15: i64
+      <Store> (s8, s15, 8)
+      <GEP> (a0, 1, [i64 16]) -> s16: i64
+      <Store> (s10, s16, 8)
+      <GEP> (a0, 1, [i64 24]) -> s17: i64
+      <Store> (s13, s17, 8)
       <Br> ()
       -> bb5
     bb12:

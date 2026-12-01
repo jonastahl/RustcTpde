@@ -363,6 +363,8 @@ namespace tpde_rust {
 
     bool compile_load(RustAdaptor::IRInstRef, const ValInfo &, u64);
 
+    bool compile_copy(RustAdaptor::IRInstRef, const ValInfo &, u64);
+
     bool compile_load_generic(IR::Instr, GenericValuePart &&);
     bool compile_load_atomic(RustAdaptor::IRInstRef, const ValInfo &, u64);
 
@@ -595,6 +597,7 @@ namespace tpde_rust {
       set_fn(InstructionKind::PairGEP, &Derived::compile_gep);
       set_fn(InstructionKind::Store, &Derived::compile_store);
       set_fn(InstructionKind::Load, &Derived::compile_load);
+      set_fn(InstructionKind::Copy, &Derived::compile_copy);
       set_fn(InstructionKind::Call, &Derived::compile_call);
       set_fn(InstructionKind::Invoke, &Derived::compile_invoke);
       set_fn(InstructionKind::LandingPad, &Derived::compile_landing_pad);
@@ -1670,6 +1673,57 @@ namespace tpde_rust {
       return compile_load_generic(loadi, std::move(addr));
     }
     return compile_load_generic(loadi, std::move(ptr_ref));
+  }
+
+  template<typename Adaptor, typename Derived, typename Config>
+  bool RustCompilerBase<Adaptor, Derived, Config>::compile_copy(RustAdaptor::IRInstRef inst, const ValInfo &, u64) {
+    const IR::Instr copy = this->adaptor->get_instruction(inst);
+    using Expr = typename GenericValuePart::Expr;
+
+    const auto size_op = copy.op(2);
+    assert(size_op.is_const());
+    const u64 size = this->adaptor->const_value(size_op).data2;
+
+    auto [dst_ref, dst_ptr] = this->val_ref_single(copy.op(0));
+    auto [src_ref, src_ptr] = this->val_ref_single(copy.op(1));
+    auto addr_of = [&](ValuePartRef &ptr) -> GenericValuePart {
+      if (ptr.has_assignment() && ptr.assignment().is_stack_variable()) {
+        return derived()->create_addr_for_alloca(ptr.assignment());
+      }
+      return std::move(ptr);
+    };
+    GenericValuePart dst_addr = addr_of(dst_ptr);
+    GenericValuePart src_addr = addr_of(src_ptr);
+    const AsmReg dst = this->gval_as_reg(dst_addr);
+    const AsmReg src = this->gval_as_reg(src_addr);
+
+    u64 off = 0;
+    for (; size - off >= 16; off += 16) {
+      ValuePartRef tmp{this, Config::FP_BANK};
+      derived()->encode_loadv128(Expr{src, static_cast<i64>(off)}, tmp);
+      derived()->encode_storev128(Expr{dst, static_cast<i64>(off)}, std::move(tmp));
+    }
+    for (; size - off >= 8; off += 8) {
+      ValuePartRef tmp{this, Config::GP_BANK};
+      derived()->encode_loadi64(Expr{src, static_cast<i64>(off)}, tmp);
+      derived()->encode_storei64(Expr{dst, static_cast<i64>(off)}, std::move(tmp));
+    }
+    for (; size - off >= 4; off += 4) {
+      ValuePartRef tmp{this, Config::GP_BANK};
+      derived()->encode_loadi32_zext(Expr{src, static_cast<i64>(off)}, tmp);
+      derived()->encode_storei32(Expr{dst, static_cast<i64>(off)}, std::move(tmp));
+    }
+    for (; size - off >= 2; off += 2) {
+      ValuePartRef tmp{this, Config::GP_BANK};
+      derived()->encode_loadi16_zext(Expr{src, static_cast<i64>(off)}, tmp);
+      derived()->encode_storei16(Expr{dst, static_cast<i64>(off)}, std::move(tmp));
+    }
+    for (; size - off >= 1; off += 1) {
+      ValuePartRef tmp{this, Config::GP_BANK};
+      derived()->encode_loadi8_zext(Expr{src, static_cast<i64>(off)}, tmp);
+      derived()->encode_storei8(Expr{dst, static_cast<i64>(off)}, std::move(tmp));
+    }
+    return true;
   }
 
   template<typename Adaptor, typename Derived, typename Config>

@@ -289,6 +289,7 @@ mod ffi {
         Load,
         GEP,
         PairGEP,
+        Copy,
 
         Select,
 
