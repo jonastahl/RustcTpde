@@ -204,6 +204,7 @@ fn inline_call(
         call.has_result = false;
         let next = &mut caller.instructions[call_idx + 1];
         if next.kind == InstructionKind::AddRet {
+            next.kind = InstructionKind::Noop;
             next.has_result = false;
             &[result, next.result]
         } else {
