@@ -1,9 +1,7 @@
 use super::OptConfig;
 use crate::shared::ffi;
-use crate::shared::ffi::AccessInfoState;
 use crate::shared::ffi::{BasicBlock, Instruction, InstructionReference, Phi};
 use crate::shared::ir::{ArgKind, InstructionKind, ModuleTpde, Value};
-use crate::shared::ir::{access_info_intern, alloc_used_a, alloc_used_b, merge_access_states};
 use std::collections::BTreeSet;
 
 impl ModuleTpde {
@@ -82,7 +80,9 @@ impl ModuleTpde {
             stack.push((root, 0));
 
             while let Some((f, i)) = stack.last_mut() {
-                if let Some(InstructionReference { func, ..}) = self.functions[*f].called_by.get(*i) {
+                if let Some(InstructionReference { func, .. }) =
+                    self.functions[*f].called_by.get(*i)
+                {
                     *i += 1;
                     if !std::mem::replace(&mut visited[*func as usize], true) {
                         stack.push((*func as usize, 0));
@@ -148,43 +148,6 @@ fn inline_call(
     let args_end = args_start + call.ops_len as usize - 1;
     if !can_inline_call(caller, callee, &caller.operands[args_start..args_end]) {
         return false;
-    }
-
-    // decrement forwarding for all arguments
-    if track_access {
-        for i in 0..call.ops_len as usize - 1 {
-            let arg = Value::from_ffi(caller.operands[args_start + i]);
-            if let Some(call_info) = access_info_intern(caller, &arg) {
-                let callee_info = &callee.args[i].access_info;
-
-                call_info.call_forwards -= 1;
-                call_info.call_forwards += callee_info.call_forwards;
-
-                if alloc_used_a(callee_info) {
-                    if !alloc_used_a(call_info) {
-                        call_info.ty_a = callee_info.ty_a;
-                        call_info.size_a = callee_info.size_a;
-                    } else if call_info.size_a != callee_info.size_a
-                        || call_info.ty_a != callee_info.ty_a
-                    {
-                        call_info.state = AccessInfoState::Complex
-                    }
-                }
-                if alloc_used_b(callee_info) {
-                    if !alloc_used_b(call_info) {
-                        call_info.ty_b = callee_info.ty_b;
-                        call_info.size_b = callee_info.size_b;
-                        call_info.offset_b = callee_info.offset_b;
-                    } else if call_info.size_b != callee_info.size_b
-                        || call_info.offset_b != callee_info.offset_b
-                        || call_info.ty_b != callee_info.ty_b
-                    {
-                        call_info.state = AccessInfoState::Complex
-                    }
-                }
-                call_info.state = merge_access_states(call_info.state, callee_info.state)
-            }
-        }
     }
 
     // landing pads of the callee need its personality

@@ -14,22 +14,21 @@ Disassembly of section .text:
 <find_user>:
 	push   %rbp
 	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
 	cmp    $0x64,%edi
-	ja     <find_user+0x24>
-	movabs $0xf0f0f0f0f0f0f0f,%rax
-	mov    %rax,-0x40(%rbp)
-	movb   $0xf2,-0x38(%rbp)
-	jmp    <find_user+0x36>
-	movabs $0xf0f0f0f0f0f0f0f0,%rax
-	mov    %rax,-0x40(%rbp)
-	movb   $0xf1,-0x38(%rbp)
-	mov    -0x40(%rbp),%rax
-	movzbl -0x38(%rbp),%ecx
-	mov    %ecx,%edx
+	ja     <find_user+0x25>
+	movabs $0xf0f0f0f0f0f0f0f,%rbx
+	mov    $0xfffffff2,%r12d
+	jmp    <find_user+0x35>
+	movabs $0xf0f0f0f0f0f0f0f0,%rbx
+	mov    $0xfffffff1,%r12d
+	mov    %rbx,%rax
+	mov    %r12d,%edx
+	pop    %r12
+	pop    %rbx
 	pop    %rbp
 	ret
-	nopw   0x0(%rax,%rax,1)
-	nopl   0x0(%rax,%rax,1)
 
 <find_user_by_age>:
 	push   %rbp

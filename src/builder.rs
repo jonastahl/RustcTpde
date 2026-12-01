@@ -3,9 +3,8 @@ mod intrinsic;
 
 use crate::context::{CodegenCx, GenericCx, LibFunc, SCx};
 use crate::shared::ir;
-use crate::shared::ir::{AccessInfoState, update_access_info};
 use crate::shared::ir::{
-    BasicBlock, FullType, Function, InstructionKind, LandingPadKind, Module, Value, Type,
+    BasicBlock, FullType, Function, InstructionKind, LandingPadKind, Module, Type, Value,
     convert_atomic_op, convert_atomic_order, size_of_type, vector_info,
 };
 use core::borrow::Borrow;
@@ -25,7 +24,6 @@ use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrs;
 use rustc_middle::ty::layout::TyAndLayout;
 use rustc_middle::ty::{AtomicOrdering, Instance, Ty};
 use rustc_span::Span;
-use rustc_span::bug;
 use rustc_target::callconv::FnAbi;
 use std::ops::Deref;
 
@@ -1127,7 +1125,12 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         let ret_val = self.module.borrow_mut().add_instruction_ret_x(
             self.basic_block,
             InstructionKind::Atomic_rmw,
-            &[Value::new_raw(op.repr), dst, src, Value::new_raw(order.repr)],
+            &[
+                Value::new_raw(op.repr),
+                dst,
+                src,
+                Value::new_raw(order.repr),
+            ],
             2,
         );
 
@@ -1227,12 +1230,6 @@ impl<'a, 'tpde, 'tcx> Builder<'a, 'tpde, 'tcx> {
         align: rustc_abi::Align,
         ret_ty: Type,
     ) -> Value {
-        if module.tracks_access()
-            && let Some(info) = module.access_info(self.basic_block.function(), &ptr)
-        {
-            update_access_info(info, ret_ty, size_of_type(ret_ty), 0, false)
-        }
-
         module.add_instruction_ret(
             self.basic_block,
             InstructionKind::Load,
@@ -1247,17 +1244,6 @@ impl<'a, 'tpde, 'tcx> Builder<'a, 'tpde, 'tcx> {
             InstructionKind::Store,
             &[val, ptr, Value::new_raw(align.bytes_usize() as u32)],
         );
-        if module.tracks_access() {
-            let FullType::Single(ty) = module.type_of_slot(val) else {
-                bug!()
-            };
-            if let Some(info) = module.access_info(self.basic_block.function(), &ptr) {
-                update_access_info(info, ty, size_of_type(ty), 0, true)
-            }
-            if let Some(info) = module.access_info(self.basic_block.function(), &val) {
-                info.state = AccessInfoState::Complex;
-            }
-        }
     }
 
     fn load_pair(
@@ -1273,17 +1259,11 @@ impl<'a, 'tpde, 'tcx> Builder<'a, 'tpde, 'tcx> {
         let ind = module.add_const(Type::i64, 1);
         let ptr_b = module.add_instruction_ret(
             self.basic_block,
-            InstructionKind::PairGEP,
+            InstructionKind::GEP,
             &[ptr, Value::new_raw(offset), ind],
             Type::i64,
         );
         let slot_b = self.load_single(module, ptr_b, align, ty_b);
-
-        if module.tracks_access()
-            && let Some(info) = module.access_info(self.basic_block.function(), &ptr)
-        {
-            update_access_info(info, ty_b, size_of_type(ty_b), offset, false)
-        }
 
         (slot_a, slot_b)
     }
@@ -1301,19 +1281,10 @@ impl<'a, 'tpde, 'tcx> Builder<'a, 'tpde, 'tcx> {
         let ind = module.add_const(Type::i64, 1);
         let ptr_b = module.add_instruction_ret(
             self.basic_block,
-            InstructionKind::PairGEP,
+            InstructionKind::GEP,
             &[ptr, Value::new_raw(offset), ind],
             Type::i64,
         );
         self.store_single(module, val_b, ptr_b, align);
-
-        if module.tracks_access() {
-            let FullType::Single(ty) = module.type_of_slot(val_b) else {
-                bug!()
-            };
-            if let Some(info) = module.access_info(self.basic_block.function(), &ptr) {
-                update_access_info(info, ty, size_of_type(ty), offset, true)
-            }
-        }
     }
 }

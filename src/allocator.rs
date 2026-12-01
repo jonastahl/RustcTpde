@@ -123,7 +123,13 @@ fn create_wrapper_function(
             .enumerate()
             .map(|(i, _)| module.get_slot(caller, i as u32))
             .collect::<Vec<_>>();
-        let output = module.add_call(bb, Value::new_func(callee), &sign, ReturnSlot::Direct, &args);
+        let output = module.add_call(
+            bb,
+            Value::new_func(callee),
+            &sign,
+            ReturnSlot::Direct,
+            &args,
+        );
 
         match output {
             Some(slot) => vec![slot],

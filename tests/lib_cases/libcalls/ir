@@ -655,14 +655,16 @@
       <CondBr> (s6)
       -> bb1, bb2
     bb1:
+      <Store> ([bool true], a0, 1)
       <Br> ()
       -> bb3
     bb2:
       <CMPeq> (s2, [i64 0]) -> s7: bool
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb3
     bb3:
-      phi [(bb1, [bool true]), (bb2, s7)] -> p0: bool
+      <Load> (a0, 1) -> s8: bool
       <Invoke> (f7, s0, s3) -> s11: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb5, bb4
     bb4:
@@ -676,7 +678,7 @@
       <Br> ()
       -> bb8
     bb7:
-      <CondBr> (p0)
+      <CondBr> (s8)
       -> bb10, bb9
     bb8:
       <Br> ()
@@ -691,7 +693,6 @@
       <Br> ()
       -> bb11
     bb11:
-      phi [(bb9, p0), (bb10, p0)] -> p1: bool
       <Cast> (s1) -> s15: ptr
       <Invoke> (f7, s15, s3) -> s16: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb13, bb4
@@ -705,7 +706,8 @@
       <Br> ()
       -> bb16
     bb15:
-      <CondBr> (p1)
+      <Load> (a0, 1) -> s17: bool
+      <CondBr> (s17)
       -> bb18, bb17
     bb16:
       <Br> ()
@@ -772,11 +774,17 @@
       -> bb8, bb5
     bb7:
       <Cast> (s1) -> s18: ptr
-      <Invoke> (f7, s18, s2) -> s20: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
+      <Store> (s18, a0, 8)
+      <Store> (s2, a1, 8)
+      <Load> (a0, 8) -> s19: ptr
+      <Invoke> (f7, s19, s2) -> s20: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb15, bb1
     bb8:
       <Cast> (s1) -> s11: ptr
-      <Invoke> (f7, s11, s2) -> s13: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
+      <Store> (s11, a0, 8)
+      <Store> (s2, a1, 8)
+      <Load> (a0, 8) -> s12: ptr
+      <Invoke> (f7, s12, s2) -> s13: bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       -> bb10, bb1
     bb9:
       <Cast> (g20) -> s22: ptr
@@ -788,7 +796,9 @@
       <Call> (f39, s22, s27, [bool false], s4)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       <Unreachable> ()
     bb10:
-      <CondBr> (s13)
+      <Store> (s13, a2, 1)
+      <Load> (a2, 1) -> s14: bool
+      <CondBr> (s14)
       -> bb12, bb11
     bb11:
       <Br> ()
@@ -805,7 +815,9 @@
     bb14:
       <Ret> ()
     bb15:
-      <CondBr> (s20)
+      <Store> (s20, a2, 1)
+      <Load> (a2, 1) -> s21: bool
+      <CondBr> (s21)
       -> bb16, bb11
     bb16:
       <Br> ()
@@ -825,11 +837,6 @@
       <CondBr> (s7)
       -> bb2, bb1
     bb1:
-      <GEP> (a0, 1, [i64 8]) -> s8: i64
-      <Store> (s6, s8, 8)
-      <Store> ([i64 1], a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s9: i64
-      <Load> (s9, 8) -> s10: i64
       <CMPult> (s4, s5) -> s11: bool
       <CondBr> (s11)
       -> bb4, bb3
@@ -846,7 +853,7 @@
       -> bb5
     bb5:
       phi [(bb3, s12), (bb4, s13)] -> p0: i64
-      <CMPule> (s10, p0) -> s15: bool
+      <CMPule> (s6, p0) -> s15: bool
       <Ret> (s15)
 }
 

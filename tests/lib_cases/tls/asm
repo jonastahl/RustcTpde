@@ -16,7 +16,8 @@ Disassembly of section .text:
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
-	sub    $0x40,%rsp
+	push   %r13
+	sub    $0x38,%rsp
 	mov    %rdi,%rbx
 	mov    (%rbx),%rbx
 	xor    %edi,%edi
@@ -24,31 +25,28 @@ Disassembly of section .text:
 	mov    %rax,%rbx
 	mov    %rbx,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x35>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x34>
 	movzbl (%rbx),%r12d
-	mov    %r12b,-0x2b(%rbp)
-	movb   $0x0,-0x2c(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x39>
-	movb   $0x1,-0x2c(%rbp)
-	movzbl -0x2c(%rbp),%ebx
-	movzbl -0x2b(%rbp),%r12d
-	mov    %bl,-0x2a(%rbp)
-	mov    %r12b,-0x29(%rbp)
-	movzbl -0x2a(%rbp),%eax
-	movzbl -0x29(%rbp),%ecx
-	movzbl %al,%eax
-	test   $0x1,%al
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x6a>
-	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x5b>
-	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x68>
+	xor    %ebx,%ebx
+	mov    %r12d,%r13d
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x3c>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	movzbl %bl,%ebx
+	test   $0x1,%bl
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x56>
+	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x47>
+	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_+0x54>
 	ud2
-	movzbl -0x29(%rbp),%eax
-	add    $0x40,%rsp
+	mov    %r13d,%eax
+	add    $0x38,%rsp
+	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
 	nopw   0x0(%rax,%rax,1)
+	nopl   (%rax)
 
 <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_set0uEB1E_>:
 	push   %rbp
@@ -92,7 +90,8 @@ Disassembly of section .text:
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
-	sub    $0x50,%rsp
+	push   %r13
+	sub    $0x48,%rsp
 	mov    (%rdi),%rdi
 	mov    %rdi,-0x58(%rbp)
 	xor    %edi,%edi
@@ -100,16 +99,17 @@ Disassembly of section .text:
 	mov    %rax,%rbx
 	mov    %rbx,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1I_+0x37>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1I_+0x36>
 	movzbl (%rbx),%r12d
-	mov    %r12b,-0x29(%rbp)
-	movb   $0x0,-0x2a(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1I_+0x3b>
-	movb   $0x1,-0x2a(%rbp)
-	movzbl -0x2a(%rbp),%eax
-	movzbl -0x29(%rbp),%ecx
-	mov    %ecx,%edx
-	add    $0x50,%rsp
+	xor    %ebx,%ebx
+	mov    %r12d,%r13d
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1I_+0x3e>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	mov    %ebx,%eax
+	mov    %r13d,%edx
+	add    $0x48,%rsp
+	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
@@ -162,44 +162,38 @@ Disassembly of section .text:
 	mov    %rax,%rbx
 	mov    %rbx,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x63>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x5d>
 	mov    %rbx,%rax
 	mov    (%rax),%r12d
 	lea    0x1(%r12),%r13d
 	cmp    %r12d,%r13d
-	jb     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x55>
+	jb     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x4f>
 	mov    %rbx,%rax
 	mov    (%rax),%ecx
 	mov    %r13d,(%rax)
 	mov    (%rbx),%r12d
-	mov    %r12d,-0x34(%rbp)
-	movl   $0x0,-0x38(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x6a>
-	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x54>
-	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x61>
+	xor    %ebx,%ebx
+	mov    %r12d,%r13d
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x65>
+	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x4e>
+	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x5b>
 	ud2
-	movl   $0x1,-0x38(%rbp)
-	mov    -0x38(%rbp),%ebx
-	mov    -0x34(%rbp),%r12d
-	mov    %ebx,-0x30(%rbp)
-	mov    %r12d,-0x2c(%rbp)
-	mov    -0x30(%rbp),%eax
-	mov    -0x2c(%rbp),%ecx
-	mov    %eax,%eax
-	test   $0x1,%al
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x96>
-	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x87>
-	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x94>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	mov    %ebx,%ebx
+	test   $0x1,%bl
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x7e>
+	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x6f>
+	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_+0x7c>
 	ud2
-	mov    -0x2c(%rbp),%eax
+	mov    %r13d,%eax
 	add    $0x48,%rsp
 	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopw   0x0(%rax,%rax,1)
-	nopl   (%rax)
+	nopl   0x0(%rax)
 
 <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_>:
 	push   %rbp
@@ -215,33 +209,33 @@ Disassembly of section .text:
 	mov    %rax,%rbx
 	mov    %rbx,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x65>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x5f>
 	mov    %rbx,%rax
 	mov    (%rax),%r12d
 	lea    0x1(%r12),%r13d
 	cmp    %r12d,%r13d
-	jb     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x57>
+	jb     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x51>
 	mov    %rbx,%rax
 	mov    (%rax),%ecx
 	mov    %r13d,(%rax)
 	mov    (%rbx),%r12d
-	mov    %r12d,-0x2c(%rbp)
-	movl   $0x0,-0x30(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x6c>
-	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x56>
-	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x63>
+	xor    %ebx,%ebx
+	mov    %r12d,%r13d
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x67>
+	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x50>
+	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_+0x5d>
 	ud2
-	movl   $0x1,-0x30(%rbp)
-	mov    -0x30(%rbp),%eax
-	mov    -0x2c(%rbp),%ecx
-	mov    %ecx,%edx
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	mov    %ebx,%eax
+	mov    %r13d,%edx
 	add    $0x48,%rsp
 	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nop
+	nopw   0x0(%rax,%rax,1)
 
 <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_>:
 	push   %rbp
@@ -259,7 +253,7 @@ Disassembly of section .text:
 	mov    %rax,%rbx
 	mov    %rbx,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x57>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x50>
 	mov    %rbx,%rax
 	mov    (%rax),%r13
 	mov    (%r12),%r14
@@ -268,22 +262,17 @@ Disassembly of section .text:
 	mov    (%rax),%rcx
 	mov    %r12,(%rax)
 	mov    (%rbx),%r12
-	mov    %r12,-0x48(%rbp)
-	movq   $0x0,-0x50(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x5f>
-	movq   $0x1,-0x50(%rbp)
-	mov    -0x50(%rbp),%rbx
-	mov    -0x48(%rbp),%r12
-	mov    %rbx,-0x40(%rbp)
-	mov    %r12,-0x38(%rbp)
-	mov    -0x40(%rbp),%rax
-	mov    -0x38(%rbp),%rcx
-	test   $0x1,%al
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x8d>
-	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x7e>
-	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x8b>
+	xor    %ebx,%ebx
+	mov    %r12,%r13
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x58>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	test   $0x1,%bl
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x6f>
+	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x60>
+	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_+0x6d>
 	ud2
-	mov    -0x38(%rbp),%rax
+	mov    %r13,%rax
 	add    $0x50,%rsp
 	pop    %r14
 	pop    %r13
@@ -291,14 +280,15 @@ Disassembly of section .text:
 	pop    %rbx
 	pop    %rbp
 	ret
-	xchg   %ax,%ax
+	nop
 
 <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_>:
 	push   %rbp
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
-	sub    $0x60,%rsp
+	push   %r13
+	sub    $0x58,%rsp
 	mov    %rdi,%rbx
 	mov    (%rbx),%rbx
 	xor    %edi,%edi
@@ -306,30 +296,25 @@ Disassembly of section .text:
 	mov    %rax,%rbx
 	mov    %rbx,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x38>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x33>
 	mov    (%rbx),%r12
-	mov    %r12,-0x48(%rbp)
-	movq   $0x0,-0x50(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x40>
-	movq   $0x1,-0x50(%rbp)
-	mov    -0x50(%rbp),%rbx
-	mov    -0x48(%rbp),%r12
-	mov    %rbx,-0x40(%rbp)
-	mov    %r12,-0x38(%rbp)
-	mov    -0x40(%rbp),%rax
-	mov    -0x38(%rbp),%rcx
-	test   $0x1,%al
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x6e>
-	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x5f>
-	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x6c>
+	xor    %ebx,%ebx
+	mov    %r12,%r13
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x3b>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	test   $0x1,%bl
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x52>
+	lea    -0x8(%rip),%rdi        # <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x43>
+	call   <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_+0x50>
 	ud2
-	mov    -0x38(%rbp),%rax
-	add    $0x60,%rsp
+	mov    %r13,%rax
+	add    $0x58,%rsp
+	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopl   0x0(%rax,%rax,1)
 
 <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1I_>:
 	push   %rbp
@@ -347,7 +332,7 @@ Disassembly of section .text:
 	mov    %rax,%r12
 	mov    %r12,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1I_+0x59>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1I_+0x53>
 	mov    %r12,%rax
 	mov    (%rax),%r13
 	mov    (%rbx),%r14
@@ -356,13 +341,13 @@ Disassembly of section .text:
 	mov    (%rax),%rcx
 	mov    %rbx,(%rax)
 	mov    (%r12),%rbx
-	mov    %rbx,-0x38(%rbp)
-	movq   $0x0,-0x40(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1I_+0x61>
-	movq   $0x1,-0x40(%rbp)
-	mov    -0x40(%rbp),%rax
-	mov    -0x38(%rbp),%rcx
-	mov    %rcx,%rdx
+	xor    %r12d,%r12d
+	mov    %rbx,%r13
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1I_+0x5c>
+	mov    $0x1,%r12d
+	xor    %r13d,%r13d
+	mov    %r12,%rax
+	mov    %r13,%rdx
 	add    $0x40,%rsp
 	pop    %r14
 	pop    %r13
@@ -370,14 +355,15 @@ Disassembly of section .text:
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopl   0x0(%rax)
+	nop
 
 <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1I_>:
 	push   %rbp
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
-	sub    $0x50,%rsp
+	push   %r13
+	sub    $0x48,%rsp
 	mov    (%rdi),%rdi
 	mov    %rdi,-0x60(%rbp)
 	xor    %edi,%edi
@@ -385,22 +371,22 @@ Disassembly of section .text:
 	mov    %rax,%rbx
 	mov    %rbx,%rax
 	test   %rax,%rax
-	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1I_+0x3a>
+	je     <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1I_+0x35>
 	mov    (%rbx),%r12
-	mov    %r12,-0x38(%rbp)
-	movq   $0x0,-0x40(%rbp)
-	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1I_+0x42>
-	movq   $0x1,-0x40(%rbp)
-	mov    -0x40(%rbp),%rax
-	mov    -0x38(%rbp),%rcx
-	mov    %rcx,%rdx
-	add    $0x50,%rsp
+	xor    %ebx,%ebx
+	mov    %r12,%r13
+	jmp    <_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1I_+0x3d>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	mov    %rbx,%rax
+	mov    %r13,%rdx
+	add    $0x48,%rsp
+	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopw   0x0(%rax,%rax,1)
-	nop
+	xchg   %ax,%ax
 
 <_RNvMs7_NtCs5bICpQ07Uc4_4core4cellINtB5_4CellhE3setCslFJ5zlOYuKy_6source>:
 	movzbl (%rdi),%eax

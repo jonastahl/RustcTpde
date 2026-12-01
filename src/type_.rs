@@ -1,7 +1,6 @@
 use crate::context::{CodegenCx, GenericCx, SCx};
 use crate::shared::ir::{
-    AccessInfo, ArgExtension, ArgInfo, ArgKind, FullType, FunctionSignature, Type, vector_info,
-    vector_type,
+    ArgExtension, ArgInfo, ArgKind, FullType, FunctionSignature, Type, vector_info, vector_type,
 };
 use core::borrow::Borrow;
 use rustc_abi::{AddressSpace, BackendRepr, Float, Primitive, Reg, RegKind, Scalar};
@@ -237,7 +236,6 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                     extension: ArgExtension::None,
                     size: attrs.pointee_size.bytes() as u32,
                     align: attrs.pointee_align.map_or_else(|| 1, |a| a.bytes() as u32),
-                    access_info: AccessInfo::default(),
                 })
             }
             _ => (),
@@ -262,7 +260,6 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                         extension: map_arg_extension(attrs.arg_ext),
                         size: 0,
                         align: 0,
-                        access_info: AccessInfo::default(),
                     })
                 }
                 PassMode::Pair(attrs_a, attrs_b) => {
@@ -275,7 +272,6 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                         extension: map_arg_extension(attrs_a.arg_ext),
                         size: 0,
                         align: 0,
-                        access_info: AccessInfo::default(),
                     });
                     slots.push(b);
                     arg_infos.push(ArgInfo {
@@ -283,7 +279,6 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                         extension: map_arg_extension(attrs_b.arg_ext),
                         size: 0,
                         align: 0,
-                        access_info: AccessInfo::default(),
                     });
                 }
                 PassMode::Indirect {
@@ -297,7 +292,6 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                         extension: ArgExtension::None,
                         size: attrs.pointee_size.bytes() as u32,
                         align: attrs.pointee_align.map_or_else(|| 1, |a| a.bytes() as u32),
-                        access_info: AccessInfo::default(),
                     });
                 }
                 PassMode::Indirect {

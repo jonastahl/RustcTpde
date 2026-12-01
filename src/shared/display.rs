@@ -171,22 +171,6 @@ impl<'a> FunctionPrinter<'a> {
         }
     }
 
-    fn phi(&self, block: u32, index: u32) -> Option<&ffi::Phi> {
-        let bb = self.func.basic_blocks.get(block as usize)?;
-        self.func.phis.get((bb.phi_start + index) as usize)
-    }
-
-    fn type_of(&self, slot: Value) -> Option<Type> {
-        Some(match slot {
-            Value::Slot(_, v) => self.func.slots.get(v as usize)?.ty,
-            Value::Phi(_, block, index) => self.phi(block, index)?.ty,
-            Value::Const(c) => decode_const(&self.module.consts, c).0,
-            Value::ConstVector(v) => self.module.const_vectors.get(v as usize)?.ty,
-            Value::Alloc(_) | Value::Func(_) | Value::Global(_) | Value::GlobalPtr(_) => Type::ptr,
-            Value::Raw(_) | Value::Pair(_) => return None,
-        })
-    }
-
     fn write_operand(
         &self,
         out: &mut impl Write,
@@ -207,9 +191,14 @@ impl<'a> FunctionPrinter<'a> {
         }
     }
 
-    fn write_typed(&self, out: &mut impl Write, slot: Value, referenced: &mut Vec<usize>) -> Result {
+    fn write_typed(
+        &self,
+        out: &mut impl Write,
+        slot: Value,
+        referenced: &mut Vec<usize>,
+    ) -> Result {
         self.write_operand(out, slot, referenced)?;
-        match self.type_of(slot) {
+        match self.module.type_of(slot.to_ffi(), self.func) {
             Some(ty) => write!(out, ": {}", ty_name(ty)),
             None => Ok(()),
         }
@@ -225,7 +214,7 @@ impl<'a> FunctionPrinter<'a> {
         let start = ret.ops_start as usize;
         self.func.operands[start..start + ret.ops_len as usize]
             .iter()
-            .map(|&op| self.type_of(Value::from_ffi(op)))
+            .map(|&op| self.module.type_of(op, self.func))
             .collect()
     }
 

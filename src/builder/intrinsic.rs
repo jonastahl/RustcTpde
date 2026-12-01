@@ -1,6 +1,6 @@
 use crate::builder::Builder;
 use crate::context::LibFunc;
-use crate::shared::ir::{FullType, InstructionKind, LandingPadKind, Value, Type};
+use crate::shared::ir::{FullType, InstructionKind, LandingPadKind, Type, Value};
 use rustc_abi::{Align, Size};
 use rustc_codegen_ssa::MemFlags;
 use rustc_codegen_ssa::RetagInfo;

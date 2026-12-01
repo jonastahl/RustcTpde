@@ -178,8 +178,8 @@ pub fn vector_type(elem: Type, count: u64) -> Option<Type> {
 }
 
 pub use super::ffi::{
-    AccessInfo, AccessInfoState, ArgExtension, ArgInfo, ArgKind, AtomicOrdering, AtomicRmwBinOp,
-    InstructionKind, LandingPadKind, Type,
+    ArgExtension, ArgInfo, ArgKind, AtomicOrdering, AtomicRmwBinOp, InstructionKind,
+    LandingPadKind, Type,
 };
 
 pub struct Module {
@@ -749,26 +749,6 @@ impl Module {
             block.insts_len += 1;
         }
 
-        if self.opt.promote {
-            match instr {
-                InstructionKind::Load | InstructionKind::Store | InstructionKind::PairGEP => {}
-                InstructionKind::Call => {
-                    for op in ops {
-                        if let Some(info) = access_info_intern(function, op) {
-                            info.call_forwards += 1;
-                        }
-                    }
-                }
-                _ => {
-                    for op in ops {
-                        if let Some(info) = access_info_intern(function, op) {
-                            info.state = AccessInfoState::Complex;
-                        }
-                    }
-                }
-            }
-        }
-
         ret.result()
     }
 
@@ -782,11 +762,6 @@ impl Module {
         let block = &mut function.basic_blocks[bb.index()];
         block.suc_start = start as u32;
         block.suc_len = (function.successors.len() - start) as u32;
-    }
-
-    pub fn access_info(&mut self, f: Function, ptr: &Value) -> Option<&mut AccessInfo> {
-        let func = self.get_function_mut(&f);
-        access_info_intern(func, ptr)
     }
 
     pub fn add_call(
@@ -861,11 +836,7 @@ impl Module {
     pub fn add_alloca(&mut self, func: Function, size: usize, align: usize) -> Value {
         let func = self.get_function_mut(&func);
 
-        func.allocas.push(ffi::Alloca {
-            size,
-            align,
-            access_info: AccessInfo::default(),
-        });
+        func.allocas.push(ffi::Alloca { size, align });
         Value::new_alloc((func.allocas.len() - 1) as u32)
     }
 
@@ -969,11 +940,6 @@ impl Module {
         let function = &mut self.tpde.functions[func.0];
 
         function.set_phi_incoming(phi, slot, from, value.to_ffi());
-        if self.opt.promote
-            && let Some(info) = access_info_intern(function, &value)
-        {
-            info.state = AccessInfoState::Complex;
-        }
     }
 
     pub fn add_br(&mut self, bb: BasicBlock, to: BasicBlock) {
@@ -1093,19 +1059,6 @@ impl BasicBlock {
     }
 }
 
-pub(super) fn access_info_intern<'a>(
-    func: &'a mut ffi::Function,
-    ptr: &Value,
-) -> Option<&'a mut AccessInfo> {
-    match ptr {
-        Value::Alloc(a) => Some(&mut func.allocas[*a as usize].access_info),
-        Value::Slot(f, v) if *v < (func.args.len() as u32) => {
-            Some(&mut func.args[*v as usize].access_info)
-        }
-        _ => None,
-    }
-}
-
 pub(super) fn decode_inline_const(c: u32) -> Option<(Type, u128)> {
     if c & INLINE_CONST_BIT == 0 {
         return None;
@@ -1144,6 +1097,20 @@ impl ModuleTpde {
         let consts = &mut self.consts;
         consts.push(ffi::Const::new(ty, data));
         Value::new_pool_const((consts.len() - 1) as u32)
+    }
+
+    pub fn type_of(&self, slot: u32, func: &ffi::Function) -> Option<Type> {
+        Some(match Value::from_ffi(slot) {
+            Value::Slot(_, v) => func.slots.get(v as usize)?.ty,
+            Value::Phi(_, block, index) => {
+                let bb = func.basic_blocks.get(block as usize)?;
+                func.phis.get((bb.phi_start + index) as usize)?.ty
+            }
+            Value::Const(c) => decode_const(&self.consts, c).0,
+            Value::ConstVector(v) => self.const_vectors.get(v as usize)?.ty,
+            Value::Alloc(_) | Value::Func(_) | Value::Global(_) | Value::GlobalPtr(_) => Type::ptr,
+            Value::Raw(_) | Value::Pair(_) => return None,
+        })
     }
 }
 
@@ -1305,9 +1272,29 @@ impl BasicBlock {
     }
 }
 
+impl ffi::Instruction {
+    pub(super) fn ops(&self) -> Range<usize> {
+        self.ops_start as usize..(self.ops_start + self.ops_len) as usize
+    }
+}
+
 impl ffi::BasicBlock {
     pub(super) fn successors(&self) -> Range<usize> {
         self.suc_start as usize..(self.suc_start + self.suc_len) as usize
+    }
+
+    pub(super) fn insts(&self) -> Range<usize> {
+        self.insts_start as usize..(self.insts_start + self.insts_len) as usize
+    }
+
+    pub(super) fn phis(&self) -> Range<usize> {
+        self.phi_start as usize..(self.phi_start + self.phi_len) as usize
+    }
+}
+
+impl ffi::Phi {
+    pub(super) fn values(&self) -> Range<usize> {
+        self.incoming_start as usize..(self.incoming_start + self.incoming_len * 2) as usize
     }
 }
 
@@ -1359,59 +1346,4 @@ pub fn convert_atomic_order(order: rustc_middle::ty::AtomicOrdering) -> AtomicOr
         rustc_middle::ty::AtomicOrdering::AcqRel => AtomicOrdering::AcquireRelease,
         rustc_middle::ty::AtomicOrdering::SeqCst => AtomicOrdering::SequentiallyConsistent,
     }
-}
-
-pub fn update_access_info(
-    access_info: &mut AccessInfo,
-    ty: Type,
-    size: u32,
-    offset: u32,
-    written: bool,
-) {
-    // We only care about small values as we don't promote larger structs/vecs
-    if size > u8::MAX as u32 || offset > u8::MAX as u32 {
-        access_info.state = AccessInfoState::Complex;
-        return;
-    }
-    let size = size as u8;
-    let offset = offset as u8;
-
-    if offset == 0 {
-        if size == access_info.size_a && ty == access_info.ty_a {
-            return;
-        }
-        if access_info.size_a == 0 && (access_info.size_b == 0 || size <= access_info.offset_b) {
-            access_info.ty_a = ty;
-            access_info.size_a = size;
-            return;
-        }
-    } else if offset > 0 {
-        if ty == access_info.ty_b && offset == access_info.offset_b && size == access_info.size_b {
-            return;
-        }
-        if access_info.size_b == 0 && offset >= access_info.size_a {
-            access_info.ty_b = ty;
-            access_info.size_b = size;
-            access_info.offset_b = offset;
-            return;
-        }
-    }
-
-    access_info.state = AccessInfoState::Complex;
-}
-
-pub fn merge_access_states(a: AccessInfoState, b: AccessInfoState) -> AccessInfoState {
-    match (a, b) {
-        (AccessInfoState::Complex, _) => AccessInfoState::Complex,
-        (_, AccessInfoState::Complex) => AccessInfoState::Complex,
-        _ => AccessInfoState::Promotable,
-    }
-}
-
-pub fn alloc_used_a(info: &AccessInfo) -> bool {
-    info.size_a != 0
-}
-
-pub fn alloc_used_b(info: &AccessInfo) -> bool {
-    info.size_b != 0
 }

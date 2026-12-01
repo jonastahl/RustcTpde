@@ -1100,23 +1100,26 @@ Disassembly of section .text:
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
+	push   %r13
+	push   %r14
 	mov    %rdi,%rbx
 	mov    %rsi,%r12
 	cmp    %r12,%rbx
-	jl     <min_max+0x23>
-	mov    %r12,-0x40(%rbp)
-	mov    %rbx,-0x38(%rbp)
+	jl     <min_max+0x25>
+	mov    %r12,%r13
+	mov    %rbx,%r14
 	jmp    <min_max+0x2b>
-	mov    %rbx,-0x40(%rbp)
-	mov    %r12,-0x38(%rbp)
-	mov    -0x40(%rbp),%rax
-	mov    -0x38(%rbp),%rcx
-	mov    %rcx,%rdx
+	mov    %rbx,%r13
+	mov    %r12,%r14
+	mov    %r13,%rax
+	mov    %r14,%rdx
+	pop    %r14
+	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopl   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
 
 <min_max_spread>:
 	push   %rbp
@@ -1124,35 +1127,36 @@ Disassembly of section .text:
 	push   %rbx
 	push   %r12
 	push   %r13
-	sub    $0x28,%rsp
+	push   %r14
+	sub    $0x20,%rsp
 	mov    %rdi,%rbx
 	mov    %rsi,%r12
 	cmp    %r12,%rbx
 	jl     <min_max_spread+0x29>
-	mov    %r12,-0x40(%rbp)
-	mov    %rbx,-0x38(%rbp)
-	jmp    <min_max_spread+0x31>
-	mov    %rbx,-0x40(%rbp)
-	mov    %r12,-0x38(%rbp)
-	mov    -0x40(%rbp),%rbx
-	mov    -0x38(%rbp),%r12
-	xor    %eax,%eax
 	mov    %r12,%r13
-	sub    %rbx,%r13
+	mov    %rbx,%r14
+	jmp    <min_max_spread+0x2f>
+	mov    %rbx,%r13
+	mov    %r12,%r14
+	xor    %eax,%eax
+	mov    %r14,%rbx
+	sub    %r13,%rbx
 	seto   %al
-	jo     <min_max_spread+0x52>
-	mov    %r13,%rax
-	jmp    <min_max_spread+0x60>
-	lea    -0x8(%rip),%rdi        # <min_max_spread+0x51>
-	call   <min_max_spread+0x5e>
+	jo     <min_max_spread+0x48>
+	mov    %rbx,%rax
+	jmp    <min_max_spread+0x56>
+	lea    -0x8(%rip),%rdi        # <min_max_spread+0x47>
+	call   <min_max_spread+0x54>
 	ud2
-	add    $0x28,%rsp
+	add    $0x20,%rsp
+	pop    %r14
 	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopl   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+	nopl   0x0(%rax)
 
 <narrow_args>:
 	push   %rbp
@@ -1609,15 +1613,8 @@ Disassembly of section .text:
 <struct16_swap>:
 	push   %rbp
 	mov    %rsp,%rbp
-	mov    %rdi,-0x40(%rbp)
-	mov    %rsi,-0x38(%rbp)
-	mov    -0x38(%rbp),%rax
-	mov    -0x40(%rbp),%rcx
-	mov    %rax,-0x50(%rbp)
-	mov    %rcx,-0x48(%rbp)
-	mov    -0x50(%rbp),%rax
-	mov    -0x48(%rbp),%rcx
-	mov    %rcx,%rdx
+	mov    %rsi,%rax
+	mov    %rdi,%rdx
 	pop    %rbp
 	ret
 	nopl   0x0(%rax)

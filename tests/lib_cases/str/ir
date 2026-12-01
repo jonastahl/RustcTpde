@@ -2,7 +2,7 @@
   basic blocks:
     bb0:
       <Load> (g0, 8) -> s0: ptr
-      <PairGEP> (g0, 8, [i64 1]) -> s1: i64
+      <GEP> (g0, 8, [i64 1]) -> s1: i64
       <Load> (s1, 8) -> s2: i64
       <Ret> (s0, s2)
 }

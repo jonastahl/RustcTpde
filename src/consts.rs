@@ -1,6 +1,6 @@
 use crate::builder::Builder;
 use crate::context::CodegenCx;
-use crate::shared::ir::{Binding, Global, InstructionKind, Module, Value, Type};
+use crate::shared::ir::{Binding, Global, InstructionKind, Module, Type, Value};
 use rustc_abi::Size;
 use rustc_ast::Mutability;
 use rustc_attr_ir::Linkage;

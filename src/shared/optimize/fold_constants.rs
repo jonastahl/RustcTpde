@@ -78,9 +78,10 @@ impl ModuleTpde {
                         continue;
                     }
                     InstructionKind::Call | InstructionKind::Invoke
-                    if instr.ops_len > 1
-                    && let Value::Func(_) = Value::from_ffi(func.operands[ops])
-                    && matches!(Value::from_ffi(func.operands[ops + 1]), Value::Raw(_)) => {
+                        if instr.ops_len > 1
+                            && let Value::Func(_) = Value::from_ffi(func.operands[ops])
+                            && matches!(Value::from_ffi(func.operands[ops + 1]), Value::Raw(_)) =>
+                    {
                         func.operands.copy_within(ops + 2..ops_end, ops + 1);
                         instr.ops_len -= 1;
                         ops_end -= 1;

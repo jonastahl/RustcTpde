@@ -200,9 +200,6 @@
     bb4:
       phi [(bb2, [bool true]), (bb5, [bool false])] -> p0: bool
       <LandingPad> (0) -> s4: ptr, s5: i32
-      <Store> (s4, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s6: i64
-      <Store> (s5, s6, 8)
       <Br> ()
       -> bb3
     bb5:
@@ -216,9 +213,6 @@
       <Unreachable> ()
     bb8:
       <LandingPad> (0) -> s9: ptr, s10: i32
-      <Store> (s9, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s11: i64
-      <Store> (s10, s11, 8)
       <Br> ()
       -> bb7
     bb9:
@@ -250,9 +244,6 @@
     bb4:
       phi [(bb2, [bool true]), (bb5, [bool false])] -> p0: bool
       <LandingPad> (0) -> s4: ptr, s5: i32
-      <Store> (s4, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s6: i64
-      <Store> (s5, s6, 8)
       <Br> ()
       -> bb3
     bb5:
@@ -266,9 +257,6 @@
       <Unreachable> ()
     bb8:
       <LandingPad> (0) -> s9: ptr, s10: i32
-      <Store> (s9, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s11: i64
-      <Store> (s10, s11, 8)
       <Br> ()
       -> bb7
     bb9:

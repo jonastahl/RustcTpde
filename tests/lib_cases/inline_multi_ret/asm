@@ -95,28 +95,20 @@ Disassembly of section .text:
 	mov    %rdi,%rbx
 	mov    %rsi,%r12
 	cmp    %r12,%rbx
-	ja     <ordered_diff+0x39>
-	mov    %rbx,-0x40(%rbp)
-	mov    %r12,-0x38(%rbp)
-	mov    -0x40(%rbp),%rax
-	mov    -0x38(%rbp),%rcx
-	mov    %rax,%r13
-	mov    %rcx,%r14
-	jmp    <ordered_diff+0x4f>
-	mov    %r12,-0x40(%rbp)
-	mov    %rbx,-0x38(%rbp)
-	mov    -0x40(%rbp),%rax
-	mov    -0x38(%rbp),%rcx
-	mov    %rax,%r13
-	mov    %rcx,%r14
+	ja     <ordered_diff+0x29>
+	mov    %rbx,%r13
+	mov    %r12,%r14
+	jmp    <ordered_diff+0x2f>
+	mov    %r12,%r13
+	mov    %rbx,%r14
 	mov    %r14,%rbx
 	sub    %r13,%rbx
 	cmp    %r13,%r14
-	jb     <ordered_diff+0x66>
+	jb     <ordered_diff+0x46>
 	mov    %rbx,%rax
-	jmp    <ordered_diff+0x74>
-	lea    -0x8(%rip),%rdi        # <ordered_diff+0x65>
-	call   <ordered_diff+0x72>
+	jmp    <ordered_diff+0x54>
+	lea    -0x8(%rip),%rdi        # <ordered_diff+0x45>
+	call   <ordered_diff+0x52>
 	ud2
 	add    $0x20,%rsp
 	pop    %r14

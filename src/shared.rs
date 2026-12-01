@@ -102,7 +102,6 @@ mod ffi {
         extension: ArgExtension,
         size: u32,
         align: u32,
-        access_info: AccessInfo,
     }
 
     #[derive(Debug, Clone)]
@@ -288,7 +287,6 @@ mod ffi {
         Store,
         Load,
         GEP,
-        PairGEP,
         Copy,
 
         Select,
@@ -419,26 +417,6 @@ mod ffi {
     pub struct Alloca {
         size: usize,
         align: usize,
-        access_info: AccessInfo,
-    }
-
-    #[derive(Default, Debug, Clone, Copy)]
-    pub struct AccessInfo {
-        state: AccessInfoState,
-        /// Tracks to how many calls this value was passed, is decremented by inlining
-        call_forwards: u16,
-        size_a: u8,
-        ty_a: Type,
-        size_b: u8,
-        ty_b: Type,
-        offset_b: u8,
-    }
-
-    #[derive(Default, Debug, Clone, Copy)]
-    pub enum AccessInfoState {
-        #[default]
-        Promotable,
-        Complex,
     }
 
     pub struct ConstVector {

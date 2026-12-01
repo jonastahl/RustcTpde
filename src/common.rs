@@ -1,6 +1,6 @@
 use crate::consts::IsInitOrFini;
 use crate::context::CodegenCx;
-use crate::shared::ir::{Binding, FullType, Value, Type};
+use crate::shared::ir::{Binding, FullType, Type, Value};
 use rustc_abi::Size;
 use rustc_ast::Mutability;
 use rustc_attr_ir::Linkage;

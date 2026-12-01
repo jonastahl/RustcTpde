@@ -1,6 +1,6 @@
 use crate::builder::Builder;
 use crate::shared::ir::{
-    ArgInfo, Binding, FullType, Function, FunctionSignature, Global, Module, Value, Type,
+    ArgInfo, Binding, FullType, Function, FunctionSignature, Global, Module, Type, Value,
 };
 use core::borrow::Borrow;
 use rustc_abi::TargetDataLayout;

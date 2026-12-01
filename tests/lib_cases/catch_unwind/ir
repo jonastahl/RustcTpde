@@ -26,7 +26,7 @@
       -> bb5
     bb4:
       <Load> (a0, 8) -> s7: ptr
-      <PairGEP> (a0, 8, [i64 1]) -> s8: i64
+      <GEP> (a0, 8, [i64 1]) -> s8: i64
       <Load> (s8, 8) -> s9: ptr
       <Store> (s7, s0, 8)
       <GEP> (s0, 1, [i64 8]) -> s10: i64
@@ -65,7 +65,7 @@
       -> bb5
     bb4:
       <Load> (a0, 8) -> s7: ptr
-      <PairGEP> (a0, 8, [i64 1]) -> s8: i64
+      <GEP> (a0, 8, [i64 1]) -> s8: i64
       <Load> (s8, 8) -> s9: ptr
       <Store> (s7, s0, 8)
       <GEP> (s0, 1, [i64 8]) -> s10: i64
@@ -122,7 +122,7 @@
       -> bb3
     bb5:
       <Load> (s0, 8) -> s7: ptr
-      <PairGEP> (s0, 8, [i64 1]) -> s8: i64
+      <GEP> (s0, 8, [i64 1]) -> s8: i64
       <Load> (s8, 8) -> s9: ptr
       <Cast> (s7) -> s10: ptr
       <GEP> (s9, 1, [i64 0]) -> s11: i64
@@ -142,9 +142,6 @@
       -> bb11, bb10
     bb9:
       <LandingPad> (0) -> s14: ptr, s15: i32
-      <Store> (s14, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s16: i64
-      <Store> (s15, s16, 8)
       <Br> ()
       -> bb8
     bb10:
@@ -152,10 +149,7 @@
       <Call> (f24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking16panic_in_cleanup
       <Unreachable> ()
     bb11:
-      <Load> (a0, 8) -> s19: ptr
-      <GEP> (a0, 1, [i64 8]) -> s20: i64
-      <Load> (s20, 8) -> s21: i32
-      <Resume> (s19)
+      <Resume> (s14)
 }
 
 [f4] _RINvNtCs5bICpQ07Uc4_4core3ptr9drop_glueINtNtCs2J69gggMDAQ_5alloc5boxed3BoxDNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EECslFJ5zlOYuKy_6source(s0: ptr) !got {
@@ -167,7 +161,7 @@
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s1: ptr
-      <PairGEP> (s0, 8, [i64 1]) -> s2: i64
+      <GEP> (s0, 8, [i64 1]) -> s2: i64
       <Load> (s2, 8) -> s3: ptr
       <Cast> (s1) -> s4: ptr
       <GEP> (s3, 1, [i64 0]) -> s5: i64
@@ -186,9 +180,6 @@
       -> bb6, bb5
     bb4:
       <LandingPad> (0) -> s8: ptr, s9: i32
-      <Store> (s8, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s10: i64
-      <Store> (s9, s10, 8)
       <Br> ()
       -> bb3
     bb5:
@@ -196,10 +187,7 @@
       <Call> (f24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking16panic_in_cleanup
       <Unreachable> ()
     bb6:
-      <Load> (a0, 8) -> s13: ptr
-      <GEP> (a0, 1, [i64 8]) -> s14: i64
-      <Load> (s14, 8) -> s15: i32
-      <Resume> (s13)
+      <Resume> (s8)
 }
 
 [f5] _RINvNtCs5bICpQ07Uc4_4core3ptr9drop_glueNtCslFJ5zlOYuKy_6source5GuardEBD_(s0: ptr) !got !never_delete {
@@ -243,9 +231,6 @@
       -> bb8, bb7
     bb5:
       <LandingPad> (0) -> s5: ptr, s6: i32
-      <Store> (s5, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s7: i64
-      <Store> (s6, s7, 8)
       <Br> ()
       -> bb4
     bb6:
@@ -256,10 +241,7 @@
       <Call> (f24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking16panic_in_cleanup
       <Unreachable> ()
     bb8:
-      <Load> (a1, 8) -> s11: ptr
-      <GEP> (a1, 1, [i64 8]) -> s12: i64
-      <Load> (s12, 8) -> s13: i32
-      <Resume> (s11)
+      <Resume> (s5)
     bb9:
       <Br> ()
       -> bb2
@@ -463,7 +445,7 @@
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s1: ptr
-      <PairGEP> (s0, 8, [i64 1]) -> s2: i64
+      <GEP> (s0, 8, [i64 1]) -> s2: i64
       <Load> (s2, 8) -> s3: ptr
       <Cast> (s1) -> s4: ptr
       <Cast> (s1) -> s5: ptr
@@ -632,7 +614,7 @@
       -> bb10
     bb12:
       <Load> (a2, 8) -> s16: ptr
-      <PairGEP> (a2, 8, [i64 1]) -> s17: i64
+      <GEP> (a2, 8, [i64 1]) -> s17: i64
       <Load> (s17, 8) -> s18: ptr
       <Cast> (s16) -> s19: ptr
       <GEP> (s18, 1, [i64 0]) -> s20: i64
@@ -653,9 +635,6 @@
       -> bb18, bb17
     bb16:
       <LandingPad> (0) -> s23: ptr, s24: i32
-      <Store> (s23, a3, 8)
-      <GEP> (a3, 1, [i64 8]) -> s25: i64
-      <Store> (s24, s25, 8)
       <Br> ()
       -> bb15
     bb17:
@@ -663,10 +642,7 @@
       <Call> (f24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking16panic_in_cleanup
       <Unreachable> ()
     bb18:
-      <Load> (a3, 8) -> s28: ptr
-      <GEP> (a3, 1, [i64 8]) -> s29: i64
-      <Load> (s29, 8) -> s30: i32
-      <Resume> (s28)
+      <Resume> (s23)
 }
 
 [f18] try_call_guarded(s0: i32) -> i32 !got {
@@ -731,7 +707,7 @@
       -> bb10
     bb12:
       <Load> (a2, 8) -> s16: ptr
-      <PairGEP> (a2, 8, [i64 1]) -> s17: i64
+      <GEP> (a2, 8, [i64 1]) -> s17: i64
       <Load> (s17, 8) -> s18: ptr
       <Cast> (s16) -> s19: ptr
       <GEP> (s18, 1, [i64 0]) -> s20: i64
@@ -752,9 +728,6 @@
       -> bb18, bb17
     bb16:
       <LandingPad> (0) -> s23: ptr, s24: i32
-      <Store> (s23, a3, 8)
-      <GEP> (a3, 1, [i64 8]) -> s25: i64
-      <Store> (s24, s25, 8)
       <Br> ()
       -> bb15
     bb17:
@@ -762,10 +735,7 @@
       <Call> (f24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking16panic_in_cleanup
       <Unreachable> ()
     bb18:
-      <Load> (a3, 8) -> s28: ptr
-      <GEP> (a3, 1, [i64 8]) -> s29: i64
-      <Load> (s29, 8) -> s30: i32
-      <Resume> (s28)
+      <Resume> (s23)
 }
 
 [f19] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete

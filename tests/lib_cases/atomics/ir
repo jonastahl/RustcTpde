@@ -16,54 +16,37 @@
       <Br> ()
       -> bb2
     bb2:
-      phi [(bb1, p2), (bb7, s27)] -> p0: i32
+      phi [(bb1, p6), (bb7, s19)] -> p0: i32
       <Br> ()
       -> bb15
     bb3:
-      <Load> (a2, 4) -> s9: i32
-      <PairGEP> (a2, 4, [i64 1]) -> s10: i64
-      <Load> (s10, 4) -> s11: i32
-      <zExt> (s9) -> s12: i64
+      <zExt> (p3) -> s12: i64
       <Trunc> (s12) -> s13: bool
       <CondBr> (s13)
       -> bb4, bb5
     bb4:
-      <GEP> (a2, 1, [i64 4]) -> s14: i64
-      <Load> (s14, 4) -> s15: i32
       <Cast> (s0) -> s16: ptr
-      <Call> (f18, s16, p1, s15, s1, s2) -> s18: i32, s19: i32    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source
-      <Store> (s18, a1, 4)
-      <PairGEP> (a1, 4, [i64 1]) -> s20: i64
-      <Store> (s19, s20, 4)
+      <Call> (f18, s16, p5, p4, s1, s2) -> s18: i32, s19: i32    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source
       <Br> ()
       -> bb6
     bb5:
-      <GEP> (a1, 1, [i64 4]) -> s29: i64
-      <Store> (p1, s29, 4)
-      <Store> ([i32 1], a1, 4)
       <Br> ()
       -> bb9
     bb6:
-      <Load> (a1, 4) -> s21: i32
-      <PairGEP> (a1, 4, [i64 1]) -> s22: i64
-      <Load> (s22, 4) -> s23: i32
-      <zExt> (s21) -> s24: i64
+      <zExt> (s18) -> s24: i64
       <Trunc> (s24) -> s25: bool
       <CondBr> (s25)
       -> bb7, bb8
     bb7:
-      <GEP> (a1, 1, [i64 4]) -> s26: i64
-      <Load> (s26, 4) -> s27: i32
       <Br> ()
       -> bb2
     bb8:
       <Br> ()
       -> bb9
     bb9:
-      <Load> (a1, 4) -> s30: i32
-      <PairGEP> (a1, 4, [i64 1]) -> s31: i64
-      <Load> (s31, 4) -> s32: i32
-      <Ret> (s30, s32)
+      phi [(bb5, [i32 1]), (bb8, s18)] -> p1: i32
+      phi [(bb5, p5), (bb8, s19)] -> p2: i32
+      <Ret> (p1, p2)
     bb10:
       <Unreachable> ()
     bb11:
@@ -72,9 +55,6 @@
       <Unreachable> ()
     bb13:
       <AddRet> ()
-      <Store> (s46, a2, 4)
-      <PairGEP> (a2, 4, [i64 1]) -> s8: i64
-      <Store> (s48, s8, 4)
       <Br> ()
       -> bb3
     bb14:
@@ -96,25 +76,18 @@
       <CondBr> (s40)
       -> bb20, bb19
     bb19:
-      <GEP> (a4, 1, [i64 4]) -> s41: i64
-      <Store> (s39, s41, 4)
-      <Store> ([i32 1], a4, 4)
       <Br> ()
       -> bb21
     bb20:
       <Load> (g153+0, 4) -> s42: i32
-      <PairGEP> (g153+0, 4, [i64 1]) -> s43: i64
+      <GEP> (g153+0, 4, [i64 1]) -> s43: i64
       <Load> (s43, 4) -> s44: i32
-      <Store> (s42, a4, 4)
-      <GEP> (a4, 1, [i64 4]) -> s45: i64
-      <Store> (s44, s45, 4)
       <Br> ()
       -> bb21
     bb21:
-      phi [(bb19, p0), (bb20, p0)] -> p1: i32
-      <Load> (a4, 4) -> s46: i32
-      <PairGEP> (a4, 4, [i64 1]) -> s47: i64
-      <Load> (s47, 4) -> s48: i32
+      phi [(bb19, [i32 1]), (bb20, s42)] -> p3: i32
+      phi [(bb19, s39), (bb20, s44)] -> p4: i32
+      phi [(bb19, p0), (bb20, p0)] -> p5: i32
       <Br> ()
       -> bb17
     bb22:
@@ -160,7 +133,7 @@
       <Br> ()
       -> bb31
     bb31:
-      phi [(bb26, s52), (bb28, s59), (bb30, s66)] -> p2: i32
+      phi [(bb26, s52), (bb28, s59), (bb30, s66)] -> p6: i32
       <Br> ()
       -> bb23
 }
@@ -680,132 +653,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: ptr, s8: bool
-      <Store> (s7, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s9: i64
-      <Store> (s8, s9, 8)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: ptr, s11: bool
-      <Store> (s10, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s12: i64
-      <Store> (s11, s12, 8)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: ptr, s14: bool
-      <Store> (s13, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s15: i64
-      <Store> (s14, s15, 8)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 8) -> s56: ptr
-      <GEP> (a1, 1, [i64 8]) -> s57: i64
-      <Load> (s57, 8) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: ptr
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: ptr, s18: bool
-      <Store> (s17, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s19: i64
-      <Store> (s18, s19, 8)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: ptr, s21: bool
-      <Store> (s20, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s22: i64
-      <Store> (s21, s22, 8)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: ptr, s24: bool
-      <Store> (s23, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s25: i64
-      <Store> (s24, s25, 8)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: ptr, s28: bool
-      <Store> (s27, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s29: i64
-      <Store> (s28, s29, 8)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: ptr, s31: bool
-      <Store> (s30, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s32: i64
-      <Store> (s31, s32, 8)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: ptr, s34: bool
-      <Store> (s33, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s35: i64
-      <Store> (s34, s35, 8)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: ptr, s38: bool
-      <Store> (s37, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s39: i64
-      <Store> (s38, s39, 8)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: ptr, s41: bool
-      <Store> (s40, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s42: i64
-      <Store> (s41, s42, 8)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: ptr, s44: bool
-      <Store> (s43, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s45: i64
-      <Store> (s44, s45, 8)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: ptr, s48: bool
-      <Store> (s47, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s49: i64
-      <Store> (s48, s49, 8)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: ptr, s51: bool
-      <Store> (s50, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s52: i64
-      <Store> (s51, s52, 8)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: ptr, s54: bool
-      <Store> (s53, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s55: i64
-      <Store> (s54, s55, 8)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 8]) -> s59: i64
-      <Store> (s56, s59, 8)
-      <Store> ([i64 1], a0, 8)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 8]) -> s60: i64
-      <Store> (s56, s60, 8)
-      <Store> ([i64 0], a0, 8)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 8) -> s61: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s62: i64
-      <Load> (s62, 8) -> s63: ptr
-      <Ret> (s61, s63)
+      phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
+      phi [(bb24, p0), (bb25, p0)] -> p3: ptr
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g89) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -864,132 +784,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: i8, s8: bool
-      <Store> (s7, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s9: i64
-      <Store> (s8, s9, 1)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: i8, s11: bool
-      <Store> (s10, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s12: i64
-      <Store> (s11, s12, 1)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: i8, s14: bool
-      <Store> (s13, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s15: i64
-      <Store> (s14, s15, 1)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 1) -> s56: i8
-      <GEP> (a1, 1, [i64 1]) -> s57: i64
-      <Load> (s57, 1) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: i8
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: i8, s18: bool
-      <Store> (s17, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s19: i64
-      <Store> (s18, s19, 1)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: i8, s21: bool
-      <Store> (s20, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s22: i64
-      <Store> (s21, s22, 1)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: i8, s24: bool
-      <Store> (s23, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s25: i64
-      <Store> (s24, s25, 1)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: i8, s28: bool
-      <Store> (s27, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s29: i64
-      <Store> (s28, s29, 1)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: i8, s31: bool
-      <Store> (s30, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s32: i64
-      <Store> (s31, s32, 1)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: i8, s34: bool
-      <Store> (s33, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s35: i64
-      <Store> (s34, s35, 1)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: i8, s38: bool
-      <Store> (s37, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s39: i64
-      <Store> (s38, s39, 1)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: i8, s41: bool
-      <Store> (s40, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s42: i64
-      <Store> (s41, s42, 1)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: i8, s44: bool
-      <Store> (s43, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s45: i64
-      <Store> (s44, s45, 1)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: i8, s48: bool
-      <Store> (s47, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s49: i64
-      <Store> (s48, s49, 1)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: i8, s51: bool
-      <Store> (s50, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s52: i64
-      <Store> (s51, s52, 1)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: i8, s54: bool
-      <Store> (s53, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s55: i64
-      <Store> (s54, s55, 1)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 1]) -> s59: i64
-      <Store> (s56, s59, 1)
-      <Store> ([bool true], a0, 1)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 1]) -> s60: i64
-      <Store> (s56, s60, 1)
-      <Store> ([bool false], a0, 1)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 1) -> s61: bool
-      <PairGEP> (a0, 1, [i64 1]) -> s62: i64
-      <Load> (s62, 1) -> s63: i8
-      <Ret> (s61, s63)
+      phi [(bb24, [bool true]), (bb25, [bool false])] -> p2: bool
+      phi [(bb24, p0), (bb25, p0)] -> p3: i8
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g97) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1048,132 +915,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: i32, s8: bool
-      <Store> (s7, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s9: i64
-      <Store> (s8, s9, 4)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: i32, s11: bool
-      <Store> (s10, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s12: i64
-      <Store> (s11, s12, 4)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: i32, s14: bool
-      <Store> (s13, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s15: i64
-      <Store> (s14, s15, 4)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 4) -> s56: i32
-      <GEP> (a1, 1, [i64 4]) -> s57: i64
-      <Load> (s57, 4) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: i32
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: i32, s18: bool
-      <Store> (s17, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s19: i64
-      <Store> (s18, s19, 4)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: i32, s21: bool
-      <Store> (s20, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s22: i64
-      <Store> (s21, s22, 4)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: i32, s24: bool
-      <Store> (s23, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s25: i64
-      <Store> (s24, s25, 4)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: i32, s28: bool
-      <Store> (s27, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s29: i64
-      <Store> (s28, s29, 4)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: i32, s31: bool
-      <Store> (s30, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s32: i64
-      <Store> (s31, s32, 4)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: i32, s34: bool
-      <Store> (s33, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s35: i64
-      <Store> (s34, s35, 4)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: i32, s38: bool
-      <Store> (s37, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s39: i64
-      <Store> (s38, s39, 4)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: i32, s41: bool
-      <Store> (s40, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s42: i64
-      <Store> (s41, s42, 4)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: i32, s44: bool
-      <Store> (s43, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s45: i64
-      <Store> (s44, s45, 4)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: i32, s48: bool
-      <Store> (s47, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s49: i64
-      <Store> (s48, s49, 4)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: i32, s51: bool
-      <Store> (s50, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s52: i64
-      <Store> (s51, s52, 4)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: i32, s54: bool
-      <Store> (s53, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s55: i64
-      <Store> (s54, s55, 4)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 4]) -> s59: i64
-      <Store> (s56, s59, 4)
-      <Store> ([i32 1], a0, 4)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 4]) -> s60: i64
-      <Store> (s56, s60, 4)
-      <Store> ([i32 0], a0, 4)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 4) -> s61: i32
-      <PairGEP> (a0, 4, [i64 1]) -> s62: i64
-      <Load> (s62, 4) -> s63: i32
-      <Ret> (s61, s63)
+      phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
+      phi [(bb24, p0), (bb25, p0)] -> p3: i32
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g105) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1232,132 +1046,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: i32, s8: bool
-      <Store> (s7, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s9: i64
-      <Store> (s8, s9, 4)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: i32, s11: bool
-      <Store> (s10, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s12: i64
-      <Store> (s11, s12, 4)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: i32, s14: bool
-      <Store> (s13, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s15: i64
-      <Store> (s14, s15, 4)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 4) -> s56: i32
-      <GEP> (a1, 1, [i64 4]) -> s57: i64
-      <Load> (s57, 4) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: i32
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: i32, s18: bool
-      <Store> (s17, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s19: i64
-      <Store> (s18, s19, 4)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: i32, s21: bool
-      <Store> (s20, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s22: i64
-      <Store> (s21, s22, 4)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: i32, s24: bool
-      <Store> (s23, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s25: i64
-      <Store> (s24, s25, 4)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: i32, s28: bool
-      <Store> (s27, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s29: i64
-      <Store> (s28, s29, 4)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: i32, s31: bool
-      <Store> (s30, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s32: i64
-      <Store> (s31, s32, 4)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: i32, s34: bool
-      <Store> (s33, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s35: i64
-      <Store> (s34, s35, 4)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: i32, s38: bool
-      <Store> (s37, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s39: i64
-      <Store> (s38, s39, 4)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: i32, s41: bool
-      <Store> (s40, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s42: i64
-      <Store> (s41, s42, 4)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: i32, s44: bool
-      <Store> (s43, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s45: i64
-      <Store> (s44, s45, 4)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: i32, s48: bool
-      <Store> (s47, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s49: i64
-      <Store> (s48, s49, 4)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: i32, s51: bool
-      <Store> (s50, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s52: i64
-      <Store> (s51, s52, 4)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: i32, s54: bool
-      <Store> (s53, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s55: i64
-      <Store> (s54, s55, 4)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 4]) -> s59: i64
-      <Store> (s56, s59, 4)
-      <Store> ([i32 1], a0, 4)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 4]) -> s60: i64
-      <Store> (s56, s60, 4)
-      <Store> ([i32 0], a0, 4)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 4) -> s61: i32
-      <PairGEP> (a0, 4, [i64 1]) -> s62: i64
-      <Load> (s62, 4) -> s63: i32
-      <Ret> (s61, s63)
+      phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
+      phi [(bb24, p0), (bb25, p0)] -> p3: i32
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g113) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1416,132 +1177,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: i16, s8: bool
-      <Store> (s7, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s9: i64
-      <Store> (s8, s9, 2)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: i16, s11: bool
-      <Store> (s10, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s12: i64
-      <Store> (s11, s12, 2)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: i16, s14: bool
-      <Store> (s13, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s15: i64
-      <Store> (s14, s15, 2)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 2) -> s56: i16
-      <GEP> (a1, 1, [i64 2]) -> s57: i64
-      <Load> (s57, 2) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: i16
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: i16, s18: bool
-      <Store> (s17, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s19: i64
-      <Store> (s18, s19, 2)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: i16, s21: bool
-      <Store> (s20, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s22: i64
-      <Store> (s21, s22, 2)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: i16, s24: bool
-      <Store> (s23, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s25: i64
-      <Store> (s24, s25, 2)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: i16, s28: bool
-      <Store> (s27, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s29: i64
-      <Store> (s28, s29, 2)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: i16, s31: bool
-      <Store> (s30, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s32: i64
-      <Store> (s31, s32, 2)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: i16, s34: bool
-      <Store> (s33, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s35: i64
-      <Store> (s34, s35, 2)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: i16, s38: bool
-      <Store> (s37, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s39: i64
-      <Store> (s38, s39, 2)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: i16, s41: bool
-      <Store> (s40, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s42: i64
-      <Store> (s41, s42, 2)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: i16, s44: bool
-      <Store> (s43, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s45: i64
-      <Store> (s44, s45, 2)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: i16, s48: bool
-      <Store> (s47, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s49: i64
-      <Store> (s48, s49, 2)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: i16, s51: bool
-      <Store> (s50, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s52: i64
-      <Store> (s51, s52, 2)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: i16, s54: bool
-      <Store> (s53, a1, 2)
-      <GEP> (a1, 1, [i64 2]) -> s55: i64
-      <Store> (s54, s55, 2)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 2]) -> s59: i64
-      <Store> (s56, s59, 2)
-      <Store> ([i16 1], a0, 2)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 2]) -> s60: i64
-      <Store> (s56, s60, 2)
-      <Store> ([i16 0], a0, 2)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 2) -> s61: i16
-      <PairGEP> (a0, 2, [i64 1]) -> s62: i64
-      <Load> (s62, 2) -> s63: i16
-      <Ret> (s61, s63)
+      phi [(bb24, [i16 1]), (bb25, [i16 0])] -> p2: i16
+      phi [(bb24, p0), (bb25, p0)] -> p3: i16
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g121) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1600,132 +1308,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: i64, s8: bool
-      <Store> (s7, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s9: i64
-      <Store> (s8, s9, 8)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: i64, s11: bool
-      <Store> (s10, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s12: i64
-      <Store> (s11, s12, 8)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: i64, s14: bool
-      <Store> (s13, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s15: i64
-      <Store> (s14, s15, 8)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 8) -> s56: i64
-      <GEP> (a1, 1, [i64 8]) -> s57: i64
-      <Load> (s57, 8) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: i64
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: i64, s18: bool
-      <Store> (s17, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s19: i64
-      <Store> (s18, s19, 8)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: i64, s21: bool
-      <Store> (s20, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s22: i64
-      <Store> (s21, s22, 8)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: i64, s24: bool
-      <Store> (s23, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s25: i64
-      <Store> (s24, s25, 8)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: i64, s28: bool
-      <Store> (s27, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s29: i64
-      <Store> (s28, s29, 8)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: i64, s31: bool
-      <Store> (s30, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s32: i64
-      <Store> (s31, s32, 8)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: i64, s34: bool
-      <Store> (s33, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s35: i64
-      <Store> (s34, s35, 8)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: i64, s38: bool
-      <Store> (s37, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s39: i64
-      <Store> (s38, s39, 8)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: i64, s41: bool
-      <Store> (s40, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s42: i64
-      <Store> (s41, s42, 8)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: i64, s44: bool
-      <Store> (s43, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s45: i64
-      <Store> (s44, s45, 8)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: i64, s48: bool
-      <Store> (s47, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s49: i64
-      <Store> (s48, s49, 8)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: i64, s51: bool
-      <Store> (s50, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s52: i64
-      <Store> (s51, s52, 8)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: i64, s54: bool
-      <Store> (s53, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s55: i64
-      <Store> (s54, s55, 8)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 8]) -> s59: i64
-      <Store> (s56, s59, 8)
-      <Store> ([i64 1], a0, 8)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 8]) -> s60: i64
-      <Store> (s56, s60, 8)
-      <Store> ([i64 0], a0, 8)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 8) -> s61: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s62: i64
-      <Load> (s62, 8) -> s63: i64
-      <Ret> (s61, s63)
+      phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
+      phi [(bb24, p0), (bb25, p0)] -> p3: i64
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g129) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1784,132 +1439,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: i32, s8: bool
-      <Store> (s7, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s9: i64
-      <Store> (s8, s9, 4)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: i32, s11: bool
-      <Store> (s10, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s12: i64
-      <Store> (s11, s12, 4)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: i32, s14: bool
-      <Store> (s13, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s15: i64
-      <Store> (s14, s15, 4)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 4) -> s56: i32
-      <GEP> (a1, 1, [i64 4]) -> s57: i64
-      <Load> (s57, 4) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: i32
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: i32, s18: bool
-      <Store> (s17, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s19: i64
-      <Store> (s18, s19, 4)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: i32, s21: bool
-      <Store> (s20, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s22: i64
-      <Store> (s21, s22, 4)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: i32, s24: bool
-      <Store> (s23, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s25: i64
-      <Store> (s24, s25, 4)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: i32, s28: bool
-      <Store> (s27, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s29: i64
-      <Store> (s28, s29, 4)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: i32, s31: bool
-      <Store> (s30, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s32: i64
-      <Store> (s31, s32, 4)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: i32, s34: bool
-      <Store> (s33, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s35: i64
-      <Store> (s34, s35, 4)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: i32, s38: bool
-      <Store> (s37, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s39: i64
-      <Store> (s38, s39, 4)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: i32, s41: bool
-      <Store> (s40, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s42: i64
-      <Store> (s41, s42, 4)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: i32, s44: bool
-      <Store> (s43, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s45: i64
-      <Store> (s44, s45, 4)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: i32, s48: bool
-      <Store> (s47, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s49: i64
-      <Store> (s48, s49, 4)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: i32, s51: bool
-      <Store> (s50, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s52: i64
-      <Store> (s51, s52, 4)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: i32, s54: bool
-      <Store> (s53, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s55: i64
-      <Store> (s54, s55, 4)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 4]) -> s59: i64
-      <Store> (s56, s59, 4)
-      <Store> ([i32 1], a0, 4)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 4]) -> s60: i64
-      <Store> (s56, s60, 4)
-      <Store> ([i32 0], a0, 4)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 4) -> s61: i32
-      <PairGEP> (a0, 4, [i64 1]) -> s62: i64
-      <Load> (s62, 4) -> s63: i32
-      <Ret> (s61, s63)
+      phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
+      phi [(bb24, p0), (bb25, p0)] -> p3: i32
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g137) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -1968,132 +1570,79 @@
       -> bb27, bb28
     bb8:
       <Atomic_cmpxchg> (s0, s1, s2, 0) -> s7: i64, s8: bool
-      <Store> (s7, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s9: i64
-      <Store> (s8, s9, 8)
       <Br> ()
       -> bb11
     bb9:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s10: i64, s11: bool
-      <Store> (s10, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s12: i64
-      <Store> (s11, s12, 8)
       <Br> ()
       -> bb11
     bb10:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s13: i64, s14: bool
-      <Store> (s13, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s15: i64
-      <Store> (s14, s15, 8)
       <Br> ()
       -> bb11
     bb11:
-      <Load> (a1, 8) -> s56: i64
-      <GEP> (a1, 1, [i64 8]) -> s57: i64
-      <Load> (s57, 8) -> s58: bool
-      <CondBr> (s58)
+      phi [(bb8, s7), (bb9, s10), (bb10, s13), (bb12, s17), (bb13, s20), (bb14, s23), (bb15, s27), (bb16, s30), (bb17, s33), (bb18, s37), (bb19, s40), (bb20, s43), (bb21, s47), (bb22, s50), (bb23, s53)] -> p0: i64
+      phi [(bb8, s8), (bb9, s11), (bb10, s14), (bb12, s18), (bb13, s21), (bb14, s24), (bb15, s28), (bb16, s31), (bb17, s34), (bb18, s38), (bb19, s41), (bb20, s44), (bb21, s48), (bb22, s51), (bb23, s54)] -> p1: bool
+      <CondBr> (p1)
       -> bb25, bb24
     bb12:
       <Atomic_cmpxchg> (s0, s1, s2, 1) -> s17: i64, s18: bool
-      <Store> (s17, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s19: i64
-      <Store> (s18, s19, 8)
       <Br> ()
       -> bb11
     bb13:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s20: i64, s21: bool
-      <Store> (s20, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s22: i64
-      <Store> (s21, s22, 8)
       <Br> ()
       -> bb11
     bb14:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s23: i64, s24: bool
-      <Store> (s23, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s25: i64
-      <Store> (s24, s25, 8)
       <Br> ()
       -> bb11
     bb15:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s27: i64, s28: bool
-      <Store> (s27, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s29: i64
-      <Store> (s28, s29, 8)
       <Br> ()
       -> bb11
     bb16:
       <Atomic_cmpxchg> (s0, s1, s2, 2) -> s30: i64, s31: bool
-      <Store> (s30, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s32: i64
-      <Store> (s31, s32, 8)
       <Br> ()
       -> bb11
     bb17:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s33: i64, s34: bool
-      <Store> (s33, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s35: i64
-      <Store> (s34, s35, 8)
       <Br> ()
       -> bb11
     bb18:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s37: i64, s38: bool
-      <Store> (s37, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s39: i64
-      <Store> (s38, s39, 8)
       <Br> ()
       -> bb11
     bb19:
       <Atomic_cmpxchg> (s0, s1, s2, 3) -> s40: i64, s41: bool
-      <Store> (s40, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s42: i64
-      <Store> (s41, s42, 8)
       <Br> ()
       -> bb11
     bb20:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s43: i64, s44: bool
-      <Store> (s43, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s45: i64
-      <Store> (s44, s45, 8)
       <Br> ()
       -> bb11
     bb21:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s47: i64, s48: bool
-      <Store> (s47, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s49: i64
-      <Store> (s48, s49, 8)
       <Br> ()
       -> bb11
     bb22:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s50: i64, s51: bool
-      <Store> (s50, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s52: i64
-      <Store> (s51, s52, 8)
       <Br> ()
       -> bb11
     bb23:
       <Atomic_cmpxchg> (s0, s1, s2, 4) -> s53: i64, s54: bool
-      <Store> (s53, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s55: i64
-      <Store> (s54, s55, 8)
       <Br> ()
       -> bb11
     bb24:
-      <GEP> (a0, 1, [i64 8]) -> s59: i64
-      <Store> (s56, s59, 8)
-      <Store> ([i64 1], a0, 8)
       <Br> ()
       -> bb26
     bb25:
-      <GEP> (a0, 1, [i64 8]) -> s60: i64
-      <Store> (s56, s60, 8)
-      <Store> ([i64 0], a0, 8)
       <Br> ()
       -> bb26
     bb26:
-      <Load> (a0, 8) -> s61: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s62: i64
-      <Load> (s62, 8) -> s63: i64
-      <Ret> (s61, s63)
+      phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
+      phi [(bb24, p0), (bb25, p0)] -> p3: i64
+      <Ret> (p2, p3)
     bb27:
       <Cast> (g145) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
@@ -2140,7 +1689,7 @@
       -> bb6
     bb5:
       <Load> (g153+0, 4) -> s9: i32
-      <PairGEP> (g153+0, 4, [i64 1]) -> s10: i64
+      <GEP> (g153+0, 4, [i64 1]) -> s10: i64
       <Load> (s10, 4) -> s11: i32
       <Store> (s9, a0, 4)
       <GEP> (a0, 1, [i64 4]) -> s12: i64
@@ -2149,7 +1698,7 @@
       -> bb6
     bb6:
       <Load> (a0, 4) -> s13: i32
-      <PairGEP> (a0, 4, [i64 1]) -> s14: i64
+      <GEP> (a0, 4, [i64 1]) -> s14: i64
       <Load> (s14, 4) -> s15: i32
       <Br> ()
       -> bb2
@@ -2159,7 +1708,7 @@
   basic blocks:
     bb0:
       <Load> (s0, 4) -> s1: i32
-      <PairGEP> (s0, 4, [i64 1]) -> s2: i64
+      <GEP> (s0, 4, [i64 1]) -> s2: i64
       <Load> (s2, 4) -> s3: i32
       <zExt> (s1) -> s4: i64
       <CMPeq> (s4, [i64 0]) -> s5: bool
@@ -2179,27 +1728,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (1, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (1, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (1, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (1, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (1, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f23] _RNvMs16_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicjE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dead {
@@ -2267,27 +1821,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (1, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (1, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (1, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (1, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (1, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f25] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dead {
@@ -2315,55 +1874,67 @@
       <Unreachable> ()
     bb4:
       <Atomic_rmw> (0, s4, [i8 1], 0) -> s6: i8
+      <Store> (s6, a2, 1)
       <Br> ()
       -> bb9
     bb5:
       <Atomic_rmw> (0, s4, [i8 1], 1) -> s7: i8
+      <Store> (s7, a2, 1)
       <Br> ()
       -> bb9
     bb6:
       <Atomic_rmw> (0, s4, [i8 1], 2) -> s8: i8
+      <Store> (s8, a2, 1)
       <Br> ()
       -> bb9
     bb7:
       <Atomic_rmw> (0, s4, [i8 1], 3) -> s9: i8
+      <Store> (s9, a2, 1)
       <Br> ()
       -> bb9
     bb8:
       <Atomic_rmw> (0, s4, [i8 1], 4) -> s10: i8
+      <Store> (s10, a2, 1)
       <Br> ()
       -> bb9
     bb9:
-      phi [(bb4, s6), (bb5, s7), (bb6, s8), (bb7, s9), (bb8, s10)] -> p0: i8
-      <CMPne> (p0, [i8 0]) -> s12: bool
+      <Load> (a2, 1) -> s11: i8
+      <CMPne> (s11, [i8 0]) -> s12: bool
+      <Store> (s12, a0, 1)
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb9, s12), (bb16, s22)] -> p1: bool
-      <Ret> (p1)
+      <Load> (a0, 1) -> s23: bool
+      <Ret> (s23)
     bb11:
       <Atomic_rmw> (6, s14, [i8 1], 0) -> s16: i8
+      <Store> (s16, a1, 1)
       <Br> ()
       -> bb16
     bb12:
       <Atomic_rmw> (6, s14, [i8 1], 1) -> s17: i8
+      <Store> (s17, a1, 1)
       <Br> ()
       -> bb16
     bb13:
       <Atomic_rmw> (6, s14, [i8 1], 2) -> s18: i8
+      <Store> (s18, a1, 1)
       <Br> ()
       -> bb16
     bb14:
       <Atomic_rmw> (6, s14, [i8 1], 3) -> s19: i8
+      <Store> (s19, a1, 1)
       <Br> ()
       -> bb16
     bb15:
       <Atomic_rmw> (6, s14, [i8 1], 4) -> s20: i8
+      <Store> (s20, a1, 1)
       <Br> ()
       -> bb16
     bb16:
-      phi [(bb11, s16), (bb12, s17), (bb13, s18), (bb14, s19), (bb15, s20)] -> p2: i8
-      <CMPne> (p2, [i8 0]) -> s22: bool
+      <Load> (a1, 1) -> s21: i8
+      <CMPne> (s21, [i8 0]) -> s22: bool
+      <Store> (s22, a0, 1)
       <Br> ()
       -> bb10
 }
@@ -2380,10 +1951,10 @@
       <Cast> (s2) -> s8: i8
       <Call> (f13, s6, s7, s8, s3, s4) -> s9: bool, s10: i8    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangehECslFJ5zlOYuKy_6source
       <Store> (s9, a1, 1)
-      <PairGEP> (a1, 1, [i64 1]) -> s11: i64
+      <GEP> (a1, 1, [i64 1]) -> s11: i64
       <Store> (s10, s11, 1)
       <Load> (a1, 1) -> s12: bool
-      <PairGEP> (a1, 1, [i64 1]) -> s13: i64
+      <GEP> (a1, 1, [i64 1]) -> s13: i64
       <Load> (s13, 1) -> s14: i8
       <zExt> (s12) -> s15: i64
       <Trunc> (s15) -> s16: bool
@@ -2409,7 +1980,7 @@
       -> bb3
     bb3:
       <Load> (a0, 1) -> s25: bool
-      <PairGEP> (a0, 1, [i64 1]) -> s26: i64
+      <GEP> (a0, 1, [i64 1]) -> s26: i64
       <Load> (s26, 1) -> s27: i8
       <Ret> (s25, s27)
     bb4:
@@ -2426,7 +1997,7 @@
       <Br> ()
       -> bb3
     bb1:
-      <CMPne> (p0, [i8 0]) -> s5: bool
+      <CMPne> (s24, [i8 0]) -> s5: bool
       <Ret> (s5)
     bb2:
       <Br> ()
@@ -2439,6 +2010,7 @@
       <Unreachable> ()
     bb5:
       <Atomic_load> (s3, 0, 0) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb10
     bb6:
@@ -2452,6 +2024,7 @@
       <Unreachable> ()
     bb7:
       <Atomic_load> (s3, 2, 0) -> s16: i8
+      <Store> (s16, a0, 1)
       <Br> ()
       -> bb10
     bb8:
@@ -2465,10 +2038,11 @@
       <Unreachable> ()
     bb9:
       <Atomic_load> (s3, 4, 0) -> s23: i8
+      <Store> (s23, a0, 1)
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb5, s9), (bb7, s16), (bb9, s23)] -> p0: i8
+      <Load> (a0, 1) -> s24: i8
       <Br> ()
       -> bb2
 }
@@ -2488,27 +2062,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (0, s4, s5, 0) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (0, s4, s5, 1) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (0, s4, s5, 2) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (0, s4, s5, 3) -> s10: i8
+      <Store> (s10, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (0, s4, s5, 4) -> s11: i8
+      <Store> (s11, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11)] -> p0: i8
-      <CMPne> (p0, [i8 0]) -> s13: bool
+      <Load> (a0, 1) -> s12: i8
+      <CMPne> (s12, [i8 0]) -> s13: bool
       <Ret> (s13)
 }
 
@@ -2581,27 +2160,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (5, s4, s5, 0) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (5, s4, s5, 1) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (5, s4, s5, 2) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (5, s4, s5, 3) -> s10: i8
+      <Store> (s10, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (5, s4, s5, 4) -> s11: i8
+      <Store> (s11, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11)] -> p0: i8
-      <CMPne> (p0, [i8 0]) -> s13: bool
+      <Load> (a0, 1) -> s12: i8
+      <CMPne> (s12, [i8 0]) -> s13: bool
       <Ret> (s13)
 }
 
@@ -2620,27 +2204,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (3, s4, s5, 0) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (3, s4, s5, 1) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (3, s4, s5, 2) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (3, s4, s5, 3) -> s10: i8
+      <Store> (s10, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (3, s4, s5, 4) -> s11: i8
+      <Store> (s11, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11)] -> p0: i8
-      <CMPne> (p0, [i8 0]) -> s13: bool
+      <Load> (a0, 1) -> s12: i8
+      <CMPne> (s12, [i8 0]) -> s13: bool
       <Ret> (s13)
 }
 
@@ -2659,27 +2248,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (6, s4, s5, 0) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (6, s4, s5, 1) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (6, s4, s5, 2) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (6, s4, s5, 3) -> s10: i8
+      <Store> (s10, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (6, s4, s5, 4) -> s11: i8
+      <Store> (s11, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11)] -> p0: i8
-      <CMPne> (p0, [i8 0]) -> s13: bool
+      <Load> (a0, 1) -> s12: i8
+      <CMPne> (s12, [i8 0]) -> s13: bool
       <Ret> (s13)
 }
 
@@ -2851,7 +2445,7 @@
       -> bb3
     bb2:
       <Load> (g153+0, 4) -> s5: i32
-      <PairGEP> (g153+0, 4, [i64 1]) -> s6: i64
+      <GEP> (g153+0, 4, [i64 1]) -> s6: i64
       <Load> (s6, 4) -> s7: i32
       <Store> (s5, a0, 4)
       <GEP> (a0, 1, [i64 4]) -> s8: i64
@@ -2860,7 +2454,7 @@
       -> bb3
     bb3:
       <Load> (a0, 4) -> s9: i32
-      <PairGEP> (a0, 4, [i64 1]) -> s10: i64
+      <GEP> (a0, 4, [i64 1]) -> s10: i64
       <Load> (s10, 4) -> s11: i32
       <Ret> (s9, s11)
 }
@@ -2889,7 +2483,7 @@
       <Br> ()
       -> bb3
     bb1:
-      <Ret> (p0)
+      <Ret> (s22)
     bb2:
       <Br> ()
       -> bb1
@@ -2901,6 +2495,7 @@
       <Unreachable> ()
     bb5:
       <Atomic_load> (s2, 0, 0) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb10
     bb6:
@@ -2914,6 +2509,7 @@
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i8
+      <Store> (s14, a0, 1)
       <Br> ()
       -> bb10
     bb8:
@@ -2927,10 +2523,11 @@
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i8
+      <Store> (s21, a0, 1)
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb5, s7), (bb7, s14), (bb9, s21)] -> p0: i8
+      <Load> (a0, 1) -> s22: i8
       <Br> ()
       -> bb2
 }
@@ -2948,27 +2545,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (0, s3, s1, 0) -> s5: i8
+      <Store> (s5, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (0, s3, s1, 1) -> s6: i8
+      <Store> (s6, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (0, s3, s1, 2) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (0, s3, s1, 3) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (0, s3, s1, 4) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i8
-      <Ret> (p0)
+      <Load> (a0, 1) -> s10: i8
+      <Ret> (s10)
 }
 
 [f42] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) !internal !dead {
@@ -3036,27 +2638,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (1, s3, s1, 0) -> s5: i8
+      <Store> (s5, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (1, s3, s1, 1) -> s6: i8
+      <Store> (s6, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (1, s3, s1, 2) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (1, s3, s1, 3) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (1, s3, s1, 4) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i8
-      <Ret> (p0)
+      <Load> (a0, 1) -> s10: i8
+      <Ret> (s10)
 }
 
 [f44] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
@@ -3072,27 +2679,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (3, s3, s1, 0) -> s5: i8
+      <Store> (s5, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (3, s3, s1, 1) -> s6: i8
+      <Store> (s6, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (3, s3, s1, 2) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (3, s3, s1, 3) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (3, s3, s1, 4) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i8
-      <Ret> (p0)
+      <Load> (a0, 1) -> s10: i8
+      <Ret> (s10)
 }
 
 [f45] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
@@ -3108,27 +2720,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (9, s3, s1, 0) -> s5: i8
+      <Store> (s5, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (9, s3, s1, 1) -> s6: i8
+      <Store> (s6, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (9, s3, s1, 2) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (9, s3, s1, 3) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (9, s3, s1, 4) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i8
-      <Ret> (p0)
+      <Load> (a0, 1) -> s10: i8
+      <Ret> (s10)
 }
 
 [f46] _RNvMsE_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicsE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dead {
@@ -3144,27 +2761,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (2, s3, s1, 0) -> s5: i16
+      <Store> (s5, a0, 2)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (2, s3, s1, 1) -> s6: i16
+      <Store> (s6, a0, 2)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (2, s3, s1, 2) -> s7: i16
+      <Store> (s7, a0, 2)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (2, s3, s1, 3) -> s8: i16
+      <Store> (s8, a0, 2)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (2, s3, s1, 4) -> s9: i16
+      <Store> (s9, a0, 2)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i16
-      <Ret> (p0)
+      <Load> (a0, 2) -> s10: i16
+      <Ret> (s10)
 }
 
 [f47] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i16, s3: i8, s4: i8) -> (i16, i16) !internal !dead {
@@ -3184,7 +2806,7 @@
       <Br> ()
       -> bb3
     bb1:
-      <Ret> (p0)
+      <Ret> (s22)
     bb2:
       <Br> ()
       -> bb1
@@ -3196,6 +2818,7 @@
       <Unreachable> ()
     bb5:
       <Atomic_load> (s2, 0, 0) -> s7: i16
+      <Store> (s7, a0, 2)
       <Br> ()
       -> bb10
     bb6:
@@ -3209,6 +2832,7 @@
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i16
+      <Store> (s14, a0, 2)
       <Br> ()
       -> bb10
     bb8:
@@ -3222,10 +2846,11 @@
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i16
+      <Store> (s21, a0, 2)
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb5, s7), (bb7, s14), (bb9, s21)] -> p0: i16
+      <Load> (a0, 2) -> s22: i16
       <Br> ()
       -> bb2
 }
@@ -3243,27 +2868,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (0, s3, s1, 0) -> s5: i16
+      <Store> (s5, a0, 2)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (0, s3, s1, 1) -> s6: i16
+      <Store> (s6, a0, 2)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (0, s3, s1, 2) -> s7: i16
+      <Store> (s7, a0, 2)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (0, s3, s1, 3) -> s8: i16
+      <Store> (s8, a0, 2)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (0, s3, s1, 4) -> s9: i16
+      <Store> (s9, a0, 2)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i16
-      <Ret> (p0)
+      <Load> (a0, 2) -> s10: i16
+      <Ret> (s10)
 }
 
 [f50] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) !internal !dead {
@@ -3331,27 +2961,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (1, s3, s1, 0) -> s5: i16
+      <Store> (s5, a0, 2)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (1, s3, s1, 1) -> s6: i16
+      <Store> (s6, a0, 2)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (1, s3, s1, 2) -> s7: i16
+      <Store> (s7, a0, 2)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (1, s3, s1, 3) -> s8: i16
+      <Store> (s8, a0, 2)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (1, s3, s1, 4) -> s9: i16
+      <Store> (s9, a0, 2)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i16
-      <Ret> (p0)
+      <Load> (a0, 2) -> s10: i16
+      <Ret> (s10)
 }
 
 [f52] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dead {
@@ -3367,27 +3002,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (6, s3, s1, 0) -> s5: i16
+      <Store> (s5, a0, 2)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (6, s3, s1, 1) -> s6: i16
+      <Store> (s6, a0, 2)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (6, s3, s1, 2) -> s7: i16
+      <Store> (s7, a0, 2)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (6, s3, s1, 3) -> s8: i16
+      <Store> (s8, a0, 2)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (6, s3, s1, 4) -> s9: i16
+      <Store> (s9, a0, 2)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i16
-      <Ret> (p0)
+      <Load> (a0, 2) -> s10: i16
+      <Ret> (s10)
 }
 
 [f53] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dead {
@@ -3411,27 +3051,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (7, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (7, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (7, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (7, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (7, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f55] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
@@ -3447,27 +3092,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (8, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (8, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (8, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (8, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (8, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f56] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
@@ -3483,27 +3133,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (2, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (2, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (2, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (2, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (2, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f57] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
@@ -3519,27 +3174,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (4, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (4, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (4, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (4, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (4, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f58] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dead {
@@ -3559,7 +3219,7 @@
       <Br> ()
       -> bb3
     bb1:
-      <Ret> (p0)
+      <Ret> (s22)
     bb2:
       <Br> ()
       -> bb1
@@ -3571,6 +3231,7 @@
       <Unreachable> ()
     bb5:
       <Atomic_load> (s2, 0, 0) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb10
     bb6:
@@ -3584,6 +3245,7 @@
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i32
+      <Store> (s14, a0, 4)
       <Br> ()
       -> bb10
     bb8:
@@ -3597,10 +3259,11 @@
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i32
+      <Store> (s21, a0, 4)
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb5, s7), (bb7, s14), (bb9, s21)] -> p0: i32
+      <Load> (a0, 4) -> s22: i32
       <Br> ()
       -> bb2
 }
@@ -3618,27 +3281,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (0, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (0, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (0, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (0, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (0, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f61] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) !internal !dead {
@@ -3706,27 +3374,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (5, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (5, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (5, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (5, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (5, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f63] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE8from_ptrCslFJ5zlOYuKy_6source(s0: ptr) -> ptr !internal !dead {
@@ -3749,27 +3422,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (1, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (1, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (1, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (1, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (1, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f65] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
@@ -3785,27 +3463,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (3, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (3, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (3, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (3, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (3, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f66] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
@@ -3821,27 +3504,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (9, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (9, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (9, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (9, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (9, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f67] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
@@ -3857,27 +3545,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (10, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (10, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (10, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (10, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (10, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f68] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
@@ -3893,27 +3586,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (6, s3, s1, 0) -> s5: i32
+      <Store> (s5, a0, 4)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (6, s3, s1, 1) -> s6: i32
+      <Store> (s6, a0, 4)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (6, s3, s1, 2) -> s7: i32
+      <Store> (s7, a0, 4)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (6, s3, s1, 3) -> s8: i32
+      <Store> (s8, a0, 4)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (6, s3, s1, 4) -> s9: i32
+      <Store> (s9, a0, 4)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i32
-      <Ret> (p0)
+      <Load> (a0, 4) -> s10: i32
+      <Ret> (s10)
 }
 
 [f69] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
@@ -3929,27 +3627,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (8, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (8, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (8, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (8, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (8, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f70] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
@@ -3965,27 +3668,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (2, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (2, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (2, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (2, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (2, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f71] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
@@ -4001,27 +3709,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (4, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (4, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (4, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (4, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (4, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f72] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !internal !dead {
@@ -4049,7 +3762,7 @@
       <Br> ()
       -> bb3
     bb1:
-      <Ret> (p0)
+      <Ret> (s22)
     bb2:
       <Br> ()
       -> bb1
@@ -4061,6 +3774,7 @@
       <Unreachable> ()
     bb5:
       <Atomic_load> (s2, 0, 0) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb10
     bb6:
@@ -4074,6 +3788,7 @@
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i64
+      <Store> (s14, a0, 8)
       <Br> ()
       -> bb10
     bb8:
@@ -4087,10 +3802,11 @@
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i64
+      <Store> (s21, a0, 8)
       <Br> ()
       -> bb10
     bb10:
-      phi [(bb5, s7), (bb7, s14), (bb9, s21)] -> p0: i64
+      <Load> (a0, 8) -> s22: i64
       <Br> ()
       -> bb2
 }
@@ -4108,27 +3824,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (0, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (0, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (0, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (0, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (0, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f76] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dead {
@@ -4196,27 +3917,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (5, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (5, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (5, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (5, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (5, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f78] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
@@ -4232,27 +3958,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (1, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (1, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (1, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (1, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (1, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f79] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
@@ -4268,27 +3999,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (10, s3, s1, 0) -> s5: i64
+      <Store> (s5, a0, 8)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (10, s3, s1, 1) -> s6: i64
+      <Store> (s6, a0, 8)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (10, s3, s1, 2) -> s7: i64
+      <Store> (s7, a0, 8)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (10, s3, s1, 3) -> s8: i64
+      <Store> (s8, a0, 8)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (10, s3, s1, 4) -> s9: i64
+      <Store> (s9, a0, 8)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i64
-      <Ret> (p0)
+      <Load> (a0, 8) -> s10: i64
+      <Ret> (s10)
 }
 
 [f80] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
@@ -4304,27 +4040,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (7, s3, s1, 0) -> s5: i8
+      <Store> (s5, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (7, s3, s1, 1) -> s6: i8
+      <Store> (s6, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (7, s3, s1, 2) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (7, s3, s1, 3) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (7, s3, s1, 4) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i8
-      <Ret> (p0)
+      <Load> (a0, 1) -> s10: i8
+      <Ret> (s10)
 }
 
 [f81] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
@@ -4340,27 +4081,32 @@
       <Unreachable> ()
     bb2:
       <Atomic_rmw> (2, s3, s1, 0) -> s5: i8
+      <Store> (s5, a0, 1)
       <Br> ()
       -> bb7
     bb3:
       <Atomic_rmw> (2, s3, s1, 1) -> s6: i8
+      <Store> (s6, a0, 1)
       <Br> ()
       -> bb7
     bb4:
       <Atomic_rmw> (2, s3, s1, 2) -> s7: i8
+      <Store> (s7, a0, 1)
       <Br> ()
       -> bb7
     bb5:
       <Atomic_rmw> (2, s3, s1, 3) -> s8: i8
+      <Store> (s8, a0, 1)
       <Br> ()
       -> bb7
     bb6:
       <Atomic_rmw> (2, s3, s1, 4) -> s9: i8
+      <Store> (s9, a0, 1)
       <Br> ()
       -> bb7
     bb7:
-      phi [(bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9)] -> p0: i8
-      <Ret> (p0)
+      <Load> (a0, 1) -> s10: i8
+      <Ret> (s10)
 }
 
 [f82] _RNvNtCs5bICpQ07Uc4_4core10intrinsics9cold_pathCslFJ5zlOYuKy_6source() !internal !dead {
@@ -4494,7 +4240,6 @@
       <Br> ()
       -> bb6
     bb1:
-      <Store> ([i64 0], a0, 8)
       <Br> ()
       -> bb3
     bb2:
@@ -4502,10 +4247,9 @@
       <Br> ()
       -> bb9
     bb3:
-      <Load> (a0, 8) -> s6: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s7: i64
-      <Load> (s7, 8) -> s8: i64
-      <Ret> (s6, s8)
+      phi [(bb1, [i64 0]), (bb7, [i64 1])] -> p0: i64
+      phi [(bb1, [i64 0]), (bb7, s3)] -> p1: i64
+      <Ret> (p0, p1)
     bb4:
       <CondBr> (s13)
       -> bb2, bb1
@@ -4520,9 +4264,6 @@
       -> bb5
     bb7:
       <Store> (s16, s0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s5: i64
-      <Store> (s3, s5, 8)
-      <Store> ([i64 1], a0, 8)
       <Br> ()
       -> bb3
     bb8:
@@ -4572,7 +4313,7 @@
       -> bb3
     bb1:
       <AddRet> ()
-      <Ret> (s9, s11)
+      <Ret> (p0, p1)
     bb2:
       <Br> ()
       -> bb1
@@ -4581,7 +4322,6 @@
       <Br> ()
       -> bb9
     bb4:
-      <Store> ([i64 0], a0, 8)
       <Br> ()
       -> bb6
     bb5:
@@ -4589,9 +4329,8 @@
       <Br> ()
       -> bb12
     bb6:
-      <Load> (a0, 8) -> s9: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s10: i64
-      <Load> (s10, 8) -> s11: i64
+      phi [(bb4, [i64 0]), (bb10, [i64 1])] -> p0: i64
+      phi [(bb4, [i64 0]), (bb10, s6)] -> p1: i64
       <Br> ()
       -> bb2
     bb7:
@@ -4608,9 +4347,6 @@
       -> bb8
     bb10:
       <Store> (s19, s0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s8: i64
-      <Store> (s6, s8, 8)
-      <Store> ([i64 1], a0, 8)
       <Br> ()
       -> bb6
     bb11:
@@ -4815,29 +4551,19 @@
       <Cast> (s1) -> s12: i8
       <Cast> (s2) -> s13: i8
       <Call> (f13, s11, s12, s13, [i8 4], [i8 4]) -> s14: bool, s15: i8    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangehECslFJ5zlOYuKy_6source
-      <Store> (s14, a1, 1)
-      <PairGEP> (a1, 1, [i64 1]) -> s16: i64
-      <Store> (s15, s16, 1)
-      <Load> (a1, 1) -> s17: bool
-      <PairGEP> (a1, 1, [i64 1]) -> s18: i64
-      <Load> (s18, 1) -> s19: i8
-      <zExt> (s17) -> s20: i64
+      <zExt> (s14) -> s20: i64
       <Trunc> (s20) -> s21: bool
       <CondBr> (s21)
       -> bb4, bb5
     bb4:
-      <GEP> (a1, 1, [i64 1]) -> s26: i64
-      <Load> (s26, 1) -> s27: i8
-      <CMPne> (s27, [i8 0]) -> s28: bool
+      <CMPne> (s15, [i8 0]) -> s28: bool
       <GEP> (a0, 1, [i64 1]) -> s29: i64
       <Store> (s28, s29, 1)
       <Store> ([bool true], a0, 1)
       <Br> ()
       -> bb6
     bb5:
-      <GEP> (a1, 1, [i64 1]) -> s22: i64
-      <Load> (s22, 1) -> s23: i8
-      <CMPne> (s23, [i8 0]) -> s24: bool
+      <CMPne> (s15, [i8 0]) -> s24: bool
       <GEP> (a0, 1, [i64 1]) -> s25: i64
       <Store> (s24, s25, 1)
       <Store> ([bool false], a0, 1)
@@ -4845,7 +4571,7 @@
       -> bb6
     bb6:
       <Load> (a0, 1) -> s30: bool
-      <PairGEP> (a0, 1, [i64 1]) -> s31: i64
+      <GEP> (a0, 1, [i64 1]) -> s31: i64
       <Load> (s31, 1) -> s32: i8
       <Br> ()
       -> bb2
@@ -4883,6 +4609,9 @@
       <Br> ()
       -> bb11
     bb1:
+      phi [(bb9, [i64 0]), (bb34, p3)] -> p0: i64
+      phi [(bb9, s1), (bb34, p4)] -> p1: i64
+      phi [(bb9, [i64 0]), (bb34, p5)] -> p2: i64
       <Br> ()
       -> bb14
     bb2:
@@ -4891,10 +4620,13 @@
     bb3:
       <Ret> ()
     bb4:
-      phi [(bb7, s21), (bb37, p2)] -> p0: i64
-      phi [(bb7, s21), (bb37, p2)] -> p1: i64
-      <Add> (p1, [i64 1]) -> s11: i64
-      <CMPult> (s11, p1) -> s12: bool
+      phi [(bb7, p3), (bb37, p12)] -> p3: i64
+      phi [(bb7, p4), (bb37, p13)] -> p4: i64
+      phi [(bb7, p5), (bb37, p14)] -> p5: i64
+      phi [(bb7, s62), (bb37, p15)] -> p6: i64
+      phi [(bb7, s62), (bb37, p15)] -> p7: i64
+      <Add> (p7, [i64 1]) -> s11: i64
+      <CMPult> (s11, p7) -> s12: bool
       <CondBr> (s12)
       -> bb6, bb5
     bb5:
@@ -4904,17 +4636,12 @@
       <Call> (f178, g168)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb7:
-      <GEP> (a2, 1, [i64 8]) -> s20: i64
-      <Load> (s20, 8) -> s21: i64
       <Br> ()
       -> bb4
     bb8:
       <Unreachable> ()
     bb9:
       <AddRet> ()
-      <Store> ([i64 0], a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s4: i64
-      <Store> (s1, s4, 8)
       <Br> ()
       -> bb1
     bb10:
@@ -4925,7 +4652,7 @@
       -> bb10
     bb12:
       <AddRet> ()
-      <Trunc> (s33) -> s7: bool
+      <Trunc> (p10) -> s7: bool
       <CondBr> (s7)
       -> bb2, bb3
     bb13:
@@ -4942,21 +4669,19 @@
       <Br> ()
       -> bb15
     bb17:
-      <GEP> (a0, 1, [i64 8]) -> s28: i64
       <Br> ()
       -> bb23
     bb18:
-      <Store> ([i64 0], a3, 8)
       <Br> ()
       -> bb20
     bb19:
-      <Load> (a0, 8) -> s30: i64
       <Br> ()
       -> bb26
     bb20:
-      <Load> (a3, 8) -> s33: i64
-      <PairGEP> (a3, 8, [i64 1]) -> s34: i64
-      <Load> (s34, 8) -> s35: i64
+      phi [(bb18, p0), (bb24, s43)] -> p8: i64
+      phi [(bb18, p1), (bb24, p1)] -> p9: i64
+      phi [(bb18, [i64 0]), (bb24, [i64 1])] -> p10: i64
+      phi [(bb18, p2), (bb24, p0)] -> p11: i64
       <Br> ()
       -> bb16
     bb21:
@@ -4966,16 +4691,10 @@
       <Br> ()
       -> bb21
     bb23:
-      <Load> (a0, 8) -> s38: i64
-      <Load> (s28, 8) -> s39: i64
-      <CMPult> (s38, s39) -> s40: bool
+      <CMPult> (p0, p1) -> s40: bool
       <Br> ()
       -> bb22
     bb24:
-      <Store> (s43, a0, 8)
-      <GEP> (a3, 1, [i64 8]) -> s32: i64
-      <Store> (s30, s32, 8)
-      <Store> ([i64 1], a3, 8)
       <Br> ()
       -> bb20
     bb25:
@@ -4988,7 +4707,7 @@
       <Br> ()
       -> bb31
     bb28:
-      <Add> (s30, [i64 1]) -> s43: i64
+      <Add> (p0, [i64 1]) -> s43: i64
       <Br> ()
       -> bb25
     bb29:
@@ -4998,8 +4717,8 @@
       <Br> ()
       -> bb29
     bb31:
-      <Add> (s30, [i64 1]) -> s47: i64
-      <CMPult> (s47, s30) -> s48: bool
+      <Add> (p0, [i64 1]) -> s47: i64
+      <CMPult> (s47, p0) -> s48: bool
       <CondBr> (s48)
       -> bb33, bb32
     bb32:
@@ -5016,13 +4735,7 @@
       <Unreachable> ()
     bb34:
       <AddRet> ()
-      <Store> (s61, a2, 8)
-      <PairGEP> (a2, 8, [i64 1]) -> s15: i64
-      <Store> (s62, s15, 8)
-      <Load> (a2, 8) -> s16: i64
-      <PairGEP> (a2, 8, [i64 1]) -> s17: i64
-      <Load> (s17, 8) -> s18: i64
-      <Trunc> (s16) -> s19: bool
+      <Trunc> (s61) -> s19: bool
       <CondBr> (s19)
       -> bb7, bb1
     bb35:
@@ -5030,7 +4743,7 @@
       -> bb34
     bb36:
       <Cast> (s0) -> s60: ptr
-      <Call> (f19, s60, p0, s11, [i8 3], [i8 0]) -> s61: i64, s62: i64    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source
+      <Call> (f19, s60, p6, s11, [i8 3], [i8 0]) -> s61: i64, s62: i64    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source
       <Br> ()
       -> bb35
     bb37:
@@ -5086,7 +4799,10 @@
       <Br> ()
       -> bb49
     bb49:
-      phi [(bb44, s70), (bb46, s77), (bb48, s84)] -> p2: i64
+      phi [(bb44, p8), (bb46, p8), (bb48, p8)] -> p12: i64
+      phi [(bb44, p9), (bb46, p9), (bb48, p9)] -> p13: i64
+      phi [(bb44, p11), (bb46, p11), (bb48, p11)] -> p14: i64
+      phi [(bb44, s70), (bb46, s77), (bb48, s84)] -> p15: i64
       <Br> ()
       -> bb41
 }
@@ -5224,43 +4940,24 @@
       <Br> ()
       -> bb9
     bb2:
-      <GEP> (a1, 1, [i64 8]) -> s13: i64
-      <Load> (s13, 8) -> s14: i64
-      <CMPne> (s14, s1) -> s15: bool
+      <CMPne> (s29, s1) -> s15: bool
       <CondBr> (s15)
       -> bb5, bb1
     bb3:
-      <GEP> (a1, 1, [i64 8]) -> s10: i64
-      <Load> (s10, 8) -> s11: i64
-      <GEP> (a0, 1, [i64 8]) -> s12: i64
-      <Store> (s11, s12, 8)
-      <Store> ([i64 0], a0, 8)
       <Br> ()
       -> bb4
     bb4:
-      <Load> (a0, 8) -> s19: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s20: i64
-      <Load> (s20, 8) -> s21: i64
-      <Ret> (s19, s21)
+      phi [(bb3, [i64 0]), (bb5, [i64 1])] -> p0: i64
+      phi [(bb3, s29), (bb5, s29)] -> p1: i64
+      <Ret> (p0, p1)
     bb5:
-      <GEP> (a1, 1, [i64 8]) -> s16: i64
-      <Load> (s16, 8) -> s17: i64
-      <GEP> (a0, 1, [i64 8]) -> s18: i64
-      <Store> (s17, s18, 8)
-      <Store> ([i64 1], a0, 8)
       <Br> ()
       -> bb4
     bb6:
       <Unreachable> ()
     bb7:
       <AddRet> ()
-      <Store> (s28, a1, 8)
-      <PairGEP> (a1, 8, [i64 1]) -> s5: i64
-      <Store> (s29, s5, 8)
-      <Load> (a1, 8) -> s6: i64
-      <PairGEP> (a1, 8, [i64 1]) -> s7: i64
-      <Load> (s7, 8) -> s8: i64
-      <Trunc> (s6) -> s9: bool
+      <Trunc> (s28) -> s9: bool
       <CondBr> (s9)
       -> bb2, bb3
     bb8:
@@ -5329,17 +5026,15 @@
       <Br> ()
       -> bb29
     bb1:
-      <Store> ([i64 0], a0, 8)
       <Br> ()
       -> bb3
     bb2:
       <Br> ()
       -> bb6
     bb3:
-      <Load> (a0, 8) -> s5: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s6: i64
-      <Load> (s6, 8) -> s7: i64
-      <Ret> (s5, s7)
+      phi [(bb1, [i64 0]), (bb14, [i64 1])] -> p0: i64
+      phi [(bb1, p4), (bb14, p2)] -> p1: i64
+      <Ret> (p0, p1)
     bb4:
       <Br> ()
       -> bb16
@@ -5381,9 +5076,6 @@
       <Br> ()
       -> bb5
     bb14:
-      <GEP> (a0, 1, [i64 8]) -> s4: i64
-      <Store> (p0, s4, 8)
-      <Store> ([i64 1], a0, 8)
       <Br> ()
       -> bb3
     bb15:
@@ -5436,7 +5128,7 @@
       <Br> ()
       -> bb26
     bb26:
-      phi [(bb21, s23), (bb23, s30), (bb25, s37)] -> p0: i64
+      phi [(bb21, s23), (bb23, s30), (bb25, s37)] -> p2: i64
       <Br> ()
       -> bb18
     bb27:
@@ -5451,7 +5143,7 @@
       <Br> ()
       -> bb32
     bb30:
-      <CMPne> (p1, [i8 0]) -> s44: bool
+      <CMPne> (p3, [i8 0]) -> s44: bool
       <Br> ()
       -> bb28
     bb31:
@@ -5494,7 +5186,8 @@
       <Br> ()
       -> bb39
     bb39:
-      phi [(bb34, s48), (bb36, s55), (bb38, s62)] -> p1: i8
+      phi [(bb34, s48), (bb36, s55), (bb38, s62)] -> p3: i8
+      phi [(bb34, [i64 0]), (bb36, [i64 0]), (bb38, [i64 0])] -> p4: i64
       <Br> ()
       -> bb31
 }
@@ -7716,6 +7409,9 @@
       <Br> ()
       -> bb9
     bb1:
+      phi [(bb7, [i64 0]), (bb64, p17)] -> p0: i64
+      phi [(bb7, s2), (bb64, p18)] -> p1: i64
+      phi [(bb7, [i64 0]), (bb64, p19)] -> p2: i64
       <Br> ()
       -> bb12
     bb2:
@@ -7733,9 +7429,6 @@
       <Unreachable> ()
     bb7:
       <AddRet> ()
-      <Store> ([i64 0], a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s5: i64
-      <Store> (s2, s5, 8)
       <Br> ()
       -> bb1
     bb8:
@@ -7746,7 +7439,7 @@
       -> bb8
     bb10:
       <AddRet> ()
-      <Trunc> (s23) -> s8: bool
+      <Trunc> (p5) -> s8: bool
       <CondBr> (s8)
       -> bb2, bb3
     bb11:
@@ -7763,21 +7456,19 @@
       <Br> ()
       -> bb13
     bb15:
-      <GEP> (a0, 1, [i64 8]) -> s18: i64
       <Br> ()
       -> bb21
     bb16:
-      <Store> ([i64 0], a1, 8)
       <Br> ()
       -> bb18
     bb17:
-      <Load> (a0, 8) -> s20: i64
       <Br> ()
       -> bb24
     bb18:
-      <Load> (a1, 8) -> s23: i64
-      <PairGEP> (a1, 8, [i64 1]) -> s24: i64
-      <Load> (s24, 8) -> s25: i64
+      phi [(bb16, p0), (bb22, s33)] -> p3: i64
+      phi [(bb16, p1), (bb22, p1)] -> p4: i64
+      phi [(bb16, [i64 0]), (bb22, [i64 1])] -> p5: i64
+      phi [(bb16, p2), (bb22, p0)] -> p6: i64
       <Br> ()
       -> bb14
     bb19:
@@ -7787,16 +7478,10 @@
       <Br> ()
       -> bb19
     bb21:
-      <Load> (a0, 8) -> s28: i64
-      <Load> (s18, 8) -> s29: i64
-      <CMPult> (s28, s29) -> s30: bool
+      <CMPult> (p0, p1) -> s30: bool
       <Br> ()
       -> bb20
     bb22:
-      <Store> (s33, a0, 8)
-      <GEP> (a1, 1, [i64 8]) -> s22: i64
-      <Store> (s20, s22, 8)
-      <Store> ([i64 1], a1, 8)
       <Br> ()
       -> bb18
     bb23:
@@ -7809,7 +7494,7 @@
       <Br> ()
       -> bb29
     bb26:
-      <Add> (s20, [i64 1]) -> s33: i64
+      <Add> (p0, [i64 1]) -> s33: i64
       <Br> ()
       -> bb23
     bb27:
@@ -7819,8 +7504,8 @@
       <Br> ()
       -> bb27
     bb29:
-      <Add> (s20, [i64 1]) -> s37: i64
-      <CMPult> (s37, s20) -> s38: bool
+      <Add> (p0, [i64 1]) -> s37: i64
+      <CMPult> (s37, p0) -> s38: bool
       <CondBr> (s38)
       -> bb31, bb30
     bb30:
@@ -7845,6 +7530,9 @@
       <Br> ()
       -> bb35
     bb35:
+      phi [(bb34, p3), (bb38, p10)] -> p7: i64
+      phi [(bb34, p4), (bb38, p11)] -> p8: i64
+      phi [(bb34, p6), (bb38, p12)] -> p9: i64
       <Br> ()
       -> bb43
     bb36:
@@ -7899,8 +7587,11 @@
       <Br> ()
       -> bb50
     bb50:
-      phi [(bb45, s55), (bb46, s56), (bb47, s57), (bb48, s58), (bb49, s59)] -> p0: i8
-      <CMPne> (p0, [i8 0]) -> s61: bool
+      phi [(bb45, p7), (bb46, p7), (bb47, p7), (bb48, p7), (bb49, p7)] -> p10: i64
+      phi [(bb45, p8), (bb46, p8), (bb47, p8), (bb48, p8), (bb49, p8)] -> p11: i64
+      phi [(bb45, p9), (bb46, p9), (bb47, p9), (bb48, p9), (bb49, p9)] -> p12: i64
+      phi [(bb45, s55), (bb46, s56), (bb47, s57), (bb48, s58), (bb49, s59)] -> p13: i8
+      <CMPne> (p13, [i8 0]) -> s61: bool
       <Br> ()
       -> bb42
     bb51:
@@ -7956,6 +7647,9 @@
       <Br> ()
       -> bb63
     bb63:
+      phi [(bb58, p20), (bb59, p20), (bb62, p20)] -> p14: i64
+      phi [(bb58, p21), (bb59, p21), (bb62, p21)] -> p15: i64
+      phi [(bb58, p22), (bb59, p22), (bb62, p22)] -> p16: i64
       <Br> ()
       -> bb55
     bb64:
@@ -8022,11 +7716,14 @@
       <Br> ()
       -> bb79
     bb79:
+      phi [(bb74, p14), (bb75, p14), (bb78, p14)] -> p17: i64
+      phi [(bb74, p15), (bb75, p15), (bb78, p15)] -> p18: i64
+      phi [(bb74, p16), (bb75, p16), (bb78, p16)] -> p19: i64
       <Br> ()
       -> bb71
     bb80:
-      <Add> (p1, [i64 1]) -> s10: i64
-      <CMPult> (s10, p1) -> s11: bool
+      <Add> (p23, [i64 1]) -> s10: i64
+      <CMPult> (s10, p23) -> s11: bool
       <CondBr> (s11)
       -> bb5, bb4
     bb81:
@@ -8079,7 +7776,10 @@
       <Br> ()
       -> bb92
     bb92:
-      phi [(bb87, s112), (bb89, s119), (bb91, s126)] -> p1: i64
+      phi [(bb87, p10), (bb89, p10), (bb91, p10)] -> p20: i64
+      phi [(bb87, p11), (bb89, p11), (bb91, p11)] -> p21: i64
+      phi [(bb87, p12), (bb89, p12), (bb91, p12)] -> p22: i64
+      phi [(bb87, s112), (bb89, s119), (bb91, s126)] -> p23: i64
       <Br> ()
       -> bb84
 }
@@ -8575,6 +8275,9 @@
       <Br> ()
       -> bb7
     bb1:
+      phi [(bb5, [i64 0]), (bb30, p7)] -> p0: i64
+      phi [(bb5, s1), (bb30, p8)] -> p1: i64
+      phi [(bb5, [i64 0]), (bb30, p9)] -> p2: i64
       <Br> ()
       -> bb10
     bb2:
@@ -8586,9 +8289,6 @@
       <Unreachable> ()
     bb5:
       <AddRet> ()
-      <Store> ([i64 0], a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s4: i64
-      <Store> (s1, s4, 8)
       <Br> ()
       -> bb1
     bb6:
@@ -8599,7 +8299,7 @@
       -> bb6
     bb8:
       <AddRet> ()
-      <Trunc> (s20) -> s7: bool
+      <Trunc> (p5) -> s7: bool
       <CondBr> (s7)
       -> bb2, bb3
     bb9:
@@ -8616,21 +8316,19 @@
       <Br> ()
       -> bb11
     bb13:
-      <GEP> (a0, 1, [i64 8]) -> s15: i64
       <Br> ()
       -> bb19
     bb14:
-      <Store> ([i64 0], a1, 8)
       <Br> ()
       -> bb16
     bb15:
-      <Load> (a0, 8) -> s17: i64
       <Br> ()
       -> bb22
     bb16:
-      <Load> (a1, 8) -> s20: i64
-      <PairGEP> (a1, 8, [i64 1]) -> s21: i64
-      <Load> (s21, 8) -> s22: i64
+      phi [(bb14, p0), (bb20, s30)] -> p3: i64
+      phi [(bb14, p1), (bb20, p1)] -> p4: i64
+      phi [(bb14, [i64 0]), (bb20, [i64 1])] -> p5: i64
+      phi [(bb14, p2), (bb20, p0)] -> p6: i64
       <Br> ()
       -> bb12
     bb17:
@@ -8640,16 +8338,10 @@
       <Br> ()
       -> bb17
     bb19:
-      <Load> (a0, 8) -> s25: i64
-      <Load> (s15, 8) -> s26: i64
-      <CMPult> (s25, s26) -> s27: bool
+      <CMPult> (p0, p1) -> s27: bool
       <Br> ()
       -> bb18
     bb20:
-      <Store> (s30, a0, 8)
-      <GEP> (a1, 1, [i64 8]) -> s19: i64
-      <Store> (s17, s19, 8)
-      <Store> ([i64 1], a1, 8)
       <Br> ()
       -> bb16
     bb21:
@@ -8662,7 +8354,7 @@
       <Br> ()
       -> bb27
     bb24:
-      <Add> (s17, [i64 1]) -> s30: i64
+      <Add> (p0, [i64 1]) -> s30: i64
       <Br> ()
       -> bb21
     bb25:
@@ -8672,8 +8364,8 @@
       <Br> ()
       -> bb25
     bb27:
-      <Add> (s17, [i64 1]) -> s34: i64
-      <CMPult> (s34, s17) -> s35: bool
+      <Add> (p0, [i64 1]) -> s34: i64
+      <CMPult> (s34, p0) -> s35: bool
       <CondBr> (s35)
       -> bb29, bb28
     bb28:
@@ -8722,7 +8414,10 @@
       <Br> ()
       -> bb39
     bb39:
-      phi [(bb34, s47), (bb35, s48), (bb36, s49), (bb37, s50), (bb38, s51)] -> p0: i64
+      phi [(bb34, p3), (bb35, p3), (bb36, p3), (bb37, p3), (bb38, p3)] -> p7: i64
+      phi [(bb34, p4), (bb35, p4), (bb36, p4), (bb37, p4), (bb38, p4)] -> p8: i64
+      phi [(bb34, p6), (bb35, p6), (bb36, p6), (bb37, p6), (bb38, p6)] -> p9: i64
+      phi [(bb34, s47), (bb35, s48), (bb36, s49), (bb37, s50), (bb38, s51)] -> p10: i64
       <Br> ()
       -> bb31
 }

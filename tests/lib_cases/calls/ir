@@ -942,22 +942,15 @@
       <CondBr> (s2)
       -> bb2, bb1
     bb1:
-      <Store> (s1, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s3: i64
-      <Store> (s0, s3, 8)
       <Br> ()
       -> bb3
     bb2:
-      <Store> (s0, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s4: i64
-      <Store> (s1, s4, 8)
       <Br> ()
       -> bb3
     bb3:
-      <Load> (a0, 8) -> s5: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s6: i64
-      <Load> (s6, 8) -> s7: i64
-      <Ret> (s5, s7)
+      phi [(bb1, s1), (bb2, s0)] -> p0: i64
+      phi [(bb1, s0), (bb2, s1)] -> p1: i64
+      <Ret> (p0, p1)
 }
 
 [f29] min_max_spread(s0: i64, s1: i64) -> i64 !got {
@@ -974,7 +967,7 @@
       <Unreachable> ()
     bb3:
       <AddRet> ()
-      <Sub> (s13, s11) -> s4: i64
+      <Sub> (p1, p0) -> s4: i64
       <OverflowCheck> (1) -> s5: bool
       <CondBr> (s5)
       -> bb2, bb1
@@ -986,21 +979,14 @@
       <CondBr> (s8)
       -> bb7, bb6
     bb6:
-      <Store> (s1, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s9: i64
-      <Store> (s0, s9, 8)
       <Br> ()
       -> bb8
     bb7:
-      <Store> (s0, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s10: i64
-      <Store> (s1, s10, 8)
       <Br> ()
       -> bb8
     bb8:
-      <Load> (a0, 8) -> s11: i64
-      <PairGEP> (a0, 8, [i64 1]) -> s12: i64
-      <Load> (s12, 8) -> s13: i64
+      phi [(bb6, s1), (bb7, s0)] -> p0: i64
+      phi [(bb6, s0), (bb7, s1)] -> p1: i64
       <Br> ()
       -> bb4
 }
@@ -1446,19 +1432,7 @@
     a1 = size: 16, align: 8
   basic blocks:
     bb0:
-      <Store> (s0, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s2: i64
-      <Store> (s1, s2, 8)
-      <GEP> (a0, 1, [i64 8]) -> s3: i64
-      <Load> (s3, 8) -> s4: i64
-      <Load> (a0, 8) -> s5: i64
-      <Store> (s4, a1, 8)
-      <GEP> (a1, 1, [i64 8]) -> s6: i64
-      <Store> (s5, s6, 8)
-      <Load> (a1, 8) -> s7: i64
-      <PairGEP> (a1, 8, [i64 1]) -> s8: i64
-      <Load> (s8, 8) -> s9: i64
-      <Ret> (s7, s9)
+      <Ret> (s1, s0)
 }
 
 [f44] struct17_and_args(s0: ptr !byval(24, 8), s1: i64, s2: f64, s3: i64) -> f64 !got {
