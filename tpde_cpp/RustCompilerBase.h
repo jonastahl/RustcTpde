@@ -1697,11 +1697,6 @@ namespace tpde_rust {
     const AsmReg src = this->gval_as_reg(src_addr);
 
     u64 off = 0;
-    for (; size - off >= 16; off += 16) {
-      ValuePartRef tmp{this, Config::FP_BANK};
-      derived()->encode_loadv128(Expr{src, static_cast<i64>(off)}, tmp);
-      derived()->encode_storev128(Expr{dst, static_cast<i64>(off)}, std::move(tmp));
-    }
     for (; size - off >= 8; off += 8) {
       ValuePartRef tmp{this, Config::GP_BANK};
       derived()->encode_loadi64(Expr{src, static_cast<i64>(off)}, tmp);
