@@ -324,6 +324,10 @@ impl Module {
         Function(self.tpde.functions.len() - 1)
     }
 
+    pub fn has_function(&self, name: &str) -> bool {
+        self.tpde.functions.iter().any(|f| f.name == name)
+    }
+
     /// Avoid constant resizing by already reserving the given stimations
     pub fn reserve_function(
         &mut self,

@@ -227,16 +227,7 @@ impl<'tcx> MiscCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
             }
         };
 
-        let instance = Instance::mono(self.tcx, def_id);
-        let name = self.tcx.symbol_name(instance).name;
-
-        self.declare_fn(
-            instance,
-            name,
-            Linkage::External,
-            Visibility::Hidden,
-            Binding::Declaration,
-        )
+        self.get_fn(Instance::mono(self.tcx, def_id))
     }
 
     fn sess(&self) -> &Session {
@@ -253,6 +244,9 @@ impl<'tcx> MiscCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
 
     fn declare_c_main(&self, fn_type: Self::FunctionSignature) -> Option<Self::Function> {
         let entry_name = self.sess().target.entry_name.as_ref();
+        if self.module.borrow().has_function(entry_name) {
+            return None;
+        }
 
         let func = self.module.borrow_mut().add_function(
             entry_name,
