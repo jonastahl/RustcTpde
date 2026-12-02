@@ -29,7 +29,8 @@ impl ModuleTpde {
         let mut to_optimize: BTreeSet<u32> = BTreeSet::new();
 
         for &f in self.postorder().iter().rev() {
-            if to_optimize.remove(&(f as u32)) {
+            // only fold a function once all of it's callees are removed
+            if self.functions[f].calling == 0 && to_optimize.remove(&(f as u32)) {
                 self.fold_constants(f as u32, &[]);
             }
 
