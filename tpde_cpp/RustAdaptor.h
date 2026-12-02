@@ -192,6 +192,16 @@ namespace tpde_rust {
     std::array<u32, 8> starts_index;
     u32 globals_count;
 
+    static constexpr u32 MAX_FRAME_ALIGN = 16;
+    static constexpr IRInstRef OVERALIGNED_DEF = u32{1} << 31;
+    std::vector<u32> overaligned_allocas;
+
+
+    // TPDE can't deal with overaligned (> 16 bytes) allocas. We need to give it liveness information
+    [[nodiscard]] bool is_overaligned(const u32 alloca) const {
+      return get_allocas()[alloca].align > MAX_FRAME_ALIGN;
+    }
+
     template<typename T>
     [[nodiscard]] static std::span<T> view(rust::Vec<T> &vec) {
       return {vec.data(), vec.size()};
@@ -387,7 +397,16 @@ namespace tpde_rust {
 
     [[nodiscard]] auto block_insts(const IRBlockRef bb) {
       const BasicBlock &block = get_basic_block(bb);
-      return std::ranges::views::iota(block.insts_start, block.insts_start + block.insts_len);
+      
+      const u32 defs = bb == cur_entry_block() ? static_cast<u32>(overaligned_allocas.size()) : 0;
+      return std::ranges::views::iota(u32{0}, defs + block.insts_len)
+        | std::views::transform([defs, start = block.insts_start](const u32 i) -> IRInstRef {
+          if (i < defs) [[unlikely]] {
+            return OVERALIGNED_DEF | i;
+          } else {
+            return start + i - defs;
+          }
+        });
     }
 
     [[nodiscard]] auto block_phis(const IRBlockRef bb) const {
@@ -427,7 +446,10 @@ namespace tpde_rust {
       return static_cast<tpde::ValLocalIdx>(index + starts_index[ir_value.marker()]);
     }
 
-    [[nodiscard]] static bool val_ignore_in_liveness_analysis(const IRValueRef value) {
+    [[nodiscard]] bool val_ignore_in_liveness_analysis(const IRValueRef value) const {
+      if (value.is_alloc()) [[unlikely]] {
+        return !is_overaligned(value.content());
+      }
       return !value.is_val() && !value.is_phi();
     }
 
@@ -474,10 +496,7 @@ namespace tpde_rust {
 
     [[nodiscard]] u32 val_alloca_align(IRValueRef val) const {
       if (val.is_alloc()) {
-        // TODO: over-aligned allocas. TPDE handles them as dynamic allocas,
-        // which need liveness info our allocas don't have. 16 byte suffice for
-        // the 128 bit vector parts.
-        return std::min<u32>(get_allocas()[val.content()].align, 16);
+        return get_allocas()[val.content()].align;
       }
       TPDE_FATAL("not a alloc");
     }
@@ -488,10 +507,17 @@ namespace tpde_rust {
     }
 
     [[nodiscard]] auto inst_operands(IRInstRef inst) const {
+      if (inst & OVERALIGNED_DEF) [[unlikely]] {
+        return IR::OperandView(std::span<const u32>{}, IR::ToOperand{});
+      }
       return get_instruction(inst).ops();
     }
 
     [[nodiscard]] auto inst_results(const IRInstRef instref) const {
+      if (instref & OVERALIGNED_DEF) [[unlikely]] {
+        const IRValueRef def{IR::MARKER_ALLOC | overaligned_allocas[instref & ~OVERALIGNED_DEF]};
+        return std::views::single(def) | std::views::take(1);
+      }
       const IR::Instr inst = get_instruction(instref);
       return std::views::single(inst.has_result() ? inst.result() : INVALID_VALUE_REF)
              | std::views::take(inst.has_result() ? 1 : 0);
@@ -499,6 +525,9 @@ namespace tpde_rust {
 
     bool next_fused = false;
     [[nodiscard]] bool inst_fused(const IRInstRef inst) {
+      if (inst & OVERALIGNED_DEF) [[unlikely]] {
+        return true;
+      }
       const IR::Instr cur = get_instruction(inst);
       switch (cur.kind()) {
         case InstructionKind::AddRet:
@@ -549,6 +578,13 @@ namespace tpde_rust {
       starts_index[IR::MARKER_GLOBAL >> 29] = starts_index[IR::MARKER_ALLOC >> 29] + get_allocas().size();
       globals_count = get_globals().size();
       starts_index[IR::MARKER_FUNC >> 29] = starts_index[IR::MARKER_GLOBAL >> 29] + globals_count + get_global_ptrs().size();
+
+      overaligned_allocas.clear();
+      for (u32 i = 0; i < get_allocas().size(); ++i) {
+        if (is_overaligned(i)) {
+          overaligned_allocas.push_back(i);
+        }
+      }
       return true;
     }
 
