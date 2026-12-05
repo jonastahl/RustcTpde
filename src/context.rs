@@ -18,6 +18,7 @@ use rustc_span::sym;
 use std::cell::{Cell, OnceCell, RefCell};
 use std::marker::PhantomData;
 use std::ops::{Deref, DerefMut};
+use rustc_middle::mir::interpret::AllocId;
 
 pub struct GenericCx<'tpde, T: Borrow<SCx<'tpde>>>(pub T, PhantomData<SCx<'tpde>>);
 pub struct SCx<'tpde> {
@@ -38,6 +39,7 @@ pub struct FullCx<'tpde, 'tcx> {
     pub libfuncs: RefCell<FxHashMap<LibFunc, Function>>,
 
     pub globals: RefCell<FxHashMap<DefId, Global>>,
+    pub allocs: RefCell<FxHashMap<AllocId, Global>>,
     pub const_str_cache: RefCell<FxHashMap<String, Global>>,
     pub vtables: RefCell<FxHashMap<(Ty<'tcx>, Option<ty::ExistentialTraitRef<'tcx>>), Value>>,
     pub fallback_personality: OnceCell<Function>,
@@ -114,6 +116,7 @@ impl<'tpde, 'tcx> CodegenCx<'tpde, 'tcx> {
                 fn_abi_signatures: RefCell::new(FxHashMap::default()),
                 libfuncs: RefCell::new(FxHashMap::default()),
                 globals: RefCell::new(FxHashMap::default()),
+                allocs: RefCell::new(FxHashMap::default()),
                 const_str_cache: RefCell::new(FxHashMap::default()),
                 data_layout,
                 local_gen_sym_counter: Cell::new(0),

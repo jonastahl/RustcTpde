@@ -38,7 +38,7 @@ fn write_flags(out: &mut impl Write, flags: &ffi::Flags) -> Result {
         (extern_link, "extern"),
         (only_local, "internal"),
         (weak_link, "weak"),
-        (!extern_link && !dso_local, "got"),
+        (dso_local, "dso_local"),
         (always_inline, "always_inline"),
         (never_delete, "never_delete"),
         (dead, "dead"),

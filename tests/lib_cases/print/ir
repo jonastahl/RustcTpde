@@ -1,4 +1,4 @@
-[f0] _RNvMs4_NtCs5bICpQ07Uc4_4core3fmtNtB5_9Arguments8from_strCslFJ5zlOYuKy_6source(s0: ptr, s1: i64) -> (ptr, ptr) !internal !dead {
+[f0] _RNvMs4_NtCs5bICpQ07Uc4_4core3fmtNtB5_9Arguments8from_strCslFJ5zlOYuKy_6source(s0: ptr, s1: i64) -> (ptr, ptr) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s2: ptr
@@ -10,7 +10,7 @@
       <Ret> (s2, s7)
 }
 
-[f1] print() !got {
+[f1] print() {
   basic blocks:
     bb0:
       <Br> ()
@@ -34,7 +34,7 @@
 
 [f2] _RNvNtNtCs1bbfcKQCQXM_3std2io5stdio6__print(s0: ptr, s1: ptr) !extern
 
-[g0] size: 14 bytes, align: 1, init !internal {
+[g0] size: 14 bytes, align: 1, init !internal !dso_local {
   0000  48 65 6c 6c 6f 2c 20 77 6f 72 6c 64 21 0a        |Hello, world!.|
 }
 

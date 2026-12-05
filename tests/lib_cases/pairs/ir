@@ -1,4 +1,4 @@
-[f0] find_user(s0: i32) -> (i64, i8) !got {
+[f0] find_user(s0: i32) -> (i64, i8) {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -18,7 +18,7 @@
       <Ret> (p0, p1)
 }
 
-[f1] find_user_by_age(s0: i32) -> (i64, i8) !got {
+[f1] find_user_by_age(s0: i32) -> (i64, i8) {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -41,7 +41,7 @@
       <Ret> (s2, s4)
 }
 
-[f2] increase_age(s0: i64, s1: i8) -> (i64, i8) !got {
+[f2] increase_age(s0: i64, s1: i8) -> (i64, i8) {
   basic blocks:
     bb0:
       <Add> (s1, [i8 1]) -> s2: i8
@@ -57,7 +57,7 @@
 
 [f3] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow(s0: ptr) !extern
 
-[g0] size: 24 bytes, align: 8, init !internal {
+[g0] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  0b 00 00 00 0e 00 00 00                          |........|
 
@@ -65,7 +65,7 @@
     0x0 g1
 }
 
-[g1] size: 32 bytes, align: 1, init !internal {
+[g1] size: 32 bytes, align: 1, init !internal !dso_local {
   0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
   0010  70 61 69 72 73 2f 73 6f 75 72 63 65 2e 72 73 00  |pairs/source.rs.|
 }

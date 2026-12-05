@@ -1,4 +1,4 @@
-[f0] _RINvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicmE10try_updateNCNvCslFJ5zlOYuKy_6source23fetch_update_double_u320EB1a_(s0: ptr, s1: i8, s2: i8) -> (i32, i32) !got {
+[f0] _RINvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicmE10try_updateNCNvCslFJ5zlOYuKy_6source23fetch_update_double_u320EB1a_(s0: ptr, s1: i8, s2: i8) -> (i32, i32) {
   personality: f174    @rust_eh_personality
   allocas:
     a0 = size: 1, align: 1
@@ -77,8 +77,8 @@
       <Br> ()
       -> bb21
     bb20:
-      <Load> (g153+0, 4) -> s42: i32
-      <GEP> (g153+0, 4, [i64 1]) -> s43: i64
+      <Load> (g46+0, 4) -> s42: i32
+      <GEP> (g46+0, 4, [i64 1]) -> s43: i64
       <Load> (s43, 4) -> s44: i32
       <Br> ()
       -> bb21
@@ -104,26 +104,26 @@
       <Br> ()
       -> bb31
     bb27:
-      <Cast> (g17) -> s53: ptr
+      <Cast> (g1) -> s53: ptr
       <And> ([i32 1], [i32 63]) -> s54: i32
       <zExt> (s54) -> s55: i64
       <Shl> ([i64 40], s55) -> s56: i64
       <Or> (s56, [i64 1]) -> s57: i64
       <Cast> (s57) -> s58: ptr
-      <Call> (f175, s53, s58, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s53, s58, g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
       <Atomic_load> (s3, 2, 0) -> s59: i32
       <Br> ()
       -> bb31
     bb29:
-      <Cast> (g21) -> s60: ptr
+      <Cast> (g4) -> s60: ptr
       <And> ([i32 1], [i32 63]) -> s61: i32
       <zExt> (s61) -> s62: i64
       <Shl> ([i64 49], s62) -> s63: i64
       <Or> (s63, [i64 1]) -> s64: i64
       <Cast> (s64) -> s65: ptr
-      <Call> (f175, s60, s65, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s60, s65, g9)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb30:
       <Atomic_load> (s3, 4, 0) -> s66: i32
@@ -135,7 +135,7 @@
       -> bb23
 }
 
-[f1] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadOyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> ptr !got {
+[f1] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadOyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> ptr {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -156,20 +156,20 @@
       <Shl> ([i64 40], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g3)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g2)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb4:
       <Atomic_load> (s0, 2, 0) -> s10: ptr
       <Br> ()
       -> bb7
     bb5:
-      <Cast> (g5) -> s11: ptr
+      <Cast> (g4) -> s11: ptr
       <And> ([i32 1], [i32 63]) -> s12: i32
       <zExt> (s12) -> s13: i64
       <Shl> ([i64 49], s13) -> s14: i64
       <Or> (s14, [i64 1]) -> s15: i64
       <Cast> (s15) -> s16: ptr
-      <Call> (f175, s11, s16, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s11, s16, g5)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_load> (s0, 4, 0) -> s17: ptr
@@ -180,7 +180,7 @@
       <Ret> (p0)
 }
 
-[f2] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadhKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i8 !got {
+[f2] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadhKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -195,26 +195,26 @@
       <Br> ()
       -> bb7
     bb3:
-      <Cast> (g9) -> s4: ptr
+      <Cast> (g1) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 40], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb4:
       <Atomic_load> (s0, 2, 0) -> s10: i8
       <Br> ()
       -> bb7
     bb5:
-      <Cast> (g13) -> s11: ptr
+      <Cast> (g4) -> s11: ptr
       <And> ([i32 1], [i32 63]) -> s12: i32
       <zExt> (s12) -> s13: i64
       <Shl> ([i64 49], s13) -> s14: i64
       <Or> (s14, [i64 1]) -> s15: i64
       <Cast> (s15) -> s16: ptr
-      <Call> (f175, s11, s16, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s11, s16, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_load> (s0, 4, 0) -> s17: i8
@@ -225,7 +225,7 @@
       <Ret> (p0)
 }
 
-[f3] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadmKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i32 !got {
+[f3] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadmKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -240,26 +240,26 @@
       <Br> ()
       -> bb7
     bb3:
-      <Cast> (g17) -> s4: ptr
+      <Cast> (g1) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 40], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb4:
       <Atomic_load> (s0, 2, 0) -> s10: i32
       <Br> ()
       -> bb7
     bb5:
-      <Cast> (g21) -> s11: ptr
+      <Cast> (g4) -> s11: ptr
       <And> ([i32 1], [i32 63]) -> s12: i32
       <zExt> (s12) -> s13: i64
       <Shl> ([i64 49], s13) -> s14: i64
       <Or> (s14, [i64 1]) -> s15: i64
       <Cast> (s15) -> s16: ptr
-      <Call> (f175, s11, s16, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s11, s16, g9)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_load> (s0, 4, 0) -> s17: i32
@@ -270,7 +270,7 @@
       <Ret> (p0)
 }
 
-[f4] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadtKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i16 !got {
+[f4] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadtKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i16 {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -285,26 +285,26 @@
       <Br> ()
       -> bb7
     bb3:
-      <Cast> (g25) -> s4: ptr
+      <Cast> (g1) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 40], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb4:
       <Atomic_load> (s0, 2, 0) -> s10: i16
       <Br> ()
       -> bb7
     bb5:
-      <Cast> (g29) -> s11: ptr
+      <Cast> (g4) -> s11: ptr
       <And> ([i32 1], [i32 63]) -> s12: i32
       <zExt> (s12) -> s13: i64
       <Shl> ([i64 49], s13) -> s14: i64
       <Or> (s14, [i64 1]) -> s15: i64
       <Cast> (s15) -> s16: ptr
-      <Call> (f175, s11, s16, g31)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s11, s16, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_load> (s0, 4, 0) -> s17: i16
@@ -315,7 +315,7 @@
       <Ret> (p0)
 }
 
-[f5] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i64 !got {
+[f5] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic11atomic_loadyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -330,26 +330,26 @@
       <Br> ()
       -> bb7
     bb3:
-      <Cast> (g33) -> s4: ptr
+      <Cast> (g1) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 40], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb4:
       <Atomic_load> (s0, 2, 0) -> s10: i64
       <Br> ()
       -> bb7
     bb5:
-      <Cast> (g37) -> s11: ptr
+      <Cast> (g4) -> s11: ptr
       <And> ([i32 1], [i32 63]) -> s12: i32
       <zExt> (s12) -> s13: i64
       <Shl> ([i64 49], s13) -> s14: i64
       <Or> (s14, [i64 1]) -> s15: i64
       <Cast> (s15) -> s16: ptr
-      <Call> (f175, s11, s16, g39)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s11, s16, g13)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_load> (s0, 4, 0) -> s17: i64
@@ -360,7 +360,7 @@
       <Ret> (p0)
 }
 
-[f6] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storeOyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: i8) !got {
+[f6] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storeOyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: i8) {
   basic blocks:
     bb0:
       <zExt> (s2) -> s3: i64
@@ -377,22 +377,22 @@
       <Br> ()
       -> bb7
     bb4:
-      <Cast> (g41) -> s4: ptr
+      <Cast> (g14) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 42], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g43)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb5:
-      <Cast> (g45) -> s10: ptr
+      <Cast> (g16) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 50], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g47)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g17)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_store> (s1, s0, 4, 0)
@@ -402,7 +402,7 @@
       <Ret> ()
 }
 
-[f7] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storehKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) !got {
+[f7] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storehKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) {
   basic blocks:
     bb0:
       <zExt> (s2) -> s3: i64
@@ -419,22 +419,22 @@
       <Br> ()
       -> bb7
     bb4:
-      <Cast> (g49) -> s4: ptr
+      <Cast> (g14) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 42], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb5:
-      <Cast> (g53) -> s10: ptr
+      <Cast> (g16) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 50], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_store> (s1, s0, 4, 0)
@@ -444,7 +444,7 @@
       <Ret> ()
 }
 
-[f8] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storejKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !got {
+[f8] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storejKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) {
   basic blocks:
     bb0:
       <zExt> (s2) -> s3: i64
@@ -461,22 +461,22 @@
       <Br> ()
       -> bb7
     bb4:
-      <Cast> (g57) -> s4: ptr
+      <Cast> (g14) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 42], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g59)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g20)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb5:
-      <Cast> (g61) -> s10: ptr
+      <Cast> (g16) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 50], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g63)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g21)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_store> (s1, s0, 4, 0)
@@ -486,7 +486,7 @@
       <Ret> ()
 }
 
-[f9] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storemKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) !got {
+[f9] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storemKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) {
   basic blocks:
     bb0:
       <zExt> (s2) -> s3: i64
@@ -503,22 +503,22 @@
       <Br> ()
       -> bb7
     bb4:
-      <Cast> (g65) -> s4: ptr
+      <Cast> (g14) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 42], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g67)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g22)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb5:
-      <Cast> (g69) -> s10: ptr
+      <Cast> (g16) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 50], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g71)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_store> (s1, s0, 4, 0)
@@ -528,7 +528,7 @@
       <Ret> ()
 }
 
-[f10] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storetKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) !got {
+[f10] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storetKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) {
   basic blocks:
     bb0:
       <zExt> (s2) -> s3: i64
@@ -545,22 +545,22 @@
       <Br> ()
       -> bb7
     bb4:
-      <Cast> (g73) -> s4: ptr
+      <Cast> (g14) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 42], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g75)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb5:
-      <Cast> (g77) -> s10: ptr
+      <Cast> (g16) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 50], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g79)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g25)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_store> (s1, s0, 4, 0)
@@ -570,7 +570,7 @@
       <Ret> ()
 }
 
-[f11] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storeyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !got {
+[f11] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic12atomic_storeyKb0_ECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) {
   basic blocks:
     bb0:
       <zExt> (s2) -> s3: i64
@@ -587,22 +587,22 @@
       <Br> ()
       -> bb7
     bb4:
-      <Cast> (g81) -> s4: ptr
+      <Cast> (g14) -> s4: ptr
       <And> ([i32 1], [i32 63]) -> s5: i32
       <zExt> (s5) -> s6: i64
       <Shl> ([i64 42], s6) -> s7: i64
       <Or> (s7, [i64 1]) -> s8: i64
       <Cast> (s8) -> s9: ptr
-      <Call> (f175, s4, s9, g83)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s4, s9, g26)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb5:
-      <Cast> (g85) -> s10: ptr
+      <Cast> (g16) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 50], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g87)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_store> (s1, s0, 4, 0)
@@ -612,7 +612,7 @@
       <Ret> ()
 }
 
-[f12] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangeOyECslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: ptr, s3: i8, s4: i8) -> (i64, ptr) !got {
+[f12] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangeOyECslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: ptr, s3: i8, s4: i8) -> (i64, ptr) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 16, align: 8
@@ -723,26 +723,26 @@
       phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g89) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g91)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g29)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g93) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g95)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g31)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f13] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangehECslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8, s3: i8, s4: i8) -> (bool, i8) !got {
+[f13] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangehECslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8, s3: i8, s4: i8) -> (bool, i8) {
   allocas:
     a0 = size: 2, align: 1
     a1 = size: 2, align: 1
@@ -853,26 +853,26 @@
       phi [(bb24, [bool true]), (bb25, [bool false])] -> p2: bool
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g97) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g99)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g32)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g101) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g103)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g33)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f14] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangelECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !got {
+[f14] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangelECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) {
   allocas:
     a0 = size: 8, align: 4
     a1 = size: 8, align: 4
@@ -983,26 +983,26 @@
       phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g105) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g107)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g34)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g109) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g111)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f15] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangemECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !got {
+[f15] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangemECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) {
   allocas:
     a0 = size: 8, align: 4
     a1 = size: 8, align: 4
@@ -1113,26 +1113,26 @@
       phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g113) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g115)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g36)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g117) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g119)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g37)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f16] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangetECslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i16, s3: i8, s4: i8) -> (i16, i16) !got {
+[f16] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangetECslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i16, s3: i8, s4: i8) -> (i16, i16) {
   allocas:
     a0 = size: 4, align: 2
     a1 = size: 4, align: 2
@@ -1243,26 +1243,26 @@
       phi [(bb24, [i16 1]), (bb25, [i16 0])] -> p2: i16
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g121) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g123)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g38)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g125) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g127)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g39)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f17] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangeyECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !got {
+[f17] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangeyECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 16, align: 8
@@ -1373,26 +1373,26 @@
       phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g129) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g131)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g40)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g133) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g135)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g41)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f18] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !got {
+[f18] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) {
   allocas:
     a0 = size: 8, align: 4
     a1 = size: 8, align: 4
@@ -1503,26 +1503,26 @@
       phi [(bb24, [i32 1]), (bb25, [i32 0])] -> p2: i32
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g137) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g139)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g42)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g141) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g143)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g43)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f19] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !got {
+[f19] _RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 16, align: 8
@@ -1633,26 +1633,26 @@
       phi [(bb24, [i64 1]), (bb25, [i64 0])] -> p2: i64
       <Ret> (p2, p0)
     bb27:
-      <Cast> (g145) -> s66: ptr
+      <Cast> (g28) -> s66: ptr
       <And> ([i32 1], [i32 63]) -> s67: i32
       <zExt> (s67) -> s68: i64
       <Shl> ([i64 52], s68) -> s69: i64
       <Or> (s69, [i64 1]) -> s70: i64
       <Cast> (s70) -> s71: ptr
-      <Call> (f175, s66, s71, g147)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s66, s71, g44)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb28:
-      <Cast> (g149) -> s72: ptr
+      <Cast> (g30) -> s72: ptr
       <And> ([i32 1], [i32 63]) -> s73: i32
       <zExt> (s73) -> s74: i64
       <Shl> ([i64 61], s74) -> s75: i64
       <Or> (s75, [i64 1]) -> s76: i64
       <Cast> (s76) -> s77: ptr
-      <Call> (f175, s72, s77, g151)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s72, s77, g45)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
 }
 
-[f20] _RNCNvCslFJ5zlOYuKy_6source23fetch_update_double_u320B3_(s0: ptr, s1: i32) -> (i32, i32) !internal !dead {
+[f20] _RNCNvCslFJ5zlOYuKy_6source23fetch_update_double_u320B3_(s0: ptr, s1: i32) -> (i32, i32) !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 4
   basic blocks:
@@ -1676,8 +1676,8 @@
       <Br> ()
       -> bb6
     bb5:
-      <Load> (g153+0, 4) -> s9: i32
-      <GEP> (g153+0, 4, [i64 1]) -> s10: i64
+      <Load> (g46+0, 4) -> s9: i32
+      <GEP> (g46+0, 4, [i64 1]) -> s10: i64
       <Load> (s10, 4) -> s11: i32
       <Store> (s9, a0, 4)
       <GEP> (a0, 1, [i64 4]) -> s12: i64
@@ -1692,7 +1692,7 @@
       -> bb2
 }
 
-[f21] _RNvMNtCs5bICpQ07Uc4_4core6resultINtB2_6ResultmmE5is_okCslFJ5zlOYuKy_6source(s0: ptr) -> bool !got {
+[f21] _RNvMNtCs5bICpQ07Uc4_4core6resultINtB2_6ResultmmE5is_okCslFJ5zlOYuKy_6source(s0: ptr) -> bool {
   basic blocks:
     bb0:
       <Load> (s0, 4) -> s1: i32
@@ -1703,7 +1703,7 @@
       <Ret> (s5)
 }
 
-[f22] _RNvMs12_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomiciE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f22] _RNvMs12_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomiciE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -1744,7 +1744,7 @@
       <Ret> (s10)
 }
 
-[f23] _RNvMs16_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicjE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dead {
+[f23] _RNvMs16_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicjE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s3: ptr
@@ -1770,22 +1770,22 @@
       <Br> ()
       -> bb10
     bb7:
-      <Cast> (g57) -> s8: ptr
+      <Cast> (g14) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 42], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g59)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g20)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb8:
-      <Cast> (g61) -> s14: ptr
+      <Cast> (g16) -> s14: ptr
       <And> ([i32 1], [i32 63]) -> s15: i32
       <zExt> (s15) -> s16: i64
       <Shl> ([i64 50], s16) -> s17: i64
       <Or> (s17, [i64 1]) -> s18: i64
       <Cast> (s18) -> s19: ptr
-      <Call> (f175, s14, s19, g63)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s14, s19, g21)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_store> (s1, s3, 4, 0)
@@ -1796,7 +1796,7 @@
       -> bb2
 }
 
-[f24] _RNvMs16_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicjE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f24] _RNvMs16_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicjE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -1837,7 +1837,7 @@
       <Ret> (s10)
 }
 
-[f25] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dead {
+[f25] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
     a1 = size: 1, align: 1
@@ -1927,7 +1927,7 @@
       -> bb10
 }
 
-[f26] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: bool !zext, s3: i8, s4: i8) -> (bool, i8) !internal !dead {
+[f26] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: bool !zext, s3: i8, s4: i8) -> (bool, i8) !internal !dso_local !dead {
   allocas:
     a0 = size: 2, align: 1
     a1 = size: 2, align: 1
@@ -1975,7 +1975,7 @@
       <Unreachable> ()
 }
 
-[f27] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> bool !internal !dead {
+[f27] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> bool !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2002,13 +2002,13 @@
       <Br> ()
       -> bb10
     bb6:
-      <Cast> (g9) -> s10: ptr
+      <Cast> (g1) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb7:
       <Atomic_load> (s3, 2, 0) -> s16: i8
@@ -2016,13 +2016,13 @@
       <Br> ()
       -> bb10
     bb8:
-      <Cast> (g13) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_load> (s3, 4, 0) -> s23: i8
@@ -2035,7 +2035,7 @@
       -> bb2
 }
 
-[f28] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dead {
+[f28] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2079,7 +2079,7 @@
       <Ret> (s13)
 }
 
-[f29] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) !internal !dead {
+[f29] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s3: ptr
@@ -2107,22 +2107,22 @@
       <Br> ()
       -> bb10
     bb7:
-      <Cast> (g49) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb8:
-      <Cast> (g53) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_store> (s5, s4, 4, 0)
@@ -2133,7 +2133,7 @@
       -> bb2
 }
 
-[f30] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE8fetch_orCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dead {
+[f30] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE8fetch_orCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2177,7 +2177,7 @@
       <Ret> (s13)
 }
 
-[f31] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dead {
+[f31] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2221,7 +2221,7 @@
       <Ret> (s13)
 }
 
-[f32] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dead {
+[f32] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: bool !zext, s2: i8) -> bool !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2265,7 +2265,7 @@
       <Ret> (s13)
 }
 
-[f33] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: ptr, s3: i8, s4: i8) -> (i64, ptr) !got {
+[f33] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: ptr, s3: i8, s4: i8) -> (i64, ptr) {
   basic blocks:
     bb0:
       <Cast> (s0) -> s5: ptr
@@ -2273,7 +2273,7 @@
       <Ret> (s6, s7)
 }
 
-[f34] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> ptr !got {
+[f34] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> ptr {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -2303,20 +2303,20 @@
       <Shl> ([i64 40], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g3)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g2)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: ptr
       <Br> ()
       -> bb10
     bb8:
-      <Cast> (g5) -> s15: ptr
+      <Cast> (g4) -> s15: ptr
       <And> ([i32 1], [i32 63]) -> s16: i32
       <zExt> (s16) -> s17: i64
       <Shl> ([i64 49], s17) -> s18: i64
       <Or> (s18, [i64 1]) -> s19: i64
       <Cast> (s19) -> s20: ptr
-      <Call> (f175, s15, s20, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s15, s20, g5)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: ptr
@@ -2328,7 +2328,7 @@
       -> bb2
 }
 
-[f35] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: i8) -> ptr !got {
+[f35] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: i8) -> ptr {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -2364,7 +2364,7 @@
       <Ret> (p0)
 }
 
-[f36] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: i8) !got {
+[f36] _RNvMs3_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicOyE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: ptr, s2: i8) {
   basic blocks:
     bb0:
       <Cast> (s0) -> s3: ptr
@@ -2390,22 +2390,22 @@
       <Br> ()
       -> bb10
     bb7:
-      <Cast> (g41) -> s8: ptr
+      <Cast> (g14) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 42], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g43)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb8:
-      <Cast> (g45) -> s14: ptr
+      <Cast> (g16) -> s14: ptr
       <And> ([i32 1], [i32 63]) -> s15: i32
       <zExt> (s15) -> s16: i64
       <Shl> ([i64 50], s16) -> s17: i64
       <Or> (s17, [i64 1]) -> s18: i64
       <Cast> (s18) -> s19: ptr
-      <Call> (f175, s14, s19, g47)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s14, s19, g17)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_store> (s1, s3, 4, 0)
@@ -2416,7 +2416,7 @@
       -> bb2
 }
 
-[f37] _RNvMs6_NtCs5bICpQ07Uc4_4core3numm11checked_mulCslFJ5zlOYuKy_6source(s0: i32, s1: i32) -> (i32, i32) !internal !dead {
+[f37] _RNvMs6_NtCs5bICpQ07Uc4_4core3numm11checked_mulCslFJ5zlOYuKy_6source(s0: i32, s1: i32) -> (i32, i32) !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 4
   basic blocks:
@@ -2432,8 +2432,8 @@
       <Br> ()
       -> bb3
     bb2:
-      <Load> (g153+0, 4) -> s5: i32
-      <GEP> (g153+0, 4, [i64 1]) -> s6: i64
+      <Load> (g46+0, 4) -> s5: i32
+      <GEP> (g46+0, 4, [i64 1]) -> s6: i64
       <Load> (s6, 4) -> s7: i32
       <Store> (s5, a0, 4)
       <GEP> (a0, 1, [i64 4]) -> s8: i64
@@ -2447,14 +2447,14 @@
       <Ret> (s9, s11)
 }
 
-[f38] _RNvMs6_NtCs5bICpQ07Uc4_4core3numm12wrapping_add(s0: i32, s1: i32) -> i32 !internal !always_inline !dead {
+[f38] _RNvMs6_NtCs5bICpQ07Uc4_4core3numm12wrapping_add(s0: i32, s1: i32) -> i32 !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
       <Add> (s0, s1) -> s2: i32
       <Ret> (s2)
 }
 
-[f39] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8, s3: i8, s4: i8) -> (bool, i8) !internal !dead {
+[f39] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8, s3: i8, s4: i8) -> (bool, i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s5: ptr
@@ -2462,7 +2462,7 @@
       <Ret> (s6, s7)
 }
 
-[f40] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i8 !internal !dead {
+[f40] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i8 !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2487,13 +2487,13 @@
       <Br> ()
       -> bb10
     bb6:
-      <Cast> (g9) -> s8: ptr
+      <Cast> (g1) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 40], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i8
@@ -2501,13 +2501,13 @@
       <Br> ()
       -> bb10
     bb8:
-      <Cast> (g13) -> s15: ptr
+      <Cast> (g4) -> s15: ptr
       <And> ([i32 1], [i32 63]) -> s16: i32
       <zExt> (s16) -> s17: i64
       <Shl> ([i64 49], s17) -> s18: i64
       <Or> (s18, [i64 1]) -> s19: i64
       <Cast> (s19) -> s20: ptr
-      <Call> (f175, s15, s20, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s15, s20, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i8
@@ -2520,7 +2520,7 @@
       -> bb2
 }
 
-[f41] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
+[f41] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2561,7 +2561,7 @@
       <Ret> (s10)
 }
 
-[f42] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) !internal !dead {
+[f42] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s3: ptr
@@ -2587,22 +2587,22 @@
       <Br> ()
       -> bb10
     bb7:
-      <Cast> (g49) -> s8: ptr
+      <Cast> (g14) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 42], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb8:
-      <Cast> (g53) -> s14: ptr
+      <Cast> (g16) -> s14: ptr
       <And> ([i32 1], [i32 63]) -> s15: i32
       <zExt> (s15) -> s16: i64
       <Shl> ([i64 50], s16) -> s17: i64
       <Or> (s17, [i64 1]) -> s18: i64
       <Cast> (s18) -> s19: ptr
-      <Call> (f175, s14, s19, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s14, s19, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_store> (s1, s3, 4, 0)
@@ -2613,7 +2613,7 @@
       -> bb2
 }
 
-[f43] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
+[f43] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2654,7 +2654,7 @@
       <Ret> (s10)
 }
 
-[f44] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
+[f44] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2695,7 +2695,7 @@
       <Ret> (s10)
 }
 
-[f45] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
+[f45] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -2736,7 +2736,7 @@
       <Ret> (s10)
 }
 
-[f46] _RNvMsE_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicsE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dead {
+[f46] _RNvMsE_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicsE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dso_local !dead {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -2777,7 +2777,7 @@
       <Ret> (s10)
 }
 
-[f47] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i16, s3: i8, s4: i8) -> (i16, i16) !internal !dead {
+[f47] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i16, s3: i8, s4: i8) -> (i16, i16) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s5: ptr
@@ -2785,7 +2785,7 @@
       <Ret> (s6, s7)
 }
 
-[f48] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i16 !internal !dead {
+[f48] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i16 !internal !dso_local !dead {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -2810,13 +2810,13 @@
       <Br> ()
       -> bb10
     bb6:
-      <Cast> (g25) -> s8: ptr
+      <Cast> (g1) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 40], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i16
@@ -2824,13 +2824,13 @@
       <Br> ()
       -> bb10
     bb8:
-      <Cast> (g29) -> s15: ptr
+      <Cast> (g4) -> s15: ptr
       <And> ([i32 1], [i32 63]) -> s16: i32
       <zExt> (s16) -> s17: i64
       <Shl> ([i64 49], s17) -> s18: i64
       <Or> (s18, [i64 1]) -> s19: i64
       <Cast> (s19) -> s20: ptr
-      <Call> (f175, s15, s20, g31)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s15, s20, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i16
@@ -2843,7 +2843,7 @@
       -> bb2
 }
 
-[f49] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dead {
+[f49] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dso_local !dead {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -2884,7 +2884,7 @@
       <Ret> (s10)
 }
 
-[f50] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) !internal !dead {
+[f50] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s3: ptr
@@ -2910,22 +2910,22 @@
       <Br> ()
       -> bb10
     bb7:
-      <Cast> (g73) -> s8: ptr
+      <Cast> (g14) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 42], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g75)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb8:
-      <Cast> (g77) -> s14: ptr
+      <Cast> (g16) -> s14: ptr
       <And> ([i32 1], [i32 63]) -> s15: i32
       <zExt> (s15) -> s16: i64
       <Shl> ([i64 50], s16) -> s17: i64
       <Or> (s17, [i64 1]) -> s18: i64
       <Cast> (s18) -> s19: ptr
-      <Call> (f175, s14, s19, g79)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s14, s19, g25)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_store> (s1, s3, 4, 0)
@@ -2936,7 +2936,7 @@
       -> bb2
 }
 
-[f51] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dead {
+[f51] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dso_local !dead {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -2977,7 +2977,7 @@
       <Ret> (s10)
 }
 
-[f52] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dead {
+[f52] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dso_local !dead {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -3018,7 +3018,7 @@
       <Ret> (s10)
 }
 
-[f53] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dead {
+[f53] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s5: ptr
@@ -3026,7 +3026,7 @@
       <Ret> (s6, s7)
 }
 
-[f54] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f54] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3067,7 +3067,7 @@
       <Ret> (s10)
 }
 
-[f55] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f55] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3108,7 +3108,7 @@
       <Ret> (s10)
 }
 
-[f56] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f56] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3149,7 +3149,7 @@
       <Ret> (s10)
 }
 
-[f57] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f57] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3190,7 +3190,7 @@
       <Ret> (s10)
 }
 
-[f58] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dead {
+[f58] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s5: ptr
@@ -3198,7 +3198,7 @@
       <Ret> (s6, s7)
 }
 
-[f59] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i32 !internal !dead {
+[f59] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3223,13 +3223,13 @@
       <Br> ()
       -> bb10
     bb6:
-      <Cast> (g17) -> s8: ptr
+      <Cast> (g1) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 40], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i32
@@ -3237,13 +3237,13 @@
       <Br> ()
       -> bb10
     bb8:
-      <Cast> (g21) -> s15: ptr
+      <Cast> (g4) -> s15: ptr
       <And> ([i32 1], [i32 63]) -> s16: i32
       <zExt> (s16) -> s17: i64
       <Shl> ([i64 49], s17) -> s18: i64
       <Or> (s18, [i64 1]) -> s19: i64
       <Cast> (s19) -> s20: ptr
-      <Call> (f175, s15, s20, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s15, s20, g9)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i32
@@ -3256,7 +3256,7 @@
       -> bb2
 }
 
-[f60] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f60] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3297,7 +3297,7 @@
       <Ret> (s10)
 }
 
-[f61] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) !internal !dead {
+[f61] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s3: ptr
@@ -3323,22 +3323,22 @@
       <Br> ()
       -> bb10
     bb7:
-      <Cast> (g65) -> s8: ptr
+      <Cast> (g14) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 42], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g67)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g22)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb8:
-      <Cast> (g69) -> s14: ptr
+      <Cast> (g16) -> s14: ptr
       <And> ([i32 1], [i32 63]) -> s15: i32
       <zExt> (s15) -> s16: i64
       <Shl> ([i64 50], s16) -> s17: i64
       <Or> (s17, [i64 1]) -> s18: i64
       <Cast> (s18) -> s19: ptr
-      <Call> (f175, s14, s19, g71)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s14, s19, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_store> (s1, s3, 4, 0)
@@ -3349,7 +3349,7 @@
       -> bb2
 }
 
-[f62] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE8fetch_orCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f62] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE8fetch_orCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3390,14 +3390,14 @@
       <Ret> (s10)
 }
 
-[f63] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE8from_ptrCslFJ5zlOYuKy_6source(s0: ptr) -> ptr !internal !dead {
+[f63] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE8from_ptrCslFJ5zlOYuKy_6source(s0: ptr) -> ptr !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s1: ptr
       <Ret> (s1)
 }
 
-[f64] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f64] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3438,7 +3438,7 @@
       <Ret> (s10)
 }
 
-[f65] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f65] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3479,7 +3479,7 @@
       <Ret> (s10)
 }
 
-[f66] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f66] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3520,7 +3520,7 @@
       <Ret> (s10)
 }
 
-[f67] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f67] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3561,7 +3561,7 @@
       <Ret> (s10)
 }
 
-[f68] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dead {
+[f68] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -3602,7 +3602,7 @@
       <Ret> (s10)
 }
 
-[f69] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f69] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -3643,7 +3643,7 @@
       <Ret> (s10)
 }
 
-[f70] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f70] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -3684,7 +3684,7 @@
       <Ret> (s10)
 }
 
-[f71] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f71] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -3725,7 +3725,7 @@
       <Ret> (s10)
 }
 
-[f72] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !internal !dead {
+[f72] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s5: ptr
@@ -3733,7 +3733,7 @@
       <Ret> (s6, s7)
 }
 
-[f73] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE21compare_exchange_weakCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !internal !dead {
+[f73] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE21compare_exchange_weakCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s5: ptr
@@ -3741,7 +3741,7 @@
       <Ret> (s6, s7)
 }
 
-[f74] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i64 !internal !dead {
+[f74] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE4loadCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -3766,13 +3766,13 @@
       <Br> ()
       -> bb10
     bb6:
-      <Cast> (g33) -> s8: ptr
+      <Cast> (g1) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 40], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb7:
       <Atomic_load> (s2, 2, 0) -> s14: i64
@@ -3780,13 +3780,13 @@
       <Br> ()
       -> bb10
     bb8:
-      <Cast> (g37) -> s15: ptr
+      <Cast> (g4) -> s15: ptr
       <And> ([i32 1], [i32 63]) -> s16: i32
       <zExt> (s16) -> s17: i64
       <Shl> ([i64 49], s17) -> s18: i64
       <Or> (s18, [i64 1]) -> s19: i64
       <Cast> (s19) -> s20: ptr
-      <Call> (f175, s15, s20, g39)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s15, s20, g13)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_load> (s2, 4, 0) -> s21: i64
@@ -3799,7 +3799,7 @@
       -> bb2
 }
 
-[f75] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f75] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE4swapCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -3840,7 +3840,7 @@
       <Ret> (s10)
 }
 
-[f76] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dead {
+[f76] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Cast> (s0) -> s3: ptr
@@ -3866,22 +3866,22 @@
       <Br> ()
       -> bb10
     bb7:
-      <Cast> (g81) -> s8: ptr
+      <Cast> (g14) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 42], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g83)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g26)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb8:
-      <Cast> (g85) -> s14: ptr
+      <Cast> (g16) -> s14: ptr
       <And> ([i32 1], [i32 63]) -> s15: i32
       <zExt> (s15) -> s16: i64
       <Shl> ([i64 50], s16) -> s17: i64
       <Or> (s17, [i64 1]) -> s18: i64
       <Cast> (s18) -> s19: ptr
-      <Call> (f175, s14, s19, g87)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s14, s19, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_store> (s1, s3, 4, 0)
@@ -3892,7 +3892,7 @@
       -> bb2
 }
 
-[f77] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE8fetch_orCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f77] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE8fetch_orCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -3933,7 +3933,7 @@
       <Ret> (s10)
 }
 
-[f78] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f78] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -3974,7 +3974,7 @@
       <Ret> (s10)
 }
 
-[f79] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dead {
+[f79] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -4015,7 +4015,7 @@
       <Ret> (s10)
 }
 
-[f80] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
+[f80] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -4056,7 +4056,7 @@
       <Ret> (s10)
 }
 
-[f81] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dead {
+[f81] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -4097,20 +4097,20 @@
       <Ret> (s10)
 }
 
-[f82] _RNvNtCs5bICpQ07Uc4_4core10intrinsics9cold_pathCslFJ5zlOYuKy_6source() !internal !dead {
+[f82] _RNvNtCs5bICpQ07Uc4_4core10intrinsics9cold_pathCslFJ5zlOYuKy_6source() !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Ret> ()
 }
 
-[f83] _RNvNtCs5bICpQ07Uc4_4core4hint9spin_loop() !internal !always_inline !dead {
+[f83] _RNvNtCs5bICpQ07Uc4_4core4hint9spin_loop() !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
       <Pause> () -> s0: void
       <Ret> ()
 }
 
-[f84] _RNvNtNtCs5bICpQ07Uc4_4core4sync6atomic14compiler_fenceCslFJ5zlOYuKy_6source(s0: i8) !internal !dead {
+[f84] _RNvNtNtCs5bICpQ07Uc4_4core4sync6atomic14compiler_fenceCslFJ5zlOYuKy_6source(s0: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <zExt> (s0) -> s1: i64
@@ -4119,13 +4119,13 @@
     bb1:
       <Unreachable> ()
     bb2:
-      <Cast> (g154) -> s2: ptr
+      <Cast> (g47) -> s2: ptr
       <And> ([i32 1], [i32 63]) -> s3: i32
       <zExt> (s3) -> s4: i64
       <Shl> ([i64 41], s4) -> s5: i64
       <Or> (s5, [i64 1]) -> s6: i64
       <Cast> (s6) -> s7: ptr
-      <Call> (f175, s2, s7, g156)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s2, s7, g48)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb3:
       <Atomic_fence> (1, 0)
@@ -4147,7 +4147,7 @@
       <Ret> ()
 }
 
-[f85] _RNvNtNtCs5bICpQ07Uc4_4core4sync6atomic5fenceCslFJ5zlOYuKy_6source(s0: i8) !internal !dead {
+[f85] _RNvNtNtCs5bICpQ07Uc4_4core4sync6atomic5fenceCslFJ5zlOYuKy_6source(s0: i8) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <zExt> (s0) -> s1: i64
@@ -4156,13 +4156,13 @@
     bb1:
       <Unreachable> ()
     bb2:
-      <Cast> (g158) -> s2: ptr
+      <Cast> (g47) -> s2: ptr
       <And> ([i32 1], [i32 63]) -> s3: i32
       <zExt> (s3) -> s4: i64
       <Shl> ([i64 41], s4) -> s5: i64
       <Or> (s5, [i64 1]) -> s6: i64
       <Cast> (s6) -> s7: ptr
-      <Call> (f175, s2, s7, g160)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s2, s7, g49)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb3:
       <Atomic_fence> (1, 1)
@@ -4184,7 +4184,7 @@
       <Ret> ()
 }
 
-[f86] _RNvNvMs7_NtCs5bICpQ07Uc4_4core3numy13unchecked_add18precondition_checkCslFJ5zlOYuKy_6source(s0: i64, s1: i64, s2: ptr) !internal !dead {
+[f86] _RNvNvMs7_NtCs5bICpQ07Uc4_4core3numy13unchecked_add18precondition_checkCslFJ5zlOYuKy_6source(s0: i64, s1: i64, s2: ptr) !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Add> (s0, s1) -> s3: i64
@@ -4194,7 +4194,7 @@
     bb1:
       <Ret> ()
     bb2:
-      <Cast> (g162) -> s5: ptr
+      <Cast> (g50) -> s5: ptr
       <And> ([i32 1], [i32 63]) -> s6: i32
       <zExt> (s6) -> s7: i64
       <Shl> ([i64 184], s7) -> s8: i64
@@ -4204,13 +4204,13 @@
       <Unreachable> ()
 }
 
-[f87] _RNvXNtNtNtCs5bICpQ07Uc4_4core4iter6traits7collectINtNtNtB8_3ops5range5RangeyENtB2_12IntoIterator9into_iterCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> (i64, i64) !got {
+[f87] _RNvXNtNtNtCs5bICpQ07Uc4_4core4iter6traits7collectINtNtNtB8_3ops5range5RangeyENtB2_12IntoIterator9into_iterCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> (i64, i64) {
   basic blocks:
     bb0:
       <Ret> (s0, s1)
 }
 
-[f88] _RNvXs12_NtNtCs5bICpQ07Uc4_4core3cmp5implsyNtB8_10PartialOrd2lt(s0: ptr, s1: ptr) -> bool !internal !always_inline !dead {
+[f88] _RNvXs12_NtNtCs5bICpQ07Uc4_4core3cmp5implsyNtB8_10PartialOrd2lt(s0: ptr, s1: ptr) -> bool !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s2: i64
@@ -4219,7 +4219,7 @@
       <Ret> (s4)
 }
 
-[f89] _RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangeyENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source(s0: ptr) -> (i64, i64) !got {
+[f89] _RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangeyENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source(s0: ptr) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -4282,17 +4282,17 @@
       <Br> ()
       -> bb13
     bb16:
-      <Cast> (g162) -> s22: ptr
+      <Cast> (g50) -> s22: ptr
       <And> ([i32 1], [i32 63]) -> s23: i32
       <zExt> (s23) -> s24: i64
       <Shl> ([i64 184], s24) -> s25: i64
       <Or> (s25, [i64 1]) -> s26: i64
       <Cast> (s26) -> s27: ptr
-      <Call> (f176, s22, s27, [bool false], g164)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      <Call> (f176, s22, s27, [bool false], g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       <Unreachable> ()
 }
 
-[f90] _RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangeyENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source(s0: ptr) -> (i64, i64) !got {
+[f90] _RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangeyENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source(s0: ptr) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -4364,17 +4364,17 @@
       <Br> ()
       -> bb16
     bb19:
-      <Cast> (g162) -> s25: ptr
+      <Cast> (g50) -> s25: ptr
       <And> ([i32 1], [i32 63]) -> s26: i32
       <zExt> (s26) -> s27: i64
       <Shl> ([i64 184], s27) -> s28: i64
       <Or> (s28, [i64 1]) -> s29: i64
       <Cast> (s29) -> s30: ptr
-      <Call> (f176, s25, s30, [bool false], g164)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      <Call> (f176, s25, s30, [bool false], g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       <Unreachable> ()
 }
 
-[f91] _RNvXsJ_NtNtCs5bICpQ07Uc4_4core4iter5rangeyNtB5_4Step17forward_uncheckedCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> i64 !internal !dead {
+[f91] _RNvXsJ_NtNtCs5bICpQ07Uc4_4core4iter5rangeyNtB5_4Step17forward_uncheckedCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> i64 !internal !dso_local !dead {
   basic blocks:
     bb0:
       <Br> ()
@@ -4400,17 +4400,17 @@
       <Br> ()
       -> bb4
     bb7:
-      <Cast> (g162) -> s8: ptr
+      <Cast> (g50) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 184], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f176, s8, s13, [bool false], g164)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      <Call> (f176, s8, s13, [bool false], g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       <Unreachable> ()
 }
 
-[f92] add_fetch_u32(s0: ptr, s1: i32) -> i32 !got {
+[f92] add_fetch_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -4465,7 +4465,7 @@
       -> bb12
 }
 
-[f93] bump_slot(s0: ptr, s1: i64, s2: i64) -> i16 !got {
+[f93] bump_slot(s0: ptr, s1: i64, s2: i64) -> i16 {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -4478,7 +4478,7 @@
       <Br> ()
       -> bb5
     bb2:
-      <Call> (f177, s2, s1, g166)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f177, s2, s1, g53)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb3:
       <Ret> (p0)
@@ -4518,7 +4518,7 @@
       -> bb4
 }
 
-[f94] cas_bool(s0: ptr, s1: bool !zext, s2: bool !zext) -> (bool, i8) !got {
+[f94] cas_bool(s0: ptr, s1: bool !zext, s2: bool !zext) -> (bool, i8) {
   allocas:
     a0 = size: 2, align: 1
     a1 = size: 2, align: 1
@@ -4565,7 +4565,7 @@
       <Unreachable> ()
 }
 
-[f95] cas_i32(s0: ptr, s1: i32, s2: i32) -> (i32, i32) !got {
+[f95] cas_i32(s0: ptr, s1: i32, s2: i32) -> (i32, i32) {
   basic blocks:
     bb0:
       <Br> ()
@@ -4582,7 +4582,7 @@
       -> bb2
 }
 
-[f96] cas_increment(s0: ptr, s1: i64) !got {
+[f96] cas_increment(s0: ptr, s1: i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 8, align: 8
@@ -4614,7 +4614,7 @@
       <Br> ()
       -> bb36
     bb6:
-      <Call> (f178, g168)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f178, g55)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb7:
       <Br> ()
@@ -4702,13 +4702,13 @@
       <Br> ()
       -> bb30
     bb33:
-      <Cast> (g162) -> s49: ptr
+      <Cast> (g50) -> s49: ptr
       <And> ([i32 1], [i32 63]) -> s50: i32
       <zExt> (s50) -> s51: i64
       <Shl> ([i64 184], s51) -> s52: i64
       <Or> (s52, [i64 1]) -> s53: i64
       <Cast> (s53) -> s54: ptr
-      <Call> (f176, s49, s54, [bool false], g164)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      <Call> (f176, s49, s54, [bool false], g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       <Unreachable> ()
     bb34:
       <Trunc> (s61) -> s19: bool
@@ -4749,26 +4749,26 @@
       <Br> ()
       -> bb49
     bb45:
-      <Cast> (g33) -> s71: ptr
+      <Cast> (g1) -> s71: ptr
       <And> ([i32 1], [i32 63]) -> s72: i32
       <zExt> (s72) -> s73: i64
       <Shl> ([i64 40], s73) -> s74: i64
       <Or> (s74, [i64 1]) -> s75: i64
       <Cast> (s75) -> s76: ptr
-      <Call> (f175, s71, s76, g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s71, s76, g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb46:
       <Atomic_load> (s65, 2, 0) -> s77: i64
       <Br> ()
       -> bb49
     bb47:
-      <Cast> (g37) -> s78: ptr
+      <Cast> (g4) -> s78: ptr
       <And> ([i32 1], [i32 63]) -> s79: i32
       <zExt> (s79) -> s80: i64
       <Shl> ([i64 49], s80) -> s81: i64
       <Or> (s81, [i64 1]) -> s82: i64
       <Cast> (s82) -> s83: ptr
-      <Call> (f175, s78, s83, g39)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s78, s83, g13)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb48:
       <Atomic_load> (s65, 4, 0) -> s84: i64
@@ -4780,7 +4780,7 @@
       -> bb41
 }
 
-[f97] cas_ptr(s0: ptr, s1: ptr, s2: ptr) -> (i64, ptr) !got {
+[f97] cas_ptr(s0: ptr, s1: ptr, s2: ptr) -> (i64, ptr) {
   basic blocks:
     bb0:
       <Br> ()
@@ -4797,7 +4797,7 @@
       -> bb2
 }
 
-[f98] cas_succeeded_u32(s0: ptr, s1: i32, s2: i32) -> bool !got {
+[f98] cas_succeeded_u32(s0: ptr, s1: i32, s2: i32) -> bool {
   allocas:
     a0 = size: 8, align: 4
   basic blocks:
@@ -4827,7 +4827,7 @@
       -> bb5
 }
 
-[f99] cas_u16(s0: ptr, s1: i16, s2: i16) -> (i16, i16) !got {
+[f99] cas_u16(s0: ptr, s1: i16, s2: i16) -> (i16, i16) {
   basic blocks:
     bb0:
       <Br> ()
@@ -4844,7 +4844,7 @@
       -> bb2
 }
 
-[f100] cas_u32(s0: ptr, s1: i32, s2: i32) -> (i32, i32) !got {
+[f100] cas_u32(s0: ptr, s1: i32, s2: i32) -> (i32, i32) {
   basic blocks:
     bb0:
       <Br> ()
@@ -4861,7 +4861,7 @@
       -> bb2
 }
 
-[f101] cas_u64(s0: ptr, s1: i64, s2: i64) -> (i64, i64) !got {
+[f101] cas_u64(s0: ptr, s1: i64, s2: i64) -> (i64, i64) {
   basic blocks:
     bb0:
       <Br> ()
@@ -4878,7 +4878,7 @@
       -> bb2
 }
 
-[f102] cas_u8(s0: ptr, s1: i8, s2: i8) -> (bool, i8) !got {
+[f102] cas_u8(s0: ptr, s1: i8, s2: i8) -> (bool, i8) {
   basic blocks:
     bb0:
       <Br> ()
@@ -4895,7 +4895,7 @@
       -> bb2
 }
 
-[f103] cas_weak_loop_u64(s0: ptr, s1: i64, s2: i64) -> (i64, i64) !got {
+[f103] cas_weak_loop_u64(s0: ptr, s1: i64, s2: i64) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 16, align: 8
@@ -4936,7 +4936,7 @@
       -> bb8
 }
 
-[f104] compiler_fence_seqcst() !got {
+[f104] compiler_fence_seqcst() {
   basic blocks:
     bb0:
       <Br> ()
@@ -4953,13 +4953,13 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Cast> (g154) -> s2: ptr
+      <Cast> (g47) -> s2: ptr
       <And> ([i32 1], [i32 63]) -> s3: i32
       <zExt> (s3) -> s4: i64
       <Shl> ([i64 41], s4) -> s5: i64
       <Or> (s5, [i64 1]) -> s6: i64
       <Cast> (s6) -> s7: ptr
-      <Call> (f175, s2, s7, g156)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s2, s7, g48)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_fence> (1, 0)
@@ -4982,7 +4982,7 @@
       -> bb2
 }
 
-[f105] consume(s0: ptr, s1: ptr) -> (i64, i64) !got {
+[f105] consume(s0: ptr, s1: ptr) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 8, align: 8
@@ -5014,13 +5014,13 @@
     bb7:
       <Unreachable> ()
     bb8:
-      <Cast> (g158) -> s10: ptr
+      <Cast> (g47) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 41], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g160)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g49)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb9:
       <Atomic_fence> (1, 1)
@@ -5068,26 +5068,26 @@
       <Br> ()
       -> bb26
     bb22:
-      <Cast> (g33) -> s24: ptr
+      <Cast> (g1) -> s24: ptr
       <And> ([i32 1], [i32 63]) -> s25: i32
       <zExt> (s25) -> s26: i64
       <Shl> ([i64 40], s26) -> s27: i64
       <Or> (s27, [i64 1]) -> s28: i64
       <Cast> (s28) -> s29: ptr
-      <Call> (f175, s24, s29, g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s24, s29, g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb23:
       <Atomic_load> (s18, 2, 0) -> s30: i64
       <Br> ()
       -> bb26
     bb24:
-      <Cast> (g37) -> s31: ptr
+      <Cast> (g4) -> s31: ptr
       <And> ([i32 1], [i32 63]) -> s32: i32
       <zExt> (s32) -> s33: i64
       <Shl> ([i64 49], s33) -> s34: i64
       <Or> (s34, [i64 1]) -> s35: i64
       <Cast> (s35) -> s36: ptr
-      <Call> (f175, s31, s36, g39)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s31, s36, g13)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb25:
       <Atomic_load> (s18, 4, 0) -> s37: i64
@@ -5126,26 +5126,26 @@
       <Br> ()
       -> bb39
     bb35:
-      <Cast> (g9) -> s49: ptr
+      <Cast> (g1) -> s49: ptr
       <And> ([i32 1], [i32 63]) -> s50: i32
       <zExt> (s50) -> s51: i64
       <Shl> ([i64 40], s51) -> s52: i64
       <Or> (s52, [i64 1]) -> s53: i64
       <Cast> (s53) -> s54: ptr
-      <Call> (f175, s49, s54, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s49, s54, g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb36:
       <Atomic_load> (s42, 2, 0) -> s55: i8
       <Br> ()
       -> bb39
     bb37:
-      <Cast> (g13) -> s56: ptr
+      <Cast> (g4) -> s56: ptr
       <And> ([i32 1], [i32 63]) -> s57: i32
       <zExt> (s57) -> s58: i64
       <Shl> ([i64 49], s58) -> s59: i64
       <Or> (s59, [i64 1]) -> s60: i64
       <Cast> (s60) -> s61: ptr
-      <Call> (f175, s56, s61, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s56, s61, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb38:
       <Atomic_load> (s42, 4, 0) -> s62: i8
@@ -5157,7 +5157,7 @@
       -> bb31
 }
 
-[f106] fence_acqrel() !got {
+[f106] fence_acqrel() {
   basic blocks:
     bb0:
       <Br> ()
@@ -5174,13 +5174,13 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Cast> (g158) -> s2: ptr
+      <Cast> (g47) -> s2: ptr
       <And> ([i32 1], [i32 63]) -> s3: i32
       <zExt> (s3) -> s4: i64
       <Shl> ([i64 41], s4) -> s5: i64
       <Or> (s5, [i64 1]) -> s6: i64
       <Cast> (s6) -> s7: ptr
-      <Call> (f175, s2, s7, g160)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s2, s7, g49)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_fence> (1, 1)
@@ -5203,7 +5203,7 @@
       -> bb2
 }
 
-[f107] fence_acquire() !got {
+[f107] fence_acquire() {
   basic blocks:
     bb0:
       <Br> ()
@@ -5220,13 +5220,13 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Cast> (g158) -> s2: ptr
+      <Cast> (g47) -> s2: ptr
       <And> ([i32 1], [i32 63]) -> s3: i32
       <zExt> (s3) -> s4: i64
       <Shl> ([i64 41], s4) -> s5: i64
       <Or> (s5, [i64 1]) -> s6: i64
       <Cast> (s6) -> s7: ptr
-      <Call> (f175, s2, s7, g160)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s2, s7, g49)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_fence> (1, 1)
@@ -5249,7 +5249,7 @@
       -> bb2
 }
 
-[f108] fence_release() !got {
+[f108] fence_release() {
   basic blocks:
     bb0:
       <Br> ()
@@ -5266,13 +5266,13 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Cast> (g158) -> s2: ptr
+      <Cast> (g47) -> s2: ptr
       <And> ([i32 1], [i32 63]) -> s3: i32
       <zExt> (s3) -> s4: i64
       <Shl> ([i64 41], s4) -> s5: i64
       <Or> (s5, [i64 1]) -> s6: i64
       <Cast> (s6) -> s7: ptr
-      <Call> (f175, s2, s7, g160)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s2, s7, g49)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_fence> (1, 1)
@@ -5295,7 +5295,7 @@
       -> bb2
 }
 
-[f109] fence_seqcst() !got {
+[f109] fence_seqcst() {
   basic blocks:
     bb0:
       <Br> ()
@@ -5312,13 +5312,13 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Cast> (g158) -> s2: ptr
+      <Cast> (g47) -> s2: ptr
       <And> ([i32 1], [i32 63]) -> s3: i32
       <zExt> (s3) -> s4: i64
       <Shl> ([i64 41], s4) -> s5: i64
       <Or> (s5, [i64 1]) -> s6: i64
       <Cast> (s6) -> s7: ptr
-      <Call> (f175, s2, s7, g160)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s2, s7, g49)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_fence> (1, 1)
@@ -5341,7 +5341,7 @@
       -> bb2
 }
 
-[f110] fetch_add_isize(s0: ptr, s1: i64) -> i64 !got {
+[f110] fetch_add_isize(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -5386,7 +5386,7 @@
       -> bb2
 }
 
-[f111] fetch_add_u16(s0: ptr, s1: i16) -> i16 !got {
+[f111] fetch_add_u16(s0: ptr, s1: i16) -> i16 {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -5431,7 +5431,7 @@
       -> bb2
 }
 
-[f112] fetch_add_u32(s0: ptr, s1: i32) -> i32 !got {
+[f112] fetch_add_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -5476,7 +5476,7 @@
       -> bb2
 }
 
-[f113] fetch_add_u64(s0: ptr, s1: i64) -> i64 !got {
+[f113] fetch_add_u64(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -5521,7 +5521,7 @@
       -> bb2
 }
 
-[f114] fetch_add_u8(s0: ptr, s1: i8) -> i8 !got {
+[f114] fetch_add_u8(s0: ptr, s1: i8) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -5566,7 +5566,7 @@
       -> bb2
 }
 
-[f115] fetch_add_usize(s0: ptr, s1: i64) -> i64 !got {
+[f115] fetch_add_usize(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -5611,7 +5611,7 @@
       -> bb2
 }
 
-[f116] fetch_and_bool(s0: ptr, s1: bool !zext) -> bool !got {
+[f116] fetch_and_bool(s0: ptr, s1: bool !zext) -> bool {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -5659,7 +5659,7 @@
       -> bb2
 }
 
-[f117] fetch_and_u32(s0: ptr, s1: i32) -> i32 !got {
+[f117] fetch_and_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -5704,7 +5704,7 @@
       -> bb2
 }
 
-[f118] fetch_and_u8(s0: ptr, s1: i8) -> i8 !got {
+[f118] fetch_and_u8(s0: ptr, s1: i8) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -5749,7 +5749,7 @@
       -> bb2
 }
 
-[f119] fetch_max_i32(s0: ptr, s1: i32) -> i32 !got {
+[f119] fetch_max_i32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -5794,7 +5794,7 @@
       -> bb2
 }
 
-[f120] fetch_max_i8(s0: ptr, s1: i8) -> i8 !got {
+[f120] fetch_max_i8(s0: ptr, s1: i8) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -5839,7 +5839,7 @@
       -> bb2
 }
 
-[f121] fetch_max_u32(s0: ptr, s1: i32) -> i32 !got {
+[f121] fetch_max_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -5884,7 +5884,7 @@
       -> bb2
 }
 
-[f122] fetch_max_u8(s0: ptr, s1: i8) -> i8 !got {
+[f122] fetch_max_u8(s0: ptr, s1: i8) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -5929,7 +5929,7 @@
       -> bb2
 }
 
-[f123] fetch_min_i32(s0: ptr, s1: i32) -> i32 !got {
+[f123] fetch_min_i32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -5974,7 +5974,7 @@
       -> bb2
 }
 
-[f124] fetch_min_i64(s0: ptr, s1: i64) -> i64 !got {
+[f124] fetch_min_i64(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -6019,7 +6019,7 @@
       -> bb2
 }
 
-[f125] fetch_min_u32(s0: ptr, s1: i32) -> i32 !got {
+[f125] fetch_min_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -6064,7 +6064,7 @@
       -> bb2
 }
 
-[f126] fetch_min_u64(s0: ptr, s1: i64) -> i64 !got {
+[f126] fetch_min_u64(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -6109,7 +6109,7 @@
       -> bb2
 }
 
-[f127] fetch_nand_bool(s0: ptr, s1: bool !zext) -> bool !got {
+[f127] fetch_nand_bool(s0: ptr, s1: bool !zext) -> bool {
   allocas:
     a0 = size: 1, align: 1
     a1 = size: 1, align: 1
@@ -6196,7 +6196,7 @@
       -> bb13
 }
 
-[f128] fetch_nand_u32(s0: ptr, s1: i32) -> i32 !got {
+[f128] fetch_nand_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -6241,7 +6241,7 @@
       -> bb2
 }
 
-[f129] fetch_nand_u64(s0: ptr, s1: i64) -> i64 !got {
+[f129] fetch_nand_u64(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -6286,7 +6286,7 @@
       -> bb2
 }
 
-[f130] fetch_or_bool(s0: ptr, s1: bool !zext) -> bool !got {
+[f130] fetch_or_bool(s0: ptr, s1: bool !zext) -> bool {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -6334,7 +6334,7 @@
       -> bb2
 }
 
-[f131] fetch_or_u32(s0: ptr, s1: i32) -> i32 !got {
+[f131] fetch_or_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -6379,7 +6379,7 @@
       -> bb2
 }
 
-[f132] fetch_or_u64(s0: ptr, s1: i64) -> i64 !got {
+[f132] fetch_or_u64(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -6424,7 +6424,7 @@
       -> bb2
 }
 
-[f133] fetch_sub_i16(s0: ptr, s1: i16) -> i16 !got {
+[f133] fetch_sub_i16(s0: ptr, s1: i16) -> i16 {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -6469,7 +6469,7 @@
       -> bb2
 }
 
-[f134] fetch_sub_i32(s0: ptr, s1: i32) -> i32 !got {
+[f134] fetch_sub_i32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -6514,7 +6514,7 @@
       -> bb2
 }
 
-[f135] fetch_sub_i64(s0: ptr, s1: i64) -> i64 !got {
+[f135] fetch_sub_i64(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -6559,7 +6559,7 @@
       -> bb2
 }
 
-[f136] fetch_sub_i8(s0: ptr, s1: i8) -> i8 !got {
+[f136] fetch_sub_i8(s0: ptr, s1: i8) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -6604,14 +6604,14 @@
       -> bb2
 }
 
-[f137] fetch_update_double_u32(s0: ptr) -> (i32, i32) !got {
+[f137] fetch_update_double_u32(s0: ptr) -> (i32, i32) {
   basic blocks:
     bb0:
       <Call> (f0, s0, [i8 4], [i8 4]) -> s1: i32, s2: i32    @_RINvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicmE10try_updateNCNvCslFJ5zlOYuKy_6source23fetch_update_double_u320EB1a_
       <Ret> (s1, s2)
 }
 
-[f138] fetch_xor_bool(s0: ptr, s1: bool !zext) -> bool !got {
+[f138] fetch_xor_bool(s0: ptr, s1: bool !zext) -> bool {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -6659,7 +6659,7 @@
       -> bb2
 }
 
-[f139] fetch_xor_u16(s0: ptr, s1: i16) -> i16 !got {
+[f139] fetch_xor_u16(s0: ptr, s1: i16) -> i16 {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -6704,7 +6704,7 @@
       -> bb2
 }
 
-[f140] fetch_xor_u32(s0: ptr, s1: i32) -> i32 !got {
+[f140] fetch_xor_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -6749,7 +6749,7 @@
       -> bb2
 }
 
-[f141] from_ptr_fetch_add(s0: ptr, s1: i32) -> i32 !got {
+[f141] from_ptr_fetch_add(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -6804,7 +6804,7 @@
       -> bb12
 }
 
-[f142] increment_u64(s0: ptr) !got {
+[f142] increment_u64(s0: ptr) {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -6849,7 +6849,7 @@
       -> bb2
 }
 
-[f143] load_acquire_u32(s0: ptr) -> i32 !got {
+[f143] load_acquire_u32(s0: ptr) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -6882,26 +6882,26 @@
       <Br> ()
       -> bb13
     bb9:
-      <Cast> (g17) -> s10: ptr
+      <Cast> (g1) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s4, 2, 0) -> s16: i32
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g21) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g9)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s4, 4, 0) -> s23: i32
@@ -6913,7 +6913,7 @@
       -> bb5
 }
 
-[f144] load_bool(s0: ptr) -> bool !got {
+[f144] load_bool(s0: ptr) -> bool {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -6948,26 +6948,26 @@
       <Br> ()
       -> bb13
     bb9:
-      <Cast> (g9) -> s12: ptr
+      <Cast> (g1) -> s12: ptr
       <And> ([i32 1], [i32 63]) -> s13: i32
       <zExt> (s13) -> s14: i64
       <Shl> ([i64 40], s14) -> s15: i64
       <Or> (s15, [i64 1]) -> s16: i64
       <Cast> (s16) -> s17: ptr
-      <Call> (f175, s12, s17, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s12, s17, g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s5, 2, 0) -> s18: i8
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g13) -> s19: ptr
+      <Cast> (g4) -> s19: ptr
       <And> ([i32 1], [i32 63]) -> s20: i32
       <zExt> (s20) -> s21: i64
       <Shl> ([i64 49], s21) -> s22: i64
       <Or> (s22, [i64 1]) -> s23: i64
       <Cast> (s23) -> s24: ptr
-      <Call> (f175, s19, s24, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s19, s24, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s5, 4, 0) -> s25: i8
@@ -6979,7 +6979,7 @@
       -> bb5
 }
 
-[f145] load_ptr(s0: ptr) -> ptr !got {
+[f145] load_ptr(s0: ptr) -> ptr {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -7018,20 +7018,20 @@
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g3)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g2)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s4, 2, 0) -> s16: ptr
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g5) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g5)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s4, 4, 0) -> s23: ptr
@@ -7043,7 +7043,7 @@
       -> bb5
 }
 
-[f146] load_relaxed_u32(s0: ptr) -> i32 !got {
+[f146] load_relaxed_u32(s0: ptr) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -7076,26 +7076,26 @@
       <Br> ()
       -> bb13
     bb9:
-      <Cast> (g17) -> s10: ptr
+      <Cast> (g1) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s4, 2, 0) -> s16: i32
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g21) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g9)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s4, 4, 0) -> s23: i32
@@ -7107,7 +7107,7 @@
       -> bb5
 }
 
-[f147] load_seqcst_u32(s0: ptr) -> i32 !got {
+[f147] load_seqcst_u32(s0: ptr) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -7140,26 +7140,26 @@
       <Br> ()
       -> bb13
     bb9:
-      <Cast> (g17) -> s10: ptr
+      <Cast> (g1) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s4, 2, 0) -> s16: i32
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g21) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g9)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s4, 4, 0) -> s23: i32
@@ -7171,7 +7171,7 @@
       -> bb5
 }
 
-[f148] load_u16(s0: ptr) -> i16 !got {
+[f148] load_u16(s0: ptr) -> i16 {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -7204,26 +7204,26 @@
       <Br> ()
       -> bb13
     bb9:
-      <Cast> (g25) -> s10: ptr
+      <Cast> (g1) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s4, 2, 0) -> s16: i16
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g29) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g31)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s4, 4, 0) -> s23: i16
@@ -7235,7 +7235,7 @@
       -> bb5
 }
 
-[f149] load_u64(s0: ptr) -> i64 !got {
+[f149] load_u64(s0: ptr) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -7268,26 +7268,26 @@
       <Br> ()
       -> bb13
     bb9:
-      <Cast> (g33) -> s10: ptr
+      <Cast> (g1) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s4, 2, 0) -> s16: i64
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g37) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g39)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g13)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s4, 4, 0) -> s23: i64
@@ -7299,7 +7299,7 @@
       -> bb5
 }
 
-[f150] load_u8(s0: ptr) -> i8 !got {
+[f150] load_u8(s0: ptr) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -7332,26 +7332,26 @@
       <Br> ()
       -> bb13
     bb9:
-      <Cast> (g9) -> s10: ptr
+      <Cast> (g1) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 40], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g11)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb10:
       <Atomic_load> (s4, 2, 0) -> s16: i8
       <Br> ()
       -> bb13
     bb11:
-      <Cast> (g13) -> s17: ptr
+      <Cast> (g4) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 49], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_load> (s4, 4, 0) -> s23: i8
@@ -7363,7 +7363,7 @@
       -> bb5
 }
 
-[f151] locked_increment(s0: ptr, s1: ptr, s2: i64) !got {
+[f151] locked_increment(s0: ptr, s1: ptr, s2: i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 16, align: 8
@@ -7387,7 +7387,7 @@
       <Br> ()
       -> bb53
     bb5:
-      <Call> (f178, g170)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f178, g56)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb6:
       <Unreachable> ()
@@ -7472,13 +7472,13 @@
       <Br> ()
       -> bb28
     bb31:
-      <Cast> (g162) -> s39: ptr
+      <Cast> (g50) -> s39: ptr
       <And> ([i32 1], [i32 63]) -> s40: i32
       <zExt> (s40) -> s41: i64
       <Shl> ([i64 184], s41) -> s42: i64
       <Or> (s42, [i64 1]) -> s43: i64
       <Cast> (s43) -> s44: ptr
-      <Call> (f176, s39, s44, [bool false], g164)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      <Call> (f176, s39, s44, [bool false], g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       <Unreachable> ()
     bb32:
       <Br> ()
@@ -7579,22 +7579,22 @@
       <Br> ()
       -> bb63
     bb60:
-      <Cast> (g81) -> s70: ptr
+      <Cast> (g14) -> s70: ptr
       <And> ([i32 1], [i32 63]) -> s71: i32
       <zExt> (s71) -> s72: i64
       <Shl> ([i64 42], s72) -> s73: i64
       <Or> (s73, [i64 1]) -> s74: i64
       <Cast> (s74) -> s75: ptr
-      <Call> (f175, s70, s75, g83)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s70, s75, g26)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb61:
-      <Cast> (g85) -> s76: ptr
+      <Cast> (g16) -> s76: ptr
       <And> ([i32 1], [i32 63]) -> s77: i32
       <zExt> (s77) -> s78: i64
       <Shl> ([i64 50], s78) -> s79: i64
       <Or> (s79, [i64 1]) -> s80: i64
       <Cast> (s80) -> s81: ptr
-      <Call> (f175, s76, s81, g87)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s76, s81, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb62:
       <Atomic_store> (s10, s65, 4, 0)
@@ -7645,22 +7645,22 @@
       <Br> ()
       -> bb79
     bb76:
-      <Cast> (g49) -> s93: ptr
+      <Cast> (g14) -> s93: ptr
       <And> ([i32 1], [i32 63]) -> s94: i32
       <zExt> (s94) -> s95: i64
       <Shl> ([i64 42], s95) -> s96: i64
       <Or> (s96, [i64 1]) -> s97: i64
       <Cast> (s97) -> s98: ptr
-      <Call> (f175, s93, s98, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s93, s98, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb77:
-      <Cast> (g53) -> s99: ptr
+      <Cast> (g16) -> s99: ptr
       <And> ([i32 1], [i32 63]) -> s100: i32
       <zExt> (s100) -> s101: i64
       <Shl> ([i64 50], s101) -> s102: i64
       <Or> (s102, [i64 1]) -> s103: i64
       <Cast> (s103) -> s104: ptr
-      <Call> (f175, s99, s104, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s99, s104, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb78:
       <Atomic_store> (s88, s87, 4, 0)
@@ -7698,26 +7698,26 @@
       <Br> ()
       -> bb92
     bb88:
-      <Cast> (g33) -> s113: ptr
+      <Cast> (g1) -> s113: ptr
       <And> ([i32 1], [i32 63]) -> s114: i32
       <zExt> (s114) -> s115: i64
       <Shl> ([i64 40], s115) -> s116: i64
       <Or> (s116, [i64 1]) -> s117: i64
       <Cast> (s117) -> s118: ptr
-      <Call> (f175, s113, s118, g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s113, s118, g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb89:
       <Atomic_load> (s107, 2, 0) -> s119: i64
       <Br> ()
       -> bb92
     bb90:
-      <Cast> (g37) -> s120: ptr
+      <Cast> (g4) -> s120: ptr
       <And> ([i32 1], [i32 63]) -> s121: i32
       <zExt> (s121) -> s122: i64
       <Shl> ([i64 49], s122) -> s123: i64
       <Or> (s123, [i64 1]) -> s124: i64
       <Cast> (s124) -> s125: ptr
-      <Call> (f175, s120, s125, g39)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s120, s125, g13)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb91:
       <Atomic_load> (s107, 4, 0) -> s126: i64
@@ -7729,7 +7729,7 @@
       -> bb84
 }
 
-[f152] next_id() -> i64 !got {
+[f152] next_id() -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -7774,7 +7774,7 @@
       -> bb2
 }
 
-[f153] publish(s0: ptr, s1: ptr, s2: i64) !got {
+[f153] publish(s0: ptr, s1: ptr, s2: i64) {
   basic blocks:
     bb0:
       <Br> ()
@@ -7792,13 +7792,13 @@
     bb4:
       <Unreachable> ()
     bb5:
-      <Cast> (g158) -> s5: ptr
+      <Cast> (g47) -> s5: ptr
       <And> ([i32 1], [i32 63]) -> s6: i32
       <zExt> (s6) -> s7: i64
       <Shl> ([i64 41], s7) -> s8: i64
       <Or> (s8, [i64 1]) -> s9: i64
       <Cast> (s9) -> s10: ptr
-      <Call> (f175, s5, s10, g160)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s5, s10, g49)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb6:
       <Atomic_fence> (1, 1)
@@ -7850,22 +7850,22 @@
       <Br> ()
       -> bb23
     bb20:
-      <Cast> (g81) -> s19: ptr
+      <Cast> (g14) -> s19: ptr
       <And> ([i32 1], [i32 63]) -> s20: i32
       <zExt> (s20) -> s21: i64
       <Shl> ([i64 42], s21) -> s22: i64
       <Or> (s22, [i64 1]) -> s23: i64
       <Cast> (s23) -> s24: ptr
-      <Call> (f175, s19, s24, g83)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s19, s24, g26)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb21:
-      <Cast> (g85) -> s25: ptr
+      <Cast> (g16) -> s25: ptr
       <And> ([i32 1], [i32 63]) -> s26: i32
       <zExt> (s26) -> s27: i64
       <Shl> ([i64 50], s27) -> s28: i64
       <Or> (s28, [i64 1]) -> s29: i64
       <Cast> (s29) -> s30: ptr
-      <Call> (f175, s25, s30, g87)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s25, s30, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb22:
       <Atomic_store> (s2, s14, 4, 0)
@@ -7906,22 +7906,22 @@
       <Br> ()
       -> bb36
     bb33:
-      <Cast> (g49) -> s41: ptr
+      <Cast> (g14) -> s41: ptr
       <And> ([i32 1], [i32 63]) -> s42: i32
       <zExt> (s42) -> s43: i64
       <Shl> ([i64 42], s43) -> s44: i64
       <Or> (s44, [i64 1]) -> s45: i64
       <Cast> (s45) -> s46: ptr
-      <Call> (f175, s41, s46, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s41, s46, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb34:
-      <Cast> (g53) -> s47: ptr
+      <Cast> (g16) -> s47: ptr
       <And> ([i32 1], [i32 63]) -> s48: i32
       <zExt> (s48) -> s49: i64
       <Shl> ([i64 50], s49) -> s50: i64
       <Or> (s50, [i64 1]) -> s51: i64
       <Cast> (s51) -> s52: ptr
-      <Call> (f175, s47, s52, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s47, s52, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb35:
       <Atomic_store> (s36, s35, 4, 0)
@@ -7932,7 +7932,7 @@
       -> bb28
 }
 
-[f154] raw_atomic_load(s0: ptr) -> i32 !got {
+[f154] raw_atomic_load(s0: ptr) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -7952,13 +7952,13 @@
       <CondBr> (s10)
       -> bb3, bb4
     bb2:
-      <Call> (f179, [i64 4], s2, g172)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
+      <Call> (f179, [i64 4], s2, g57)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
       <Unreachable> ()
     bb3:
       <Br> ()
       -> bb7
     bb4:
-      <Call> (f180, g174)    @_RNvNtCs5bICpQ07Uc4_4core9panicking32panic_null_reference_constructed
+      <Call> (f180, g58)    @_RNvNtCs5bICpQ07Uc4_4core9panicking32panic_null_reference_constructed
       <Unreachable> ()
     bb5:
       <Ret> (p0)
@@ -7986,26 +7986,26 @@
       <Br> ()
       -> bb17
     bb13:
-      <Cast> (g17) -> s20: ptr
+      <Cast> (g1) -> s20: ptr
       <And> ([i32 1], [i32 63]) -> s21: i32
       <zExt> (s21) -> s22: i64
       <Shl> ([i64 40], s22) -> s23: i64
       <Or> (s23, [i64 1]) -> s24: i64
       <Cast> (s24) -> s25: ptr
-      <Call> (f175, s20, s25, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s20, s25, g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb14:
       <Atomic_load> (s14, 2, 0) -> s26: i32
       <Br> ()
       -> bb17
     bb15:
-      <Cast> (g21) -> s27: ptr
+      <Cast> (g4) -> s27: ptr
       <And> ([i32 1], [i32 63]) -> s28: i32
       <zExt> (s28) -> s29: i64
       <Shl> ([i64 49], s29) -> s30: i64
       <Or> (s30, [i64 1]) -> s31: i64
       <Cast> (s31) -> s32: ptr
-      <Call> (f175, s27, s32, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s27, s32, g9)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb16:
       <Atomic_load> (s14, 4, 0) -> s33: i32
@@ -8017,7 +8017,7 @@
       -> bb9
 }
 
-[f155] record(s0: ptr, s1: bool !zext) !got {
+[f155] record(s0: ptr, s1: bool !zext) {
   allocas:
     a0 = size: 8, align: 8
     a1 = size: 4, align: 4
@@ -8149,7 +8149,7 @@
       -> bb25
 }
 
-[f156] reset_ids() !got {
+[f156] reset_ids() {
   basic blocks:
     bb0:
       <Br> ()
@@ -8184,22 +8184,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g57) -> s8: ptr
+      <Cast> (g14) -> s8: ptr
       <And> ([i32 1], [i32 63]) -> s9: i32
       <zExt> (s9) -> s10: i64
       <Shl> ([i64 42], s10) -> s11: i64
       <Or> (s11, [i64 1]) -> s12: i64
       <Cast> (s12) -> s13: ptr
-      <Call> (f175, s8, s13, g59)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s8, s13, g20)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g61) -> s14: ptr
+      <Cast> (g16) -> s14: ptr
       <And> ([i32 1], [i32 63]) -> s15: i32
       <zExt> (s15) -> s16: i64
       <Shl> ([i64 50], s16) -> s17: i64
       <Or> (s17, [i64 1]) -> s18: i64
       <Cast> (s18) -> s19: ptr
-      <Call> (f175, s14, s19, g63)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s14, s19, g21)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> ([i64 0], s3, 4, 0)
@@ -8210,7 +8210,7 @@
       -> bb5
 }
 
-[f157] rmw_increment(s0: ptr, s1: i64) !got {
+[f157] rmw_increment(s0: ptr, s1: i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 16, align: 8
@@ -8312,13 +8312,13 @@
       <Br> ()
       -> bb26
     bb29:
-      <Cast> (g162) -> s36: ptr
+      <Cast> (g50) -> s36: ptr
       <And> ([i32 1], [i32 63]) -> s37: i32
       <zExt> (s37) -> s38: i64
       <Shl> ([i64 184], s38) -> s39: i64
       <Or> (s39, [i64 1]) -> s40: i64
       <Cast> (s40) -> s41: ptr
-      <Call> (f176, s36, s41, [bool false], g164)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      <Call> (f176, s36, s41, [bool false], g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       <Unreachable> ()
     bb30:
       <Br> ()
@@ -8359,7 +8359,7 @@
       -> bb31
 }
 
-[f158] spin_lock(s0: ptr) !got {
+[f158] spin_lock(s0: ptr) {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -8426,7 +8426,7 @@
       -> bb8
 }
 
-[f159] spin_unlock(s0: ptr) !got {
+[f159] spin_unlock(s0: ptr) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8463,22 +8463,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g49) -> s11: ptr
+      <Cast> (g14) -> s11: ptr
       <And> ([i32 1], [i32 63]) -> s12: i32
       <zExt> (s12) -> s13: i64
       <Shl> ([i64 42], s13) -> s14: i64
       <Or> (s14, [i64 1]) -> s15: i64
       <Cast> (s15) -> s16: ptr
-      <Call> (f175, s11, s16, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s11, s16, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g53) -> s17: ptr
+      <Cast> (g16) -> s17: ptr
       <And> ([i32 1], [i32 63]) -> s18: i32
       <zExt> (s18) -> s19: i64
       <Shl> ([i64 50], s19) -> s20: i64
       <Or> (s20, [i64 1]) -> s21: i64
       <Cast> (s21) -> s22: ptr
-      <Call> (f175, s17, s22, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s17, s22, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s6, s5, 4, 0)
@@ -8489,7 +8489,7 @@
       -> bb5
 }
 
-[f160] store_bool(s0: ptr, s1: bool !zext) !got {
+[f160] store_bool(s0: ptr, s1: bool !zext) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8526,22 +8526,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g49) -> s12: ptr
+      <Cast> (g14) -> s12: ptr
       <And> ([i32 1], [i32 63]) -> s13: i32
       <zExt> (s13) -> s14: i64
       <Shl> ([i64 42], s14) -> s15: i64
       <Or> (s15, [i64 1]) -> s16: i64
       <Cast> (s16) -> s17: ptr
-      <Call> (f175, s12, s17, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s12, s17, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g53) -> s18: ptr
+      <Cast> (g16) -> s18: ptr
       <And> ([i32 1], [i32 63]) -> s19: i32
       <zExt> (s19) -> s20: i64
       <Shl> ([i64 50], s20) -> s21: i64
       <Or> (s21, [i64 1]) -> s22: i64
       <Cast> (s22) -> s23: ptr
-      <Call> (f175, s18, s23, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s18, s23, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s7, s6, 4, 0)
@@ -8552,7 +8552,7 @@
       -> bb5
 }
 
-[f161] store_ptr(s0: ptr, s1: ptr) !got {
+[f161] store_ptr(s0: ptr, s1: ptr) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8587,22 +8587,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g41) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g43)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g15)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g45) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g47)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g17)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s1, s5, 4, 0)
@@ -8613,7 +8613,7 @@
       -> bb5
 }
 
-[f162] store_relaxed_u32(s0: ptr, s1: i32) !got {
+[f162] store_relaxed_u32(s0: ptr, s1: i32) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8648,22 +8648,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g65) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g67)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g22)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g69) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g71)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s1, s5, 4, 0)
@@ -8674,7 +8674,7 @@
       -> bb5
 }
 
-[f163] store_release_u32(s0: ptr, s1: i32) !got {
+[f163] store_release_u32(s0: ptr, s1: i32) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8709,22 +8709,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g65) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g67)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g22)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g69) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g71)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s1, s5, 4, 0)
@@ -8735,7 +8735,7 @@
       -> bb5
 }
 
-[f164] store_seqcst_u32(s0: ptr, s1: i32) !got {
+[f164] store_seqcst_u32(s0: ptr, s1: i32) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8770,22 +8770,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g65) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g67)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g22)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g69) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g71)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g23)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s1, s5, 4, 0)
@@ -8796,7 +8796,7 @@
       -> bb5
 }
 
-[f165] store_u16(s0: ptr, s1: i16) !got {
+[f165] store_u16(s0: ptr, s1: i16) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8831,22 +8831,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g73) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g75)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g77) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g79)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g25)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s1, s5, 4, 0)
@@ -8857,7 +8857,7 @@
       -> bb5
 }
 
-[f166] store_u64(s0: ptr, s1: i64) !got {
+[f166] store_u64(s0: ptr, s1: i64) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8892,22 +8892,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g81) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g83)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g26)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g85) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g87)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g27)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s1, s5, 4, 0)
@@ -8918,7 +8918,7 @@
       -> bb5
 }
 
-[f167] store_u8(s0: ptr, s1: i8) !got {
+[f167] store_u8(s0: ptr, s1: i8) {
   basic blocks:
     bb0:
       <Br> ()
@@ -8953,22 +8953,22 @@
       <Br> ()
       -> bb13
     bb10:
-      <Cast> (g49) -> s10: ptr
+      <Cast> (g14) -> s10: ptr
       <And> ([i32 1], [i32 63]) -> s11: i32
       <zExt> (s11) -> s12: i64
       <Shl> ([i64 42], s12) -> s13: i64
       <Or> (s13, [i64 1]) -> s14: i64
       <Cast> (s14) -> s15: ptr
-      <Call> (f175, s10, s15, g51)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s10, s15, g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb11:
-      <Cast> (g53) -> s16: ptr
+      <Cast> (g16) -> s16: ptr
       <And> ([i32 1], [i32 63]) -> s17: i32
       <zExt> (s17) -> s18: i64
       <Shl> ([i64 50], s18) -> s19: i64
       <Or> (s19, [i64 1]) -> s20: i64
       <Cast> (s20) -> s21: ptr
-      <Call> (f175, s16, s21, g55)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
+      <Call> (f175, s16, s21, g19)    @_RNvNtCs5bICpQ07Uc4_4core9panicking9panic_fmt
       <Unreachable> ()
     bb12:
       <Atomic_store> (s1, s5, 4, 0)
@@ -8979,7 +8979,7 @@
       -> bb5
 }
 
-[f168] swap_bool(s0: ptr, s1: bool !zext) -> bool !got {
+[f168] swap_bool(s0: ptr, s1: bool !zext) -> bool {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -9027,7 +9027,7 @@
       -> bb2
 }
 
-[f169] swap_ptr(s0: ptr, s1: ptr) -> ptr !got {
+[f169] swap_ptr(s0: ptr, s1: ptr) -> ptr {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -9072,7 +9072,7 @@
       -> bb2
 }
 
-[f170] swap_u16(s0: ptr, s1: i16) -> i16 !got {
+[f170] swap_u16(s0: ptr, s1: i16) -> i16 {
   allocas:
     a0 = size: 2, align: 2
   basic blocks:
@@ -9117,7 +9117,7 @@
       -> bb2
 }
 
-[f171] swap_u32(s0: ptr, s1: i32) -> i32 !got {
+[f171] swap_u32(s0: ptr, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -9162,7 +9162,7 @@
       -> bb2
 }
 
-[f172] swap_u64(s0: ptr, s1: i64) -> i64 !got {
+[f172] swap_u64(s0: ptr, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -9207,7 +9207,7 @@
       -> bb2
 }
 
-[f173] swap_u8(s0: ptr, s1: i8) -> i8 !got {
+[f173] swap_u8(s0: ptr, s1: i8) -> i8 {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -9266,1260 +9266,460 @@
 
 [f180] _RNvNtCs5bICpQ07Uc4_4core9panicking32panic_null_reference_constructed(s0: ptr) !extern
 
-[g0] _RNvCslFJ5zlOYuKy_6source14GLOBAL_COUNTER size: 8 bytes, align: 8, init !mut !internal {
+[g0] _RNvCslFJ5zlOYuKy_6source14GLOBAL_COUNTER size: 8 bytes, align: 8, init !mut !internal !dso_local {
   0000  00 00 00 00 00 00 00 00                          |........|
 }
 
-[g1] size: 40 bytes, align: 1, init !internal {
+[g1] size: 40 bytes, align: 1, init !internal !dso_local {
   0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
   0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
   0020  61 73 65 20 6c 6f 61 64                          |ase load|
 }
 
-[g2] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g3] size: 24 bytes, align: 8, init !internal {
+[g2] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e2 10 00 00 18 00 00 00                          |........|
 
   relocations:
-    0x0 g4
+    0x0 g3
 }
 
-[g4] size: 62 bytes, align: 1, init !internal {
+[g3] size: 62 bytes, align: 1, init !internal !dso_local {
   0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
   0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
   0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
   0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
 }
 
-[g5] size: 49 bytes, align: 1, init !internal {
+[g4] size: 49 bytes, align: 1, init !internal !dso_local {
   0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
   0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
   0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
   0030  64                                               |d|
 }
 
-[g6] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g7] size: 24 bytes, align: 8, init !internal {
+[g5] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e3 10 00 00 17 00 00 00                          |........|
 
   relocations:
-    0x0 g8
+    0x0 g3
 }
 
-[g8] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g9] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g10] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g11] size: 24 bytes, align: 8, init !internal {
+[g6] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e2 10 00 00 18 00 00 00                          |........|
 
   relocations:
-    0x0 g12
+    0x0 g3
 }
 
-[g12] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g13] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g14] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g15] size: 24 bytes, align: 8, init !internal {
+[g7] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e3 10 00 00 17 00 00 00                          |........|
 
   relocations:
-    0x0 g16
+    0x0 g3
 }
 
-[g16] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g17] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g18] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g19] size: 24 bytes, align: 8, init !internal {
+[g8] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e2 10 00 00 18 00 00 00                          |........|
 
   relocations:
-    0x0 g20
+    0x0 g3
 }
 
-[g20] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g21] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g22] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g23] size: 24 bytes, align: 8, init !internal {
+[g9] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e3 10 00 00 17 00 00 00                          |........|
 
   relocations:
-    0x0 g24
+    0x0 g3
 }
 
-[g24] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g25] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g26] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g27] size: 24 bytes, align: 8, init !internal {
+[g10] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e2 10 00 00 18 00 00 00                          |........|
 
   relocations:
-    0x0 g28
+    0x0 g3
 }
 
-[g28] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g29] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g30] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g31] size: 24 bytes, align: 8, init !internal {
+[g11] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e3 10 00 00 17 00 00 00                          |........|
 
   relocations:
-    0x0 g32
+    0x0 g3
 }
 
-[g32] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g33] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g34] size: 40 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 6c 6f 61 64                          |ase load|
-}
-
-[g35] size: 24 bytes, align: 8, init !internal {
+[g12] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e2 10 00 00 18 00 00 00                          |........|
 
   relocations:
-    0x0 g36
+    0x0 g3
 }
 
-[g36] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g37] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g38] size: 49 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 6c 6f 61  |uire-release loa|
-  0030  64                                               |d|
-}
-
-[g39] size: 24 bytes, align: 8, init !internal {
+[g13] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  e3 10 00 00 17 00 00 00                          |........|
 
   relocations:
-    0x0 g40
+    0x0 g3
 }
 
-[g40] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g41] size: 42 bytes, align: 1, init !internal {
+[g14] size: 42 bytes, align: 1, init !internal !dso_local {
   0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
   0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
   0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
 }
 
-[g42] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g43] size: 24 bytes, align: 8, init !internal {
+[g15] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  d2 10 00 00 18 00 00 00                          |........|
 
   relocations:
-    0x0 g44
+    0x0 g3
 }
 
-[g44] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g45] size: 50 bytes, align: 1, init !internal {
+[g16] size: 50 bytes, align: 1, init !internal !dso_local {
   0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
   0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
   0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
   0030  72 65                                            |re|
 }
 
-[g46] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g47] size: 24 bytes, align: 8, init !internal {
+[g17] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  d3 10 00 00 17 00 00 00                          |........|
 
   relocations:
-    0x0 g48
+    0x0 g3
 }
 
-[g48] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g49] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g50] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g51] size: 24 bytes, align: 8, init !internal {
+[g18] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
   0010  d2 10 00 00 18 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g19] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d3 10 00 00 17 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g20] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d2 10 00 00 18 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g21] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d3 10 00 00 17 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g22] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d2 10 00 00 18 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g23] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d3 10 00 00 17 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g24] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d2 10 00 00 18 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g25] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d3 10 00 00 17 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g26] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d2 10 00 00 18 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g27] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d3 10 00 00 17 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g28] size: 52 bytes, align: 1, init !internal !dso_local {
+  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
+  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
+  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
+  0030  72 69 6e 67                                      |ring|
+}
+
+[g29] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5c 11 00 00 1d 00 00 00                          |\.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g30] size: 61 bytes, align: 1, init !internal !dso_local {
+  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
+  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
+  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
+  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
+}
+
+[g31] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5b 11 00 00 1c 00 00 00                          |[.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g32] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5c 11 00 00 1d 00 00 00                          |\.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g33] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5b 11 00 00 1c 00 00 00                          |[.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g34] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5c 11 00 00 1d 00 00 00                          |\.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g35] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5b 11 00 00 1c 00 00 00                          |[.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g36] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5c 11 00 00 1d 00 00 00                          |\.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g37] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5b 11 00 00 1c 00 00 00                          |[.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g38] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5c 11 00 00 1d 00 00 00                          |\.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g39] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5b 11 00 00 1c 00 00 00                          |[.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g40] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5c 11 00 00 1d 00 00 00                          |\.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g41] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  5b 11 00 00 1c 00 00 00                          |[.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g42] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  9e 11 00 00 1d 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g43] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  9d 11 00 00 1c 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g44] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  9e 11 00 00 1d 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g45] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  9d 11 00 00 1c 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g46] global.0 size: 8 bytes, align: 4, init !mut !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00                          |........|
+}
+
+[g47] size: 41 bytes, align: 1, init !internal !dso_local {
+  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
+  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 61  | thing as a rela|
+  0020  78 65 64 20 66 65 6e 63 65                       |xed fence|
+}
+
+[g48] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  2b 13 00 00 18 00 00 00                          |+.......|
+
+  relocations:
+    0x0 g3
+}
+
+[g49] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
+  0010  d6 12 00 00 18 00 00 00                          |........|
+
+  relocations:
+    0x0 g3
+}
+
+[g50] size: 184 bytes, align: 1, init !internal !dso_local {
+  0000  75 6e 73 61 66 65 20 70 72 65 63 6f 6e 64 69 74  |unsafe precondit|
+  0010  69 6f 6e 28 73 29 20 76 69 6f 6c 61 74 65 64 3a  |ion(s) violated:|
+  0020  20 75 36 34 3a 3a 75 6e 63 68 65 63 6b 65 64 5f  | u64::unchecked_|
+  0030  61 64 64 20 63 61 6e 6e 6f 74 20 6f 76 65 72 66  |add cannot overf|
+  0040  6c 6f 77 0a 0a 54 68 69 73 20 69 6e 64 69 63 61  |low..This indica|
+  0050  74 65 73 20 61 20 62 75 67 20 69 6e 20 74 68 65  |tes a bug in the|
+  0060  20 70 72 6f 67 72 61 6d 2e 20 54 68 69 73 20 55  | program. This U|
+  0070  6e 64 65 66 69 6e 65 64 20 42 65 68 61 76 69 6f  |ndefined Behavio|
+  0080  72 20 63 68 65 63 6b 20 69 73 20 6f 70 74 69 6f  |r check is optio|
+  0090  6e 61 6c 2c 20 61 6e 64 20 63 61 6e 6e 6f 74 20  |nal, and cannot |
+  00a0  62 65 20 72 65 6c 69 65 64 20 6f 6e 20 66 6f 72  |be relied on for|
+  00b0  20 73 61 66 65 74 79 2e                          | safety.|
+}
+
+[g51] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3c 00 00 00 00 00 00 00  |........<.......|
+  0010  25 02 00 00 01 00 00 00                          |%.......|
 
   relocations:
     0x0 g52
 }
 
-[g52] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g53] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g54] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g55] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d3 10 00 00 17 00 00 00                          |........|
-
-  relocations:
-    0x0 g56
-}
-
-[g56] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g57] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g58] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g59] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d2 10 00 00 18 00 00 00                          |........|
-
-  relocations:
-    0x0 g60
-}
-
-[g60] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g61] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g62] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g63] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d3 10 00 00 17 00 00 00                          |........|
-
-  relocations:
-    0x0 g64
-}
-
-[g64] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g65] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g66] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g67] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d2 10 00 00 18 00 00 00                          |........|
-
-  relocations:
-    0x0 g68
-}
-
-[g68] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g69] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g70] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g71] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d3 10 00 00 17 00 00 00                          |........|
-
-  relocations:
-    0x0 g72
-}
-
-[g72] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g73] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g74] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g75] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d2 10 00 00 18 00 00 00                          |........|
-
-  relocations:
-    0x0 g76
-}
-
-[g76] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g77] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g78] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g79] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d3 10 00 00 17 00 00 00                          |........|
-
-  relocations:
-    0x0 g80
-}
-
-[g80] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g81] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g82] size: 42 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 20 73 74 6f 72 65                    |uire store|
-}
-
-[g83] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d2 10 00 00 18 00 00 00                          |........|
-
-  relocations:
-    0x0 g84
-}
-
-[g84] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g85] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g86] size: 50 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 73 74 6f  |uire-release sto|
-  0030  72 65                                            |re|
-}
-
-[g87] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d3 10 00 00 17 00 00 00                          |........|
-
-  relocations:
-    0x0 g88
-}
-
-[g88] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g89] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g90] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g91] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5c 11 00 00 1d 00 00 00                          |\.......|
-
-  relocations:
-    0x0 g92
-}
-
-[g92] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g93] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g94] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g95] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5b 11 00 00 1c 00 00 00                          |[.......|
-
-  relocations:
-    0x0 g96
-}
-
-[g96] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g97] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g98] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g99] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5c 11 00 00 1d 00 00 00                          |\.......|
-
-  relocations:
-    0x0 g100
-}
-
-[g100] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g101] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g102] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g103] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5b 11 00 00 1c 00 00 00                          |[.......|
-
-  relocations:
-    0x0 g104
-}
-
-[g104] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g105] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g106] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g107] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5c 11 00 00 1d 00 00 00                          |\.......|
-
-  relocations:
-    0x0 g108
-}
-
-[g108] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g109] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g110] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g111] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5b 11 00 00 1c 00 00 00                          |[.......|
-
-  relocations:
-    0x0 g112
-}
-
-[g112] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g113] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g114] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g115] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5c 11 00 00 1d 00 00 00                          |\.......|
-
-  relocations:
-    0x0 g116
-}
-
-[g116] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g117] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g118] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g119] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5b 11 00 00 1c 00 00 00                          |[.......|
-
-  relocations:
-    0x0 g120
-}
-
-[g120] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g121] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g122] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g123] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5c 11 00 00 1d 00 00 00                          |\.......|
-
-  relocations:
-    0x0 g124
-}
-
-[g124] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g125] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g126] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g127] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5b 11 00 00 1c 00 00 00                          |[.......|
-
-  relocations:
-    0x0 g128
-}
-
-[g128] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g129] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g130] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g131] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5c 11 00 00 1d 00 00 00                          |\.......|
-
-  relocations:
-    0x0 g132
-}
-
-[g132] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g133] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g134] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g135] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  5b 11 00 00 1c 00 00 00                          |[.......|
-
-  relocations:
-    0x0 g136
-}
-
-[g136] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g137] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g138] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g139] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  9e 11 00 00 1d 00 00 00                          |........|
-
-  relocations:
-    0x0 g140
-}
-
-[g140] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g141] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g142] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g143] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  9d 11 00 00 1c 00 00 00                          |........|
-
-  relocations:
-    0x0 g144
-}
-
-[g144] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g145] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g146] size: 52 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 65  | thing as a rele|
-  0020  61 73 65 20 66 61 69 6c 75 72 65 20 6f 72 64 65  |ase failure orde|
-  0030  72 69 6e 67                                      |ring|
-}
-
-[g147] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  9e 11 00 00 1d 00 00 00                          |........|
-
-  relocations:
-    0x0 g148
-}
-
-[g148] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g149] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g150] size: 61 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 6e 20 61 63 71  | thing as an acq|
-  0020  75 69 72 65 2d 72 65 6c 65 61 73 65 20 66 61 69  |uire-release fai|
-  0030  6c 75 72 65 20 6f 72 64 65 72 69 6e 67           |lure ordering|
-}
-
-[g151] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  9d 11 00 00 1c 00 00 00                          |........|
-
-  relocations:
-    0x0 g152
-}
-
-[g152] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g153] global.0 size: 8 bytes, align: 4, init !mut !internal {
-  0000  00 00 00 00 00 00 00 00                          |........|
-}
-
-[g154] size: 41 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 61  | thing as a rela|
-  0020  78 65 64 20 66 65 6e 63 65                       |xed fence|
-}
-
-[g155] size: 41 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 61  | thing as a rela|
-  0020  78 65 64 20 66 65 6e 63 65                       |xed fence|
-}
-
-[g156] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  2b 13 00 00 18 00 00 00                          |+.......|
-
-  relocations:
-    0x0 g157
-}
-
-[g157] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g158] size: 41 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 61  | thing as a rela|
-  0020  78 65 64 20 66 65 6e 63 65                       |xed fence|
-}
-
-[g159] size: 41 bytes, align: 1, init !internal {
-  0000  74 68 65 72 65 20 69 73 20 6e 6f 20 73 75 63 68  |there is no such|
-  0010  20 74 68 69 6e 67 20 61 73 20 61 20 72 65 6c 61  | thing as a rela|
-  0020  78 65 64 20 66 65 6e 63 65                       |xed fence|
-}
-
-[g160] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00  |........=.......|
-  0010  d6 12 00 00 18 00 00 00                          |........|
-
-  relocations:
-    0x0 g161
-}
-
-[g161] size: 62 bytes, align: 1, init !internal {
-  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
-  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
-  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 73  |brary/core/src/s|
-  0030  79 6e 63 2f 61 74 6f 6d 69 63 2e 72 73 00        |ync/atomic.rs.|
-}
-
-[g162] size: 184 bytes, align: 1, init !internal {
-  0000  75 6e 73 61 66 65 20 70 72 65 63 6f 6e 64 69 74  |unsafe precondit|
-  0010  69 6f 6e 28 73 29 20 76 69 6f 6c 61 74 65 64 3a  |ion(s) violated:|
-  0020  20 75 36 34 3a 3a 75 6e 63 68 65 63 6b 65 64 5f  | u64::unchecked_|
-  0030  61 64 64 20 63 61 6e 6e 6f 74 20 6f 76 65 72 66  |add cannot overf|
-  0040  6c 6f 77 0a 0a 54 68 69 73 20 69 6e 64 69 63 61  |low..This indica|
-  0050  74 65 73 20 61 20 62 75 67 20 69 6e 20 74 68 65  |tes a bug in the|
-  0060  20 70 72 6f 67 72 61 6d 2e 20 54 68 69 73 20 55  | program. This U|
-  0070  6e 64 65 66 69 6e 65 64 20 42 65 68 61 76 69 6f  |ndefined Behavio|
-  0080  72 20 63 68 65 63 6b 20 69 73 20 6f 70 74 69 6f  |r check is optio|
-  0090  6e 61 6c 2c 20 61 6e 64 20 63 61 6e 6e 6f 74 20  |nal, and cannot |
-  00a0  62 65 20 72 65 6c 69 65 64 20 6f 6e 20 66 6f 72  |be relied on for|
-  00b0  20 73 61 66 65 74 79 2e                          | safety.|
-}
-
-[g163] size: 184 bytes, align: 1, init !internal {
-  0000  75 6e 73 61 66 65 20 70 72 65 63 6f 6e 64 69 74  |unsafe precondit|
-  0010  69 6f 6e 28 73 29 20 76 69 6f 6c 61 74 65 64 3a  |ion(s) violated:|
-  0020  20 75 36 34 3a 3a 75 6e 63 68 65 63 6b 65 64 5f  | u64::unchecked_|
-  0030  61 64 64 20 63 61 6e 6e 6f 74 20 6f 76 65 72 66  |add cannot overf|
-  0040  6c 6f 77 0a 0a 54 68 69 73 20 69 6e 64 69 63 61  |low..This indica|
-  0050  74 65 73 20 61 20 62 75 67 20 69 6e 20 74 68 65  |tes a bug in the|
-  0060  20 70 72 6f 67 72 61 6d 2e 20 54 68 69 73 20 55  | program. This U|
-  0070  6e 64 65 66 69 6e 65 64 20 42 65 68 61 76 69 6f  |ndefined Behavio|
-  0080  72 20 63 68 65 63 6b 20 69 73 20 6f 70 74 69 6f  |r check is optio|
-  0090  6e 61 6c 2c 20 61 6e 64 20 63 61 6e 6e 6f 74 20  |nal, and cannot |
-  00a0  62 65 20 72 65 6c 69 65 64 20 6f 6e 20 66 6f 72  |be relied on for|
-  00b0  20 73 61 66 65 74 79 2e                          | safety.|
-}
-
-[g164] size: 24 bytes, align: 8, init !internal {
-  0000  00 00 00 00 00 00 00 00 3c 00 00 00 00 00 00 00  |........<.......|
-  0010  25 02 00 00 01 00 00 00                          |%.......|
-
-  relocations:
-    0x0 g165
-}
-
-[g165] size: 61 bytes, align: 1, init !internal {
+[g52] size: 61 bytes, align: 1, init !internal !dso_local {
   0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
   0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
   0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 69  |brary/core/src/i|
   0030  74 65 72 2f 72 61 6e 67 65 2e 72 73 00           |ter/range.rs.|
 }
 
-[g166] size: 24 bytes, align: 8, init !internal {
+[g53] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 21 00 00 00 00 00 00 00  |........!.......|
   0010  a1 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g167
+    0x0 g54
 }
 
-[g167] size: 34 bytes, align: 1, init !internal {
+[g54] size: 34 bytes, align: 1, init !internal !dso_local {
   0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
   0010  61 74 6f 6d 69 63 73 2f 73 6f 75 72 63 65 2e 72  |atomics/source.r|
   0020  73 00                                            |s.|
 }
 
-[g168] size: 24 bytes, align: 8, init !internal {
+[g55] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 21 00 00 00 00 00 00 00  |........!.......|
   0010  c2 01 00 00 36 00 00 00                          |....6...|
 
   relocations:
-    0x0 g169
+    0x0 g54
 }
 
-[g169] size: 34 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  61 74 6f 6d 69 63 73 2f 73 6f 75 72 63 65 2e 72  |atomics/source.r|
-  0020  73 00                                            |s.|
-}
-
-[g170] size: 24 bytes, align: 8, init !internal {
+[g56] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 21 00 00 00 00 00 00 00  |........!.......|
   0010  b7 01 00 00 17 00 00 00                          |........|
 
   relocations:
-    0x0 g171
+    0x0 g54
 }
 
-[g171] size: 34 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  61 74 6f 6d 69 63 73 2f 73 6f 75 72 63 65 2e 72  |atomics/source.r|
-  0020  73 00                                            |s.|
-}
-
-[g172] size: 24 bytes, align: 8, init !internal {
+[g57] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 21 00 00 00 00 00 00 00  |........!.......|
   0010  d6 01 00 00 0e 00 00 00                          |........|
 
   relocations:
-    0x0 g173
+    0x0 g54
 }
 
-[g173] size: 34 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  61 74 6f 6d 69 63 73 2f 73 6f 75 72 63 65 2e 72  |atomics/source.r|
-  0020  73 00                                            |s.|
-}
-
-[g174] size: 24 bytes, align: 8, init !internal {
+[g58] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 21 00 00 00 00 00 00 00  |........!.......|
   0010  d6 01 00 00 0e 00 00 00                          |........|
 
   relocations:
-    0x0 g175
-}
-
-[g175] size: 34 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  61 74 6f 6d 69 63 73 2f 73 6f 75 72 63 65 2e 72  |atomics/source.r|
-  0020  73 00                                            |s.|
+    0x0 g54
 }
 

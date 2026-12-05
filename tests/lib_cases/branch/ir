@@ -1,4 +1,4 @@
-[f0] cmp_eq_i16(s0: i16, s1: i16) -> i32 !got {
+[f0] cmp_eq_i16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -17,7 +17,7 @@
       <Ret> (p0)
 }
 
-[f1] cmp_eq_i32(s0: i32, s1: i32) -> i32 !got {
+[f1] cmp_eq_i32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -36,7 +36,7 @@
       <Ret> (p0)
 }
 
-[f2] cmp_eq_i64(s0: i64, s1: i64) -> i32 !got {
+[f2] cmp_eq_i64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -55,7 +55,7 @@
       <Ret> (p0)
 }
 
-[f3] cmp_eq_i8(s0: i8, s1: i8) -> i32 !got {
+[f3] cmp_eq_i8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -74,7 +74,7 @@
       <Ret> (p0)
 }
 
-[f4] cmp_eq_u16(s0: i16, s1: i16) -> i32 !got {
+[f4] cmp_eq_u16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -93,7 +93,7 @@
       <Ret> (p0)
 }
 
-[f5] cmp_eq_u32(s0: i32, s1: i32) -> i32 !got {
+[f5] cmp_eq_u32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -112,7 +112,7 @@
       <Ret> (p0)
 }
 
-[f6] cmp_eq_u64(s0: i64, s1: i64) -> i32 !got {
+[f6] cmp_eq_u64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -131,7 +131,7 @@
       <Ret> (p0)
 }
 
-[f7] cmp_eq_u8(s0: i8, s1: i8) -> i32 !got {
+[f7] cmp_eq_u8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -150,7 +150,7 @@
       <Ret> (p0)
 }
 
-[f8] cmp_ge_i16(s0: i16, s1: i16) -> i32 !got {
+[f8] cmp_ge_i16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -169,7 +169,7 @@
       <Ret> (p0)
 }
 
-[f9] cmp_ge_i32(s0: i32, s1: i32) -> i32 !got {
+[f9] cmp_ge_i32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -188,7 +188,7 @@
       <Ret> (p0)
 }
 
-[f10] cmp_ge_i64(s0: i64, s1: i64) -> i32 !got {
+[f10] cmp_ge_i64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -207,7 +207,7 @@
       <Ret> (p0)
 }
 
-[f11] cmp_ge_i8(s0: i8, s1: i8) -> i32 !got {
+[f11] cmp_ge_i8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -226,7 +226,7 @@
       <Ret> (p0)
 }
 
-[f12] cmp_ge_u16(s0: i16, s1: i16) -> i32 !got {
+[f12] cmp_ge_u16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -245,7 +245,7 @@
       <Ret> (p0)
 }
 
-[f13] cmp_ge_u32(s0: i32, s1: i32) -> i32 !got {
+[f13] cmp_ge_u32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -264,7 +264,7 @@
       <Ret> (p0)
 }
 
-[f14] cmp_ge_u64(s0: i64, s1: i64) -> i32 !got {
+[f14] cmp_ge_u64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -283,7 +283,7 @@
       <Ret> (p0)
 }
 
-[f15] cmp_ge_u8(s0: i8, s1: i8) -> i32 !got {
+[f15] cmp_ge_u8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -302,7 +302,7 @@
       <Ret> (p0)
 }
 
-[f16] cmp_gt_i16(s0: i16, s1: i16) -> i32 !got {
+[f16] cmp_gt_i16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -321,7 +321,7 @@
       <Ret> (p0)
 }
 
-[f17] cmp_gt_i32(s0: i32, s1: i32) -> i32 !got {
+[f17] cmp_gt_i32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -340,7 +340,7 @@
       <Ret> (p0)
 }
 
-[f18] cmp_gt_i64(s0: i64, s1: i64) -> i32 !got {
+[f18] cmp_gt_i64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -359,7 +359,7 @@
       <Ret> (p0)
 }
 
-[f19] cmp_gt_i8(s0: i8, s1: i8) -> i32 !got {
+[f19] cmp_gt_i8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -378,7 +378,7 @@
       <Ret> (p0)
 }
 
-[f20] cmp_gt_u16(s0: i16, s1: i16) -> i32 !got {
+[f20] cmp_gt_u16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -397,7 +397,7 @@
       <Ret> (p0)
 }
 
-[f21] cmp_gt_u32(s0: i32, s1: i32) -> i32 !got {
+[f21] cmp_gt_u32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -416,7 +416,7 @@
       <Ret> (p0)
 }
 
-[f22] cmp_gt_u64(s0: i64, s1: i64) -> i32 !got {
+[f22] cmp_gt_u64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -435,7 +435,7 @@
       <Ret> (p0)
 }
 
-[f23] cmp_gt_u8(s0: i8, s1: i8) -> i32 !got {
+[f23] cmp_gt_u8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -454,7 +454,7 @@
       <Ret> (p0)
 }
 
-[f24] cmp_imm_i64(s0: i64) -> i32 !got {
+[f24] cmp_imm_i64(s0: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -473,7 +473,7 @@
       <Ret> (p0)
 }
 
-[f25] cmp_imm_i64_fits(s0: i64) -> i32 !got {
+[f25] cmp_imm_i64_fits(s0: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -492,7 +492,7 @@
       <Ret> (p0)
 }
 
-[f26] cmp_imm_i64_wide(s0: i64) -> i32 !got {
+[f26] cmp_imm_i64_wide(s0: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -511,7 +511,7 @@
       <Ret> (p0)
 }
 
-[f27] cmp_imm_i8(s0: i8) -> i32 !got {
+[f27] cmp_imm_i8(s0: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -530,7 +530,7 @@
       <Ret> (p0)
 }
 
-[f28] cmp_imm_u16(s0: i16) -> i32 !got {
+[f28] cmp_imm_u16(s0: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -549,7 +549,7 @@
       <Ret> (p0)
 }
 
-[f29] cmp_imm_u32(s0: i32) -> i32 !got {
+[f29] cmp_imm_u32(s0: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -568,7 +568,7 @@
       <Ret> (p0)
 }
 
-[f30] cmp_imm_u64_wide(s0: i64) -> i32 !got {
+[f30] cmp_imm_u64_wide(s0: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -587,7 +587,7 @@
       <Ret> (p0)
 }
 
-[f31] cmp_imm_u8(s0: i8) -> i32 !got {
+[f31] cmp_imm_u8(s0: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -606,7 +606,7 @@
       <Ret> (p0)
 }
 
-[f32] cmp_le_i16(s0: i16, s1: i16) -> i32 !got {
+[f32] cmp_le_i16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -625,7 +625,7 @@
       <Ret> (p0)
 }
 
-[f33] cmp_le_i32(s0: i32, s1: i32) -> i32 !got {
+[f33] cmp_le_i32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -644,7 +644,7 @@
       <Ret> (p0)
 }
 
-[f34] cmp_le_i64(s0: i64, s1: i64) -> i32 !got {
+[f34] cmp_le_i64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -663,7 +663,7 @@
       <Ret> (p0)
 }
 
-[f35] cmp_le_i8(s0: i8, s1: i8) -> i32 !got {
+[f35] cmp_le_i8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -682,7 +682,7 @@
       <Ret> (p0)
 }
 
-[f36] cmp_le_u16(s0: i16, s1: i16) -> i32 !got {
+[f36] cmp_le_u16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -701,7 +701,7 @@
       <Ret> (p0)
 }
 
-[f37] cmp_le_u32(s0: i32, s1: i32) -> i32 !got {
+[f37] cmp_le_u32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -720,7 +720,7 @@
       <Ret> (p0)
 }
 
-[f38] cmp_le_u64(s0: i64, s1: i64) -> i32 !got {
+[f38] cmp_le_u64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -739,7 +739,7 @@
       <Ret> (p0)
 }
 
-[f39] cmp_le_u8(s0: i8, s1: i8) -> i32 !got {
+[f39] cmp_le_u8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -758,7 +758,7 @@
       <Ret> (p0)
 }
 
-[f40] cmp_lt_i16(s0: i16, s1: i16) -> i32 !got {
+[f40] cmp_lt_i16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -777,7 +777,7 @@
       <Ret> (p0)
 }
 
-[f41] cmp_lt_i32(s0: i32, s1: i32) -> i32 !got {
+[f41] cmp_lt_i32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -796,7 +796,7 @@
       <Ret> (p0)
 }
 
-[f42] cmp_lt_i64(s0: i64, s1: i64) -> i32 !got {
+[f42] cmp_lt_i64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -815,7 +815,7 @@
       <Ret> (p0)
 }
 
-[f43] cmp_lt_i8(s0: i8, s1: i8) -> i32 !got {
+[f43] cmp_lt_i8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -834,7 +834,7 @@
       <Ret> (p0)
 }
 
-[f44] cmp_lt_u16(s0: i16, s1: i16) -> i32 !got {
+[f44] cmp_lt_u16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -853,7 +853,7 @@
       <Ret> (p0)
 }
 
-[f45] cmp_lt_u32(s0: i32, s1: i32) -> i32 !got {
+[f45] cmp_lt_u32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -872,7 +872,7 @@
       <Ret> (p0)
 }
 
-[f46] cmp_lt_u64(s0: i64, s1: i64) -> i32 !got {
+[f46] cmp_lt_u64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -891,7 +891,7 @@
       <Ret> (p0)
 }
 
-[f47] cmp_lt_u8(s0: i8, s1: i8) -> i32 !got {
+[f47] cmp_lt_u8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -910,7 +910,7 @@
       <Ret> (p0)
 }
 
-[f48] cmp_ne_i16(s0: i16, s1: i16) -> i32 !got {
+[f48] cmp_ne_i16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -929,7 +929,7 @@
       <Ret> (p0)
 }
 
-[f49] cmp_ne_i32(s0: i32, s1: i32) -> i32 !got {
+[f49] cmp_ne_i32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -948,7 +948,7 @@
       <Ret> (p0)
 }
 
-[f50] cmp_ne_i64(s0: i64, s1: i64) -> i32 !got {
+[f50] cmp_ne_i64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -967,7 +967,7 @@
       <Ret> (p0)
 }
 
-[f51] cmp_ne_i8(s0: i8, s1: i8) -> i32 !got {
+[f51] cmp_ne_i8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -986,7 +986,7 @@
       <Ret> (p0)
 }
 
-[f52] cmp_ne_u16(s0: i16, s1: i16) -> i32 !got {
+[f52] cmp_ne_u16(s0: i16, s1: i16) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -1005,7 +1005,7 @@
       <Ret> (p0)
 }
 
-[f53] cmp_ne_u32(s0: i32, s1: i32) -> i32 !got {
+[f53] cmp_ne_u32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -1024,7 +1024,7 @@
       <Ret> (p0)
 }
 
-[f54] cmp_ne_u64(s0: i64, s1: i64) -> i32 !got {
+[f54] cmp_ne_u64(s0: i64, s1: i64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -1043,7 +1043,7 @@
       <Ret> (p0)
 }
 
-[f55] cmp_ne_u8(s0: i8, s1: i8) -> i32 !got {
+[f55] cmp_ne_u8(s0: i8, s1: i8) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -1062,7 +1062,7 @@
       <Ret> (p0)
 }
 
-[f56] cmp_nested_i32(s0: i32, s1: i32) -> i32 !got {
+[f56] cmp_nested_i32(s0: i32, s1: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -1102,7 +1102,7 @@
       -> bb5
 }
 
-[f57] simplebranch(s0: i32) -> i32 !got {
+[f57] simplebranch(s0: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:

@@ -1,18 +1,18 @@
-[f0] _RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: ptr) -> i64 !internal !always_inline !never_delete {
+[f0] _RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: ptr) -> i64 !internal !dso_local !always_inline !never_delete {
   basic blocks:
     bb0:
       <GEP> (s0, 8, s1) -> s3: i64
       <Ret> (s3)
 }
 
-[f1] _RNvMs8_NtCs5bICpQ07Uc4_4core3numo12wrapping_add(s0: i128, s1: i128) -> i128 !internal !always_inline !dead {
+[f1] _RNvMs8_NtCs5bICpQ07Uc4_4core3numo12wrapping_add(s0: i128, s1: i128) -> i128 !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
       <Add> (s0, s1) -> s2: i128
       <Ret> (s2)
 }
 
-[f2] ackermann(s0: i64, s1: i64) -> i64 !got {
+[f2] ackermann(s0: i64, s1: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -63,17 +63,17 @@
       <Br> ()
       -> bb9
     bb11:
-      <Call> (f56, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g3)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb12:
       <Br> ()
       -> bb9
     bb13:
-      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f3] add3(s0: i64, s1: i64, s2: i64) -> i64 !got {
+[f3] add3(s0: i64, s1: i64, s2: i64) -> i64 {
   basic blocks:
     bb0:
       <Add> (s0, s1) -> s3: i64
@@ -86,16 +86,16 @@
       <CondBr> (s6)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Ret> (s5)
     bb4:
-      <Call> (f57, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f4] apply_binary(s0: ptr, s1: i64, s2: i64) -> i64 !got {
+[f4] apply_binary(s0: ptr, s1: i64, s2: i64) -> i64 {
   callee infos:
     ci0 = (_, _)
   basic blocks:
@@ -104,7 +104,7 @@
       <Ret> (s3)
 }
 
-[f5] apply_point(s0: ptr !sret(24, 8), s1: ptr, s2: ptr !byval(24, 8)) !got {
+[f5] apply_point(s0: ptr !sret(24, 8), s1: ptr, s2: ptr !byval(24, 8)) {
   allocas:
     a0 = size: 24, align: 8
   callee infos:
@@ -117,7 +117,7 @@
       <Ret> ()
 }
 
-[f6] apply_twice(s0: ptr, s1: i64, s2: i64) -> i64 !got {
+[f6] apply_twice(s0: ptr, s1: i64, s2: i64) -> i64 {
   callee infos:
     ci0 = (_, _)
     ci1 = (_, _)
@@ -130,8 +130,8 @@
       <Ret> (s5)
 }
 
-[f7] array4_sum(s0: i64, s1: i64) -> i32 !got {
-  personality: f60    @rust_eh_personality
+[f7] array4_sum(s0: i64, s1: i64) -> i32 {
+  personality: f58    @rust_eh_personality
   allocas:
     a0 = size: 16, align: 4
   basic blocks:
@@ -149,11 +149,11 @@
       <CondBr> (s8)
       -> bb5, bb6
     bb2:
-      <Invoke> (f59, [i64 0], [i64 4], g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Invoke> (f59, [i64 0], [i64 4], g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s4: ptr, s5: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
@@ -165,14 +165,14 @@
       <CondBr> (s12)
       -> bb8, bb7
     bb6:
-      <Invoke> (f59, [i64 1], [i64 4], g14)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Invoke> (f59, [i64 1], [i64 4], g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       -> bb4, bb3
     bb7:
       <CMPult> ([i64 2], [i64 4]) -> s13: bool
       <CondBr> (s13)
       -> bb9, bb10
     bb8:
-      <Invoke> (f57, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g9)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb9:
       <GEP> (a0, 4, [i64 2]) -> s14: i64
@@ -182,14 +182,14 @@
       <CondBr> (s17)
       -> bb12, bb11
     bb10:
-      <Invoke> (f59, [i64 2], [i64 4], g18)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Invoke> (f59, [i64 2], [i64 4], g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       -> bb4, bb3
     bb11:
       <CMPult> ([i64 3], [i64 4]) -> s18: bool
       <CondBr> (s18)
       -> bb13, bb14
     bb12:
-      <Invoke> (f57, g20)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g11)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb13:
       <GEP> (a0, 4, [i64 3]) -> s19: i64
@@ -199,16 +199,16 @@
       <CondBr> (s22)
       -> bb16, bb15
     bb14:
-      <Invoke> (f59, [i64 3], [i64 4], g22)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Invoke> (f59, [i64 3], [i64 4], g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       -> bb4, bb3
     bb15:
       <Ret> (s21)
     bb16:
-      <Invoke> (f57, g24)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g13)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f8] big_struct_from_args(s0: ptr !sret(64, 8), s1: i64, s2: i64, s3: f64) !got {
+[f8] big_struct_from_args(s0: ptr !sret(64, 8), s1: i64, s2: i64, s3: f64) {
   allocas:
     a0 = size: 64, align: 8
   basic blocks:
@@ -224,7 +224,7 @@
       <CondBr> (s8)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g26)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Add> (s7, [i64 1]) -> s9: i64
@@ -232,7 +232,7 @@
       <CondBr> (s10)
       -> bb6, bb5
     bb4:
-      <Call> (f57, g28)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g15)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb5:
       <Add> (s7, [i64 2]) -> s11: i64
@@ -240,7 +240,7 @@
       <CondBr> (s12)
       -> bb8, bb7
     bb6:
-      <Call> (f57, g30)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb7:
       <Add> (s7, [i64 3]) -> s13: i64
@@ -248,7 +248,7 @@
       <CondBr> (s14)
       -> bb10, bb9
     bb8:
-      <Call> (f57, g32)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g17)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
       <Add> (s7, [i64 4]) -> s15: i64
@@ -256,7 +256,7 @@
       <CondBr> (s16)
       -> bb12, bb11
     bb10:
-      <Call> (f57, g34)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g18)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb11:
       <Add> (s7, [i64 5]) -> s17: i64
@@ -264,7 +264,7 @@
       <CondBr> (s18)
       -> bb14, bb13
     bb12:
-      <Call> (f57, g36)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g19)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb13:
       <Add> (s7, [i64 6]) -> s19: i64
@@ -272,7 +272,7 @@
       <CondBr> (s20)
       -> bb16, bb15
     bb14:
-      <Call> (f57, g38)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g20)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb15:
       <Add> (s7, [i64 7]) -> s21: i64
@@ -280,7 +280,7 @@
       <CondBr> (s22)
       -> bb18, bb17
     bb16:
-      <Call> (f57, g40)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g21)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb17:
       <GEP> (a0, 8, [i64 0]) -> s23: i64
@@ -302,11 +302,11 @@
       <Copy> (s0, a0, [i64 64])
       <Ret> ()
     bb18:
-      <Call> (f57, g42)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g22)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f9] big_struct_roundtrip(s0: i64) -> i64 !got {
+[f9] big_struct_roundtrip(s0: i64) -> i64 {
   allocas:
     a0 = size: 64, align: 8
   basic blocks:
@@ -328,7 +328,7 @@
       <Br> ()
       -> bb6
     bb5:
-      <Call> (f59, [i64 0], [i64 8], g66)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f59, [i64 0], [i64 8], g34)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb6:
       <GEP> (a0, 8, [i64 7]) -> s7: i64
@@ -338,18 +338,18 @@
       <CondBr> (s10)
       -> bb9, bb8
     bb7:
-      <Call> (f59, [i64 7], [i64 8], g68)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f59, [i64 7], [i64 8], g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb8:
       <Br> ()
       -> bb2
     bb9:
-      <Call> (f57, g70)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g36)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f10] bytes3_bump(s0: i32) -> i32 !got {
-  personality: f63    @rust_eh_personality
+[f10] bytes3_bump(s0: i32) -> i32 {
+  personality: f58    @rust_eh_personality
   allocas:
     a0 = size: 4, align: 1
     a1 = size: 4, align: 1
@@ -369,11 +369,11 @@
       <CondBr> (s9)
       -> bb6, bb5
     bb2:
-      <Invoke> (f57, g44)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g23)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s4: ptr, s5: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
@@ -385,7 +385,7 @@
       <CondBr> (s13)
       -> bb8, bb7
     bb6:
-      <Invoke> (f57, g46)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g24)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb7:
       <Store> (s2, a1, 1)
@@ -396,12 +396,12 @@
       <Load> (a1, 1) -> s16: i32
       <Ret> (s16)
     bb8:
-      <Invoke> (f57, g48)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g25)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f11] bytes3_sum(s0: i32) -> i32 !got {
-  personality: f65    @rust_eh_personality
+[f11] bytes3_sum(s0: i32) -> i32 {
+  personality: f58    @rust_eh_personality
   allocas:
     a0 = size: 4, align: 1
   basic blocks:
@@ -425,22 +425,22 @@
       <CondBr> (s14)
       -> bb6, bb5
     bb2:
-      <Invoke> (f57, g50)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g26)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s8: ptr, s9: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
     bb5:
       <Ret> (s13)
     bb6:
-      <Invoke> (f57, g52)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g27)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f12] c_abi_point_transformer(s0: ptr !sret(24, 8), s1: ptr !byval(24, 8)) !got {
+[f12] c_abi_point_transformer(s0: ptr !sret(24, 8), s1: ptr !byval(24, 8)) {
   basic blocks:
     bb0:
       <Load> (s1, 8) -> s2: f64
@@ -459,8 +459,8 @@
       <Ret> ()
 }
 
-[f13] call_external_big(s0: i64) -> i64 !got {
-  personality: f67    @rust_eh_personality
+[f13] call_external_big(s0: i64) -> i64 {
+  personality: f58    @rust_eh_personality
   allocas:
     a0 = size: 64, align: 8
   basic blocks:
@@ -469,32 +469,32 @@
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s1: ptr, s2: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
-      <Call> (f68, a0) -> s3: i64    @external_big
+      <Call> (f61, a0) -> s3: i64    @external_big
       <Ret> (s3)
 }
 
-[f14] call_external_chain(s0: f64) -> f64 !got {
+[f14] call_external_chain(s0: f64) -> f64 {
   allocas:
     a0 = size: 24, align: 8
   basic blocks:
     bb0:
-      <Call> (f69, a0, s0)    @external_make_point
-      <Call> (f70, a0, [f64 2]) -> s1: f64    @external_c_computation
+      <Call> (f62, a0, s0)    @external_make_point
+      <Call> (f63, a0, [f64 2]) -> s1: f64    @external_c_computation
       <Ret> (s1)
 }
 
-[f15] call_external_many_args() -> i64 !got {
+[f15] call_external_many_args() -> i64 {
   basic blocks:
     bb0:
-      <Call> (f71, [i64 1], [i64 2], [i64 3], [i64 4], [i64 5], [i64 6], [i64 7], [i64 8], [f64 9], [f64 10]) -> s0: i64    @external_many_args
+      <Call> (f64, [i64 1], [i64 2], [i64 3], [i64 4], [i64 5], [i64 6], [i64 7], [i64 8], [f64 9], [f64 10]) -> s0: i64    @external_many_args
       <Ret> (s0)
 }
 
-[f16] callback_target(s0: i64, s1: i64) -> i64 !got !never_delete {
-  personality: f74    @rust_eh_personality
+[f16] callback_target(s0: i64, s1: i64) -> i64 !never_delete {
+  personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
       <Mul> (s0, [i64 10]) -> s2: i64
@@ -507,22 +507,22 @@
       <CondBr> (s7)
       -> bb6, bb5
     bb2:
-      <Invoke> (f73, g54)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      <Invoke> (f65, g28)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s4: ptr, s5: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
     bb5:
       <Ret> (s6)
     bb6:
-      <Invoke> (f57, g56)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g29)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f17] consume_big_and_args(s0: ptr, s1: i64, s2: f64) -> f64 !got {
+[f17] consume_big_and_args(s0: ptr, s1: i64, s2: f64) -> f64 {
   allocas:
     a0 = size: 8, align: 8
     a1 = size: 8, align: 8
@@ -550,7 +550,7 @@
       <fAdd> (s8, s2) -> s9: f64
       <Ret> (s9)
     bb5:
-      <Call> (f57, g58)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g30)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb6:
       <GEP> (s0, 8, p0) -> s12: i64
@@ -560,7 +560,7 @@
       <CondBr> (s16)
       -> bb9, bb8
     bb7:
-      <Call> (f59, p0, [i64 8], g60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f59, p0, [i64 8], g31)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb8:
       <Add> (p0, [i64 1]) -> s18: i64
@@ -568,17 +568,17 @@
       <CondBr> (s19)
       -> bb11, bb10
     bb9:
-      <Call> (f57, g62)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g32)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb10:
       <Br> ()
       -> bb1
     bb11:
-      <Call> (f57, g64)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g33)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f18] consume_big_struct(s0: ptr) -> i64 !got {
+[f18] consume_big_struct(s0: ptr) -> i64 {
   basic blocks:
     bb0:
       <CMPult> ([i64 0], [i64 8]) -> s1: bool
@@ -591,7 +591,7 @@
       <CondBr> (s4)
       -> bb3, bb4
     bb2:
-      <Call> (f59, [i64 0], [i64 8], g66)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f59, [i64 0], [i64 8], g34)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb3:
       <GEP> (s0, 8, [i64 7]) -> s5: i64
@@ -601,16 +601,16 @@
       <CondBr> (s8)
       -> bb6, bb5
     bb4:
-      <Call> (f59, [i64 7], [i64 8], g68)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f59, [i64 7], [i64 8], g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb5:
       <Ret> (s7)
     bb6:
-      <Call> (f57, g70)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g36)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f19] editor(s0: i8, s1: i8) -> (i8, i8) !got {
+[f19] editor(s0: i8, s1: i8) -> (i8, i8) {
   basic blocks:
     bb0:
       <Add> (s0, [i8 1]) -> s2: i8
@@ -620,11 +620,11 @@
     bb1:
       <Ret> (s2, s1)
     bb2:
-      <Call> (f57, g72)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g37)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f20] fib(s0: i64) -> i64 !got {
+[f20] fib(s0: i64) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -647,7 +647,7 @@
       <CondBr> (s6)
       -> bb6, bb5
     bb4:
-      <Call> (f56, g74)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g38)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb5:
       <Call> (f20, s5) -> s7: i64    @fib
@@ -656,26 +656,26 @@
       <CondBr> (s9)
       -> bb8, bb7
     bb6:
-      <Call> (f56, g76)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g39)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb7:
       <Br> ()
       -> bb9
     bb8:
-      <Call> (f57, g78)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g40)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
       phi [(bb2, s0), (bb7, s8)] -> p0: i64
       <Ret> (p0)
 }
 
-[f21] get_callback() -> ptr !got {
+[f21] get_callback() -> ptr {
   basic blocks:
     bb0:
       <Ret> (f16)    @callback_target
 }
 
-[f22] i128_mix(s0: i128, s1: i64, s2: i128) -> i128 !got {
+[f22] i128_mix(s0: i128, s1: i64, s2: i128) -> i128 {
   basic blocks:
     bb0:
       <sExt> (s1) -> s3: i128
@@ -689,16 +689,16 @@
       <CondBr> (s7)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g80)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g41)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Ret> (s6)
     bb4:
-      <Call> (f57, g82)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g42)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f23] interleaved_args(s0: i64, s1: f64, s2: i64, s3: f64, s4: i64, s5: f64, s6: i64, s7: f64, s8: i64, s9: f64, s10: i64, s11: f64) -> f64 !got {
+[f23] interleaved_args(s0: i64, s1: f64, s2: i64, s3: f64, s4: i64, s5: f64, s6: i64, s7: f64, s8: i64, s9: f64, s10: i64, s11: f64) -> f64 {
   basic blocks:
     bb0:
       <Add> (s0, s2) -> s12: i64
@@ -711,7 +711,7 @@
       <CondBr> (s15)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g84)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g43)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Add> (s14, s6) -> s16: i64
@@ -719,7 +719,7 @@
       <CondBr> (s17)
       -> bb6, bb5
     bb4:
-      <Call> (f57, g86)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g44)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb5:
       <Add> (s16, s8) -> s18: i64
@@ -727,7 +727,7 @@
       <CondBr> (s19)
       -> bb8, bb7
     bb6:
-      <Call> (f57, g88)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g45)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb7:
       <Add> (s18, s10) -> s20: i64
@@ -735,7 +735,7 @@
       <CondBr> (s21)
       -> bb10, bb9
     bb8:
-      <Call> (f57, g90)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g46)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
       <sTof> (s20) -> s22: f64
@@ -747,11 +747,11 @@
       <fAdd> (s27, s11) -> s28: f64
       <Ret> (s28)
     bb10:
-      <Call> (f57, g92)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g47)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f24] is_even(s0: i64) -> bool !got {
+[f24] is_even(s0: i64) -> bool {
   allocas:
     a0 = size: 1, align: 1
     a1 = size: 1, align: 1
@@ -772,7 +772,7 @@
       <Br> ()
       -> bb8
     bb4:
-      <Call> (f56, g94)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g48)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb5:
       phi [(bb2, [bool true]), (bb6, p1)] -> p0: bool
@@ -800,7 +800,7 @@
       <Br> ()
       -> bb13
     bb12:
-      <Call> (f56, g96)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g49)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb13:
       phi [(bb10, [bool false]), (bb11, s10)] -> p1: bool
@@ -808,7 +808,7 @@
       -> bb7
 }
 
-[f25] is_odd(s0: i64) -> bool !got {
+[f25] is_odd(s0: i64) -> bool {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
@@ -829,14 +829,14 @@
       <Br> ()
       -> bb5
     bb4:
-      <Call> (f56, g96)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g49)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb5:
       phi [(bb2, [bool false]), (bb3, s4)] -> p0: bool
       <Ret> (p0)
 }
 
-[f26] many_args(s0: i8, s1: i16, s2: i32, s3: i64, s4: f32, s5: f64, s6: i8, s7: i64, s8: i64) -> i64 !got {
+[f26] many_args(s0: i8, s1: i16, s2: i32, s3: i64, s4: f32, s5: f64, s6: i8, s7: i64, s8: i64) -> i64 {
   basic blocks:
     bb0:
       <sExt> (s0) -> s9: i64
@@ -852,7 +852,7 @@
       <CondBr> (s15)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g98)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g50)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Add> (s14, s3) -> s16: i64
@@ -860,7 +860,7 @@
       <CondBr> (s17)
       -> bb6, bb5
     bb4:
-      <Call> (f57, g100)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g51)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb5:
       <fTos_sat> (s4) -> s18: i64
@@ -869,7 +869,7 @@
       <CondBr> (s20)
       -> bb8, bb7
     bb6:
-      <Call> (f57, g102)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g52)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb7:
       <fTos_sat> (s5) -> s21: i64
@@ -878,7 +878,7 @@
       <CondBr> (s23)
       -> bb10, bb9
     bb8:
-      <Call> (f57, g104)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g53)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
       <zExt> (s6) -> s24: i64
@@ -887,7 +887,7 @@
       <CondBr> (s26)
       -> bb12, bb11
     bb10:
-      <Call> (f57, g106)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g54)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb11:
       <Add> (s25, s7) -> s27: i64
@@ -895,7 +895,7 @@
       <CondBr> (s28)
       -> bb14, bb13
     bb12:
-      <Call> (f57, g108)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g55)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb13:
       <Add> (s27, s8) -> s29: i64
@@ -903,16 +903,16 @@
       <CondBr> (s30)
       -> bb16, bb15
     bb14:
-      <Call> (f57, g110)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g56)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb15:
       <Ret> (s29)
     bb16:
-      <Call> (f57, g112)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g57)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f27] many_floats(s0: f32, s1: f32, s2: f32, s3: f32, s4: f64, s5: f64, s6: f64, s7: f64, s8: f64, s9: f32, s10: f64) -> f64 !got {
+[f27] many_floats(s0: f32, s1: f32, s2: f32, s3: f32, s4: f64, s5: f64, s6: f64, s7: f64, s8: f64, s9: f32, s10: f64) -> f64 {
   basic blocks:
     bb0:
       <fExt> (s0) -> s11: f64
@@ -933,7 +933,7 @@
       <Ret> (s25)
 }
 
-[f28] min_max(s0: i64, s1: i64) -> (i64, i64) !got {
+[f28] min_max(s0: i64, s1: i64) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -953,7 +953,7 @@
       <Ret> (p0, p1)
 }
 
-[f29] min_max_spread(s0: i64, s1: i64) -> i64 !got {
+[f29] min_max_spread(s0: i64, s1: i64) -> i64 {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -963,7 +963,7 @@
     bb1:
       <Ret> (s4)
     bb2:
-      <Call> (f56, g114)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g58)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb3:
       <Sub> (p1, p0) -> s4: i64
@@ -990,7 +990,7 @@
       -> bb4
 }
 
-[f30] narrow_args(s0: bool !zext, s1: i8, s2: i8, s3: i16, s4: i16, s5: i32) -> i64 !got {
+[f30] narrow_args(s0: bool !zext, s1: i8, s2: i8, s3: i16, s4: i16, s5: i32) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -1017,7 +1017,7 @@
       <CondBr> (s12)
       -> bb7, bb6
     bb5:
-      <Call> (f57, g116)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g59)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb6:
       <zExt> (s3) -> s13: i64
@@ -1026,7 +1026,7 @@
       <CondBr> (s15)
       -> bb9, bb8
     bb7:
-      <Call> (f57, g118)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g60)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb8:
       <sExt> (s4) -> s16: i64
@@ -1035,7 +1035,7 @@
       <CondBr> (s18)
       -> bb11, bb10
     bb9:
-      <Call> (f57, g120)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g61)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb10:
       <zExt> (s5) -> s19: i64
@@ -1044,16 +1044,16 @@
       <CondBr> (s21)
       -> bb13, bb12
     bb11:
-      <Call> (f57, g122)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g62)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb12:
       <Ret> (s20)
     bb13:
-      <Call> (f57, g124)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g63)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f31] narrow_ret_i16(s0: i64) -> i16 !got {
+[f31] narrow_ret_i16(s0: i64) -> i16 {
   basic blocks:
     bb0:
       <And> (s0, [i64 65535]) -> s1: i64
@@ -1061,7 +1061,7 @@
       <Ret> (s2)
 }
 
-[f32] narrow_ret_u8(s0: i64) -> i8 !got {
+[f32] narrow_ret_u8(s0: i64) -> i8 {
   basic blocks:
     bb0:
       <And> (s0, [i64 255]) -> s1: i64
@@ -1069,7 +1069,7 @@
       <Ret> (s2)
 }
 
-[f33] nested_calls(s0: i64, s1: i64) -> i64 !got {
+[f33] nested_calls(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
       <Br> ()
@@ -1091,13 +1091,13 @@
       <CondBr> (s12)
       -> bb7, bb6
     bb5:
-      <Call> (f57, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb6:
       <Br> ()
       -> bb2
     bb7:
-      <Call> (f57, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb8:
       <Br> ()
@@ -1116,13 +1116,13 @@
       <CondBr> (s19)
       -> bb14, bb13
     bb12:
-      <Call> (f57, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb13:
       <Br> ()
       -> bb9
     bb14:
-      <Call> (f57, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb15:
       <Br> ()
@@ -1141,13 +1141,13 @@
       <CondBr> (s26)
       -> bb21, bb20
     bb19:
-      <Call> (f57, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb20:
       <Br> ()
       -> bb16
     bb21:
-      <Call> (f57, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb22:
       <Ret> (s32)
@@ -1165,18 +1165,18 @@
       <CondBr> (s33)
       -> bb28, bb27
     bb26:
-      <Call> (f57, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb27:
       <Br> ()
       -> bb23
     bb28:
-      <Call> (f57, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f34] nested_struct_build(s0: ptr !sret(24, 8), s1: i32, s2: f64) !got {
-  personality: f76    @rust_eh_personality
+[f34] nested_struct_build(s0: ptr !sret(24, 8), s1: i32, s2: f64) {
+  personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
       <Add> (s1, [i32 1]) -> s3: i32
@@ -1189,11 +1189,11 @@
       <CondBr> (s8)
       -> bb6, bb5
     bb2:
-      <Invoke> (f57, g126)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g64)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s5: ptr, s6: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
@@ -1203,7 +1203,7 @@
       <CondBr> (s10)
       -> bb8, bb7
     bb6:
-      <Invoke> (f57, g128)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g65)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb7:
       <Store> (s1, s0, 8)
@@ -1217,12 +1217,12 @@
       <Store> (s2, s14, 8)
       <Ret> ()
     bb8:
-      <Invoke> (f57, g130)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g66)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f35] nested_struct_sum(s0: ptr !byval(24, 8)) -> f64 !got {
-  personality: f78    @rust_eh_personality
+[f35] nested_struct_sum(s0: ptr !byval(24, 8)) -> f64 {
+  personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s1: i32
@@ -1240,11 +1240,11 @@
       <CondBr> (s11)
       -> bb6, bb5
     bb2:
-      <Invoke> (f57, g132)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g67)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s6: ptr, s7: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
@@ -1257,7 +1257,7 @@
       <CondBr> (s16)
       -> bb8, bb7
     bb6:
-      <Invoke> (f57, g134)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g68)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb7:
       <sTof> (s15) -> s17: f64
@@ -1266,11 +1266,11 @@
       <fMul> (s17, s19) -> s20: f64
       <Ret> (s20)
     bb8:
-      <Invoke> (f57, g136)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g69)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f36] nested_tuple(s0: ptr !sret(32, 8), s1: i64, s2: f64) !got {
+[f36] nested_tuple(s0: ptr !sret(32, 8), s1: i64, s2: f64) {
   basic blocks:
     bb0:
       <Add> (s1, [i64 1]) -> s3: i64
@@ -1288,31 +1288,31 @@
       <Store> (s5, s8, 8)
       <Ret> ()
     bb2:
-      <Call> (f57, g138)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g70)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f37] nth_ptr(s0: ptr, s1: i64) -> ptr !got {
-  personality: f80    @rust_eh_personality
+[f37] nth_ptr(s0: ptr, s1: i64) -> ptr {
+  personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Invoke> (f0, s0, s1, g140) -> s4: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
+      <Invoke> (f0, s0, s1, g71) -> s4: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s2: ptr, s3: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <Ret> (s4)
 }
 
-[f38] pass_zst(s0: i64) -> i64 !got {
+[f38] pass_zst(s0: i64) -> i64 {
   basic blocks:
     bb0:
       <Ret> (s0)
 }
 
-[f39] return_big_struct(s0: ptr !sret(64, 8), s1: i64) !got !never_delete {
+[f39] return_big_struct(s0: ptr !sret(64, 8), s1: i64) !never_delete {
   allocas:
     a0 = size: 64, align: 8
   basic blocks:
@@ -1327,7 +1327,7 @@
       <CondBr> (s5)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g142)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g72)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Add> (s1, [i64 3]) -> s6: i64
@@ -1335,7 +1335,7 @@
       <CondBr> (s7)
       -> bb6, bb5
     bb4:
-      <Call> (f57, g144)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g73)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb5:
       <Add> (s1, [i64 4]) -> s8: i64
@@ -1343,7 +1343,7 @@
       <CondBr> (s9)
       -> bb8, bb7
     bb6:
-      <Call> (f57, g146)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g74)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb7:
       <Add> (s1, [i64 5]) -> s10: i64
@@ -1351,7 +1351,7 @@
       <CondBr> (s11)
       -> bb10, bb9
     bb8:
-      <Call> (f57, g148)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g75)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
       <Add> (s1, [i64 6]) -> s12: i64
@@ -1359,7 +1359,7 @@
       <CondBr> (s13)
       -> bb12, bb11
     bb10:
-      <Call> (f57, g150)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g76)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb11:
       <Add> (s1, [i64 7]) -> s14: i64
@@ -1367,7 +1367,7 @@
       <CondBr> (s15)
       -> bb14, bb13
     bb12:
-      <Call> (f57, g152)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g77)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb13:
       <GEP> (a0, 8, [i64 0]) -> s16: i64
@@ -1389,17 +1389,17 @@
       <Copy> (s0, a0, [i64 64])
       <Ret> ()
     bb14:
-      <Call> (f57, g154)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g78)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f40] returns_unit(s0: i64) !got {
+[f40] returns_unit(s0: i64) {
   basic blocks:
     bb0:
       <Ret> ()
 }
 
-[f41] select_bool(s0: bool !zext, s1: i32, s2: i32) -> i32 !got {
+[f41] select_bool(s0: bool !zext, s1: i32, s2: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -1417,7 +1417,7 @@
       <Ret> (p0)
 }
 
-[f42] split_registers(s0: i32, s1: f64) -> f64 !got {
+[f42] split_registers(s0: i32, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <sTof> (s0) -> s2: f64
@@ -1425,7 +1425,7 @@
       <Ret> (s3)
 }
 
-[f43] struct16_swap(s0: i64, s1: i64) -> (i64, i64) !got {
+[f43] struct16_swap(s0: i64, s1: i64) -> (i64, i64) {
   allocas:
     a0 = size: 16, align: 8
     a1 = size: 16, align: 8
@@ -1434,8 +1434,8 @@
       <Ret> (s1, s0)
 }
 
-[f44] struct17_and_args(s0: ptr !byval(24, 8), s1: i64, s2: f64, s3: i64) -> f64 !got {
-  personality: f82    @rust_eh_personality
+[f44] struct17_and_args(s0: ptr !byval(24, 8), s1: i64, s2: f64, s3: i64) -> f64 {
+  personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s4: i64
@@ -1454,11 +1454,11 @@
       <CondBr> (s15)
       -> bb6, bb5
     bb2:
-      <Invoke> (f57, g156)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g79)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s9: ptr, s10: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
@@ -1468,7 +1468,7 @@
       <CondBr> (s17)
       -> bb8, bb7
     bb6:
-      <Invoke> (f57, g158)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g80)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb7:
       <Add> (s16, s3) -> s18: i64
@@ -1476,19 +1476,19 @@
       <CondBr> (s19)
       -> bb10, bb9
     bb8:
-      <Invoke> (f57, g160)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g81)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb9:
       <uTof> (s18) -> s20: f64
       <fAdd> (s20, s2) -> s21: f64
       <Ret> (s21)
     bb10:
-      <Invoke> (f57, g162)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g82)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f45] struct17_sum(s0: ptr !byval(24, 8)) -> i64 !got {
-  personality: f84    @rust_eh_personality
+[f45] struct17_sum(s0: ptr !byval(24, 8)) -> i64 {
+  personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s1: i64
@@ -1507,23 +1507,23 @@
       <CondBr> (s12)
       -> bb6, bb5
     bb2:
-      <Invoke> (f57, g164)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g83)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s6: ptr, s7: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
     bb5:
       <Ret> (s11)
     bb6:
-      <Invoke> (f57, g166)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g84)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
 }
 
-[f46] struct9_sum(s0: i64, s1: i64) -> i64 !got {
-  personality: f86    @rust_eh_personality
+[f46] struct9_sum(s0: i64, s1: i64) -> i64 {
+  personality: f58    @rust_eh_personality
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -1542,18 +1542,18 @@
     bb1:
       <Ret> (s7)
     bb2:
-      <Invoke> (f57, g168)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g85)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s9: ptr, s10: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
 }
 
-[f47] sum_ptr(s0: ptr, s1: i64) -> i64 !got {
-  personality: f88    @rust_eh_personality
+[f47] sum_ptr(s0: ptr, s1: i64) -> i64 {
+  personality: f58    @rust_eh_personality
   allocas:
     a0 = size: 8, align: 8
     a1 = size: 8, align: 8
@@ -1570,11 +1570,11 @@
     bb2:
       <Ret> (p1)
     bb3:
-      <Invoke> (f0, s0, p0, g170) -> s8: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
+      <Invoke> (f0, s0, p0, g86) -> s8: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
       -> bb5, bb4
     bb4:
       <LandingPad> (1) -> s6: ptr, s7: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb5:
       <Cast> (s8) -> s9: ptr
@@ -1592,7 +1592,7 @@
       <CondBr> (s19)
       -> bb8, bb9
     bb7:
-      <Call> (f89, [i64 8], s10, g172)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
+      <Call> (f66, [i64 8], s10, g87)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
       <Unreachable> ()
     bb8:
       <Load> (s8, 8) -> s20: i64
@@ -1601,7 +1601,7 @@
       <CondBr> (s23)
       -> bb11, bb10
     bb9:
-      <Call> (f90, g174)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
+      <Call> (f67, g88)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
       <Unreachable> ()
     bb10:
       <Add> (p0, [i64 1]) -> s25: i64
@@ -1609,7 +1609,7 @@
       <CondBr> (s26)
       -> bb14, bb13
     bb11:
-      <Invoke> (f57, g176)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g89)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb12, bb4
     bb12:
       <Unreachable> ()
@@ -1617,11 +1617,11 @@
       <Br> ()
       -> bb1
     bb14:
-      <Invoke> (f57, g178)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Invoke> (f57, g90)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       -> bb12, bb4
 }
 
-[f48] test_c_abi_call() -> f64 !got {
+[f48] test_c_abi_call() -> f64 {
   allocas:
     a0 = size: 24, align: 8
   basic blocks:
@@ -1631,11 +1631,11 @@
       <Store> ([f64 2.5], s0, 8)
       <GEP> (a0, 1, [i64 16]) -> s1: i64
       <Store> ([f64 3.5], s1, 8)
-      <Call> (f70, a0, [f64 2]) -> s2: f64    @external_c_computation
+      <Call> (f63, a0, [f64 2]) -> s2: f64    @external_c_computation
       <Ret> (s2)
 }
 
-[f49] triple(s0: ptr !sret(24, 8), s1: i32, s2: f64, s3: i64) !got {
+[f49] triple(s0: ptr !sret(24, 8), s1: i32, s2: f64, s3: i64) {
   basic blocks:
     bb0:
       <Add> (s1, [i32 1]) -> s4: i32
@@ -1649,7 +1649,7 @@
       <CondBr> (s8)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g180)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g91)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <GEP> (s0, 1, [i64 8]) -> s9: i64
@@ -1659,11 +1659,11 @@
       <Store> (s7, s10, 8)
       <Ret> ()
     bb4:
-      <Call> (f56, g182)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f56, g92)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
 }
 
-[f50] u128_add(s0: i128, s1: i128) -> i128 !got {
+[f50] u128_add(s0: i128, s1: i128) -> i128 {
   basic blocks:
     bb0:
       <Br> ()
@@ -1679,7 +1679,7 @@
       -> bb2
 }
 
-[f51] u128_late(s0: i64, s1: i64, s2: i64, s3: i64, s4: i64, s5: i128) -> i128 !got {
+[f51] u128_late(s0: i64, s1: i64, s2: i64, s3: i64, s4: i64, s5: i128) -> i128 {
   basic blocks:
     bb0:
       <Add> (s0, s1) -> s6: i64
@@ -1692,7 +1692,7 @@
       <CondBr> (s9)
       -> bb4, bb3
     bb2:
-      <Call> (f57, g184)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g93)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Add> (s8, s3) -> s10: i64
@@ -1700,7 +1700,7 @@
       <CondBr> (s11)
       -> bb6, bb5
     bb4:
-      <Call> (f57, g186)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g94)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb5:
       <Add> (s10, s4) -> s12: i64
@@ -1708,7 +1708,7 @@
       <CondBr> (s13)
       -> bb8, bb7
     bb6:
-      <Call> (f57, g188)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g95)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb7:
       <zExt> (s12) -> s14: i128
@@ -1717,16 +1717,16 @@
       <CondBr> (s16)
       -> bb10, bb9
     bb8:
-      <Call> (f57, g190)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g96)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
       <Ret> (s15)
     bb10:
-      <Call> (f57, g192)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g97)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f52] user() -> (i8, i8) !got {
+[f52] user() -> (i8, i8) {
   basic blocks:
     bb0:
       <Br> ()
@@ -1743,11 +1743,11 @@
       <Br> ()
       -> bb2
     bb5:
-      <Call> (f57, g72)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f57, g37)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f53] vec2_dot(s0: f64, s1: f64) -> f32 !got {
+[f53] vec2_dot(s0: f64, s1: f64) -> f32 {
   allocas:
     a0 = size: 8, align: 4
     a1 = size: 8, align: 4
@@ -1767,7 +1767,7 @@
       <Ret> (s10)
 }
 
-[f54] vec2_scale(s0: f64, s1: f32) -> f64 !got {
+[f54] vec2_scale(s0: f64, s1: f32) -> f64 {
   allocas:
     a0 = size: 8, align: 4
     a1 = size: 8, align: 4
@@ -1786,8 +1786,8 @@
       <Ret> (s8)
 }
 
-[f55] write_out_params(s0: ptr, s1: ptr, s2: i64) !got {
-  personality: f92    @rust_eh_personality
+[f55] write_out_params(s0: ptr, s1: ptr, s2: i64) {
+  personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
       <Mul> (s2, [i64 2]) -> s3: i64
@@ -1803,11 +1803,11 @@
       <CondBr> (s11)
       -> bb5, bb6
     bb2:
-      <Invoke> (f73, g194)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      <Invoke> (f65, g98)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       -> bb4, bb3
     bb3:
       <LandingPad> (1) -> s5: ptr, s6: i32
-      <Call> (f61)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb4:
       <Unreachable> ()
@@ -1821,7 +1821,7 @@
       <CondBr> (s17)
       -> bb7, bb8
     bb6:
-      <Call> (f89, [i64 8], s8, g196)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
+      <Call> (f66, [i64 8], s8, g99)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
       <Unreachable> ()
     bb7:
       <Store> (s3, s0, 8)
@@ -1834,7 +1834,7 @@
       <CondBr> (s23)
       -> bb9, bb10
     bb8:
-      <Call> (f90, g198)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
+      <Call> (f67, g100)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
       <Unreachable> ()
     bb9:
       <Cast> (s1) -> s24: ptr
@@ -1846,14 +1846,14 @@
       <CondBr> (s29)
       -> bb11, bb12
     bb10:
-      <Call> (f89, [i64 8], s20, g200)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
+      <Call> (f66, [i64 8], s20, g101)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
       <Unreachable> ()
     bb11:
       <fDiv> (s18, [f64 2]) -> s30: f64
       <Store> (s30, s1, 8)
       <Ret> ()
     bb12:
-      <Call> (f90, g202)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
+      <Call> (f67, g102)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
       <Unreachable> ()
 }
 
@@ -1865,73 +1865,23 @@
 
 [f59] _RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check(s0: i64, s1: i64, s2: ptr) !extern !never_delete
 
-[f60] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f60] _RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind() !extern
 
-[f61] _RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind() !extern
+[f61] external_big(s0: ptr !byval(64, 8)) -> ? !extern
 
-[f62] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f62] external_make_point(s0: ptr !sret(24, 8), s1: f64) !extern
 
-[f63] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f63] external_c_computation(s0: ptr !byval(24, 8), s1: f64) -> ? !extern
 
-[f64] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f64] external_many_args(s0: i64, s1: i64, s2: i64, s3: i64, s4: i64, s5: i64, s6: i64, s7: i64, s8: f64, s9: f64) -> ? !extern
 
-[f65] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f65] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow(s0: ptr) !extern !never_delete
 
-[f66] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f66] _RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference(s0: i64, s1: i64, s2: ptr) !extern
 
-[f67] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f67] _RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference(s0: ptr) !extern
 
-[f68] external_big(s0: ptr !byval(64, 8)) -> ? !extern
-
-[f69] external_make_point(s0: ptr !sret(24, 8), s1: f64) !extern
-
-[f70] external_c_computation(s0: ptr !byval(24, 8), s1: f64) -> ? !extern
-
-[f71] external_many_args(s0: i64, s1: i64, s2: i64, s3: i64, s4: i64, s5: i64, s6: i64, s7: i64, s8: f64, s9: f64) -> ? !extern
-
-[f72] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f73] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow(s0: ptr) !extern !never_delete
-
-[f74] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f75] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f76] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f77] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f78] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f79] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f80] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f81] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f82] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f83] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f84] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f85] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f86] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f87] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f88] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f89] _RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference(s0: i64, s1: i64, s2: ptr) !extern
-
-[f90] _RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference(s0: ptr) !extern
-
-[f91] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f92] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[g0] size: 24 bytes, align: 8, init !internal {
+[g0] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  b2 00 00 00 13 00 00 00                          |........|
 
@@ -1939,1321 +1889,816 @@
     0x0 g1
 }
 
-[g1] size: 32 bytes, align: 1, init !internal {
+[g1] size: 32 bytes, align: 1, init !internal !dso_local {
   0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
   0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
 }
 
-[g2] size: 24 bytes, align: 8, init !internal {
+[g2] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  b2 00 00 00 27 00 00 00                          |....'...|
 
   relocations:
-    0x0 g3
+    0x0 g1
 }
 
-[g3] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g4] size: 24 bytes, align: 8, init !internal {
+[g3] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  b0 00 00 00 13 00 00 00                          |........|
 
   relocations:
-    0x0 g5
+    0x0 g1
 }
 
-[g5] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g6] size: 24 bytes, align: 8, init !internal {
+[g4] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  ae 00 00 00 09 00 00 00                          |........|
 
   relocations:
-    0x0 g7
+    0x0 g1
 }
 
-[g7] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g8] size: 24 bytes, align: 8, init !internal {
+[g5] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  bf 00 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g9
+    0x0 g1
 }
 
-[g9] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g10] size: 24 bytes, align: 8, init !internal {
+[g6] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  bf 00 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g11
+    0x0 g1
 }
 
-[g11] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g12] size: 24 bytes, align: 8, init !internal {
+[g7] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d1 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g13
+    0x0 g1
 }
 
-[g13] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g14] size: 24 bytes, align: 8, init !internal {
+[g8] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d1 01 00 00 11 00 00 00                          |........|
 
   relocations:
-    0x0 g15
+    0x0 g1
 }
 
-[g15] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g16] size: 24 bytes, align: 8, init !internal {
+[g9] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d1 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g17
+    0x0 g1
 }
 
-[g17] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g18] size: 24 bytes, align: 8, init !internal {
+[g10] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d1 01 00 00 1d 00 00 00                          |........|
 
   relocations:
-    0x0 g19
+    0x0 g1
 }
 
-[g19] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g20] size: 24 bytes, align: 8, init !internal {
+[g11] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d1 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g21
+    0x0 g1
 }
 
-[g21] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g22] size: 24 bytes, align: 8, init !internal {
+[g12] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d1 01 00 00 29 00 00 00                          |....)...|
 
   relocations:
-    0x0 g23
+    0x0 g1
 }
 
-[g23] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g24] size: 24 bytes, align: 8, init !internal {
+[g13] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d1 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g25
+    0x0 g1
 }
 
-[g25] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g26] size: 24 bytes, align: 8, init !internal {
+[g14] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2f 01 00 00 10 00 00 00                          |/.......|
 
   relocations:
-    0x0 g27
+    0x0 g1
 }
 
-[g27] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g28] size: 24 bytes, align: 8, init !internal {
+[g15] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2f 01 00 00 10 00 00 00                          |/.......|
 
   relocations:
-    0x0 g29
+    0x0 g1
 }
 
-[g29] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g30] size: 24 bytes, align: 8, init !internal {
+[g16] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  31 01 00 00 16 00 00 00                          |1.......|
 
   relocations:
-    0x0 g31
+    0x0 g1
 }
 
-[g31] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g32] size: 24 bytes, align: 8, init !internal {
+[g17] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  31 01 00 00 20 00 00 00                          |1... ...|
 
   relocations:
-    0x0 g33
+    0x0 g1
 }
 
-[g33] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g34] size: 24 bytes, align: 8, init !internal {
+[g18] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  31 01 00 00 2a 00 00 00                          |1...*...|
 
   relocations:
-    0x0 g35
+    0x0 g1
 }
 
-[g35] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g36] size: 24 bytes, align: 8, init !internal {
+[g19] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  31 01 00 00 34 00 00 00                          |1...4...|
 
   relocations:
-    0x0 g37
+    0x0 g1
 }
 
-[g37] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g38] size: 24 bytes, align: 8, init !internal {
+[g20] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  31 01 00 00 3e 00 00 00                          |1...>...|
 
   relocations:
-    0x0 g39
+    0x0 g1
 }
 
-[g39] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g40] size: 24 bytes, align: 8, init !internal {
+[g21] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  31 01 00 00 48 00 00 00                          |1...H...|
 
   relocations:
-    0x0 g41
+    0x0 g1
 }
 
-[g41] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g42] size: 24 bytes, align: 8, init !internal {
+[g22] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  31 01 00 00 52 00 00 00                          |1...R...|
 
   relocations:
-    0x0 g43
+    0x0 g1
 }
 
-[g43] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g44] size: 24 bytes, align: 8, init !internal {
+[g23] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  06 01 00 00 11 00 00 00                          |........|
 
   relocations:
-    0x0 g45
+    0x0 g1
 }
 
-[g45] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g46] size: 24 bytes, align: 8, init !internal {
+[g24] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  06 01 00 00 1d 00 00 00                          |........|
 
   relocations:
-    0x0 g47
+    0x0 g1
 }
 
-[g47] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g48] size: 24 bytes, align: 8, init !internal {
+[g25] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  06 01 00 00 29 00 00 00                          |....)...|
 
   relocations:
-    0x0 g49
+    0x0 g1
 }
 
-[g49] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g50] size: 24 bytes, align: 8, init !internal {
+[g26] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  01 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g51
+    0x0 g1
 }
 
-[g51] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g52] size: 24 bytes, align: 8, init !internal {
+[g27] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  01 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g53
+    0x0 g1
 }
 
-[g53] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g54] size: 24 bytes, align: 8, init !internal {
+[g28] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  7b 01 00 00 05 00 00 00                          |{.......|
 
   relocations:
-    0x0 g55
+    0x0 g1
 }
 
-[g55] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g56] size: 24 bytes, align: 8, init !internal {
+[g29] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  7b 01 00 00 05 00 00 00                          |{.......|
 
   relocations:
-    0x0 g57
+    0x0 g1
 }
 
-[g57] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g58] size: 24 bytes, align: 8, init !internal {
+[g30] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  28 01 00 00 05 00 00 00                          |(.......|
 
   relocations:
-    0x0 g59
+    0x0 g1
 }
 
-[g59] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g60] size: 24 bytes, align: 8, init !internal {
+[g31] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  25 01 00 00 10 00 00 00                          |%.......|
 
   relocations:
-    0x0 g61
+    0x0 g1
 }
 
-[g61] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g62] size: 24 bytes, align: 8, init !internal {
+[g32] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  25 01 00 00 09 00 00 00                          |%.......|
 
   relocations:
-    0x0 g63
+    0x0 g1
 }
 
-[g63] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g64] size: 24 bytes, align: 8, init !internal {
+[g33] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  26 01 00 00 09 00 00 00                          |&.......|
 
   relocations:
-    0x0 g65
+    0x0 g1
 }
 
-[g65] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g66] size: 24 bytes, align: 8, init !internal {
+[g34] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  51 00 00 00 05 00 00 00                          |Q.......|
 
   relocations:
-    0x0 g67
+    0x0 g1
 }
 
-[g67] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g68] size: 24 bytes, align: 8, init !internal {
+[g35] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  51 00 00 00 13 00 00 00                          |Q.......|
 
   relocations:
-    0x0 g69
+    0x0 g1
 }
 
-[g69] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g70] size: 24 bytes, align: 8, init !internal {
+[g36] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  51 00 00 00 05 00 00 00                          |Q.......|
 
   relocations:
-    0x0 g71
+    0x0 g1
 }
 
-[g71] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g72] size: 24 bytes, align: 8, init !internal {
+[g37] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  15 00 00 00 0d 00 00 00                          |........|
 
   relocations:
-    0x0 g73
+    0x0 g1
 }
 
-[g73] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g74] size: 24 bytes, align: 8, init !internal {
+[g38] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  09 00 00 00 09 00 00 00                          |........|
 
   relocations:
-    0x0 g75
+    0x0 g1
 }
 
-[g75] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g76] size: 24 bytes, align: 8, init !internal {
+[g39] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  09 00 00 00 16 00 00 00                          |........|
 
   relocations:
-    0x0 g77
+    0x0 g1
 }
 
-[g77] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g78] size: 24 bytes, align: 8, init !internal {
+[g40] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  09 00 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g79
+    0x0 g1
 }
 
-[g79] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g80] size: 24 bytes, align: 8, init !internal {
+[g41] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  47 01 00 00 05 00 00 00                          |G.......|
 
   relocations:
-    0x0 g81
+    0x0 g1
 }
 
-[g81] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g82] size: 24 bytes, align: 8, init !internal {
+[g42] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  47 01 00 00 05 00 00 00                          |G.......|
 
   relocations:
-    0x0 g83
+    0x0 g1
 }
 
-[g83] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g84] size: 24 bytes, align: 8, init !internal {
+[g43] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d8 00 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g85
+    0x0 g1
 }
 
-[g85] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g86] size: 24 bytes, align: 8, init !internal {
+[g44] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d8 00 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g87
+    0x0 g1
 }
 
-[g87] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g88] size: 24 bytes, align: 8, init !internal {
+[g45] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d8 00 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g89
+    0x0 g1
 }
 
-[g89] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g90] size: 24 bytes, align: 8, init !internal {
+[g46] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d8 00 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g91
+    0x0 g1
 }
 
-[g91] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g92] size: 24 bytes, align: 8, init !internal {
+[g47] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  d8 00 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g93
+    0x0 g1
 }
 
-[g93] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g94] size: 24 bytes, align: 8, init !internal {
+[g48] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  a3 00 00 00 26 00 00 00                          |....&...|
 
   relocations:
-    0x0 g95
+    0x0 g1
 }
 
-[g95] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g96] size: 24 bytes, align: 8, init !internal {
+[g49] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  a8 00 00 00 28 00 00 00                          |....(...|
 
   relocations:
-    0x0 g97
+    0x0 g1
 }
 
-[g97] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g98] size: 24 bytes, align: 8, init !internal {
+[g50] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g99
+    0x0 g1
 }
 
-[g99] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g100] size: 24 bytes, align: 8, init !internal {
+[g51] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g101
+    0x0 g1
 }
 
-[g101] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g102] size: 24 bytes, align: 8, init !internal {
+[g52] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g103
+    0x0 g1
 }
 
-[g103] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g104] size: 24 bytes, align: 8, init !internal {
+[g53] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g105
+    0x0 g1
 }
 
-[g105] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g106] size: 24 bytes, align: 8, init !internal {
+[g54] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g107
+    0x0 g1
 }
 
-[g107] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g108] size: 24 bytes, align: 8, init !internal {
+[g55] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g109
+    0x0 g1
 }
 
-[g109] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g110] size: 24 bytes, align: 8, init !internal {
+[g56] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g111
+    0x0 g1
 }
 
-[g111] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g112] size: 24 bytes, align: 8, init !internal {
+[g57] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  2d 00 00 00 05 00 00 00                          |-.......|
 
   relocations:
-    0x0 g113
+    0x0 g1
 }
 
-[g113] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g114] size: 24 bytes, align: 8, init !internal {
+[g58] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  fb 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g115
+    0x0 g1
 }
 
-[g115] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g116] size: 24 bytes, align: 8, init !internal {
+[g59] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  57 01 00 00 05 00 00 00                          |W.......|
 
   relocations:
-    0x0 g117
+    0x0 g1
 }
 
-[g117] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g118] size: 24 bytes, align: 8, init !internal {
+[g60] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  57 01 00 00 05 00 00 00                          |W.......|
 
   relocations:
-    0x0 g119
+    0x0 g1
 }
 
-[g119] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g120] size: 24 bytes, align: 8, init !internal {
+[g61] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  57 01 00 00 05 00 00 00                          |W.......|
 
   relocations:
-    0x0 g121
+    0x0 g1
 }
 
-[g121] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g122] size: 24 bytes, align: 8, init !internal {
+[g62] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  57 01 00 00 05 00 00 00                          |W.......|
 
   relocations:
-    0x0 g123
+    0x0 g1
 }
 
-[g123] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g124] size: 24 bytes, align: 8, init !internal {
+[g63] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  57 01 00 00 05 00 00 00                          |W.......|
 
   relocations:
-    0x0 g125
+    0x0 g1
 }
 
-[g125] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g126] size: 24 bytes, align: 8, init !internal {
+[g64] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  c3 01 00 00 1e 00 00 00                          |........|
 
   relocations:
-    0x0 g127
+    0x0 g1
 }
 
-[g127] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g128] size: 24 bytes, align: 8, init !internal {
+[g65] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  c4 01 00 00 1c 00 00 00                          |........|
 
   relocations:
-    0x0 g129
+    0x0 g1
 }
 
-[g129] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g130] size: 24 bytes, align: 8, init !internal {
+[g66] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  c4 01 00 00 26 00 00 00                          |....&...|
 
   relocations:
-    0x0 g131
+    0x0 g1
 }
 
-[g131] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g132] size: 24 bytes, align: 8, init !internal {
+[g67] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  bd 01 00 00 07 00 00 00                          |........|
 
   relocations:
-    0x0 g133
+    0x0 g1
 }
 
-[g133] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g134] size: 24 bytes, align: 8, init !internal {
+[g68] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  bd 01 00 00 07 00 00 00                          |........|
 
   relocations:
-    0x0 g135
+    0x0 g1
 }
 
-[g135] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g136] size: 24 bytes, align: 8, init !internal {
+[g69] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  bd 01 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g137
+    0x0 g1
 }
 
-[g137] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g138] size: 24 bytes, align: 8, init !internal {
+[g70] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  f1 01 00 00 0a 00 00 00                          |........|
 
   relocations:
-    0x0 g139
+    0x0 g1
 }
 
-[g139] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g140] size: 24 bytes, align: 8, init !internal {
+[g71] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  a5 01 00 00 09 00 00 00                          |........|
 
   relocations:
-    0x0 g141
+    0x0 g1
 }
 
-[g141] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g142] size: 24 bytes, align: 8, init !internal {
+[g72] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4b 00 00 00 16 00 00 00                          |K.......|
 
   relocations:
-    0x0 g143
+    0x0 g1
 }
 
-[g143] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g144] size: 24 bytes, align: 8, init !internal {
+[g73] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4b 00 00 00 1e 00 00 00                          |K.......|
 
   relocations:
-    0x0 g145
+    0x0 g1
 }
 
-[g145] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g146] size: 24 bytes, align: 8, init !internal {
+[g74] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4b 00 00 00 26 00 00 00                          |K...&...|
 
   relocations:
-    0x0 g147
+    0x0 g1
 }
 
-[g147] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g148] size: 24 bytes, align: 8, init !internal {
+[g75] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4b 00 00 00 2e 00 00 00                          |K.......|
 
   relocations:
-    0x0 g149
+    0x0 g1
 }
 
-[g149] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g150] size: 24 bytes, align: 8, init !internal {
+[g76] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4b 00 00 00 36 00 00 00                          |K...6...|
 
   relocations:
-    0x0 g151
+    0x0 g1
 }
 
-[g151] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g152] size: 24 bytes, align: 8, init !internal {
+[g77] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4b 00 00 00 3e 00 00 00                          |K...>...|
 
   relocations:
-    0x0 g153
+    0x0 g1
 }
 
-[g153] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g154] size: 24 bytes, align: 8, init !internal {
+[g78] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4b 00 00 00 46 00 00 00                          |K...F...|
 
   relocations:
-    0x0 g155
+    0x0 g1
 }
 
-[g155] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g156] size: 24 bytes, align: 8, init !internal {
+[g79] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  1c 01 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g157
+    0x0 g1
 }
 
-[g157] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g158] size: 24 bytes, align: 8, init !internal {
+[g80] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  1c 01 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g159
+    0x0 g1
 }
 
-[g159] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g160] size: 24 bytes, align: 8, init !internal {
+[g81] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  1c 01 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g161
+    0x0 g1
 }
 
-[g161] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g162] size: 24 bytes, align: 8, init !internal {
+[g82] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  1c 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g163
+    0x0 g1
 }
 
-[g163] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g164] size: 24 bytes, align: 8, init !internal {
+[g83] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  15 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g165
+    0x0 g1
 }
 
-[g165] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g166] size: 24 bytes, align: 8, init !internal {
+[g84] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  15 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g167
+    0x0 g1
 }
 
-[g167] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g168] size: 24 bytes, align: 8, init !internal {
+[g85] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  0b 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g169
+    0x0 g1
 }
 
-[g169] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g170] size: 24 bytes, align: 8, init !internal {
+[g86] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  96 01 00 00 15 00 00 00                          |........|
 
   relocations:
-    0x0 g171
+    0x0 g1
 }
 
-[g171] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g172] size: 24 bytes, align: 8, init !internal {
+[g87] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  96 01 00 00 10 00 00 00                          |........|
 
   relocations:
-    0x0 g173
+    0x0 g1
 }
 
-[g173] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g174] size: 24 bytes, align: 8, init !internal {
+[g88] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  96 01 00 00 10 00 00 00                          |........|
 
   relocations:
-    0x0 g175
+    0x0 g1
 }
 
-[g175] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g176] size: 24 bytes, align: 8, init !internal {
+[g89] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  96 01 00 00 09 00 00 00                          |........|
 
   relocations:
-    0x0 g177
+    0x0 g1
 }
 
-[g177] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g178] size: 24 bytes, align: 8, init !internal {
+[g90] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  97 01 00 00 09 00 00 00                          |........|
 
   relocations:
-    0x0 g179
+    0x0 g1
 }
 
-[g179] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g180] size: 24 bytes, align: 8, init !internal {
+[g91] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  ec 01 00 00 06 00 00 00                          |........|
 
   relocations:
-    0x0 g181
+    0x0 g1
 }
 
-[g181] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g182] size: 24 bytes, align: 8, init !internal {
+[g92] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  ec 01 00 00 16 00 00 00                          |........|
 
   relocations:
-    0x0 g183
+    0x0 g1
 }
 
-[g183] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g184] size: 24 bytes, align: 8, init !internal {
+[g93] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4d 01 00 00 06 00 00 00                          |M.......|
 
   relocations:
-    0x0 g185
+    0x0 g1
 }
 
-[g185] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g186] size: 24 bytes, align: 8, init !internal {
+[g94] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4d 01 00 00 06 00 00 00                          |M.......|
 
   relocations:
-    0x0 g187
+    0x0 g1
 }
 
-[g187] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g188] size: 24 bytes, align: 8, init !internal {
+[g95] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4d 01 00 00 06 00 00 00                          |M.......|
 
   relocations:
-    0x0 g189
+    0x0 g1
 }
 
-[g189] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g190] size: 24 bytes, align: 8, init !internal {
+[g96] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4d 01 00 00 05 00 00 00                          |M.......|
 
   relocations:
-    0x0 g191
+    0x0 g1
 }
 
-[g191] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g192] size: 24 bytes, align: 8, init !internal {
+[g97] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  4d 01 00 00 05 00 00 00                          |M.......|
 
   relocations:
-    0x0 g193
+    0x0 g1
 }
 
-[g193] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g194] size: 24 bytes, align: 8, init !internal {
+[g98] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  9e 01 00 00 0a 00 00 00                          |........|
 
   relocations:
-    0x0 g195
+    0x0 g1
 }
 
-[g195] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g196] size: 24 bytes, align: 8, init !internal {
+[g99] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  9e 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g197
+    0x0 g1
 }
 
-[g197] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g198] size: 24 bytes, align: 8, init !internal {
+[g100] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  9e 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g199
+    0x0 g1
 }
 
-[g199] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g200] size: 24 bytes, align: 8, init !internal {
+[g101] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  9f 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g201
+    0x0 g1
 }
 
-[g201] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
-}
-
-[g202] size: 24 bytes, align: 8, init !internal {
+[g102] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 1f 00 00 00 00 00 00 00  |................|
   0010  9f 01 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g203
-}
-
-[g203] size: 32 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  63 61 6c 6c 73 2f 73 6f 75 72 63 65 2e 72 73 00  |calls/source.rs.|
+    0x0 g1
 }
 

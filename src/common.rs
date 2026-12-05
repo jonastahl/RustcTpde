@@ -204,17 +204,22 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                         .unwrap_memory(),
                     _ => unreachable!(),
                 };
-                let id = prov.alloc_id().0;
+                let id = prov.alloc_id();
                 let offset = offset.bytes();
-                let alloc = alloc.inner();
-
-                let g = self.module.borrow_mut().add_global(
-                    "",
-                    Linkage::Internal,
-                    alloc.mutability,
-                    Binding::Definition,
-                );
-                self.const_alloc_to_tpde(g, &alloc, IsInitOrFini::No);
+                let g = if let Some(g) = self.allocs.borrow().get(&id) {
+                    *g
+                } else {
+                    let alloc = alloc.inner();
+                    let g = self.module.borrow_mut().add_global(
+                        "",
+                        Linkage::Internal,
+                        alloc.mutability,
+                        Binding::Definition,
+                    );
+                    self.allocs.borrow_mut().insert(id, g);
+                    self.const_alloc_to_tpde(g, &alloc, IsInitOrFini::No);
+                    g
+                };
 
                 // TODO so far we ignore the address space
 

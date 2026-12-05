@@ -1,4 +1,4 @@
-[f0] give_me_str() -> (ptr, i64) !got {
+[f0] give_me_str() -> (ptr, i64) {
   basic blocks:
     bb0:
       <Load> (g0, 8) -> s0: ptr
@@ -7,26 +7,26 @@
       <Ret> (s0, s2)
 }
 
-[f1] more_string() -> (ptr, i64) !got {
+[f1] more_string() -> (ptr, i64) {
   basic blocks:
     bb0:
       <Ret> (g4, [i64 11])
 }
 
-[f2] my_user() -> ptr !got {
+[f2] my_user() -> ptr {
   basic blocks:
     bb0:
       <Ret> (g1)
 }
 
-[g0] HELLO_WORLD size: 16 bytes, align: 8, init !mut !got {
+[g0] HELLO_WORLD size: 16 bytes, align: 8, init !mut {
   0000  00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00 00  |................|
 
   relocations:
     0x0 g2
 }
 
-[g1] USER size: 24 bytes, align: 8, init !mut !got {
+[g1] USER size: 24 bytes, align: 8, init !mut {
   0000  00 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00  |................|
   0010  01 00 00 00 00 00 00 00                          |........|
 
@@ -34,15 +34,15 @@
     0x0 g3
 }
 
-[g2] size: 12 bytes, align: 1, init !internal {
+[g2] size: 12 bytes, align: 1, init !internal !dso_local {
   0000  48 65 6c 6c 6f 20 77 6f 72 6c 64 21              |Hello world!|
 }
 
-[g3] size: 4 bytes, align: 1, init !internal {
+[g3] size: 4 bytes, align: 1, init !internal !dso_local {
   0000  4a 6f 68 6e                                      |John|
 }
 
-[g4] size: 11 bytes, align: 1, init !internal {
+[g4] size: 11 bytes, align: 1, init !internal !dso_local {
   0000  48 61 6c 6c 6f 20 57 65 6c 74 21                 |Hallo Welt!|
 }
 

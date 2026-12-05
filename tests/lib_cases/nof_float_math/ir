@@ -1,5 +1,5 @@
-[f0] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18maximum_number_nszdECslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 !got {
-  personality: f128    @rust_eh_personality
+[f0] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18maximum_number_nszdECslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 {
+  personality: f127    @rust_eh_personality
   allocas:
     a0 = size: 8, align: 8
     a1 = size: 8, align: 8
@@ -13,7 +13,7 @@
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s3: ptr, s4: i32
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <CondBr> (s5)
@@ -43,8 +43,8 @@
       -> bb8
 }
 
-[f1] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18maximum_number_nszfECslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 !got {
-  personality: f131    @rust_eh_personality
+[f1] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18maximum_number_nszfECslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 {
+  personality: f127    @rust_eh_personality
   allocas:
     a0 = size: 4, align: 4
     a1 = size: 4, align: 4
@@ -58,7 +58,7 @@
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s3: ptr, s4: i32
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <CondBr> (s5)
@@ -88,8 +88,8 @@
       -> bb8
 }
 
-[f2] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18minimum_number_nszdECslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 !got {
-  personality: f133    @rust_eh_personality
+[f2] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18minimum_number_nszdECslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 {
+  personality: f127    @rust_eh_personality
   allocas:
     a0 = size: 8, align: 8
     a1 = size: 8, align: 8
@@ -103,7 +103,7 @@
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s3: ptr, s4: i32
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <CondBr> (s5)
@@ -133,8 +133,8 @@
       -> bb8
 }
 
-[f3] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18minimum_number_nszfECslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 !got {
-  personality: f135    @rust_eh_personality
+[f3] _RINvNtCs5bICpQ07Uc4_4core10intrinsics18minimum_number_nszfECslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 {
+  personality: f127    @rust_eh_personality
   allocas:
     a0 = size: 4, align: 4
     a1 = size: 4, align: 4
@@ -148,7 +148,7 @@
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s3: ptr, s4: i32
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <CondBr> (s5)
@@ -178,8 +178,8 @@
       -> bb8
 }
 
-[f4] _RINvNtCs5bICpQ07Uc4_4core10intrinsics4fabsdECslFJ5zlOYuKy_6source(s0: f64) -> f64 !got {
-  personality: f139    @rust_eh_personality
+[f4] _RINvNtCs5bICpQ07Uc4_4core10intrinsics4fabsdECslFJ5zlOYuKy_6source(s0: f64) -> f64 {
+  personality: f127    @rust_eh_personality
   allocas:
     a0 = size: 1, align: 1
     a1 = size: 16, align: 8
@@ -189,7 +189,7 @@
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s1: ptr, s2: i32
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <Invoke> (f16, [i64 -9223372036854775808]) -> s7: i64    @_RNvXs4_NtNtCs5bICpQ07Uc4_4core3ops3bityNtB5_3Not3notCslFJ5zlOYuKy_6source
@@ -209,7 +209,7 @@
       <Invoke> (f22, s8) -> s12: f64    @_RNvXs8_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsdNtB5_14FloatPrimitive9from_bitsCslFJ5zlOYuKy_6source
       -> bb9, bb8
     bb7:
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb8:
       <LandingPad> (0) -> s9: ptr, s10: i32
@@ -222,8 +222,8 @@
       -> bb7
 }
 
-[f5] _RINvNtCs5bICpQ07Uc4_4core10intrinsics4fabsfECslFJ5zlOYuKy_6source(s0: f32) -> f32 !got {
-  personality: f143    @rust_eh_personality
+[f5] _RINvNtCs5bICpQ07Uc4_4core10intrinsics4fabsfECslFJ5zlOYuKy_6source(s0: f32) -> f32 {
+  personality: f127    @rust_eh_personality
   allocas:
     a0 = size: 1, align: 1
     a1 = size: 16, align: 8
@@ -233,7 +233,7 @@
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s1: ptr, s2: i32
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <Invoke> (f15, [i32 -2147483648]) -> s7: i32    @_RNvXs3_NtNtCs5bICpQ07Uc4_4core3ops3bitmNtB5_3Not3notCslFJ5zlOYuKy_6source
@@ -253,7 +253,7 @@
       <Invoke> (f19, s8) -> s12: f32    @_RNvXs7_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsfNtB5_14FloatPrimitive9from_bitsCslFJ5zlOYuKy_6source
       -> bb9, bb8
     bb7:
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb8:
       <LandingPad> (0) -> s9: ptr, s10: i32
@@ -266,133 +266,133 @@
       -> bb7
 }
 
-[f6] _RINvNtCs5bICpQ07Uc4_4core10intrinsics4log2fECslFJ5zlOYuKy_6source(s0: f32) -> f32 !got {
-  personality: f145    @rust_eh_personality
+[f6] _RINvNtCs5bICpQ07Uc4_4core10intrinsics4log2fECslFJ5zlOYuKy_6source(s0: f32) -> f32 {
+  personality: f127    @rust_eh_personality
   basic blocks:
     bb0:
       <Invoke> (f14, s0) -> s3: f32    @_RNvXNvNtNtCs5bICpQ07Uc4_4core10intrinsics4log2s_1__fNtB4_8Dispatch8dispatchCslFJ5zlOYuKy_6source
       -> bb2, bb1
     bb1:
       <LandingPad> (1) -> s1: ptr, s2: i32
-      <Call> (f129)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      <Call> (f128)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
       <Unreachable> ()
     bb2:
       <Ret> (s3)
 }
 
-[f7] _RNvMNtCs1bbfcKQCQXM_3std3f32f4log2CslFJ5zlOYuKy_6source(s0: f32) -> f32 !internal !dead {
+[f7] _RNvMNtCs1bbfcKQCQXM_3std3f32f4log2CslFJ5zlOYuKy_6source(s0: f32) -> f32 !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <Call> (f146, s0) -> s1: f32    @log2f
+      <Call> (f129, s0) -> s1: f32    @log2f
       <Ret> (s1)
 }
 
-[f8] _RNvMNtCs5bICpQ07Uc4_4core3f32f3absCslFJ5zlOYuKy_6source(s0: f32) -> f32 !internal !dead {
+[f8] _RNvMNtCs5bICpQ07Uc4_4core3f32f3absCslFJ5zlOYuKy_6source(s0: f32) -> f32 !internal !dso_local !dead {
   basic blocks:
     bb0:
       <fAbs> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f9] _RNvMNtCs5bICpQ07Uc4_4core3f32f3maxCslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 !internal !dead {
+[f9] _RNvMNtCs5bICpQ07Uc4_4core3f32f3maxCslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 !internal !dso_local !dead {
   basic blocks:
     bb0:
       <fMax> (s0, s1) -> s2: f32
       <Ret> (s2)
 }
 
-[f10] _RNvMNtCs5bICpQ07Uc4_4core3f32f3minCslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 !internal !dead {
+[f10] _RNvMNtCs5bICpQ07Uc4_4core3f32f3minCslFJ5zlOYuKy_6source(s0: f32, s1: f32) -> f32 !internal !dso_local !dead {
   basic blocks:
     bb0:
       <fMin> (s0, s1) -> s2: f32
       <Ret> (s2)
 }
 
-[f11] _RNvMNtCs5bICpQ07Uc4_4core3f64d3absCslFJ5zlOYuKy_6source(s0: f64) -> f64 !internal !dead {
+[f11] _RNvMNtCs5bICpQ07Uc4_4core3f64d3absCslFJ5zlOYuKy_6source(s0: f64) -> f64 !internal !dso_local !dead {
   basic blocks:
     bb0:
       <fAbs> (s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f12] _RNvMNtCs5bICpQ07Uc4_4core3f64d3maxCslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 !internal !dead {
+[f12] _RNvMNtCs5bICpQ07Uc4_4core3f64d3maxCslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 !internal !dso_local !dead {
   basic blocks:
     bb0:
       <fMax> (s0, s1) -> s2: f64
       <Ret> (s2)
 }
 
-[f13] _RNvMNtCs5bICpQ07Uc4_4core3f64d3minCslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 !internal !dead {
+[f13] _RNvMNtCs5bICpQ07Uc4_4core3f64d3minCslFJ5zlOYuKy_6source(s0: f64, s1: f64) -> f64 !internal !dso_local !dead {
   basic blocks:
     bb0:
       <fMin> (s0, s1) -> s2: f64
       <Ret> (s2)
 }
 
-[f14] _RNvXNvNtNtCs5bICpQ07Uc4_4core10intrinsics4log2s_1__fNtB4_8Dispatch8dispatchCslFJ5zlOYuKy_6source(s0: f32) -> f32 !internal !never_delete {
+[f14] _RNvXNvNtNtCs5bICpQ07Uc4_4core10intrinsics4log2s_1__fNtB4_8Dispatch8dispatchCslFJ5zlOYuKy_6source(s0: f32) -> f32 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
-      <Call> (f147, s0) -> s1: f32    @log2f
+      <Call> (f130, s0) -> s1: f32    @log2f
       <Ret> (s1)
 }
 
-[f15] _RNvXs3_NtNtCs5bICpQ07Uc4_4core3ops3bitmNtB5_3Not3notCslFJ5zlOYuKy_6source(s0: i32) -> i32 !internal !never_delete {
+[f15] _RNvXs3_NtNtCs5bICpQ07Uc4_4core3ops3bitmNtB5_3Not3notCslFJ5zlOYuKy_6source(s0: i32) -> i32 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <Not> (s0) -> s1: i32
       <Ret> (s1)
 }
 
-[f16] _RNvXs4_NtNtCs5bICpQ07Uc4_4core3ops3bityNtB5_3Not3notCslFJ5zlOYuKy_6source(s0: i64) -> i64 !internal !never_delete {
+[f16] _RNvXs4_NtNtCs5bICpQ07Uc4_4core3ops3bityNtB5_3Not3notCslFJ5zlOYuKy_6source(s0: i64) -> i64 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <Not> (s0) -> s1: i64
       <Ret> (s1)
 }
 
-[f17] _RNvXs7_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsfNtB5_14FloatPrimitive6is_nanCslFJ5zlOYuKy_6source(s0: f32) -> bool !internal !never_delete {
+[f17] _RNvXs7_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsfNtB5_14FloatPrimitive6is_nanCslFJ5zlOYuKy_6source(s0: f32) -> bool !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <RealUNE> (s0, s0) -> s1: bool
       <Ret> (s1)
 }
 
-[f18] _RNvXs7_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsfNtB5_14FloatPrimitive7to_bitsCslFJ5zlOYuKy_6source(s0: f32) -> i32 !internal !never_delete {
+[f18] _RNvXs7_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsfNtB5_14FloatPrimitive7to_bitsCslFJ5zlOYuKy_6source(s0: f32) -> i32 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <Cast> (s0) -> s1: i32
       <Ret> (s1)
 }
 
-[f19] _RNvXs7_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsfNtB5_14FloatPrimitive9from_bitsCslFJ5zlOYuKy_6source(s0: i32) -> f32 !internal !never_delete {
+[f19] _RNvXs7_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsfNtB5_14FloatPrimitive9from_bitsCslFJ5zlOYuKy_6source(s0: i32) -> f32 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <Cast> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f20] _RNvXs8_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsdNtB5_14FloatPrimitive6is_nanCslFJ5zlOYuKy_6source(s0: f64) -> bool !internal !never_delete {
+[f20] _RNvXs8_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsdNtB5_14FloatPrimitive6is_nanCslFJ5zlOYuKy_6source(s0: f64) -> bool !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <RealUNE> (s0, s0) -> s1: bool
       <Ret> (s1)
 }
 
-[f21] _RNvXs8_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsdNtB5_14FloatPrimitive7to_bitsCslFJ5zlOYuKy_6source(s0: f64) -> i64 !internal !never_delete {
+[f21] _RNvXs8_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsdNtB5_14FloatPrimitive7to_bitsCslFJ5zlOYuKy_6source(s0: f64) -> i64 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <Cast> (s0) -> s1: i64
       <Ret> (s1)
 }
 
-[f22] _RNvXs8_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsdNtB5_14FloatPrimitive9from_bitsCslFJ5zlOYuKy_6source(s0: i64) -> f64 !internal !never_delete {
+[f22] _RNvXs8_NtNtCs5bICpQ07Uc4_4core10intrinsics6boundsdNtB5_14FloatPrimitive9from_bitsCslFJ5zlOYuKy_6source(s0: i64) -> f64 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <Cast> (s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f23] _RNvXsP_NtNtCs5bICpQ07Uc4_4core3cmp5implsfNtB7_10PartialOrd2ge(s0: ptr, s1: ptr) -> bool !internal !always_inline !never_delete {
+[f23] _RNvXsP_NtNtCs5bICpQ07Uc4_4core3cmp5implsfNtB7_10PartialOrd2ge(s0: ptr, s1: ptr) -> bool !internal !dso_local !always_inline !never_delete {
   basic blocks:
     bb0:
       <Load> (s0, 4) -> s2: f32
@@ -401,7 +401,7 @@
       <Ret> (s4)
 }
 
-[f24] _RNvXsP_NtNtCs5bICpQ07Uc4_4core3cmp5implsfNtB7_10PartialOrd2le(s0: ptr, s1: ptr) -> bool !internal !always_inline !never_delete {
+[f24] _RNvXsP_NtNtCs5bICpQ07Uc4_4core3cmp5implsfNtB7_10PartialOrd2le(s0: ptr, s1: ptr) -> bool !internal !dso_local !always_inline !never_delete {
   basic blocks:
     bb0:
       <Load> (s0, 4) -> s2: f32
@@ -410,7 +410,7 @@
       <Ret> (s4)
 }
 
-[f25] _RNvXsQ_NtNtCs5bICpQ07Uc4_4core3cmp5implsdNtB7_10PartialOrd2ge(s0: ptr, s1: ptr) -> bool !internal !always_inline !never_delete {
+[f25] _RNvXsQ_NtNtCs5bICpQ07Uc4_4core3cmp5implsdNtB7_10PartialOrd2ge(s0: ptr, s1: ptr) -> bool !internal !dso_local !always_inline !never_delete {
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s2: f64
@@ -419,7 +419,7 @@
       <Ret> (s4)
 }
 
-[f26] _RNvXsQ_NtNtCs5bICpQ07Uc4_4core3cmp5implsdNtB7_10PartialOrd2le(s0: ptr, s1: ptr) -> bool !internal !always_inline !never_delete {
+[f26] _RNvXsQ_NtNtCs5bICpQ07Uc4_4core3cmp5implsdNtB7_10PartialOrd2le(s0: ptr, s1: ptr) -> bool !internal !dso_local !always_inline !never_delete {
   basic blocks:
     bb0:
       <Load> (s0, 8) -> s2: f64
@@ -428,21 +428,21 @@
       <Ret> (s4)
 }
 
-[f27] _RNvXst_NtNtCs5bICpQ07Uc4_4core3ops3bitmNtB5_6BitAnd6bitandCslFJ5zlOYuKy_6source(s0: i32, s1: i32) -> i32 !internal !never_delete {
+[f27] _RNvXst_NtNtCs5bICpQ07Uc4_4core3ops3bitmNtB5_6BitAnd6bitandCslFJ5zlOYuKy_6source(s0: i32, s1: i32) -> i32 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <And> (s0, s1) -> s2: i32
       <Ret> (s2)
 }
 
-[f28] _RNvXsu_NtNtCs5bICpQ07Uc4_4core3ops3bityNtB5_6BitAnd6bitandCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> i64 !internal !never_delete {
+[f28] _RNvXsu_NtNtCs5bICpQ07Uc4_4core3ops3bityNtB5_6BitAnd6bitandCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> i64 !internal !dso_local !never_delete {
   basic blocks:
     bb0:
       <And> (s0, s1) -> s2: i64
       <Ret> (s2)
 }
 
-[f29] abs_f32(s0: f32) -> f32 !got {
+[f29] abs_f32(s0: f32) -> f32 {
   basic blocks:
     bb0:
       <Br> ()
@@ -458,7 +458,7 @@
       -> bb2
 }
 
-[f30] abs_f64(s0: f64) -> f64 !got {
+[f30] abs_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <Br> ()
@@ -474,7 +474,7 @@
       -> bb2
 }
 
-[f31] add3_f64(s0: f64, s1: f64, s2: f64) -> f64 !got {
+[f31] add3_f64(s0: f64, s1: f64, s2: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, s1) -> s3: f64
@@ -482,7 +482,7 @@
       <Ret> (s4)
 }
 
-[f32] add9_args_f64(s0: f64, s1: f64, s2: f64, s3: f64, s4: f64, s5: f64, s6: f64, s7: f64, s8: f64) -> f64 !got {
+[f32] add9_args_f64(s0: f64, s1: f64, s2: f64, s3: f64, s4: f64, s5: f64, s6: f64, s7: f64, s8: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, s1) -> s9: f64
@@ -496,49 +496,49 @@
       <Ret> (s16)
 }
 
-[f33] add_big_f64(s0: f64) -> f64 !got {
+[f33] add_big_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, [f64 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) -> s1: f64
       <Ret> (s1)
 }
 
-[f34] add_const_f32(s0: f32) -> f32 !got {
+[f34] add_const_f32(s0: f32) -> f32 {
   basic blocks:
     bb0:
       <fAdd> (s0, [f32 1.5]) -> s1: f32
       <Ret> (s1)
 }
 
-[f35] add_const_f64(s0: f64) -> f64 !got {
+[f35] add_const_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, [f64 1.5]) -> s1: f64
       <Ret> (s1)
 }
 
-[f36] add_f32(s0: f32, s1: f32) -> f32 !got {
+[f36] add_f32(s0: f32, s1: f32) -> f32 {
   basic blocks:
     bb0:
       <fAdd> (s0, s1) -> s2: f32
       <Ret> (s2)
 }
 
-[f37] add_f64(s0: f64, s1: f64) -> f64 !got {
+[f37] add_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, s1) -> s2: f64
       <Ret> (s2)
 }
 
-[f38] add_inf_f64(s0: f64) -> f64 !got {
+[f38] add_inf_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, [f64 inf]) -> s1: f64
       <Ret> (s1)
 }
 
-[f39] add_mul_f64(s0: f64, s1: f64, s2: f64) -> f64 !got {
+[f39] add_mul_f64(s0: f64, s1: f64, s2: f64) -> f64 {
   basic blocks:
     bb0:
       <fMul> (s1, s2) -> s3: f64
@@ -546,21 +546,21 @@
       <Ret> (s4)
 }
 
-[f40] add_neg_inf_f64(s0: f64) -> f64 !got {
+[f40] add_neg_inf_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, [f64 -inf]) -> s1: f64
       <Ret> (s1)
 }
 
-[f41] add_neg_zero_f64(s0: f64) -> f64 !got {
+[f41] add_neg_zero_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, [f64 -0]) -> s1: f64
       <Ret> (s1)
 }
 
-[f42] add_sub_f64(s0: f64, s1: f64) -> f64 !got {
+[f42] add_sub_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, s1) -> s2: f64
@@ -569,14 +569,14 @@
       <Ret> (s4)
 }
 
-[f43] add_zero_f64(s0: f64) -> f64 !got {
+[f43] add_zero_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, [f64 0]) -> s1: f64
       <Ret> (s1)
 }
 
-[f44] branch_const_f64(s0: f64) -> i32 !got {
+[f44] branch_const_f64(s0: f64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -595,7 +595,7 @@
       <Ret> (p0)
 }
 
-[f45] branch_eq_f32(s0: f32, s1: f32) -> i32 !got {
+[f45] branch_eq_f32(s0: f32, s1: f32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -614,7 +614,7 @@
       <Ret> (p0)
 }
 
-[f46] branch_eq_f64(s0: f64, s1: f64) -> i32 !got {
+[f46] branch_eq_f64(s0: f64, s1: f64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -633,7 +633,7 @@
       <Ret> (p0)
 }
 
-[f47] branch_ge_f32(s0: f32, s1: f32) -> i32 !got {
+[f47] branch_ge_f32(s0: f32, s1: f32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -652,7 +652,7 @@
       <Ret> (p0)
 }
 
-[f48] branch_ge_f64(s0: f64, s1: f64) -> i32 !got {
+[f48] branch_ge_f64(s0: f64, s1: f64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -671,7 +671,7 @@
       <Ret> (p0)
 }
 
-[f49] branch_gt_f32(s0: f32, s1: f32) -> i32 !got {
+[f49] branch_gt_f32(s0: f32, s1: f32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -690,7 +690,7 @@
       <Ret> (p0)
 }
 
-[f50] branch_gt_f64(s0: f64, s1: f64) -> i32 !got {
+[f50] branch_gt_f64(s0: f64, s1: f64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -709,7 +709,7 @@
       <Ret> (p0)
 }
 
-[f51] branch_le_f32(s0: f32, s1: f32) -> i32 !got {
+[f51] branch_le_f32(s0: f32, s1: f32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -728,7 +728,7 @@
       <Ret> (p0)
 }
 
-[f52] branch_le_f64(s0: f64, s1: f64) -> i32 !got {
+[f52] branch_le_f64(s0: f64, s1: f64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -747,7 +747,7 @@
       <Ret> (p0)
 }
 
-[f53] branch_lt_f32(s0: f32, s1: f32) -> i32 !got {
+[f53] branch_lt_f32(s0: f32, s1: f32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -766,7 +766,7 @@
       <Ret> (p0)
 }
 
-[f54] branch_lt_f64(s0: f64, s1: f64) -> i32 !got {
+[f54] branch_lt_f64(s0: f64, s1: f64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -785,7 +785,7 @@
       <Ret> (p0)
 }
 
-[f55] branch_ne_f32(s0: f32, s1: f32) -> i32 !got {
+[f55] branch_ne_f32(s0: f32, s1: f32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -804,7 +804,7 @@
       <Ret> (p0)
 }
 
-[f56] branch_ne_f64(s0: f64, s1: f64) -> i32 !got {
+[f56] branch_ne_f64(s0: f64, s1: f64) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -823,294 +823,294 @@
       <Ret> (p0)
 }
 
-[f57] cmp_const_f64(s0: f64) -> bool !got {
+[f57] cmp_const_f64(s0: f64) -> bool {
   basic blocks:
     bb0:
       <RealOGT> (s0, [f64 0.5]) -> s1: bool
       <Ret> (s1)
 }
 
-[f58] cmp_eq_f32(s0: f32, s1: f32) -> bool !got {
+[f58] cmp_eq_f32(s0: f32, s1: f32) -> bool {
   basic blocks:
     bb0:
       <RealOEQ> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f59] cmp_eq_f64(s0: f64, s1: f64) -> bool !got {
+[f59] cmp_eq_f64(s0: f64, s1: f64) -> bool {
   basic blocks:
     bb0:
       <RealOEQ> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f60] cmp_ge_f32(s0: f32, s1: f32) -> bool !got {
+[f60] cmp_ge_f32(s0: f32, s1: f32) -> bool {
   basic blocks:
     bb0:
       <RealOGE> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f61] cmp_ge_f64(s0: f64, s1: f64) -> bool !got {
+[f61] cmp_ge_f64(s0: f64, s1: f64) -> bool {
   basic blocks:
     bb0:
       <RealOGE> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f62] cmp_gt_f32(s0: f32, s1: f32) -> bool !got {
+[f62] cmp_gt_f32(s0: f32, s1: f32) -> bool {
   basic blocks:
     bb0:
       <RealOGT> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f63] cmp_gt_f64(s0: f64, s1: f64) -> bool !got {
+[f63] cmp_gt_f64(s0: f64, s1: f64) -> bool {
   basic blocks:
     bb0:
       <RealOGT> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f64] cmp_le_f32(s0: f32, s1: f32) -> bool !got {
+[f64] cmp_le_f32(s0: f32, s1: f32) -> bool {
   basic blocks:
     bb0:
       <RealOLE> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f65] cmp_le_f64(s0: f64, s1: f64) -> bool !got {
+[f65] cmp_le_f64(s0: f64, s1: f64) -> bool {
   basic blocks:
     bb0:
       <RealOLE> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f66] cmp_lt_f32(s0: f32, s1: f32) -> bool !got {
+[f66] cmp_lt_f32(s0: f32, s1: f32) -> bool {
   basic blocks:
     bb0:
       <RealOLT> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f67] cmp_lt_f64(s0: f64, s1: f64) -> bool !got {
+[f67] cmp_lt_f64(s0: f64, s1: f64) -> bool {
   basic blocks:
     bb0:
       <RealOLT> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f68] cmp_ne_f32(s0: f32, s1: f32) -> bool !got {
+[f68] cmp_ne_f32(s0: f32, s1: f32) -> bool {
   basic blocks:
     bb0:
       <RealUNE> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f69] cmp_ne_f64(s0: f64, s1: f64) -> bool !got {
+[f69] cmp_ne_f64(s0: f64, s1: f64) -> bool {
   basic blocks:
     bb0:
       <RealUNE> (s0, s1) -> s2: bool
       <Ret> (s2)
 }
 
-[f70] const_div_f64(s0: f64) -> f64 !got {
+[f70] const_div_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fDiv> ([f64 1], s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f71] const_sub_f64(s0: f64) -> f64 !got {
+[f71] const_sub_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fSub> ([f64 2.5], s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f72] div_const_f32(s0: f32) -> f32 !got {
+[f72] div_const_f32(s0: f32) -> f32 {
   basic blocks:
     bb0:
       <fDiv> (s0, [f32 7]) -> s1: f32
       <Ret> (s1)
 }
 
-[f73] div_const_f64(s0: f64) -> f64 !got {
+[f73] div_const_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fDiv> (s0, [f64 7]) -> s1: f64
       <Ret> (s1)
 }
 
-[f74] div_f32(s0: f32, s1: f32) -> f32 !got {
+[f74] div_f32(s0: f32, s1: f32) -> f32 {
   basic blocks:
     bb0:
       <fDiv> (s0, s1) -> s2: f32
       <Ret> (s2)
 }
 
-[f75] div_f64(s0: f64, s1: f64) -> f64 !got {
+[f75] div_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <fDiv> (s0, s1) -> s2: f64
       <Ret> (s2)
 }
 
-[f76] f32_to_f64(s0: f32) -> f64 !got {
+[f76] f32_to_f64(s0: f32) -> f64 {
   basic blocks:
     bb0:
       <fExt> (s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f77] f32_to_i16(s0: f32) -> i16 !got {
+[f77] f32_to_i16(s0: f32) -> i16 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i16
       <Ret> (s1)
 }
 
-[f78] f32_to_i32(s0: f32) -> i32 !got {
+[f78] f32_to_i32(s0: f32) -> i32 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i32
       <Ret> (s1)
 }
 
-[f79] f32_to_i64(s0: f32) -> i64 !got {
+[f79] f32_to_i64(s0: f32) -> i64 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i64
       <Ret> (s1)
 }
 
-[f80] f32_to_i8(s0: f32) -> i8 !got {
+[f80] f32_to_i8(s0: f32) -> i8 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i8
       <Ret> (s1)
 }
 
-[f81] f32_to_u16(s0: f32) -> i16 !got {
+[f81] f32_to_u16(s0: f32) -> i16 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i16
       <Ret> (s1)
 }
 
-[f82] f32_to_u32(s0: f32) -> i32 !got {
+[f82] f32_to_u32(s0: f32) -> i32 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i32
       <Ret> (s1)
 }
 
-[f83] f32_to_u64(s0: f32) -> i64 !got {
+[f83] f32_to_u64(s0: f32) -> i64 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i64
       <Ret> (s1)
 }
 
-[f84] f32_to_u8(s0: f32) -> i8 !got {
+[f84] f32_to_u8(s0: f32) -> i8 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i8
       <Ret> (s1)
 }
 
-[f85] f64_to_f32(s0: f64) -> f32 !got {
+[f85] f64_to_f32(s0: f64) -> f32 {
   basic blocks:
     bb0:
       <fTrunc> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f86] f64_to_i16(s0: f64) -> i16 !got {
+[f86] f64_to_i16(s0: f64) -> i16 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i16
       <Ret> (s1)
 }
 
-[f87] f64_to_i32(s0: f64) -> i32 !got {
+[f87] f64_to_i32(s0: f64) -> i32 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i32
       <Ret> (s1)
 }
 
-[f88] f64_to_i64(s0: f64) -> i64 !got {
+[f88] f64_to_i64(s0: f64) -> i64 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i64
       <Ret> (s1)
 }
 
-[f89] f64_to_i8(s0: f64) -> i8 !got {
+[f89] f64_to_i8(s0: f64) -> i8 {
   basic blocks:
     bb0:
       <fTos_sat> (s0) -> s1: i8
       <Ret> (s1)
 }
 
-[f90] f64_to_u16(s0: f64) -> i16 !got {
+[f90] f64_to_u16(s0: f64) -> i16 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i16
       <Ret> (s1)
 }
 
-[f91] f64_to_u32(s0: f64) -> i32 !got {
+[f91] f64_to_u32(s0: f64) -> i32 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i32
       <Ret> (s1)
 }
 
-[f92] f64_to_u64(s0: f64) -> i64 !got {
+[f92] f64_to_u64(s0: f64) -> i64 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i64
       <Ret> (s1)
 }
 
-[f93] f64_to_u8(s0: f64) -> i8 !got {
+[f93] f64_to_u8(s0: f64) -> i8 {
   basic blocks:
     bb0:
       <fTou_sat> (s0) -> s1: i8
       <Ret> (s1)
 }
 
-[f94] i32_to_f32(s0: i32) -> f32 !got {
+[f94] i32_to_f32(s0: i32) -> f32 {
   basic blocks:
     bb0:
       <sTof> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f95] i32_to_f64(s0: i32) -> f64 !got {
+[f95] i32_to_f64(s0: i32) -> f64 {
   basic blocks:
     bb0:
       <sTof> (s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f96] i64_to_f32(s0: i64) -> f32 !got {
+[f96] i64_to_f32(s0: i64) -> f32 {
   basic blocks:
     bb0:
       <sTof> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f97] i64_to_f64(s0: i64) -> f64 !got {
+[f97] i64_to_f64(s0: i64) -> f64 {
   basic blocks:
     bb0:
       <sTof> (s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f98] log2_f32(s0: f32) -> f32 !got {
+[f98] log2_f32(s0: f32) -> f32 {
   basic blocks:
     bb0:
       <Br> ()
@@ -1121,12 +1121,12 @@
       <Br> ()
       -> bb1
     bb3:
-      <Call> (f146, s0) -> s3: f32    @log2f
+      <Call> (f129, s0) -> s3: f32    @log2f
       <Br> ()
       -> bb2
 }
 
-[f99] max_f32(s0: f32, s1: f32) -> f32 !got {
+[f99] max_f32(s0: f32, s1: f32) -> f32 {
   basic blocks:
     bb0:
       <Br> ()
@@ -1142,7 +1142,7 @@
       -> bb2
 }
 
-[f100] max_f64(s0: f64, s1: f64) -> f64 !got {
+[f100] max_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <Br> ()
@@ -1158,7 +1158,7 @@
       -> bb2
 }
 
-[f101] min_f32(s0: f32, s1: f32) -> f32 !got {
+[f101] min_f32(s0: f32, s1: f32) -> f32 {
   basic blocks:
     bb0:
       <Br> ()
@@ -1174,7 +1174,7 @@
       -> bb2
 }
 
-[f102] min_f64(s0: f64, s1: f64) -> f64 !got {
+[f102] min_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <Br> ()
@@ -1190,7 +1190,7 @@
       -> bb2
 }
 
-[f103] mixed_args(s0: f64, s1: i64, s2: f64, s3: i64, s4: f64, s5: i64) -> f64 !got {
+[f103] mixed_args(s0: f64, s1: i64, s2: f64, s3: i64, s4: f64, s5: i64) -> f64 {
   basic blocks:
     bb0:
       <fAdd> (s0, s2) -> s6: f64
@@ -1202,7 +1202,7 @@
       <Ret> (s11)
 }
 
-[f104] mul_add_f32(s0: f32, s1: f32, s2: f32) -> f32 !got {
+[f104] mul_add_f32(s0: f32, s1: f32, s2: f32) -> f32 {
   basic blocks:
     bb0:
       <fMul> (s0, s1) -> s3: f32
@@ -1210,7 +1210,7 @@
       <Ret> (s4)
 }
 
-[f105] mul_add_f64(s0: f64, s1: f64, s2: f64) -> f64 !got {
+[f105] mul_add_f64(s0: f64, s1: f64, s2: f64) -> f64 {
   basic blocks:
     bb0:
       <fMul> (s0, s1) -> s3: f64
@@ -1218,145 +1218,145 @@
       <Ret> (s4)
 }
 
-[f106] mul_const_f32(s0: f32) -> f32 !got {
+[f106] mul_const_f32(s0: f32) -> f32 {
   basic blocks:
     bb0:
       <fMul> (s0, [f32 3]) -> s1: f32
       <Ret> (s1)
 }
 
-[f107] mul_const_f64(s0: f64) -> f64 !got {
+[f107] mul_const_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fMul> (s0, [f64 3]) -> s1: f64
       <Ret> (s1)
 }
 
-[f108] mul_f32(s0: f32, s1: f32) -> f32 !got {
+[f108] mul_f32(s0: f32, s1: f32) -> f32 {
   basic blocks:
     bb0:
       <fMul> (s0, s1) -> s2: f32
       <Ret> (s2)
 }
 
-[f109] mul_f64(s0: f64, s1: f64) -> f64 !got {
+[f109] mul_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <fMul> (s0, s1) -> s2: f64
       <Ret> (s2)
 }
 
-[f110] mul_neg_one_f64(s0: f64) -> f64 !got {
+[f110] mul_neg_one_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fMul> (s0, [f64 -1]) -> s1: f64
       <Ret> (s1)
 }
 
-[f111] mul_one_f64(s0: f64) -> f64 !got {
+[f111] mul_one_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fMul> (s0, [f64 1]) -> s1: f64
       <Ret> (s1)
 }
 
-[f112] mul_pi_f64(s0: f64) -> f64 !got {
+[f112] mul_pi_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fMul> (s0, [f64 3.141592653589793]) -> s1: f64
       <Ret> (s1)
 }
 
-[f113] neg_f32(s0: f32) -> f32 !got {
+[f113] neg_f32(s0: f32) -> f32 {
   basic blocks:
     bb0:
       <fNeg> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f114] neg_f64(s0: f64) -> f64 !got {
+[f114] neg_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fNeg> (s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f115] rem_f32(s0: f32, s1: f32) -> f32 !got {
+[f115] rem_f32(s0: f32, s1: f32) -> f32 {
   basic blocks:
     bb0:
       <fRem> (s0, s1) -> s2: f32
       <Ret> (s2)
 }
 
-[f116] rem_f64(s0: f64, s1: f64) -> f64 !got {
+[f116] rem_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <fRem> (s0, s1) -> s2: f64
       <Ret> (s2)
 }
 
-[f117] ret_const_f32() -> f32 !got {
+[f117] ret_const_f32() -> f32 {
   basic blocks:
     bb0:
       <Ret> ([f32 0.15625])
 }
 
-[f118] ret_const_f64() -> f64 !got {
+[f118] ret_const_f64() -> f64 {
   basic blocks:
     bb0:
       <Ret> ([f64 -0.1])
 }
 
-[f119] sub_const_f32(s0: f32) -> f32 !got {
+[f119] sub_const_f32(s0: f32) -> f32 {
   basic blocks:
     bb0:
       <fSub> (s0, [f32 0.1]) -> s1: f32
       <Ret> (s1)
 }
 
-[f120] sub_const_f64(s0: f64) -> f64 !got {
+[f120] sub_const_f64(s0: f64) -> f64 {
   basic blocks:
     bb0:
       <fSub> (s0, [f64 0.1]) -> s1: f64
       <Ret> (s1)
 }
 
-[f121] sub_f32(s0: f32, s1: f32) -> f32 !got {
+[f121] sub_f32(s0: f32, s1: f32) -> f32 {
   basic blocks:
     bb0:
       <fSub> (s0, s1) -> s2: f32
       <Ret> (s2)
 }
 
-[f122] sub_f64(s0: f64, s1: f64) -> f64 !got {
+[f122] sub_f64(s0: f64, s1: f64) -> f64 {
   basic blocks:
     bb0:
       <fSub> (s0, s1) -> s2: f64
       <Ret> (s2)
 }
 
-[f123] u32_to_f32(s0: i32) -> f32 !got {
+[f123] u32_to_f32(s0: i32) -> f32 {
   basic blocks:
     bb0:
       <uTof> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f124] u32_to_f64(s0: i32) -> f64 !got {
+[f124] u32_to_f64(s0: i32) -> f64 {
   basic blocks:
     bb0:
       <uTof> (s0) -> s1: f64
       <Ret> (s1)
 }
 
-[f125] u64_to_f32(s0: i64) -> f32 !got {
+[f125] u64_to_f32(s0: i64) -> f32 {
   basic blocks:
     bb0:
       <uTof> (s0) -> s1: f32
       <Ret> (s1)
 }
 
-[f126] u64_to_f64(s0: i64) -> f64 !got {
+[f126] u64_to_f64(s0: i64) -> f64 {
   basic blocks:
     bb0:
       <uTof> (s0) -> s1: f64
@@ -1365,43 +1365,9 @@
 
 [f127] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
 
-[f128] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
+[f128] _RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind() !extern
 
-[f129] _RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind() !extern
+[f129] log2f(s0: ?) -> ? !extern
 
-[f130] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f131] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f132] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f133] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f134] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f135] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f136] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f137] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f138] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f139] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f140] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f141] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f142] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f143] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f144] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f145] rust_eh_personality(s0: i32, s1: i32, s2: i64, s3: ptr, s4: ptr) -> ? !extern !never_delete
-
-[f146] log2f(s0: ?) -> ? !extern
-
-[f147] log2f(s0: f32) -> ? !extern
+[f130] log2f(s0: f32) -> ? !extern
 

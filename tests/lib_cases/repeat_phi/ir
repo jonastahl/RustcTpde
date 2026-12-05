@@ -1,4 +1,4 @@
-[f0] _RNvCslFJ5zlOYuKy_6source12sum_repeated(s0: i32) -> i32 !internal !always_inline !dead {
+[f0] _RNvCslFJ5zlOYuKy_6source12sum_repeated(s0: i32) -> i32 !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 16, align: 4
   basic blocks:
@@ -42,7 +42,7 @@
       <Br> ()
       -> bb10
     bb9:
-      <Call> (f13, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g3)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb10:
       <GEP> (a0, 4, [i64 2]) -> s15: i64
@@ -52,13 +52,13 @@
       <CondBr> (s18)
       -> bb13, bb12
     bb11:
-      <Call> (f12, [i64 2], [i64 4], g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 2], [i64 4], g4)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb12:
       <Br> ()
       -> bb14
     bb13:
-      <Call> (f13, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb14:
       <GEP> (a0, 4, [i64 3]) -> s20: i64
@@ -68,12 +68,12 @@
       <CondBr> (s23)
       -> bb17, bb16
     bb15:
-      <Call> (f12, [i64 3], [i64 4], g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 3], [i64 4], g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb16:
       <Ret> (s22)
     bb17:
-      <Call> (f13, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g7)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb18:
       <Br> ()
@@ -96,7 +96,7 @@
       -> bb22
 }
 
-[f1] _RNvCslFJ5zlOYuKy_6source3big(s0: ptr !sret(32, 8), s1: i64) !internal !always_inline !dead {
+[f1] _RNvCslFJ5zlOYuKy_6source3big(s0: ptr !sret(32, 8), s1: i64) !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
       <Add> (s1, [i64 1]) -> s2: i64
@@ -109,7 +109,7 @@
       <CondBr> (s5)
       -> bb4, bb3
     bb2:
-      <Call> (f13, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Trunc> (s1) -> s6: i32
@@ -118,7 +118,7 @@
       <CondBr> (s8)
       -> bb6, bb5
     bb4:
-      <Call> (f13, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g9)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb5:
       <Store> (s1, s0, 8)
@@ -130,11 +130,11 @@
       <Store> (s7, s11, 8)
       <Ret> ()
     bb6:
-      <Call> (f13, g18)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f2] _RNvCslFJ5zlOYuKy_6source6helper(s0: i32) -> i32 !internal !always_inline !dead {
+[f2] _RNvCslFJ5zlOYuKy_6source6helper(s0: i32) -> i32 !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
       <Br> ()
@@ -150,14 +150,14 @@
       -> bb2
 }
 
-[f3] _RNvMs6_NtCs5bICpQ07Uc4_4core3numm12wrapping_mul(s0: i32, s1: i32) -> i32 !internal !always_inline !dead {
+[f3] _RNvMs6_NtCs5bICpQ07Uc4_4core3numm12wrapping_mul(s0: i32, s1: i32) -> i32 !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
       <Mul> (s0, s1) -> s2: i32
       <Ret> (s2)
 }
 
-[f4] inlined_loops(s0: i32, s1: i32) -> i32 !got !never_delete {
+[f4] inlined_loops(s0: i32, s1: i32) -> i32 !never_delete {
   allocas:
     a0 = size: 16, align: 4
     a1 = size: 16, align: 4
@@ -168,7 +168,7 @@
     bb1:
       <Ret> (s4)
     bb2:
-      <Call> (f13, g20)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g11)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Br> ()
@@ -216,7 +216,7 @@
       <Br> ()
       -> bb15
     bb14:
-      <Call> (f13, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g3)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb15:
       <GEP> (a0, 4, [i64 2]) -> s21: i64
@@ -226,13 +226,13 @@
       <CondBr> (s24)
       -> bb18, bb17
     bb16:
-      <Call> (f12, [i64 2], [i64 4], g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 2], [i64 4], g4)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb17:
       <Br> ()
       -> bb19
     bb18:
-      <Call> (f13, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb19:
       <GEP> (a0, 4, [i64 3]) -> s26: i64
@@ -242,13 +242,13 @@
       <CondBr> (s29)
       -> bb22, bb21
     bb20:
-      <Call> (f12, [i64 3], [i64 4], g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 3], [i64 4], g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb21:
       <Br> ()
       -> bb4
     bb22:
-      <Call> (f13, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g7)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb23:
       <Br> ()
@@ -317,7 +317,7 @@
       <Br> ()
       -> bb41
     bb40:
-      <Call> (f13, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g3)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb41:
       <GEP> (a1, 4, [i64 2]) -> s50: i64
@@ -327,13 +327,13 @@
       <CondBr> (s53)
       -> bb44, bb43
     bb42:
-      <Call> (f12, [i64 2], [i64 4], g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 2], [i64 4], g4)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb43:
       <Br> ()
       -> bb45
     bb44:
-      <Call> (f13, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb45:
       <GEP> (a1, 4, [i64 3]) -> s55: i64
@@ -343,13 +343,13 @@
       <CondBr> (s58)
       -> bb48, bb47
     bb46:
-      <Call> (f12, [i64 3], [i64 4], g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 3], [i64 4], g6)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb47:
       <Br> ()
       -> bb30
     bb48:
-      <Call> (f13, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g7)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb49:
       <Br> ()
@@ -372,7 +372,7 @@
       -> bb53
 }
 
-[f5] repeat_after_call(s0: ptr !sret(20, 4), s1: i32) !got !never_delete {
+[f5] repeat_after_call(s0: ptr !sret(20, 4), s1: i32) !never_delete {
   basic blocks:
     bb0:
       <Br> ()
@@ -412,7 +412,7 @@
       -> bb8
 }
 
-[f6] repeat_between_calls(s0: i32) -> i32 !got !never_delete {
+[f6] repeat_between_calls(s0: i32) -> i32 !never_delete {
   allocas:
     a0 = size: 32, align: 4
     a1 = size: 16, align: 4
@@ -441,7 +441,7 @@
       <Br> ()
       -> bb23
     bb5:
-      <Call> (f12, [i64 6], [i64 7], g22)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 6], [i64 7], g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb6:
       phi [(bb21, [i64 0]), (bb7, s13)] -> p1: i64
@@ -464,7 +464,7 @@
       <Br> ()
       -> bb29
     bb10:
-      <Call> (f12, [i64 0], [i64 7], g24)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 0], [i64 7], g13)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb11:
       <GEP> (a1, 4, [i64 2]) -> s19: i64
@@ -474,12 +474,12 @@
       <CondBr> (s22)
       -> bb14, bb13
     bb12:
-      <Call> (f12, [i64 2], [i64 3], g26)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 2], [i64 3], g14)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb13:
       <Ret> (s21)
     bb14:
-      <Call> (f13, g28)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g15)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb15:
       <Br> ()
@@ -540,7 +540,7 @@
       -> bb31
 }
 
-[f7] repeat_big(s0: ptr !sret(96, 8), s1: i64) !got !never_delete {
+[f7] repeat_big(s0: ptr !sret(96, 8), s1: i64) !never_delete {
   allocas:
     a0 = size: 32, align: 8
   basic blocks:
@@ -578,7 +578,7 @@
       <CondBr> (s11)
       -> bb10, bb9
     bb8:
-      <Call> (f13, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb9:
       <Trunc> (s1) -> s12: i32
@@ -587,7 +587,7 @@
       <CondBr> (s14)
       -> bb12, bb11
     bb10:
-      <Call> (f13, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g9)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb11:
       <Store> (s1, a0, 8)
@@ -600,11 +600,11 @@
       <Br> ()
       -> bb5
     bb12:
-      <Call> (f13, g18)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
 }
 
-[f8] repeat_f64(s0: ptr !sret(48, 8), s1: f64) !got !never_delete {
+[f8] repeat_f64(s0: ptr !sret(48, 8), s1: f64) !never_delete {
   basic blocks:
     bb0:
       <Br> ()
@@ -625,7 +625,7 @@
       <Ret> ()
 }
 
-[f9] repeat_in_loop(s0: i32) -> i32 !got !never_delete {
+[f9] repeat_in_loop(s0: i32) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
     a1 = size: 4, align: 4
@@ -668,7 +668,7 @@
       <CondBr> (s15)
       -> bb10, bb9
     bb8:
-      <Call> (f12, [i64 2], [i64 3], g30)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      <Call> (f12, [i64 2], [i64 3], g16)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       <Unreachable> ()
     bb9:
       <Add> (p0, [i32 1]) -> s17: i32
@@ -676,13 +676,13 @@
       <CondBr> (s18)
       -> bb12, bb11
     bb10:
-      <Call> (f13, g32)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g17)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb11:
       <Br> ()
       -> bb1
     bb12:
-      <Call> (f13, g34)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f13, g18)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb13:
       <Br> ()
@@ -705,7 +705,7 @@
       -> bb17
 }
 
-[f10] repeat_pair(s0: ptr !sret(64, 8), s1: i64, s2: i64) !got !never_delete {
+[f10] repeat_pair(s0: ptr !sret(64, 8), s1: i64, s2: i64) !never_delete {
   basic blocks:
     bb0:
       <Br> ()
@@ -728,7 +728,7 @@
       <Ret> ()
 }
 
-[f11] repeat_u128(s0: ptr !sret(48, 16), s1: i128) !got !never_delete {
+[f11] repeat_u128(s0: ptr !sret(48, 16), s1: i128) !never_delete {
   basic blocks:
     bb0:
       <Br> ()
@@ -753,7 +753,7 @@
 
 [f13] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow(s0: ptr) !extern
 
-[g0] size: 24 bytes, align: 8, init !internal {
+[g0] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  39 00 00 00 05 00 00 00                          |9.......|
 
@@ -761,247 +761,145 @@
     0x0 g1
 }
 
-[g1] size: 37 bytes, align: 1, init !internal {
+[g1] size: 37 bytes, align: 1, init !internal !dso_local {
   0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
   0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
   0020  65 2e 72 73 00                                   |e.rs.|
 }
 
-[g2] size: 24 bytes, align: 8, init !internal {
+[g2] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  39 00 00 00 0e 00 00 00                          |9.......|
 
   relocations:
-    0x0 g3
+    0x0 g1
 }
 
-[g3] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g4] size: 24 bytes, align: 8, init !internal {
+[g3] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  39 00 00 00 05 00 00 00                          |9.......|
 
   relocations:
-    0x0 g5
+    0x0 g1
 }
 
-[g5] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g6] size: 24 bytes, align: 8, init !internal {
+[g4] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  39 00 00 00 17 00 00 00                          |9.......|
 
   relocations:
-    0x0 g7
+    0x0 g1
 }
 
-[g7] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g8] size: 24 bytes, align: 8, init !internal {
+[g5] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  39 00 00 00 05 00 00 00                          |9.......|
 
   relocations:
-    0x0 g9
+    0x0 g1
 }
 
-[g9] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g10] size: 24 bytes, align: 8, init !internal {
+[g6] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  39 00 00 00 20 00 00 00                          |9... ...|
 
   relocations:
-    0x0 g11
+    0x0 g1
 }
 
-[g11] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g12] size: 24 bytes, align: 8, init !internal {
+[g7] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  39 00 00 00 05 00 00 00                          |9.......|
 
   relocations:
-    0x0 g13
+    0x0 g1
 }
 
-[g13] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g14] size: 24 bytes, align: 8, init !internal {
+[g8] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  08 00 00 00 28 00 00 00                          |....(...|
 
   relocations:
-    0x0 g15
+    0x0 g1
 }
 
-[g15] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g16] size: 24 bytes, align: 8, init !internal {
+[g9] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  08 00 00 00 32 00 00 00                          |....2...|
 
   relocations:
-    0x0 g17
+    0x0 g1
 }
 
-[g17] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g18] size: 24 bytes, align: 8, init !internal {
+[g10] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  08 00 00 00 3c 00 00 00                          |....<...|
 
   relocations:
-    0x0 g19
+    0x0 g1
 }
 
-[g19] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g20] size: 24 bytes, align: 8, init !internal {
+[g11] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  3f 00 00 00 05 00 00 00                          |?.......|
 
   relocations:
-    0x0 g21
+    0x0 g1
 }
 
-[g21] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g22] size: 24 bytes, align: 8, init !internal {
+[g12] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  17 00 00 00 14 00 00 00                          |........|
 
   relocations:
-    0x0 g23
+    0x0 g1
 }
 
-[g23] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g24] size: 24 bytes, align: 8, init !internal {
+[g13] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  19 00 00 00 0c 00 00 00                          |........|
 
   relocations:
-    0x0 g25
+    0x0 g1
 }
 
-[g25] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g26] size: 24 bytes, align: 8, init !internal {
+[g14] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  19 00 00 00 16 00 00 00                          |........|
 
   relocations:
-    0x0 g27
+    0x0 g1
 }
 
-[g27] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g28] size: 24 bytes, align: 8, init !internal {
+[g15] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  19 00 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g29
+    0x0 g1
 }
 
-[g29] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g30] size: 24 bytes, align: 8, init !internal {
+[g16] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  4a 00 00 00 10 00 00 00                          |J.......|
 
   relocations:
-    0x0 g31
+    0x0 g1
 }
 
-[g31] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g32] size: 24 bytes, align: 8, init !internal {
+[g17] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  4a 00 00 00 09 00 00 00                          |J.......|
 
   relocations:
-    0x0 g33
+    0x0 g1
 }
 
-[g33] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
-}
-
-[g34] size: 24 bytes, align: 8, init !internal {
+[g18] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 24 00 00 00 00 00 00 00  |........$.......|
   0010  4b 00 00 00 09 00 00 00                          |K.......|
 
   relocations:
-    0x0 g35
-}
-
-[g35] size: 37 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  72 65 70 65 61 74 5f 70 68 69 2f 73 6f 75 72 63  |repeat_phi/sourc|
-  0020  65 2e 72 73 00                                   |e.rs.|
+    0x0 g1
 }
 

@@ -16,66 +16,88 @@ Disassembly of section .text:
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
-	sub    $0x40,%rsp
+	push   %r13
+	push   %r14
+	sub    $0x30,%rsp
 	mov    %rdi,%rbx
 	mov    %rsi,-0x40(%rbp)
 	lea    -0x40(%rbp),%rdi
-	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x1b>
+	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x1f>
 	xor    %r12d,%r12d
-	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x35>
-	lea    -0x40(%rbp),%rdi
-	mov    %rax,%rsi
-	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x2f>
+	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x52>
+	mov    %rax,%r13
+	mov    %r13,%rdi
+	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x32>
+	mov    %rax,%r13
+	mov    %rdx,%r14
+	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x44>
+	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x42>
+	ud2
+	mov    %r13,-0x40(%rbp)
+	mov    %r14,-0x38(%rbp)
 	mov    $0x1,%r12d
 	test   $0x1,%r12b
-	jne    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x51>
+	jne    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x6e>
 	mov    -0x40(%rbp),%eax
 	mov    %eax,0x8(%rbx)
 	movq   $0x0,(%rbx)
-	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x60>
+	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source16try_call_guarded0lEBK_+0x7d>
 	mov    -0x40(%rbp),%rax
 	mov    -0x38(%rbp),%rcx
 	mov    %rax,(%rbx)
 	mov    %rcx,0x8(%rbx)
-	add    $0x40,%rsp
+	add    $0x30,%rsp
+	pop    %r14
+	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopl   0x0(%rax)
+	nopw   0x0(%rax,%rax,1)
 
 <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_>:
 	push   %rbp
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
-	sub    $0x40,%rsp
+	push   %r13
+	push   %r14
+	sub    $0x30,%rsp
 	mov    %rdi,%rbx
 	mov    %rsi,-0x40(%rbp)
 	lea    -0x40(%rbp),%rdi
-	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x1b>
+	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x1f>
 	xor    %r12d,%r12d
-	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x35>
-	lea    -0x40(%rbp),%rdi
-	mov    %rax,%rsi
-	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x2f>
+	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x52>
+	mov    %rax,%r13
+	mov    %r13,%rdi
+	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x32>
+	mov    %rax,%r13
+	mov    %rdx,%r14
+	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x44>
+	call   <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x42>
+	ud2
+	mov    %r13,-0x40(%rbp)
+	mov    %r14,-0x38(%rbp)
 	mov    $0x1,%r12d
 	test   $0x1,%r12b
-	jne    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x51>
+	jne    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x6e>
 	mov    -0x40(%rbp),%eax
 	mov    %eax,0x8(%rbx)
 	movq   $0x0,(%rbx)
-	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x60>
+	jmp    <_RINvNtCs1bbfcKQCQXM_3std5panic12catch_unwindNCNvCslFJ5zlOYuKy_6source8try_call0lEBK_+0x7d>
 	mov    -0x40(%rbp),%rax
 	mov    -0x38(%rbp),%rcx
 	mov    %rax,(%rbx)
 	mov    %rcx,0x8(%rbx)
-	add    $0x40,%rsp
+	add    $0x30,%rsp
+	pop    %r14
+	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopl   0x0(%rax)
+	nopw   0x0(%rax,%rax,1)
 
 <_RINvNtCs5bICpQ07Uc4_4core3ptr9drop_glueDNtNtB4_3any3AnyNtNtB4_6marker4SendEL_ECslFJ5zlOYuKy_6source>:
 	push   %rbp
@@ -406,11 +428,35 @@ Disassembly of section .text:
 	push   %rbx
 	push   %r12
 	push   %r13
-	sub    $0x38,%rsp
+	sub    $0x58,%rsp
 	mov    %edi,-0x2c(%rbp)
-	lea    -0x40(%rbp),%rdi
-	lea    -0x2c(%rbp),%rsi
-	call   <try_call+0x1d>
+	lea    -0x2c(%rbp),%rax
+	mov    %rax,-0x60(%rbp)
+	lea    -0x60(%rbp),%rdi
+	call   <try_call+0x21>
+	xor    %ebx,%ebx
+	jmp    <try_call+0x52>
+	mov    %rax,%r12
+	mov    %r12,%rdi
+	call   <try_call+0x33>
+	mov    %rax,%r12
+	mov    %rdx,%r13
+	jmp    <try_call+0x45>
+	call   <try_call+0x43>
+	ud2
+	mov    %r12,-0x60(%rbp)
+	mov    %r13,-0x58(%rbp)
+	mov    $0x1,%ebx
+	test   $0x1,%bl
+	jne    <try_call+0x6e>
+	mov    -0x60(%rbp),%eax
+	mov    %eax,-0x38(%rbp)
+	movq   $0x0,-0x40(%rbp)
+	jmp    <try_call+0x7e>
+	mov    -0x60(%rbp),%rax
+	mov    -0x58(%rbp),%rcx
+	mov    %rax,-0x40(%rbp)
+	mov    %rcx,-0x38(%rbp)
 	mov    -0x40(%rbp),%rax
 	test   %rax,%rax
 	sete   %al
@@ -419,9 +465,9 @@ Disassembly of section .text:
 	mov    $0x1,%ecx
 	cmove  %rcx,%rax
 	test   $0x1,%al
-	je     <try_call+0x49>
+	je     <try_call+0xaa>
 	mov    $0xffffffff,%ebx
-	jmp    <try_call+0x4e>
+	jmp    <try_call+0xaf>
 	mov    -0x38(%rbp),%eax
 	mov    %eax,%ebx
 	mov    -0x40(%rbp),%rax
@@ -432,35 +478,35 @@ Disassembly of section .text:
 	mov    $0x1,%ecx
 	cmove  %rcx,%rax
 	test   %rax,%rax
-	je     <try_call+0xbe>
+	je     <try_call+0x11f>
 	mov    -0x40(%rbp),%rax
 	mov    -0x38(%rbp),%rcx
 	mov    %rax,%r12
 	mov    (%rcx),%r13
 	test   %r13,%r13
-	je     <try_call+0xb5>
+	je     <try_call+0x116>
 	mov    %r12,%rdi
 	call   *%r13
-	jmp    <try_call+0xb5>
+	jmp    <try_call+0x116>
 	mov    %rax,%r12
 	lea    -0x40(%rbp),%rdi
-	call   <try_call+0x9f>
-	jmp    <try_call+0xab>
-	call   <try_call+0xa9>
+	call   <try_call+0x100>
+	jmp    <try_call+0x10c>
+	call   <try_call+0x10a>
 	ud2
 	mov    %r12,%rdi
-	call   <try_call+0xb3>
+	call   <try_call+0x114>
 	ud2
 	lea    -0x40(%rbp),%rdi
-	call   <try_call+0xbe>
+	call   <try_call+0x11f>
 	mov    %ebx,%eax
-	add    $0x38,%rsp
+	add    $0x58,%rsp
 	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	nopl   0x0(%rax,%rax,1)
+	nopl   0x0(%rax)
 
 <try_call_guarded>:
 	push   %rbp
@@ -468,11 +514,35 @@ Disassembly of section .text:
 	push   %rbx
 	push   %r12
 	push   %r13
-	sub    $0x38,%rsp
+	sub    $0x58,%rsp
 	mov    %edi,-0x2c(%rbp)
-	lea    -0x40(%rbp),%rdi
-	lea    -0x2c(%rbp),%rsi
-	call   <try_call_guarded+0x1d>
+	lea    -0x2c(%rbp),%rax
+	mov    %rax,-0x60(%rbp)
+	lea    -0x60(%rbp),%rdi
+	call   <try_call_guarded+0x21>
+	xor    %ebx,%ebx
+	jmp    <try_call_guarded+0x52>
+	mov    %rax,%r12
+	mov    %r12,%rdi
+	call   <try_call_guarded+0x33>
+	mov    %rax,%r12
+	mov    %rdx,%r13
+	jmp    <try_call_guarded+0x45>
+	call   <try_call_guarded+0x43>
+	ud2
+	mov    %r12,-0x60(%rbp)
+	mov    %r13,-0x58(%rbp)
+	mov    $0x1,%ebx
+	test   $0x1,%bl
+	jne    <try_call_guarded+0x6e>
+	mov    -0x60(%rbp),%eax
+	mov    %eax,-0x38(%rbp)
+	movq   $0x0,-0x40(%rbp)
+	jmp    <try_call_guarded+0x7e>
+	mov    -0x60(%rbp),%rax
+	mov    -0x58(%rbp),%rcx
+	mov    %rax,-0x40(%rbp)
+	mov    %rcx,-0x38(%rbp)
 	mov    -0x40(%rbp),%rax
 	test   %rax,%rax
 	sete   %al
@@ -481,9 +551,9 @@ Disassembly of section .text:
 	mov    $0x1,%ecx
 	cmove  %rcx,%rax
 	test   $0x1,%al
-	je     <try_call_guarded+0x49>
+	je     <try_call_guarded+0xaa>
 	mov    $0xffffffff,%ebx
-	jmp    <try_call_guarded+0x4e>
+	jmp    <try_call_guarded+0xaf>
 	mov    -0x38(%rbp),%eax
 	mov    %eax,%ebx
 	mov    -0x40(%rbp),%rax
@@ -494,29 +564,29 @@ Disassembly of section .text:
 	mov    $0x1,%ecx
 	cmove  %rcx,%rax
 	test   %rax,%rax
-	je     <try_call_guarded+0xbe>
+	je     <try_call_guarded+0x11f>
 	mov    -0x40(%rbp),%rax
 	mov    -0x38(%rbp),%rcx
 	mov    %rax,%r12
 	mov    (%rcx),%r13
 	test   %r13,%r13
-	je     <try_call_guarded+0xb5>
+	je     <try_call_guarded+0x116>
 	mov    %r12,%rdi
 	call   *%r13
-	jmp    <try_call_guarded+0xb5>
+	jmp    <try_call_guarded+0x116>
 	mov    %rax,%r12
 	lea    -0x40(%rbp),%rdi
-	call   <try_call_guarded+0x9f>
-	jmp    <try_call_guarded+0xab>
-	call   <try_call_guarded+0xa9>
+	call   <try_call_guarded+0x100>
+	jmp    <try_call_guarded+0x10c>
+	call   <try_call_guarded+0x10a>
 	ud2
 	mov    %r12,%rdi
-	call   <try_call_guarded+0xb3>
+	call   <try_call_guarded+0x114>
 	ud2
 	lea    -0x40(%rbp),%rdi
-	call   <try_call_guarded+0xbe>
+	call   <try_call_guarded+0x11f>
 	mov    %ebx,%eax
-	add    $0x38,%rsp
+	add    $0x58,%rsp
 	pop    %r13
 	pop    %r12
 	pop    %rbx

@@ -1,4 +1,4 @@
-[f0] _RINvCslFJ5zlOYuKy_6source4pickRmEB2_(s0: bool !zext, s1: ptr, s2: ptr) -> ptr !internal !always_inline !dead {
+[f0] _RINvCslFJ5zlOYuKy_6source4pickRmEB2_(s0: bool !zext, s1: ptr, s2: ptr) -> ptr !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -15,7 +15,7 @@
       <Ret> (s4)
 }
 
-[f1] _RINvCslFJ5zlOYuKy_6source4pickdEB2_(s0: bool !zext, s1: f64, s2: f64) -> f64 !internal !always_inline !dead {
+[f1] _RINvCslFJ5zlOYuKy_6source4pickdEB2_(s0: bool !zext, s1: f64, s2: f64) -> f64 !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -32,7 +32,7 @@
       <Ret> (s4)
 }
 
-[f2] _RINvCslFJ5zlOYuKy_6source4pickmEB2_(s0: bool !zext, s1: i32, s2: i32) -> i32 !internal !always_inline !dead {
+[f2] _RINvCslFJ5zlOYuKy_6source4pickmEB2_(s0: bool !zext, s1: i32, s2: i32) -> i32 !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -49,7 +49,7 @@
       <Ret> (s4)
 }
 
-[f3] _RINvCslFJ5zlOYuKy_6source4pickoEB2_(s0: bool !zext, s1: i128, s2: i128) -> i128 !internal !always_inline !dead {
+[f3] _RINvCslFJ5zlOYuKy_6source4pickoEB2_(s0: bool !zext, s1: i128, s2: i128) -> i128 !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 16, align: 16
   basic blocks:
@@ -66,7 +66,7 @@
       <Ret> (s4)
 }
 
-[f4] _RNvCslFJ5zlOYuKy_6source6nested(s0: i8, s1: i8) -> i32 !internal !always_inline !dead {
+[f4] _RNvCslFJ5zlOYuKy_6source6nested(s0: i8, s1: i8) -> i32 !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 4, align: 4
     a1 = size: 4, align: 4
@@ -110,7 +110,7 @@
       -> bb4
 }
 
-[f5] _RNvCslFJ5zlOYuKy_6source7ordered(s0: i64, s1: i64) -> (i64, i64) !internal !always_inline !dead {
+[f5] _RNvCslFJ5zlOYuKy_6source7ordered(s0: i64, s1: i64) -> (i64, i64) !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -136,7 +136,7 @@
       <Ret> (s8, s10)
 }
 
-[f6] _RNvCslFJ5zlOYuKy_6source7sign_u8(s0: i8) -> i32 !internal !always_inline !dead {
+[f6] _RNvCslFJ5zlOYuKy_6source7sign_u8(s0: i8) -> i32 !internal !dso_local !always_inline !dead {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -157,7 +157,7 @@
       <Ret> (s2)
 }
 
-[f7] nested_twice(s0: i8, s1: i8) -> i32 !got !never_delete {
+[f7] nested_twice(s0: i8, s1: i8) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
     a1 = size: 4, align: 4
@@ -256,7 +256,7 @@
       -> bb22
 }
 
-[f8] ordered_diff(s0: i64, s1: i64) -> i64 !got !never_delete {
+[f8] ordered_diff(s0: i64, s1: i64) -> i64 !never_delete {
   allocas:
     a0 = size: 16, align: 8
   basic blocks:
@@ -266,7 +266,7 @@
     bb1:
       <Ret> (s4)
     bb2:
-      <Call> (f20, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      <Call> (f20, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       <Unreachable> ()
     bb3:
       <Sub> (p1, p0) -> s4: i64
@@ -290,7 +290,7 @@
       -> bb4
 }
 
-[f9] pick_const(s0: bool !zext) -> i32 !got !never_delete {
+[f9] pick_const(s0: bool !zext) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -314,7 +314,7 @@
       -> bb2
 }
 
-[f10] pick_f64(s0: bool !zext, s1: f64, s2: f64) -> f64 !got !never_delete {
+[f10] pick_f64(s0: bool !zext, s1: f64, s2: f64) -> f64 !never_delete {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -338,7 +338,7 @@
       -> bb2
 }
 
-[f11] pick_folded(s0: i32, s1: i32) -> i32 !got !never_delete {
+[f11] pick_folded(s0: i32, s1: i32) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -349,7 +349,7 @@
       <Br> ()
       -> bb5
     bb2:
-      <Call> (f19, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f19, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Ret> (p0)
@@ -370,7 +370,7 @@
       -> bb4
 }
 
-[f12] pick_global(s0: bool !zext) -> i32 !got !never_delete {
+[f12] pick_global(s0: bool !zext) -> i32 !never_delete {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
@@ -395,7 +395,7 @@
       -> bb2
 }
 
-[f13] pick_ignored(s0: bool !zext, s1: i32, s2: i32) -> i32 !got !never_delete {
+[f13] pick_ignored(s0: bool !zext, s1: i32, s2: i32) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -405,7 +405,7 @@
     bb1:
       <Ret> (s4)
     bb2:
-      <Call> (f19, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f19, g7)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb3:
       <Add> (s1, s2) -> s4: i32
@@ -427,7 +427,7 @@
       -> bb4
 }
 
-[f14] pick_u128(s0: bool !zext, s1: i128, s2: i128) -> i128 !got !never_delete {
+[f14] pick_u128(s0: bool !zext, s1: i128, s2: i128) -> i128 !never_delete {
   allocas:
     a0 = size: 16, align: 16
   basic blocks:
@@ -451,7 +451,7 @@
       -> bb2
 }
 
-[f15] pick_u32(s0: bool !zext, s1: i32, s2: i32) -> i32 !got !never_delete {
+[f15] pick_u32(s0: bool !zext, s1: i32, s2: i32) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
@@ -475,7 +475,7 @@
       -> bb2
 }
 
-[f16] sum_signs(s0: i8) -> i32 !got !never_delete {
+[f16] sum_signs(s0: i8) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
     a1 = size: 1, align: 1
@@ -501,13 +501,13 @@
       <CondBr> (s11)
       -> bb7, bb6
     bb5:
-      <Call> (f19, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f19, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb6:
       <Br> ()
       -> bb1
     bb7:
-      <Call> (f19, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f19, g9)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb8:
       <Add> (p1, p2) -> s7: i32
@@ -532,7 +532,7 @@
       -> bb9
 }
 
-[f17] two_sites(s0: i8, s1: i8) -> i32 !got !never_delete {
+[f17] two_sites(s0: i8, s1: i8) -> i32 !never_delete {
   allocas:
     a0 = size: 4, align: 4
     a1 = size: 4, align: 4
@@ -544,12 +544,12 @@
       <Br> ()
       -> bb13
     bb2:
-      <Call> (f18, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      <Call> (f18, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       <Unreachable> ()
     bb3:
       <Ret> (s6)
     bb4:
-      <Call> (f19, g18)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      <Call> (f19, g11)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       <Unreachable> ()
     bb5:
       <Mul> (p0, [i32 10]) -> s3: i32
@@ -601,15 +601,15 @@
 
 [f20] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow(s0: ptr) !extern
 
-[g0] _RNvCslFJ5zlOYuKy_6source8GLOBAL_A size: 4 bytes, align: 4, init !mut !got {
+[g0] _RNvCslFJ5zlOYuKy_6source8GLOBAL_A size: 4 bytes, align: 4, init !mut {
   0000  0b 00 00 00                                      |....|
 }
 
-[g1] _RNvCslFJ5zlOYuKy_6source8GLOBAL_B size: 4 bytes, align: 4, init !mut !got {
+[g1] _RNvCslFJ5zlOYuKy_6source8GLOBAL_B size: 4 bytes, align: 4, init !mut {
   0000  16 00 00 00                                      |....|
 }
 
-[g2] size: 24 bytes, align: 8, init !internal {
+[g2] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  ae 00 00 00 05 00 00 00                          |........|
 
@@ -617,121 +617,73 @@
     0x0 g3
 }
 
-[g3] size: 43 bytes, align: 1, init !internal {
+[g3] size: 43 bytes, align: 1, init !internal !dso_local {
   0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
   0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
   0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
 }
 
-[g4] size: 24 bytes, align: 8, init !internal {
+[g4] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  ae 00 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g5
+    0x0 g3
 }
 
-[g5] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
-}
-
-[g6] size: 24 bytes, align: 8, init !internal {
+[g5] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  8d 00 00 00 05 00 00 00                          |........|
 
   relocations:
-    0x0 g7
+    0x0 g3
 }
 
-[g7] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
-}
-
-[g8] size: 24 bytes, align: 8, init !internal {
+[g6] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  4f 00 00 00 0a 00 00 00                          |O.......|
 
   relocations:
-    0x0 g9
+    0x0 g3
 }
 
-[g9] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
-}
-
-[g10] size: 24 bytes, align: 8, init !internal {
+[g7] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  6e 00 00 00 05 00 00 00                          |n.......|
 
   relocations:
-    0x0 g11
+    0x0 g3
 }
 
-[g11] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
-}
-
-[g12] size: 24 bytes, align: 8, init !internal {
+[g8] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  b8 00 00 00 09 00 00 00                          |........|
 
   relocations:
-    0x0 g13
+    0x0 g3
 }
 
-[g13] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
-}
-
-[g14] size: 24 bytes, align: 8, init !internal {
+[g9] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  b9 00 00 00 09 00 00 00                          |........|
 
   relocations:
-    0x0 g15
+    0x0 g3
 }
 
-[g15] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
-}
-
-[g16] size: 24 bytes, align: 8, init !internal {
+[g10] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  25 00 00 00 05 00 00 00                          |%.......|
 
   relocations:
-    0x0 g17
+    0x0 g3
 }
 
-[g17] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
-}
-
-[g18] size: 24 bytes, align: 8, init !internal {
+[g11] size: 24 bytes, align: 8, init !internal !dso_local {
   0000  00 00 00 00 00 00 00 00 2a 00 00 00 00 00 00 00  |........*.......|
   0010  25 00 00 00 05 00 00 00                          |%.......|
 
   relocations:
-    0x0 g19
-}
-
-[g19] size: 43 bytes, align: 1, init !internal {
-  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
-  0010  69 6e 6c 69 6e 65 5f 6d 75 6c 74 69 5f 72 65 74  |inline_multi_ret|
-  0020  2f 73 6f 75 72 63 65 2e 72 73 00                 |/source.rs.|
+    0x0 g3
 }
 
