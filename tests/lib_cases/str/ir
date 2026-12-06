@@ -1,22 +1,22 @@
 [f0] give_me_str() -> (ptr, i64) {
   basic blocks:
     bb0:
-      <Load> (g0, 8) -> s0: ptr
-      <GEP> (g0, 8, [i64 1]) -> s1: i64
-      <Load> (s1, 8) -> s2: i64
-      <Ret> (s0, s2)
+      Load g0, 8 -> s0: ptr
+      GEP g0, 8, [i64 1] -> s1: i64
+      Load s1, 8 -> s2: i64
+      Ret s0, s2
 }
 
 [f1] more_string() -> (ptr, i64) {
   basic blocks:
     bb0:
-      <Ret> (g4, [i64 11])
+      Ret g4, [i64 11]
 }
 
 [f2] my_user() -> ptr {
   basic blocks:
     bb0:
-      <Ret> (g1)
+      Ret g1
 }
 
 [g0] HELLO_WORLD size: 16 bytes, align: 8, init {

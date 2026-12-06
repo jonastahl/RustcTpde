@@ -1,35 +1,35 @@
 [f0] _RNvMs4_NtCs5bICpQ07Uc4_4core3fmtNtB5_9Arguments8from_strCslFJ5zlOYuKy_6source(s0: ptr, s1: i64) -> (ptr, ptr) !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <Cast> (s0) -> s2: ptr
-      <And> ([i32 1], [i32 63]) -> s3: i32
-      <zExt> (s3) -> s4: i64
-      <Shl> (s1, s4) -> s5: i64
-      <Or> (s5, [i64 1]) -> s6: i64
-      <Cast> (s6) -> s7: ptr
-      <Ret> (s2, s7)
+      Cast s0 -> s2: ptr
+      And [i32 1], [i32 63] -> s3: i32
+      zExt s3 -> s4: i64
+      Shl s1, s4 -> s5: i64
+      Or s5, [i64 1] -> s6: i64
+      Cast s6 -> s7: ptr
+      Ret s2, s7
 }
 
 [f1] print() {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Call> (f2, s4, s9)    @_RNvNtNtCs1bbfcKQCQXM_3std2io5stdio6__print
-      <Ret> ()
+      Call f2, s4, s9    @_RNvNtNtCs1bbfcKQCQXM_3std2io5stdio6__print
+      Ret 
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Cast> (g0) -> s4: ptr
-      <And> ([i32 1], [i32 63]) -> s5: i32
-      <zExt> (s5) -> s6: i64
-      <Shl> ([i64 14], s6) -> s7: i64
-      <Or> (s7, [i64 1]) -> s8: i64
-      <Cast> (s8) -> s9: ptr
-      <Br> ()
-      -> bb2
+      Cast g0 -> s4: ptr
+      And [i32 1], [i32 63] -> s5: i32
+      zExt s5 -> s6: i64
+      Shl [i64 14], s6 -> s7: i64
+      Or s7, [i64 1] -> s8: i64
+      Cast s8 -> s9: ptr
+      Br 
+      => bb2
 }
 
 [f2] _RNvNtNtCs1bbfcKQCQXM_3std2io5stdio6__print(s0: ptr, s1: ptr) !extern

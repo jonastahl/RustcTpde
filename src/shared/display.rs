@@ -17,11 +17,7 @@ impl Debug for ModuleTpde {
 }
 
 fn ty_name(ty: Type) -> String {
-    match ty {
-        Type::Void => "void".into(),
-        Type::Bool => "bool".into(),
-        ty => format!("{ty:?}"),
-    }
+    format!("{ty:?}")
 }
 
 fn write_flags(out: &mut impl Write, flags: &ffi::Flags) -> Result {
@@ -147,7 +143,6 @@ struct FunctionPrinter<'a> {
     module: &'a ModuleTpde,
     index: usize,
     func: &'a ffi::Function,
-    /// Index of the first phi of each block, used for global phi numbering
     phi_offsets: Vec<u32>,
 }
 
@@ -204,7 +199,6 @@ impl<'a> FunctionPrinter<'a> {
         }
     }
 
-    /// Return types are not stored, so derive them from the first `Ret` instruction.
     fn return_types(&self) -> Option<Vec<Type>> {
         let ret = self
             .func
@@ -306,7 +300,7 @@ impl<'a> FunctionPrinter<'a> {
             .iter()
             .enumerate()
         {
-            let mut line = String::from("      phi [");
+            let mut line = String::from("      phi ");
             let start = phi.incoming_start as usize;
             let incoming = &func.operands[start..start + phi.incoming_len as usize * 2];
             for (j, pair) in incoming.chunks(2).enumerate() {
@@ -320,7 +314,7 @@ impl<'a> FunctionPrinter<'a> {
                 self.write_operand(&mut line, Value::from_ffi(pair[1]), &mut referenced)?;
                 line.push(')');
             }
-            write!(line, "] -> ")?;
+            write!(line, " -> ")?;
             self.write_typed(
                 &mut line,
                 Value::Phi(super::ir::Function(0), index, i as u32),
@@ -336,7 +330,7 @@ impl<'a> FunctionPrinter<'a> {
         let mut iter = insts.iter().peekable();
         while let Some(inst) = iter.next() {
             let mut line = String::new();
-            write!(line, "      <{:?}> (", inst.kind)?;
+            write!(line, "      {:?} ", inst.kind)?;
             let ops_start = inst.ops_start as usize;
             let ops = &func.operands[ops_start..ops_start + inst.ops_len as usize];
             let is_call = matches!(inst.kind, InstructionKind::Call | InstructionKind::Invoke);
@@ -356,7 +350,6 @@ impl<'a> FunctionPrinter<'a> {
                 }
                 self.write_operand(&mut line, slot, &mut referenced)?;
             }
-            line.push(')');
 
             if inst.has_result {
                 line.push_str(" -> ");
@@ -376,7 +369,7 @@ impl<'a> FunctionPrinter<'a> {
         let successors = &func.successors[block.successors()];
         if !successors.is_empty() {
             let names: Vec<_> = successors.iter().map(|s| format!("bb{s}")).collect();
-            writeln!(f, "      -> {}", names.join(", "))?;
+            writeln!(f, "      => {}", names.join(", "))?;
         }
         Ok(())
     }

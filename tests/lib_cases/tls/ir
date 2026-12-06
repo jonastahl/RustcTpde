@@ -11,73 +11,73 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Call> (f33, g6)    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
-      <Unreachable> ()
+      Call f33, g6    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
+      Unreachable 
     bb2:
-      <Ret> (p1)
+      Ret p1
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <zExt> (p0) -> s7: i64
-      <Trunc> (s7) -> s8: bool
-      <CondBr> (s8)
-      -> bb1, bb2
+      zExt p0 -> s7: i64
+      Trunc s7 -> s8: Bool
+      CondBr s8
+      => bb1, bb2
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <Load> (s0, 8) -> s12: ptr
-      <Call> (s12, ci0, [ptr 0x0]) -> s13: ptr
-      <Br> ()
-      -> bb7
+      Load s0, 8 -> s12: ptr
+      Call s12, ci0, [ptr 0x0] -> s13: ptr
+      Br 
+      => bb7
     bb7:
-      <Cast> (s13) -> s14: i64
-      <CMPeq> (s14, [i64 0]) -> s15: bool
-      <CondBr> (s15)
-      -> bb9, bb8
+      Cast s13 -> s14: i64
+      CMPeq s14, [i64 0] -> s15: Bool
+      CondBr s15
+      => bb9, bb8
     bb8:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb9:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb10:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb11:
-      phi [(bb9, [bool true]), (bb10, [bool false])] -> p0: bool
-      phi [(bb9, [i8 0]), (bb10, s28)] -> p1: i8
-      <Br> ()
-      -> bb5
+      phi (bb9, [Bool true]), (bb10, [Bool false]) -> p0: Bool
+      phi (bb9, [i8 0]), (bb10, s28) -> p1: i8
+      Br 
+      => bb5
     bb12:
-      <Unreachable> ()
+      Unreachable 
     bb13:
-      <Unreachable> ()
+      Unreachable 
     bb14:
-      <Unreachable> ()
+      Unreachable 
     bb15:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb16:
-      <Br> ()
-      -> bb15
+      Br 
+      => bb15
     bb17:
-      <Br> ()
-      -> bb20
+      Br 
+      => bb20
     bb18:
-      <Br> ()
-      -> bb16
+      Br 
+      => bb16
     bb19:
-      <Br> ()
-      -> bb18
+      Br 
+      => bb18
     bb20:
-      <Cast> (s13) -> s27: ptr
-      <Load> (s27, 1) -> s28: i8
-      <Br> ()
-      -> bb19
+      Cast s13 -> s27: ptr
+      Load s27, 1 -> s28: i8
+      Br 
+      => bb19
 }
 
 [f1] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_set0uEB1E_(s0: ptr, s1: ptr) {
@@ -93,77 +93,77 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Call> (f33, g8)    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
-      <Unreachable> ()
+      Call f33, g8    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
+      Unreachable 
     bb2:
-      <Ret> ()
+      Ret 
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <zExt> (p0) -> s4: i64
-      <Trunc> (s4) -> s5: bool
-      <CondBr> (s5)
-      -> bb1, bb2
+      zExt p0 -> s4: i64
+      Trunc s4 -> s5: Bool
+      CondBr s5
+      => bb1, bb2
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <Load> (s0, 8) -> s8: ptr
-      <Call> (s8, ci0, [ptr 0x0]) -> s9: ptr
-      <Br> ()
-      -> bb7
+      Load s0, 8 -> s8: ptr
+      Call s8, ci0, [ptr 0x0] -> s9: ptr
+      Br 
+      => bb7
     bb7:
-      <Cast> (s9) -> s10: i64
-      <CMPeq> (s10, [i64 0]) -> s11: bool
-      <CondBr> (s11)
-      -> bb9, bb8
+      Cast s9 -> s10: i64
+      CMPeq s10, [i64 0] -> s11: Bool
+      CondBr s11
+      => bb9, bb8
     bb8:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb9:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb10:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb11:
-      phi [(bb9, [bool true]), (bb10, [bool false])] -> p0: bool
-      <Br> ()
-      -> bb5
+      phi (bb9, [Bool true]), (bb10, [Bool false]) -> p0: Bool
+      Br 
+      => bb5
     bb12:
-      <Unreachable> ()
+      Unreachable 
     bb13:
-      <Unreachable> ()
+      Unreachable 
     bb14:
-      <Unreachable> ()
+      Unreachable 
     bb15:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb16:
-      <Br> ()
-      -> bb15
+      Br 
+      => bb15
     bb17:
-      <Load> (s1, 1) -> s18: i8
-      <Br> ()
-      -> bb20
+      Load s1, 1 -> s18: i8
+      Br 
+      => bb20
     bb18:
-      <Br> ()
-      -> bb16
+      Br 
+      => bb16
     bb19:
-      <Br> ()
-      -> bb18
+      Br 
+      => bb18
     bb20:
-      <Cast> (s9) -> s21: ptr
-      <Load> (s21, 1) -> s22: i8
-      <Store> (s18, s21, 1)
-      <Br> ()
-      -> bb19
+      Cast s9 -> s21: ptr
+      Load s21, 1 -> s22: i8
+      Store s18, s21, 1
+      Br 
+      => bb19
 }
 
-[f2] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1I_(s0: ptr) -> (bool, i8) {
+[f2] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1I_(s0: ptr) -> (Bool, i8) {
   personality: f34    @rust_eh_personality
   allocas:
     a0 = size: 2, align: 1
@@ -175,57 +175,57 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s1: ptr
-      <Call> (s1, ci0, [ptr 0x0]) -> s2: ptr
-      <Br> ()
-      -> bb1
+      Load s0, 8 -> s1: ptr
+      Call s1, ci0, [ptr 0x0] -> s2: ptr
+      Br 
+      => bb1
     bb1:
-      <Cast> (s2) -> s3: i64
-      <CMPeq> (s3, [i64 0]) -> s4: bool
-      <CondBr> (s4)
-      -> bb3, bb2
+      Cast s2 -> s3: i64
+      CMPeq s3, [i64 0] -> s4: Bool
+      CondBr s4
+      => bb3, bb2
     bb2:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb3:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb4:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb5:
-      phi [(bb3, [bool true]), (bb4, [bool false])] -> p0: bool
-      phi [(bb3, [i8 0]), (bb4, s17)] -> p1: i8
-      <Ret> (p0, p1)
+      phi (bb3, [Bool true]), (bb4, [Bool false]) -> p0: Bool
+      phi (bb3, [i8 0]), (bb4, s17) -> p1: i8
+      Ret p0, p1
     bb6:
-      <Unreachable> ()
+      Unreachable 
     bb7:
-      <Unreachable> ()
+      Unreachable 
     bb8:
-      <Unreachable> ()
+      Unreachable 
     bb9:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb10:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb11:
-      <Br> ()
-      -> bb14
+      Br 
+      => bb14
     bb12:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb13:
-      <Br> ()
-      -> bb12
+      Br 
+      => bb12
     bb14:
-      <Cast> (s2) -> s16: ptr
-      <Load> (s16, 1) -> s17: i8
-      <Br> ()
-      -> bb13
+      Cast s2 -> s16: ptr
+      Load s16, 1 -> s17: i8
+      Br 
+      => bb13
 }
 
-[f3] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_set0uEB1I_(s0: ptr, s1: ptr) -> bool {
+[f3] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE8try_withNCNvCslFJ5zlOYuKy_6source8byte_set0uEB1I_(s0: ptr, s1: ptr) -> Bool {
   personality: f34    @rust_eh_personality
   allocas:
     a0 = size: 1, align: 1
@@ -237,55 +237,55 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s2: ptr
-      <Call> (s2, ci0, [ptr 0x0]) -> s3: ptr
-      <Br> ()
-      -> bb1
+      Load s0, 8 -> s2: ptr
+      Call s2, ci0, [ptr 0x0] -> s3: ptr
+      Br 
+      => bb1
     bb1:
-      <Cast> (s3) -> s4: i64
-      <CMPeq> (s4, [i64 0]) -> s5: bool
-      <CondBr> (s5)
-      -> bb3, bb2
+      Cast s3 -> s4: i64
+      CMPeq s4, [i64 0] -> s5: Bool
+      CondBr s5
+      => bb3, bb2
     bb2:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb3:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb4:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb5:
-      phi [(bb3, [bool true]), (bb4, [bool false])] -> p0: bool
-      <Ret> (p0)
+      phi (bb3, [Bool true]), (bb4, [Bool false]) -> p0: Bool
+      Ret p0
     bb6:
-      <Unreachable> ()
+      Unreachable 
     bb7:
-      <Unreachable> ()
+      Unreachable 
     bb8:
-      <Unreachable> ()
+      Unreachable 
     bb9:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb10:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb11:
-      <Load> (s1, 1) -> s12: i8
-      <Br> ()
-      -> bb14
+      Load s1, 1 -> s12: i8
+      Br 
+      => bb14
     bb12:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb13:
-      <Br> ()
-      -> bb12
+      Br 
+      => bb12
     bb14:
-      <Cast> (s3) -> s15: ptr
-      <Load> (s15, 1) -> s16: i8
-      <Store> (s12, s15, 1)
-      <Br> ()
-      -> bb13
+      Cast s3 -> s15: ptr
+      Load s15, 1 -> s16: i8
+      Store s12, s15, 1
+      Br 
+      => bb13
 }
 
 [f4] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_(s0: ptr) -> i32 {
@@ -301,104 +301,104 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Call> (f33, g9)    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
-      <Unreachable> ()
+      Call f33, g9    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
+      Unreachable 
     bb2:
-      <Ret> (p1)
+      Ret p1
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <zExt> (p0) -> s7: i64
-      <Trunc> (s7) -> s8: bool
-      <CondBr> (s8)
-      -> bb1, bb2
+      zExt p0 -> s7: i64
+      Trunc s7 -> s8: Bool
+      CondBr s8
+      => bb1, bb2
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <Load> (s0, 8) -> s12: ptr
-      <Call> (s12, ci0, [ptr 0x0]) -> s13: ptr
-      <Br> ()
-      -> bb7
+      Load s0, 8 -> s12: ptr
+      Call s12, ci0, [ptr 0x0] -> s13: ptr
+      Br 
+      => bb7
     bb7:
-      <Cast> (s13) -> s14: i64
-      <CMPeq> (s14, [i64 0]) -> s15: bool
-      <CondBr> (s15)
-      -> bb9, bb8
+      Cast s13 -> s14: i64
+      CMPeq s14, [i64 0] -> s15: Bool
+      CondBr s15
+      => bb9, bb8
     bb8:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb9:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb10:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb11:
-      phi [(bb9, [i32 1]), (bb10, [i32 0])] -> p0: i32
-      phi [(bb9, [i32 0]), (bb10, s34)] -> p1: i32
-      <Br> ()
-      -> bb5
+      phi (bb9, [i32 1]), (bb10, [i32 0]) -> p0: i32
+      phi (bb9, [i32 0]), (bb10, s34) -> p1: i32
+      Br 
+      => bb5
     bb12:
-      <Unreachable> ()
+      Unreachable 
     bb13:
-      <Unreachable> ()
+      Unreachable 
     bb14:
-      <Unreachable> ()
+      Unreachable 
     bb15:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb16:
-      <Br> ()
-      -> bb15
+      Br 
+      => bb15
     bb17:
-      <Br> ()
-      -> bb22
+      Br 
+      => bb22
     bb18:
-      <Br> ()
-      -> bb28
+      Br 
+      => bb28
     bb19:
-      <Call> (f35, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g12    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb20:
-      <Add> (s31, [i32 1]) -> s26: i32
-      <CMPult> (s26, s31) -> s27: bool
-      <CondBr> (s27)
-      -> bb19, bb18
+      Add s31, [i32 1] -> s26: i32
+      CMPult s26, s31 -> s27: Bool
+      CondBr s27
+      => bb19, bb18
     bb21:
-      <Br> ()
-      -> bb20
+      Br 
+      => bb20
     bb22:
-      <Cast> (s13) -> s30: ptr
-      <Load> (s30, 4) -> s31: i32
-      <Br> ()
-      -> bb21
+      Cast s13 -> s30: ptr
+      Load s30, 4 -> s31: i32
+      Br 
+      => bb21
     bb23:
-      <Br> ()
-      -> bb16
+      Br 
+      => bb16
     bb24:
-      <Br> ()
-      -> bb23
+      Br 
+      => bb23
     bb25:
-      <Cast> (s13) -> s33: ptr
-      <Load> (s33, 4) -> s34: i32
-      <Br> ()
-      -> bb24
+      Cast s13 -> s33: ptr
+      Load s33, 4 -> s34: i32
+      Br 
+      => bb24
     bb26:
-      <Br> ()
-      -> bb25
+      Br 
+      => bb25
     bb27:
-      <Br> ()
-      -> bb26
+      Br 
+      => bb26
     bb28:
-      <Cast> (s13) -> s37: ptr
-      <Load> (s37, 4) -> s38: i32
-      <Store> (s26, s37, 4)
-      <Br> ()
-      -> bb27
+      Cast s13 -> s37: ptr
+      Load s37, 4 -> s38: i32
+      Store s26, s37, 4
+      Br 
+      => bb27
 }
 
 [f5] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE8try_withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1I_(s0: ptr) -> (i32, i32) {
@@ -413,85 +413,85 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s1: ptr
-      <Call> (s1, ci0, [ptr 0x0]) -> s2: ptr
-      <Br> ()
-      -> bb1
+      Load s0, 8 -> s1: ptr
+      Call s1, ci0, [ptr 0x0] -> s2: ptr
+      Br 
+      => bb1
     bb1:
-      <Cast> (s2) -> s3: i64
-      <CMPeq> (s3, [i64 0]) -> s4: bool
-      <CondBr> (s4)
-      -> bb3, bb2
+      Cast s2 -> s3: i64
+      CMPeq s3, [i64 0] -> s4: Bool
+      CondBr s4
+      => bb3, bb2
     bb2:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb3:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb4:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb5:
-      phi [(bb3, [i32 1]), (bb4, [i32 0])] -> p0: i32
-      phi [(bb3, [i32 0]), (bb4, s23)] -> p1: i32
-      <Ret> (p0, p1)
+      phi (bb3, [i32 1]), (bb4, [i32 0]) -> p0: i32
+      phi (bb3, [i32 0]), (bb4, s23) -> p1: i32
+      Ret p0, p1
     bb6:
-      <Unreachable> ()
+      Unreachable 
     bb7:
-      <Unreachable> ()
+      Unreachable 
     bb8:
-      <Unreachable> ()
+      Unreachable 
     bb9:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb10:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb11:
-      <Br> ()
-      -> bb16
+      Br 
+      => bb16
     bb12:
-      <Br> ()
-      -> bb22
+      Br 
+      => bb22
     bb13:
-      <Call> (f35, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g12    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb14:
-      <Add> (s20, [i32 1]) -> s15: i32
-      <CMPult> (s15, s20) -> s16: bool
-      <CondBr> (s16)
-      -> bb13, bb12
+      Add s20, [i32 1] -> s15: i32
+      CMPult s15, s20 -> s16: Bool
+      CondBr s16
+      => bb13, bb12
     bb15:
-      <Br> ()
-      -> bb14
+      Br 
+      => bb14
     bb16:
-      <Cast> (s2) -> s19: ptr
-      <Load> (s19, 4) -> s20: i32
-      <Br> ()
-      -> bb15
+      Cast s2 -> s19: ptr
+      Load s19, 4 -> s20: i32
+      Br 
+      => bb15
     bb17:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb18:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb19:
-      <Cast> (s2) -> s22: ptr
-      <Load> (s22, 4) -> s23: i32
-      <Br> ()
-      -> bb18
+      Cast s2 -> s22: ptr
+      Load s22, 4 -> s23: i32
+      Br 
+      => bb18
     bb20:
-      <Br> ()
-      -> bb19
+      Br 
+      => bb19
     bb21:
-      <Br> ()
-      -> bb20
+      Br 
+      => bb20
     bb22:
-      <Cast> (s2) -> s26: ptr
-      <Load> (s26, 4) -> s27: i32
-      <Store> (s15, s26, 4)
-      <Br> ()
-      -> bb21
+      Cast s2 -> s26: ptr
+      Load s26, 4 -> s27: i32
+      Store s15, s26, 4
+      Br 
+      => bb21
 }
 
 [f6] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_(s0: ptr, s1: ptr) -> i64 {
@@ -507,106 +507,106 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Call> (f33, g10)    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
-      <Unreachable> ()
+      Call f33, g10    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
+      Unreachable 
     bb2:
-      <Ret> (p1)
+      Ret p1
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <Trunc> (p0) -> s8: bool
-      <CondBr> (s8)
-      -> bb1, bb2
+      Trunc p0 -> s8: Bool
+      CondBr s8
+      => bb1, bb2
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <Load> (s0, 8) -> s13: ptr
-      <Call> (s13, ci0, [ptr 0x0]) -> s14: ptr
-      <Br> ()
-      -> bb7
+      Load s0, 8 -> s13: ptr
+      Call s13, ci0, [ptr 0x0] -> s14: ptr
+      Br 
+      => bb7
     bb7:
-      <Cast> (s14) -> s15: i64
-      <CMPeq> (s15, [i64 0]) -> s16: bool
-      <CondBr> (s16)
-      -> bb9, bb8
+      Cast s14 -> s15: i64
+      CMPeq s15, [i64 0] -> s16: Bool
+      CondBr s16
+      => bb9, bb8
     bb8:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb9:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb10:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb11:
-      phi [(bb9, [i64 1]), (bb10, [i64 0])] -> p0: i64
-      phi [(bb9, [i64 0]), (bb10, s36)] -> p1: i64
-      <Br> ()
-      -> bb5
+      phi (bb9, [i64 1]), (bb10, [i64 0]) -> p0: i64
+      phi (bb9, [i64 0]), (bb10, s36) -> p1: i64
+      Br 
+      => bb5
     bb12:
-      <Unreachable> ()
+      Unreachable 
     bb13:
-      <Unreachable> ()
+      Unreachable 
     bb14:
-      <Unreachable> ()
+      Unreachable 
     bb15:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb16:
-      <Br> ()
-      -> bb15
+      Br 
+      => bb15
     bb17:
-      <Br> ()
-      -> bb20
+      Br 
+      => bb20
     bb18:
-      <Load> (s1, 8) -> s28: i64
-      <Br> ()
-      -> bb29
+      Load s1, 8 -> s28: i64
+      Br 
+      => bb29
     bb19:
-      <Br> ()
-      -> bb18
+      Br 
+      => bb18
     bb20:
-      <Cast> (s14) -> s32: ptr
-      <Load> (s32, 8) -> s33: i64
-      <Br> ()
-      -> bb19
+      Cast s14 -> s32: ptr
+      Load s32, 8 -> s33: i64
+      Br 
+      => bb19
     bb21:
-      <Br> ()
-      -> bb16
+      Br 
+      => bb16
     bb22:
-      <Br> ()
-      -> bb21
+      Br 
+      => bb21
     bb23:
-      <Cast> (s14) -> s35: ptr
-      <Load> (s35, 8) -> s36: i64
-      <Br> ()
-      -> bb22
+      Cast s14 -> s35: ptr
+      Load s35, 8 -> s36: i64
+      Br 
+      => bb22
     bb24:
-      <Br> ()
-      -> bb23
+      Br 
+      => bb23
     bb25:
-      <Br> ()
-      -> bb24
+      Br 
+      => bb24
     bb26:
-      <Cast> (s14) -> s39: ptr
-      <Load> (s39, 8) -> s40: i64
-      <Store> (s43, s39, 8)
-      <Br> ()
-      -> bb25
+      Cast s14 -> s39: ptr
+      Load s39, 8 -> s40: i64
+      Store s43, s39, 8
+      Br 
+      => bb25
     bb27:
-      <Br> ()
-      -> bb26
+      Br 
+      => bb26
     bb28:
-      <Br> ()
-      -> bb27
+      Br 
+      => bb27
     bb29:
-      <Add> (s33, s28) -> s43: i64
-      <Br> ()
-      -> bb28
+      Add s33, s28 -> s43: i64
+      Br 
+      => bb28
 }
 
 [f7] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_(s0: ptr) -> i64 {
@@ -622,72 +622,72 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Call> (f33, g11)    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
-      <Unreachable> ()
+      Call f33, g11    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
+      Unreachable 
     bb2:
-      <Ret> (p1)
+      Ret p1
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <Trunc> (p0) -> s7: bool
-      <CondBr> (s7)
-      -> bb1, bb2
+      Trunc p0 -> s7: Bool
+      CondBr s7
+      => bb1, bb2
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <Load> (s0, 8) -> s11: ptr
-      <Call> (s11, ci0, [ptr 0x0]) -> s12: ptr
-      <Br> ()
-      -> bb7
+      Load s0, 8 -> s11: ptr
+      Call s11, ci0, [ptr 0x0] -> s12: ptr
+      Br 
+      => bb7
     bb7:
-      <Cast> (s12) -> s13: i64
-      <CMPeq> (s13, [i64 0]) -> s14: bool
-      <CondBr> (s14)
-      -> bb9, bb8
+      Cast s12 -> s13: i64
+      CMPeq s13, [i64 0] -> s14: Bool
+      CondBr s14
+      => bb9, bb8
     bb8:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb9:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb10:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb11:
-      phi [(bb9, [i64 1]), (bb10, [i64 0])] -> p0: i64
-      phi [(bb9, [i64 0]), (bb10, s27)] -> p1: i64
-      <Br> ()
-      -> bb5
+      phi (bb9, [i64 1]), (bb10, [i64 0]) -> p0: i64
+      phi (bb9, [i64 0]), (bb10, s27) -> p1: i64
+      Br 
+      => bb5
     bb12:
-      <Unreachable> ()
+      Unreachable 
     bb13:
-      <Unreachable> ()
+      Unreachable 
     bb14:
-      <Unreachable> ()
+      Unreachable 
     bb15:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb16:
-      <Br> ()
-      -> bb15
+      Br 
+      => bb15
     bb17:
-      <Br> ()
-      -> bb20
+      Br 
+      => bb20
     bb18:
-      <Br> ()
-      -> bb16
+      Br 
+      => bb16
     bb19:
-      <Br> ()
-      -> bb18
+      Br 
+      => bb18
     bb20:
-      <Cast> (s12) -> s26: ptr
-      <Load> (s26, 8) -> s27: i64
-      <Br> ()
-      -> bb19
+      Cast s12 -> s26: ptr
+      Load s26, 8 -> s27: i64
+      Br 
+      => bb19
 }
 
 [f8] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1I_(s0: ptr, s1: ptr) -> (i64, i64) {
@@ -702,88 +702,88 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s2: ptr
-      <Call> (s2, ci0, [ptr 0x0]) -> s3: ptr
-      <Br> ()
-      -> bb1
+      Load s0, 8 -> s2: ptr
+      Call s2, ci0, [ptr 0x0] -> s3: ptr
+      Br 
+      => bb1
     bb1:
-      <Cast> (s3) -> s4: i64
-      <CMPeq> (s4, [i64 0]) -> s5: bool
-      <CondBr> (s5)
-      -> bb3, bb2
+      Cast s3 -> s4: i64
+      CMPeq s4, [i64 0] -> s5: Bool
+      CondBr s5
+      => bb3, bb2
     bb2:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb3:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb4:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb5:
-      phi [(bb3, [i64 1]), (bb4, [i64 0])] -> p0: i64
-      phi [(bb3, [i64 0]), (bb4, s25)] -> p1: i64
-      <Ret> (p0, p1)
+      phi (bb3, [i64 1]), (bb4, [i64 0]) -> p0: i64
+      phi (bb3, [i64 0]), (bb4, s25) -> p1: i64
+      Ret p0, p1
     bb6:
-      <Unreachable> ()
+      Unreachable 
     bb7:
-      <Unreachable> ()
+      Unreachable 
     bb8:
-      <Unreachable> ()
+      Unreachable 
     bb9:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb10:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb11:
-      <Br> ()
-      -> bb14
+      Br 
+      => bb14
     bb12:
-      <Load> (s1, 8) -> s17: i64
-      <Br> ()
-      -> bb23
+      Load s1, 8 -> s17: i64
+      Br 
+      => bb23
     bb13:
-      <Br> ()
-      -> bb12
+      Br 
+      => bb12
     bb14:
-      <Cast> (s3) -> s21: ptr
-      <Load> (s21, 8) -> s22: i64
-      <Br> ()
-      -> bb13
+      Cast s3 -> s21: ptr
+      Load s21, 8 -> s22: i64
+      Br 
+      => bb13
     bb15:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb16:
-      <Br> ()
-      -> bb15
+      Br 
+      => bb15
     bb17:
-      <Cast> (s3) -> s24: ptr
-      <Load> (s24, 8) -> s25: i64
-      <Br> ()
-      -> bb16
+      Cast s3 -> s24: ptr
+      Load s24, 8 -> s25: i64
+      Br 
+      => bb16
     bb18:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb19:
-      <Br> ()
-      -> bb18
+      Br 
+      => bb18
     bb20:
-      <Cast> (s3) -> s28: ptr
-      <Load> (s28, 8) -> s29: i64
-      <Store> (s32, s28, 8)
-      <Br> ()
-      -> bb19
+      Cast s3 -> s28: ptr
+      Load s28, 8 -> s29: i64
+      Store s32, s28, 8
+      Br 
+      => bb19
     bb21:
-      <Br> ()
-      -> bb20
+      Br 
+      => bb20
     bb22:
-      <Br> ()
-      -> bb21
+      Br 
+      => bb21
     bb23:
-      <Add> (s22, s17) -> s32: i64
-      <Br> ()
-      -> bb22
+      Add s22, s17 -> s32: i64
+      Br 
+      => bb22
 }
 
 [f9] _RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE8try_withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1I_(s0: ptr) -> (i64, i64) {
@@ -798,285 +798,285 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s1: ptr
-      <Call> (s1, ci0, [ptr 0x0]) -> s2: ptr
-      <Br> ()
-      -> bb1
+      Load s0, 8 -> s1: ptr
+      Call s1, ci0, [ptr 0x0] -> s2: ptr
+      Br 
+      => bb1
     bb1:
-      <Cast> (s2) -> s3: i64
-      <CMPeq> (s3, [i64 0]) -> s4: bool
-      <CondBr> (s4)
-      -> bb3, bb2
+      Cast s2 -> s3: i64
+      CMPeq s3, [i64 0] -> s4: Bool
+      CondBr s4
+      => bb3, bb2
     bb2:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb3:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb4:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb5:
-      phi [(bb3, [i64 1]), (bb4, [i64 0])] -> p0: i64
-      phi [(bb3, [i64 0]), (bb4, s17)] -> p1: i64
-      <Ret> (p0, p1)
+      phi (bb3, [i64 1]), (bb4, [i64 0]) -> p0: i64
+      phi (bb3, [i64 0]), (bb4, s17) -> p1: i64
+      Ret p0, p1
     bb6:
-      <Unreachable> ()
+      Unreachable 
     bb7:
-      <Unreachable> ()
+      Unreachable 
     bb8:
-      <Unreachable> ()
+      Unreachable 
     bb9:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb10:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb11:
-      <Br> ()
-      -> bb14
+      Br 
+      => bb14
     bb12:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb13:
-      <Br> ()
-      -> bb12
+      Br 
+      => bb12
     bb14:
-      <Cast> (s2) -> s16: ptr
-      <Load> (s16, 8) -> s17: i64
-      <Br> ()
-      -> bb13
+      Cast s2 -> s16: ptr
+      Load s16, 8 -> s17: i64
+      Br 
+      => bb13
 }
 
 [f10] _RNCNKNvCslFJ5zlOYuKy_6source4BYTE0s_0B5_(s0: ptr, s1: ptr) -> ptr !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <TlsAddr> (g1) -> s2: ptr
-      <Ret> (s2)
+      TlsAddr g1 -> s2: ptr
+      Ret s2
 }
 
 [f11] _RNCNKNvCslFJ5zlOYuKy_6source6ZEROED0s_0B5_(s0: ptr, s1: ptr) -> ptr !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <TlsAddr> (g3) -> s2: ptr
-      <Ret> (s2)
+      TlsAddr g3 -> s2: ptr
+      Ret s2
 }
 
 [f12] _RNCNKNvCslFJ5zlOYuKy_6source7COUNTER0s_0B5_(s0: ptr, s1: ptr) -> ptr !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <TlsAddr> (g5) -> s2: ptr
-      <Ret> (s2)
+      TlsAddr g5 -> s2: ptr
+      Ret s2
 }
 
 [f13] _RNCNvCslFJ5zlOYuKy_6source11counter_add0B3_(s0: ptr, s1: ptr) -> i64 !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Load> (s0, 8) -> s3: i64
-      <Br> ()
-      -> bb12
+      Load s0, 8 -> s3: i64
+      Br 
+      => bb12
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Cast> (s1) -> s7: ptr
-      <Load> (s7, 8) -> s8: i64
-      <Br> ()
-      -> bb2
+      Cast s1 -> s7: ptr
+      Load s7, 8 -> s8: i64
+      Br 
+      => bb2
     bb4:
-      <Ret> (s11)
+      Ret s11
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <Cast> (s1) -> s10: ptr
-      <Load> (s10, 8) -> s11: i64
-      <Br> ()
-      -> bb5
+      Cast s1 -> s10: ptr
+      Load s10, 8 -> s11: i64
+      Br 
+      => bb5
     bb7:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb8:
-      <Br> ()
-      -> bb7
+      Br 
+      => bb7
     bb9:
-      <Cast> (s1) -> s14: ptr
-      <Load> (s14, 8) -> s15: i64
-      <Store> (s18, s14, 8)
-      <Br> ()
-      -> bb8
+      Cast s1 -> s14: ptr
+      Load s14, 8 -> s15: i64
+      Store s18, s14, 8
+      Br 
+      => bb8
     bb10:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb11:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb12:
-      <Add> (s8, s3) -> s18: i64
-      <Br> ()
-      -> bb11
+      Add s8, s3 -> s18: i64
+      Br 
+      => bb11
 }
 
 [f14] _RNCNvCslFJ5zlOYuKy_6source11counter_get0B3_(s0: ptr) -> i64 !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Ret> (s4)
+      Ret s4
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Cast> (s0) -> s3: ptr
-      <Load> (s3, 8) -> s4: i64
-      <Br> ()
-      -> bb2
+      Cast s0 -> s3: ptr
+      Load s3, 8 -> s4: i64
+      Br 
+      => bb2
 }
 
 [f15] _RNCNvCslFJ5zlOYuKy_6source11zeroed_bump0B3_(s0: ptr) -> i32 !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb1:
-      <Br> ()
-      -> bb11
+      Br 
+      => bb11
     bb2:
-      <Call> (f35, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g12    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Add> (s7, [i32 1]) -> s2: i32
-      <CMPult> (s2, s7) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s7, [i32 1] -> s2: i32
+      CMPult s2, s7 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb4:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb5:
-      <Cast> (s0) -> s6: ptr
-      <Load> (s6, 4) -> s7: i32
-      <Br> ()
-      -> bb4
+      Cast s0 -> s6: ptr
+      Load s6, 4 -> s7: i32
+      Br 
+      => bb4
     bb6:
-      <Ret> (s10)
+      Ret s10
     bb7:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb8:
-      <Cast> (s0) -> s9: ptr
-      <Load> (s9, 4) -> s10: i32
-      <Br> ()
-      -> bb7
+      Cast s0 -> s9: ptr
+      Load s9, 4 -> s10: i32
+      Br 
+      => bb7
     bb9:
-      <Br> ()
-      -> bb8
+      Br 
+      => bb8
     bb10:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb11:
-      <Cast> (s0) -> s13: ptr
-      <Load> (s13, 4) -> s14: i32
-      <Store> (s2, s13, 4)
-      <Br> ()
-      -> bb10
+      Cast s0 -> s13: ptr
+      Load s13, 4 -> s14: i32
+      Store s2, s13, 4
+      Br 
+      => bb10
 }
 
 [f16] _RNCNvCslFJ5zlOYuKy_6source8byte_get0B3_(s0: ptr) -> i8 !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Ret> (s4)
+      Ret s4
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Cast> (s0) -> s3: ptr
-      <Load> (s3, 1) -> s4: i8
-      <Br> ()
-      -> bb2
+      Cast s0 -> s3: ptr
+      Load s3, 1 -> s4: i8
+      Br 
+      => bb2
 }
 
 [f17] _RNCNvCslFJ5zlOYuKy_6source8byte_set0B3_(s0: ptr, s1: ptr) !internal !dso_local !dead {
   basic blocks:
     bb0:
-      <Load> (s0, 1) -> s2: i8
-      <Br> ()
-      -> bb3
+      Load s0, 1 -> s2: i8
+      Br 
+      => bb3
     bb1:
-      <Ret> ()
+      Ret 
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Cast> (s1) -> s5: ptr
-      <Load> (s5, 1) -> s6: i8
-      <Store> (s2, s5, 1)
-      <Br> ()
-      -> bb2
+      Cast s1 -> s5: ptr
+      Load s5, 1 -> s6: i8
+      Store s2, s5, 1
+      Br 
+      => bb2
 }
 
 [f18] _RNvMs7_NtCs5bICpQ07Uc4_4core3numy12wrapping_add(s0: i64, s1: i64) -> i64 !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i64
-      <Ret> (s2)
+      Add s0, s1 -> s2: i64
+      Ret s2
 }
 
 [f19] _RNvMs7_NtCs5bICpQ07Uc4_4core4cellINtB5_4CellhE3setCslFJ5zlOYuKy_6source(s0: ptr, s1: i8) {
   basic blocks:
     bb0:
-      <Cast> (s0) -> s2: ptr
-      <Load> (s2, 1) -> s3: i8
-      <Store> (s1, s2, 1)
-      <Ret> ()
+      Cast s0 -> s2: ptr
+      Load s2, 1 -> s3: i8
+      Store s1, s2, 1
+      Ret 
 }
 
 [f20] _RNvMs7_NtCs5bICpQ07Uc4_4core4cellINtB5_4CellmE3setCslFJ5zlOYuKy_6source(s0: ptr, s1: i32) {
   basic blocks:
     bb0:
-      <Cast> (s0) -> s2: ptr
-      <Load> (s2, 4) -> s3: i32
-      <Store> (s1, s2, 4)
-      <Ret> ()
+      Cast s0 -> s2: ptr
+      Load s2, 4 -> s3: i32
+      Store s1, s2, 4
+      Ret 
 }
 
 [f21] _RNvMs7_NtCs5bICpQ07Uc4_4core4cellINtB5_4CellyE3setCslFJ5zlOYuKy_6source(s0: ptr, s1: i64) {
   basic blocks:
     bb0:
-      <Cast> (s0) -> s2: ptr
-      <Load> (s2, 8) -> s3: i64
-      <Store> (s1, s2, 8)
-      <Ret> ()
+      Cast s0 -> s2: ptr
+      Load s2, 8 -> s3: i64
+      Store s1, s2, 8
+      Ret 
 }
 
 [f22] _RNvMs8_NtCs5bICpQ07Uc4_4core4cellINtB5_4CellhE3getCslFJ5zlOYuKy_6source(s0: ptr) -> i8 {
   basic blocks:
     bb0:
-      <Cast> (s0) -> s1: ptr
-      <Load> (s1, 1) -> s2: i8
-      <Ret> (s2)
+      Cast s0 -> s1: ptr
+      Load s1, 1 -> s2: i8
+      Ret s2
 }
 
 [f23] _RNvMs8_NtCs5bICpQ07Uc4_4core4cellINtB5_4CellmE3getCslFJ5zlOYuKy_6source(s0: ptr) -> i32 {
   basic blocks:
     bb0:
-      <Cast> (s0) -> s1: ptr
-      <Load> (s1, 4) -> s2: i32
-      <Ret> (s2)
+      Cast s0 -> s1: ptr
+      Load s1, 4 -> s2: i32
+      Ret s2
 }
 
 [f24] _RNvMs8_NtCs5bICpQ07Uc4_4core4cellINtB5_4CellyE3getCslFJ5zlOYuKy_6source(s0: ptr) -> i64 {
   basic blocks:
     bb0:
-      <Cast> (s0) -> s1: ptr
-      <Load> (s1, 8) -> s2: i64
-      <Ret> (s2)
+      Cast s0 -> s1: ptr
+      Load s1, 8 -> s2: i64
+      Ret s2
 }
 
 [f25] _RNvYNCNKNvCslFJ5zlOYuKy_6source4BYTE0s_0INtNtNtCs5bICpQ07Uc4_4core3ops8function6FnOnceTINtNtBJ_6option6OptionQIB1o_INtNtBJ_4cell4CellhEEEEE9call_onceB8_(s0: ptr) -> ptr !internal !dso_local !never_delete {
@@ -1086,24 +1086,24 @@
     a1 = size: 8, align: 8
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Ret> (s5)
+      Ret s5
     bb2:
-      <Unreachable> ()
+      Unreachable 
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <TlsAddr> (g1) -> s5: ptr
-      <Br> ()
-      -> bb5
+      TlsAddr g1 -> s5: ptr
+      Br 
+      => bb5
 }
 
 [f26] _RNvYNCNKNvCslFJ5zlOYuKy_6source6ZEROED0s_0INtNtNtCs5bICpQ07Uc4_4core3ops8function6FnOnceTINtNtBL_6option6OptionQIB1q_INtNtBL_4cell4CellmEEEEE9call_onceB8_(s0: ptr) -> ptr !internal !dso_local !never_delete {
@@ -1113,24 +1113,24 @@
     a1 = size: 8, align: 8
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Ret> (s5)
+      Ret s5
     bb2:
-      <Unreachable> ()
+      Unreachable 
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <TlsAddr> (g3) -> s5: ptr
-      <Br> ()
-      -> bb5
+      TlsAddr g3 -> s5: ptr
+      Br 
+      => bb5
 }
 
 [f27] _RNvYNCNKNvCslFJ5zlOYuKy_6source7COUNTER0s_0INtNtNtCs5bICpQ07Uc4_4core3ops8function6FnOnceTINtNtBM_6option6OptionQIB1r_INtNtBM_4cell4CellyEEEEE9call_onceB8_(s0: ptr) -> ptr !internal !dso_local !never_delete {
@@ -1140,31 +1140,31 @@
     a1 = size: 8, align: 8
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb1:
-      <Ret> (s5)
+      Ret s5
     bb2:
-      <Unreachable> ()
+      Unreachable 
     bb3:
-      <Unreachable> ()
+      Unreachable 
     bb4:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb5:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb6:
-      <TlsAddr> (g5) -> s5: ptr
-      <Br> ()
-      -> bb5
+      TlsAddr g5 -> s5: ptr
+      Br 
+      => bb5
 }
 
 [f28] byte_get() -> i8 {
   basic blocks:
     bb0:
-      <Call> (f0, g14) -> s0: i8    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_
-      <Ret> (s0)
+      Call f0, g14 -> s0: i8    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellhEE4withNCNvCslFJ5zlOYuKy_6source8byte_get0hEB1E_
+      Ret s0
 }
 
 [f29] byte_set(s0: i8) {
@@ -1181,82 +1181,82 @@
     ci0 = (_)
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Ret> ()
+      Ret 
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb4:
-      <Call> (f33, g8)    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
-      <Unreachable> ()
+      Call f33, g8    @_RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error
+      Unreachable 
     bb5:
-      <Br> ()
-      -> bb2
+      Br 
+      => bb2
     bb6:
-      <Unreachable> ()
+      Unreachable 
     bb7:
-      <zExt> (p0) -> s5: i64
-      <Trunc> (s5) -> s6: bool
-      <CondBr> (s6)
-      -> bb4, bb5
+      zExt p0 -> s5: i64
+      Trunc s5 -> s6: Bool
+      CondBr s6
+      => bb4, bb5
     bb8:
-      <Br> ()
-      -> bb7
+      Br 
+      => bb7
     bb9:
-      <Load> (g15, 8) -> s9: ptr
-      <Call> (s9, ci0, [ptr 0x0]) -> s10: ptr
-      <Br> ()
-      -> bb10
+      Load g15, 8 -> s9: ptr
+      Call s9, ci0, [ptr 0x0] -> s10: ptr
+      Br 
+      => bb10
     bb10:
-      <Cast> (s10) -> s11: i64
-      <CMPeq> (s11, [i64 0]) -> s12: bool
-      <CondBr> (s12)
-      -> bb12, bb11
+      Cast s10 -> s11: i64
+      CMPeq s11, [i64 0] -> s12: Bool
+      CondBr s12
+      => bb12, bb11
     bb11:
-      <Br> ()
-      -> bb20
+      Br 
+      => bb20
     bb12:
-      <Br> ()
-      -> bb14
+      Br 
+      => bb14
     bb13:
-      <Br> ()
-      -> bb14
+      Br 
+      => bb14
     bb14:
-      phi [(bb12, [bool true]), (bb13, [bool false])] -> p0: bool
-      <Br> ()
-      -> bb8
+      phi (bb12, [Bool true]), (bb13, [Bool false]) -> p0: Bool
+      Br 
+      => bb8
     bb15:
-      <Unreachable> ()
+      Unreachable 
     bb16:
-      <Unreachable> ()
+      Unreachable 
     bb17:
-      <Unreachable> ()
+      Unreachable 
     bb18:
-      <Br> ()
-      -> bb13
+      Br 
+      => bb13
     bb19:
-      <Br> ()
-      -> bb18
+      Br 
+      => bb18
     bb20:
-      <Br> ()
-      -> bb23
+      Br 
+      => bb23
     bb21:
-      <Br> ()
-      -> bb19
+      Br 
+      => bb19
     bb22:
-      <Br> ()
-      -> bb21
+      Br 
+      => bb21
     bb23:
-      <Cast> (s10) -> s22: ptr
-      <Load> (s22, 1) -> s23: i8
-      <Store> (s0, s22, 1)
-      <Br> ()
-      -> bb22
+      Cast s10 -> s22: ptr
+      Load s22, 1 -> s23: i8
+      Store s0, s22, 1
+      Br 
+      => bb22
 }
 
 [f30] counter_add(s0: i64) -> i64 {
@@ -1264,23 +1264,23 @@
     a0 = size: 8, align: 8
   basic blocks:
     bb0:
-      <Store> (s0, a0, 8)
-      <Call> (f6, g16, a0) -> s1: i64    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_
-      <Ret> (s1)
+      Store s0, a0, 8
+      Call f6, g16, a0 -> s1: i64    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_add0yEB1E_
+      Ret s1
 }
 
 [f31] counter_get() -> i64 {
   basic blocks:
     bb0:
-      <Call> (f7, g17) -> s0: i64    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_
-      <Ret> (s0)
+      Call f7, g17 -> s0: i64    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellyEE4withNCNvCslFJ5zlOYuKy_6source11counter_get0yEB1E_
+      Ret s0
 }
 
 [f32] zeroed_bump() -> i32 {
   basic blocks:
     bb0:
-      <Call> (f4, g18) -> s0: i32    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_
-      <Ret> (s0)
+      Call f4, g18 -> s0: i32    @_RINvMs2_NtNtCs1bbfcKQCQXM_3std6thread5localINtB6_8LocalKeyINtNtCs5bICpQ07Uc4_4core4cell4CellmEE4withNCNvCslFJ5zlOYuKy_6source11zeroed_bump0mEB1E_
+      Ret s0
 }
 
 [f33] _RNvNtNtCs1bbfcKQCQXM_3std6thread5local18panic_access_error(s0: ptr) !extern

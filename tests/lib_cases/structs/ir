@@ -5,128 +5,128 @@
     a2 = size: 24, align: 8
   basic blocks:
     bb0:
-      <CMPugt> (s1, [i32 100]) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPugt s1, [i32 100] -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Store> ([i64 1085102592571150095], a2, 8)
-      <GEP> (a2, 1, [i64 18]) -> s3: i64
-      <Store> ([i8 31], s3, 2)
-      <GEP> (a2, 1, [i64 19]) -> s4: i64
-      <Store> ([i8 47], s4, 1)
-      <GEP> (a2, 1, [i64 16]) -> s5: i64
-      <Store> ([i16 16191], s5, 8)
-      <GEP> (a2, 1, [i64 8]) -> s6: i64
-      <Store> ([i64 4557430888798830399], s6, 8)
-      <Copy> (a0, a2, [i64 24])
-      <Br> ()
-      -> bb3
+      Store [i64 1085102592571150095], a2, 8
+      GEP a2, 1, [i64 18] -> s3: i64
+      Store [i8 31], s3, 2
+      GEP a2, 1, [i64 19] -> s4: i64
+      Store [i8 47], s4, 1
+      GEP a2, 1, [i64 16] -> s5: i64
+      Store [i16 16191], s5, 8
+      GEP a2, 1, [i64 8] -> s6: i64
+      Store [i64 4557430888798830399], s6, 8
+      Copy a0, a2, [i64 24]
+      Br 
+      => bb3
     bb2:
-      <Store> ([i64 -1085102592571150096], a1, 8)
-      <GEP> (a1, 1, [i64 18]) -> s7: i64
-      <Store> ([i8 -15], s7, 2)
-      <GEP> (a1, 1, [i64 19]) -> s8: i64
-      <Store> ([i8 -14], s8, 1)
-      <GEP> (a1, 1, [i64 16]) -> s9: i64
-      <Store> ([i16 29683], s9, 8)
-      <GEP> (a1, 1, [i64 8]) -> s10: i64
-      <Store> ([i64 -868082074056920077], s10, 8)
-      <Copy> (a0, a1, [i64 24])
-      <Br> ()
-      -> bb3
+      Store [i64 -1085102592571150096], a1, 8
+      GEP a1, 1, [i64 18] -> s7: i64
+      Store [i8 -15], s7, 2
+      GEP a1, 1, [i64 19] -> s8: i64
+      Store [i8 -14], s8, 1
+      GEP a1, 1, [i64 16] -> s9: i64
+      Store [i16 29683], s9, 8
+      GEP a1, 1, [i64 8] -> s10: i64
+      Store [i64 -868082074056920077], s10, 8
+      Copy a0, a1, [i64 24]
+      Br 
+      => bb3
     bb3:
-      <Copy> (s0, a0, [i64 24])
-      <Ret> ()
+      Copy s0, a0, [i64 24]
+      Ret 
 }
 
 [f1] find_user_by_age(s0: ptr !sret(24, 8), s1: i32) {
   basic blocks:
     bb0:
-      <CMPugt> (s1, [i32 100]) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPugt s1, [i32 100] -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Store> ([i64 1085102592571150095], s0, 8)
-      <GEP> (s0, 1, [i64 18]) -> s3: i64
-      <Store> ([i8 31], s3, 2)
-      <GEP> (s0, 1, [i64 19]) -> s4: i64
-      <Store> ([i8 47], s4, 1)
-      <GEP> (s0, 1, [i64 16]) -> s5: i64
-      <Store> ([i16 16191], s5, 8)
-      <GEP> (s0, 1, [i64 8]) -> s6: i64
-      <Store> ([i64 4557430888798830399], s6, 8)
-      <Br> ()
-      -> bb3
+      Store [i64 1085102592571150095], s0, 8
+      GEP s0, 1, [i64 18] -> s3: i64
+      Store [i8 31], s3, 2
+      GEP s0, 1, [i64 19] -> s4: i64
+      Store [i8 47], s4, 1
+      GEP s0, 1, [i64 16] -> s5: i64
+      Store [i16 16191], s5, 8
+      GEP s0, 1, [i64 8] -> s6: i64
+      Store [i64 4557430888798830399], s6, 8
+      Br 
+      => bb3
     bb2:
-      <Store> ([i64 -1085102592571150096], s0, 8)
-      <GEP> (s0, 1, [i64 18]) -> s7: i64
-      <Store> ([i8 -15], s7, 2)
-      <GEP> (s0, 1, [i64 19]) -> s8: i64
-      <Store> ([i8 -14], s8, 1)
-      <GEP> (s0, 1, [i64 16]) -> s9: i64
-      <Store> ([i16 29683], s9, 8)
-      <GEP> (s0, 1, [i64 8]) -> s10: i64
-      <Store> ([i64 -868082074056920077], s10, 8)
-      <Br> ()
-      -> bb3
+      Store [i64 -1085102592571150096], s0, 8
+      GEP s0, 1, [i64 18] -> s7: i64
+      Store [i8 -15], s7, 2
+      GEP s0, 1, [i64 19] -> s8: i64
+      Store [i8 -14], s8, 1
+      GEP s0, 1, [i64 16] -> s9: i64
+      Store [i16 29683], s9, 8
+      GEP s0, 1, [i64 8] -> s10: i64
+      Store [i64 -868082074056920077], s10, 8
+      Br 
+      => bb3
     bb3:
-      <Ret> ()
+      Ret 
 }
 
 [f2] increase_age(s0: ptr !sret(24, 8), s1: ptr) {
   basic blocks:
     bb0:
-      <Load> (s1, 8) -> s2: i64
-      <GEP> (s1, 1, [i64 18]) -> s3: i64
-      <Load> (s3, 2) -> s4: i8
-      <Add> (s4, [i8 1]) -> s5: i8
-      <CMPult> (s5, s4) -> s6: bool
-      <CondBr> (s6)
-      -> bb2, bb1
+      Load s1, 8 -> s2: i64
+      GEP s1, 1, [i64 18] -> s3: i64
+      Load s3, 2 -> s4: i8
+      Add s4, [i8 1] -> s5: i8
+      CMPult s5, s4 -> s6: Bool
+      CondBr s6
+      => bb2, bb1
     bb1:
-      <GEP> (s1, 1, [i64 19]) -> s7: i64
-      <Load> (s7, 1) -> s8: i8
-      <Add> (s8, [i8 2]) -> s9: i8
-      <CMPult> (s9, s8) -> s10: bool
-      <CondBr> (s10)
-      -> bb4, bb3
+      GEP s1, 1, [i64 19] -> s7: i64
+      Load s7, 1 -> s8: i8
+      Add s8, [i8 2] -> s9: i8
+      CMPult s9, s8 -> s10: Bool
+      CondBr s10
+      => bb4, bb3
     bb2:
-      <Call> (f3, g0)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f3, g0    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <GEP> (s1, 1, [i64 16]) -> s11: i64
-      <Load> (s11, 8) -> s12: i16
-      <Sub> (s12, [i16 20]) -> s13: i16
-      <OverflowCheck> (1) -> s14: bool
-      <CondBr> (s14)
-      -> bb6, bb5
+      GEP s1, 1, [i64 16] -> s11: i64
+      Load s11, 8 -> s12: i16
+      Sub s12, [i16 20] -> s13: i16
+      OverflowCheck 1 -> s14: Bool
+      CondBr s14
+      => bb6, bb5
     bb4:
-      <Call> (f3, g2)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f3, g2    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb5:
-      <GEP> (s1, 1, [i64 8]) -> s15: i64
-      <Load> (s15, 8) -> s16: i64
-      <Add> (s16, [i64 11111]) -> s17: i64
-      <CMPult> (s17, s16) -> s18: bool
-      <CondBr> (s18)
-      -> bb8, bb7
+      GEP s1, 1, [i64 8] -> s15: i64
+      Load s15, 8 -> s16: i64
+      Add s16, [i64 11111] -> s17: i64
+      CMPult s17, s16 -> s18: Bool
+      CondBr s18
+      => bb8, bb7
     bb6:
-      <Call> (f4, g3)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f4, g3    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb7:
-      <Store> (s2, s0, 8)
-      <GEP> (s0, 1, [i64 18]) -> s19: i64
-      <Store> (s5, s19, 2)
-      <GEP> (s0, 1, [i64 19]) -> s20: i64
-      <Store> (s9, s20, 1)
-      <GEP> (s0, 1, [i64 16]) -> s21: i64
-      <Store> (s13, s21, 8)
-      <GEP> (s0, 1, [i64 8]) -> s22: i64
-      <Store> (s17, s22, 8)
-      <Ret> ()
+      Store s2, s0, 8
+      GEP s0, 1, [i64 18] -> s19: i64
+      Store s5, s19, 2
+      GEP s0, 1, [i64 19] -> s20: i64
+      Store s9, s20, 1
+      GEP s0, 1, [i64 16] -> s21: i64
+      Store s13, s21, 8
+      GEP s0, 1, [i64 8] -> s22: i64
+      Store s17, s22, 8
+      Ret 
     bb8:
-      <Call> (f3, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f3, g4    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f3] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow(s0: ptr) !extern

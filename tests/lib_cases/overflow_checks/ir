@@ -3,611 +3,611 @@
     a0 = size: 1, align: 1
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s3: i8
-      <CMPult> (s3, s0) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Add s0, s1 -> s3: i8
+      CMPult s3, s0 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <Mul> (s3, [i8 2]) -> s6: i8
-      <OverflowCheck> (0) -> s7: bool
-      <CondBr> (s7)
-      -> bb4, bb3
+      Mul s3, [i8 2] -> s6: i8
+      OverflowCheck 0 -> s7: Bool
+      CondBr s7
+      => bb4, bb3
     bb2:
-      <Call> (f35, g0)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g0    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Sub> (s6, [i8 1]) -> s9: i8
-      <CMPult> (s6, [i8 1]) -> s10: bool
-      <CondBr> (s10)
-      -> bb6, bb5
+      Sub s6, [i8 1] -> s9: i8
+      CMPult s6, [i8 1] -> s10: Bool
+      CondBr s10
+      => bb6, bb5
     bb4:
-      <Call> (f36, g2)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g2    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
     bb5:
-      <Ret> (s9)
+      Ret s9
     bb6:
-      <Call> (f37, g3)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g3    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f1] add8_args_u32(s0: i32, s1: i32, s2: i32, s3: i32, s4: i32, s5: i32, s6: i32, s7: i32) -> i32 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s8: i32
-      <CMPult> (s8, s0) -> s9: bool
-      <CondBr> (s9)
-      -> bb2, bb1
+      Add s0, s1 -> s8: i32
+      CMPult s8, s0 -> s9: Bool
+      CondBr s9
+      => bb2, bb1
     bb1:
-      <Add> (s8, s2) -> s10: i32
-      <CMPult> (s10, s8) -> s11: bool
-      <CondBr> (s11)
-      -> bb4, bb3
+      Add s8, s2 -> s10: i32
+      CMPult s10, s8 -> s11: Bool
+      CondBr s11
+      => bb4, bb3
     bb2:
-      <Call> (f35, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g4    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Add> (s10, s3) -> s12: i32
-      <CMPult> (s12, s10) -> s13: bool
-      <CondBr> (s13)
-      -> bb6, bb5
+      Add s10, s3 -> s12: i32
+      CMPult s12, s10 -> s13: Bool
+      CondBr s13
+      => bb6, bb5
     bb4:
-      <Call> (f35, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g5    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb5:
-      <Add> (s12, s4) -> s14: i32
-      <CMPult> (s14, s12) -> s15: bool
-      <CondBr> (s15)
-      -> bb8, bb7
+      Add s12, s4 -> s14: i32
+      CMPult s14, s12 -> s15: Bool
+      CondBr s15
+      => bb8, bb7
     bb6:
-      <Call> (f35, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g6    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb7:
-      <Add> (s14, s5) -> s16: i32
-      <CMPult> (s16, s14) -> s17: bool
-      <CondBr> (s17)
-      -> bb10, bb9
+      Add s14, s5 -> s16: i32
+      CMPult s16, s14 -> s17: Bool
+      CondBr s17
+      => bb10, bb9
     bb8:
-      <Call> (f35, g7)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g7    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb9:
-      <Add> (s16, s6) -> s18: i32
-      <CMPult> (s18, s16) -> s19: bool
-      <CondBr> (s19)
-      -> bb12, bb11
+      Add s16, s6 -> s18: i32
+      CMPult s18, s16 -> s19: Bool
+      CondBr s19
+      => bb12, bb11
     bb10:
-      <Call> (f35, g8)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g8    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb11:
-      <Add> (s18, s7) -> s20: i32
-      <CMPult> (s20, s18) -> s21: bool
-      <CondBr> (s21)
-      -> bb14, bb13
+      Add s18, s7 -> s20: i32
+      CMPult s20, s18 -> s21: Bool
+      CondBr s21
+      => bb14, bb13
     bb12:
-      <Call> (f35, g9)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g9    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb13:
-      <Ret> (s20)
+      Ret s20
     bb14:
-      <Call> (f35, g10)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g10    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f2] add_i16(s0: i16, s1: i16) -> i16 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i16
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i16
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g11)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g11    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f3] add_i32(s0: i32, s1: i32) -> i32 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i32
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i32
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g12)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g12    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f4] add_i64(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i64
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i64
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g13)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g13    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f5] add_i8(s0: i8, s1: i8) -> i8 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i8
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i8
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g14    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f6] add_then_sub_u32(s0: i32, s1: i32, s2: i32) -> i32 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s3: i32
-      <CMPult> (s3, s0) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Add s0, s1 -> s3: i32
+      CMPult s3, s0 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <Sub> (s3, s2) -> s5: i32
-      <CMPult> (s3, s2) -> s6: bool
-      <CondBr> (s6)
-      -> bb4, bb3
+      Sub s3, s2 -> s5: i32
+      CMPult s3, s2 -> s6: Bool
+      CondBr s6
+      => bb4, bb3
     bb2:
-      <Call> (f35, g15)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g15    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Ret> (s5)
+      Ret s5
     bb4:
-      <Call> (f37, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g16    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f7] add_then_sub_u8(s0: i8, s1: i8, s2: i8) -> i8 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s3: i8
-      <CMPult> (s3, s0) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Add s0, s1 -> s3: i8
+      CMPult s3, s0 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <Sub> (s3, s2) -> s5: i8
-      <CMPult> (s3, s2) -> s6: bool
-      <CondBr> (s6)
-      -> bb4, bb3
+      Sub s3, s2 -> s5: i8
+      CMPult s3, s2 -> s6: Bool
+      CondBr s6
+      => bb4, bb3
     bb2:
-      <Call> (f35, g17)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g17    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Ret> (s5)
+      Ret s5
     bb4:
-      <Call> (f37, g18)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g18    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f8] add_twice_u32(s0: i32, s1: i32) -> i32 {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Br> ()
-      -> bb8
+      Br 
+      => bb8
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Add> (s0, s1) -> s6: i32
-      <CMPult> (s6, s0) -> s7: bool
-      <CondBr> (s7)
-      -> bb5, bb4
+      Add s0, s1 -> s6: i32
+      CMPult s6, s0 -> s7: Bool
+      CondBr s7
+      => bb5, bb4
     bb4:
-      <Br> ()
-      -> bb2
+      Br 
+      => bb2
     bb5:
-      <Call> (f35, g20)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g20    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb6:
-      <Ret> (s10)
+      Ret s10
     bb7:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb8:
-      <Add> (s6, s1) -> s10: i32
-      <CMPult> (s10, s6) -> s11: bool
-      <CondBr> (s11)
-      -> bb10, bb9
+      Add s6, s1 -> s10: i32
+      CMPult s10, s6 -> s11: Bool
+      CondBr s11
+      => bb10, bb9
     bb9:
-      <Br> ()
-      -> bb7
+      Br 
+      => bb7
     bb10:
-      <Call> (f35, g20)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g20    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f9] add_u16(s0: i16, s1: i16) -> i16 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i16
-      <CMPult> (s2, s0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i16
+      CMPult s2, s0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g19)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g19    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f10] add_u32(s0: i32, s1: i32) -> i32 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i32
-      <CMPult> (s2, s0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i32
+      CMPult s2, s0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g20)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g20    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f11] add_u64(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i64
-      <CMPult> (s2, s0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i64
+      CMPult s2, s0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g21)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g21    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f12] add_u8(s0: i8, s1: i8) -> i8 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i8
-      <CMPult> (s2, s0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i8
+      CMPult s2, s0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g22)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g22    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f13] add_usize(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i64
-      <CMPult> (s2, s0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, s1 -> s2: i64
+      CMPult s2, s0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f35, g23)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g23    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
-[f14] branchy_i32(s0: i32, s1: i32, s2: bool !zext) -> i32 {
+[f14] branchy_i32(s0: i32, s1: i32, s2: Bool !zext) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CondBr> (s2)
-      -> bb2, bb1
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Sub> (s0, s1) -> s3: i32
-      <OverflowCheck> (1) -> s4: bool
-      <CondBr> (s4)
-      -> bb4, bb3
+      Sub s0, s1 -> s3: i32
+      OverflowCheck 1 -> s4: Bool
+      CondBr s4
+      => bb4, bb3
     bb2:
-      <Mul> (s0, s1) -> s5: i32
-      <OverflowCheck> (1) -> s6: bool
-      <CondBr> (s6)
-      -> bb7, bb6
+      Mul s0, s1 -> s5: i32
+      OverflowCheck 1 -> s6: Bool
+      CondBr s6
+      => bb7, bb6
     bb3:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb4:
-      <Call> (f37, g24)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g24    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb5:
-      phi [(bb3, s3), (bb6, s5)] -> p0: i32
-      <Ret> (p0)
+      phi (bb3, s3), (bb6, s5) -> p0: i32
+      Ret p0
     bb6:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb7:
-      <Call> (f36, g25)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g25    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f15] mul_add_i32(s0: i32, s1: i32, s2: i32) -> i32 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s3: i32
-      <OverflowCheck> (1) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Mul s0, s1 -> s3: i32
+      OverflowCheck 1 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <Add> (s3, s2) -> s5: i32
-      <OverflowCheck> (1) -> s6: bool
-      <CondBr> (s6)
-      -> bb4, bb3
+      Add s3, s2 -> s5: i32
+      OverflowCheck 1 -> s6: Bool
+      CondBr s6
+      => bb4, bb3
     bb2:
-      <Call> (f36, g26)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g26    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
     bb3:
-      <Ret> (s5)
+      Ret s5
     bb4:
-      <Call> (f35, g27)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g27    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f16] mul_i16(s0: i16, s1: i16) -> i16 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i16
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i16
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g28)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g28    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f17] mul_i32(s0: i32, s1: i32) -> i32 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i32
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i32
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g29)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g29    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f18] mul_i64(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i64
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i64
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g30)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g30    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f19] mul_i8(s0: i8, s1: i8) -> i8 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i8
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i8
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g31)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g31    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f20] mul_isize(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i64
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i64
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g32)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g32    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f21] mul_u16(s0: i16, s1: i16) -> i16 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i16
-      <OverflowCheck> (0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i16
+      OverflowCheck 0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g33)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g33    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f22] mul_u32(s0: i32, s1: i32) -> i32 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i32
-      <OverflowCheck> (0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i32
+      OverflowCheck 0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g34)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g34    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f23] mul_u64(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i64
-      <OverflowCheck> (0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i64
+      OverflowCheck 0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g35)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g35    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f24] mul_u8(s0: i8, s1: i8) -> i8 {
   basic blocks:
     bb0:
-      <Mul> (s0, s1) -> s2: i8
-      <OverflowCheck> (0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, s1 -> s2: i8
+      OverflowCheck 0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f36, g36)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      <Unreachable> ()
+      Call f36, g36    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      Unreachable 
 }
 
 [f25] sub_i16(s0: i16, s1: i16) -> i16 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i16
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i16
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g37)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g37    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f26] sub_i32(s0: i32, s1: i32) -> i32 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i32
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i32
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g38)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g38    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f27] sub_i64(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i64
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i64
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g39)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g39    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f28] sub_i8(s0: i8, s1: i8) -> i8 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i8
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i8
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g40)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g40    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f29] sub_u16(s0: i16, s1: i16) -> i16 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i16
-      <CMPult> (s0, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i16
+      CMPult s0, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g41)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g41    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f30] sub_u32(s0: i32, s1: i32) -> i32 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i32
-      <CMPult> (s0, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i32
+      CMPult s0, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g42)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g42    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f31] sub_u64(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i64
-      <CMPult> (s0, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i64
+      CMPult s0, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g43)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g43    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f32] sub_u8(s0: i8, s1: i8) -> i8 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i8
-      <CMPult> (s0, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i8
+      CMPult s0, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g44)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g44    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f33] sub_usize(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Sub> (s0, s1) -> s2: i64
-      <CMPult> (s0, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Sub s0, s1 -> s2: i64
+      CMPult s0, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2)
+      Ret s2
     bb2:
-      <Call> (f37, g45)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f37, g45    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f34] sum_to_u8(s0: i8) -> i8 {
@@ -616,35 +616,35 @@
     a1 = size: 1, align: 1
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb1:
-      phi [(bb0, [i8 1]), (bb6, s9)] -> p0: i8
-      phi [(bb0, [i8 0]), (bb6, s6)] -> p1: i8
-      <CMPule> (p0, s0) -> s2: bool
-      <CondBr> (s2)
-      -> bb3, bb2
+      phi (bb0, [i8 1]), (bb6, s9) -> p0: i8
+      phi (bb0, [i8 0]), (bb6, s6) -> p1: i8
+      CMPule p0, s0 -> s2: Bool
+      CondBr s2
+      => bb3, bb2
     bb2:
-      <Ret> (p1)
+      Ret p1
     bb3:
-      <Add> (p1, p0) -> s6: i8
-      <CMPult> (s6, p1) -> s7: bool
-      <CondBr> (s7)
-      -> bb5, bb4
+      Add p1, p0 -> s6: i8
+      CMPult s6, p1 -> s7: Bool
+      CondBr s7
+      => bb5, bb4
     bb4:
-      <Add> (p0, [i8 1]) -> s9: i8
-      <CMPult> (s9, p0) -> s10: bool
-      <CondBr> (s10)
-      -> bb7, bb6
+      Add p0, [i8 1] -> s9: i8
+      CMPult s9, p0 -> s10: Bool
+      CondBr s10
+      => bb7, bb6
     bb5:
-      <Call> (f35, g46)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g46    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb6:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb7:
-      <Call> (f35, g47)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f35, g47    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f35] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow(s0: ptr) !extern

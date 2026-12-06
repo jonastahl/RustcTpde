@@ -3,19 +3,19 @@
     a0 = size: 16, align: 8
   basic blocks:
     bb0:
-      <CMPugt> (s0, [i32 100]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPugt s0, [i32 100] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i64 1085102592571150095]), (bb2, [i64 -1085102592571150096])] -> p0: i64
-      phi [(bb1, [i8 -14]), (bb2, [i8 -15])] -> p1: i8
-      <Ret> (p0, p1)
+      phi (bb1, [i64 1085102592571150095]), (bb2, [i64 -1085102592571150096]) -> p0: i64
+      phi (bb1, [i8 -14]), (bb2, [i8 -15]) -> p1: i8
+      Ret p0, p1
 }
 
 [f1] find_user_by_age(s0: i32) -> (i64, i8) {
@@ -23,36 +23,36 @@
     a0 = size: 16, align: 8
   basic blocks:
     bb0:
-      <CMPugt> (s0, [i32 100]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPugt s0, [i32 100] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Store> ([i128 4465197168430282641167], a0, 8)
-      <Br> ()
-      -> bb3
+      Store [i128 4465197168430282641167], a0, 8
+      Br 
+      => bb3
     bb2:
-      <Store> ([i128 4463026963245140340976], a0, 8)
-      <Br> ()
-      -> bb3
+      Store [i128 4463026963245140340976], a0, 8
+      Br 
+      => bb3
     bb3:
-      <Load> (a0, 8) -> s2: i64
-      <GEP> (a0, 8, [i64 1]) -> s3: i64
-      <Load> (s3, 8) -> s4: i8
-      <Ret> (s2, s4)
+      Load a0, 8 -> s2: i64
+      GEP a0, 8, [i64 1] -> s3: i64
+      Load s3, 8 -> s4: i8
+      Ret s2, s4
 }
 
 [f2] increase_age(s0: i64, s1: i8) -> (i64, i8) {
   basic blocks:
     bb0:
-      <Add> (s1, [i8 1]) -> s2: i8
-      <CMPult> (s2, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s1, [i8 1] -> s2: i8
+      CMPult s2, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s0, s2)
+      Ret s0, s2
     bb2:
-      <Call> (f3, g0)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f3, g0    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f3] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow(s0: ptr) !extern

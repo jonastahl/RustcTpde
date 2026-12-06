@@ -1,15 +1,15 @@
 [f0] _RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: ptr) -> i64 !internal !dso_local !always_inline !never_delete {
   basic blocks:
     bb0:
-      <GEP> (s0, 8, s1) -> s3: i64
-      <Ret> (s3)
+      GEP s0, 8, s1 -> s3: i64
+      Ret s3
 }
 
 [f1] _RNvMs8_NtCs5bICpQ07Uc4_4core3numo12wrapping_add(s0: i128, s1: i128) -> i128 !internal !dso_local !always_inline !dead {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s2: i128
-      <Ret> (s2)
+      Add s0, s1 -> s2: i128
+      Ret s2
 }
 
 [f2] ackermann(s0: i64, s1: i64) -> i64 {
@@ -17,82 +17,82 @@
     a0 = size: 8, align: 8
   basic blocks:
     bb0:
-      <CMPeq> (s0, [i64 0]) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, [i64 0] -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <CMPeq> (s1, [i64 0]) -> s3: bool
-      <CondBr> (s3)
-      -> bb4, bb3
+      CMPeq s1, [i64 0] -> s3: Bool
+      CondBr s3
+      => bb4, bb3
     bb2:
-      <Add> (s1, [i64 1]) -> s13: i64
-      <CMPult> (s13, s1) -> s14: bool
-      <CondBr> (s14)
-      -> bb13, bb12
+      Add s1, [i64 1] -> s13: i64
+      CMPult s13, s1 -> s14: Bool
+      CondBr s14
+      => bb13, bb12
     bb3:
-      <Sub> (s0, [i64 1]) -> s4: i64
-      <CMPult> (s0, [i64 1]) -> s5: bool
-      <CondBr> (s5)
-      -> bb6, bb5
+      Sub s0, [i64 1] -> s4: i64
+      CMPult s0, [i64 1] -> s5: Bool
+      CondBr s5
+      => bb6, bb5
     bb4:
-      <Sub> (s0, [i64 1]) -> s10: i64
-      <CMPult> (s0, [i64 1]) -> s11: bool
-      <CondBr> (s11)
-      -> bb11, bb10
+      Sub s0, [i64 1] -> s10: i64
+      CMPult s0, [i64 1] -> s11: Bool
+      CondBr s11
+      => bb11, bb10
     bb5:
-      <Sub> (s1, [i64 1]) -> s6: i64
-      <CMPult> (s1, [i64 1]) -> s7: bool
-      <CondBr> (s7)
-      -> bb8, bb7
+      Sub s1, [i64 1] -> s6: i64
+      CMPult s1, [i64 1] -> s7: Bool
+      CondBr s7
+      => bb8, bb7
     bb6:
-      <Call> (f56, g0)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g0    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb7:
-      <Call> (f2, s0, s6) -> s8: i64    @ackermann
-      <Call> (f2, s4, s8) -> s9: i64    @ackermann
-      <Br> ()
-      -> bb9
+      Call f2, s0, s6 -> s8: i64    @ackermann
+      Call f2, s4, s8 -> s9: i64    @ackermann
+      Br 
+      => bb9
     bb8:
-      <Call> (f56, g2)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g2    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb9:
-      phi [(bb7, s9), (bb10, s12), (bb12, s13)] -> p0: i64
-      <Ret> (p0)
+      phi (bb7, s9), (bb10, s12), (bb12, s13) -> p0: i64
+      Ret p0
     bb10:
-      <Call> (f2, s10, [i64 1]) -> s12: i64    @ackermann
-      <Br> ()
-      -> bb9
+      Call f2, s10, [i64 1] -> s12: i64    @ackermann
+      Br 
+      => bb9
     bb11:
-      <Call> (f56, g3)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g3    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb12:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb13:
-      <Call> (f57, g4)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g4    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f3] add3(s0: i64, s1: i64, s2: i64) -> i64 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s3: i64
-      <OverflowCheck> (1) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Add s0, s1 -> s3: i64
+      OverflowCheck 1 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <Add> (s3, s2) -> s5: i64
-      <OverflowCheck> (1) -> s6: bool
-      <CondBr> (s6)
-      -> bb4, bb3
+      Add s3, s2 -> s5: i64
+      OverflowCheck 1 -> s6: Bool
+      CondBr s6
+      => bb4, bb3
     bb2:
-      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g5    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Ret> (s5)
+      Ret s5
     bb4:
-      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g6    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f4] apply_binary(s0: ptr, s1: i64, s2: i64) -> i64 {
@@ -100,8 +100,8 @@
     ci0 = (_, _)
   basic blocks:
     bb0:
-      <Call> (s0, ci0, s1, s2) -> s3: i64
-      <Ret> (s3)
+      Call s0, ci0, s1, s2 -> s3: i64
+      Ret s3
 }
 
 [f5] apply_point(s0: ptr !sret(24, 8), s1: ptr, s2: ptr !byval(24, 8)) {
@@ -112,9 +112,9 @@
     ci1 = (!sret(24, 8), !byval(24, 8))
   basic blocks:
     bb0:
-      <Call> (s1, ci0, a0, s2)
-      <Call> (s1, ci1, s0, a0)
-      <Ret> ()
+      Call s1, ci0, a0, s2
+      Call s1, ci1, s0, a0
+      Ret 
 }
 
 [f6] apply_twice(s0: ptr, s1: i64, s2: i64) -> i64 {
@@ -124,10 +124,10 @@
     ci2 = (_, _)
   basic blocks:
     bb0:
-      <Call> (s0, ci0, s1, s2) -> s3: i64
-      <Call> (s0, ci1, s2, s1) -> s4: i64
-      <Call> (s0, ci2, s3, s4) -> s5: i64
-      <Ret> (s5)
+      Call s0, ci0, s1, s2 -> s3: i64
+      Call s0, ci1, s2, s1 -> s4: i64
+      Call s0, ci2, s3, s4 -> s5: i64
+      Ret s5
 }
 
 [f7] array4_sum(s0: i64, s1: i64) -> i32 {
@@ -136,76 +136,76 @@
     a0 = size: 16, align: 4
   basic blocks:
     bb0:
-      <Store> (s0, a0, 4)
-      <GEP> (a0, 1, [i64 8]) -> s2: i64
-      <Store> (s1, s2, 4)
-      <CMPult> ([i64 0], [i64 4]) -> s3: bool
-      <CondBr> (s3)
-      -> bb1, bb2
+      Store s0, a0, 4
+      GEP a0, 1, [i64 8] -> s2: i64
+      Store s1, s2, 4
+      CMPult [i64 0], [i64 4] -> s3: Bool
+      CondBr s3
+      => bb1, bb2
     bb1:
-      <GEP> (a0, 4, [i64 0]) -> s6: i64
-      <Load> (s6, 4) -> s7: i32
-      <CMPult> ([i64 1], [i64 4]) -> s8: bool
-      <CondBr> (s8)
-      -> bb5, bb6
+      GEP a0, 4, [i64 0] -> s6: i64
+      Load s6, 4 -> s7: i32
+      CMPult [i64 1], [i64 4] -> s8: Bool
+      CondBr s8
+      => bb5, bb6
     bb2:
-      <Invoke> (f59, [i64 0], [i64 4], g7)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      -> bb4, bb3
+      Invoke f59, [i64 0], [i64 4], g7    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s4: ptr, s5: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s4: ptr, s5: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <GEP> (a0, 4, [i64 1]) -> s9: i64
-      <Load> (s9, 4) -> s10: i32
-      <Add> (s7, s10) -> s11: i32
-      <OverflowCheck> (1) -> s12: bool
-      <CondBr> (s12)
-      -> bb8, bb7
+      GEP a0, 4, [i64 1] -> s9: i64
+      Load s9, 4 -> s10: i32
+      Add s7, s10 -> s11: i32
+      OverflowCheck 1 -> s12: Bool
+      CondBr s12
+      => bb8, bb7
     bb6:
-      <Invoke> (f59, [i64 1], [i64 4], g8)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      -> bb4, bb3
+      Invoke f59, [i64 1], [i64 4], g8    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      => bb4, bb3
     bb7:
-      <CMPult> ([i64 2], [i64 4]) -> s13: bool
-      <CondBr> (s13)
-      -> bb9, bb10
+      CMPult [i64 2], [i64 4] -> s13: Bool
+      CondBr s13
+      => bb9, bb10
     bb8:
-      <Invoke> (f57, g9)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g9    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb9:
-      <GEP> (a0, 4, [i64 2]) -> s14: i64
-      <Load> (s14, 4) -> s15: i32
-      <Add> (s11, s15) -> s16: i32
-      <OverflowCheck> (1) -> s17: bool
-      <CondBr> (s17)
-      -> bb12, bb11
+      GEP a0, 4, [i64 2] -> s14: i64
+      Load s14, 4 -> s15: i32
+      Add s11, s15 -> s16: i32
+      OverflowCheck 1 -> s17: Bool
+      CondBr s17
+      => bb12, bb11
     bb10:
-      <Invoke> (f59, [i64 2], [i64 4], g10)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      -> bb4, bb3
+      Invoke f59, [i64 2], [i64 4], g10    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      => bb4, bb3
     bb11:
-      <CMPult> ([i64 3], [i64 4]) -> s18: bool
-      <CondBr> (s18)
-      -> bb13, bb14
+      CMPult [i64 3], [i64 4] -> s18: Bool
+      CondBr s18
+      => bb13, bb14
     bb12:
-      <Invoke> (f57, g11)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g11    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb13:
-      <GEP> (a0, 4, [i64 3]) -> s19: i64
-      <Load> (s19, 4) -> s20: i32
-      <Add> (s16, s20) -> s21: i32
-      <OverflowCheck> (1) -> s22: bool
-      <CondBr> (s22)
-      -> bb16, bb15
+      GEP a0, 4, [i64 3] -> s19: i64
+      Load s19, 4 -> s20: i32
+      Add s16, s20 -> s21: i32
+      OverflowCheck 1 -> s22: Bool
+      CondBr s22
+      => bb16, bb15
     bb14:
-      <Invoke> (f59, [i64 3], [i64 4], g12)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      -> bb4, bb3
+      Invoke f59, [i64 3], [i64 4], g12    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      => bb4, bb3
     bb15:
-      <Ret> (s21)
+      Ret s21
     bb16:
-      <Invoke> (f57, g13)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g13    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f8] big_struct_from_args(s0: ptr !sret(64, 8), s1: i64, s2: i64, s3: f64) {
@@ -213,97 +213,97 @@
     a0 = size: 64, align: 8
   basic blocks:
     bb0:
-      <Add> (s1, s2) -> s4: i64
-      <CMPult> (s4, s1) -> s5: bool
-      <CondBr> (s5)
-      -> bb2, bb1
+      Add s1, s2 -> s4: i64
+      CMPult s4, s1 -> s5: Bool
+      CondBr s5
+      => bb2, bb1
     bb1:
-      <fTou_sat> (s3) -> s6: i64
-      <Add> (s4, s6) -> s7: i64
-      <CMPult> (s7, s4) -> s8: bool
-      <CondBr> (s8)
-      -> bb4, bb3
+      fTou_sat s3 -> s6: i64
+      Add s4, s6 -> s7: i64
+      CMPult s7, s4 -> s8: Bool
+      CondBr s8
+      => bb4, bb3
     bb2:
-      <Call> (f57, g14)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g14    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Add> (s7, [i64 1]) -> s9: i64
-      <CMPult> (s9, s7) -> s10: bool
-      <CondBr> (s10)
-      -> bb6, bb5
+      Add s7, [i64 1] -> s9: i64
+      CMPult s9, s7 -> s10: Bool
+      CondBr s10
+      => bb6, bb5
     bb4:
-      <Call> (f57, g15)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g15    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb5:
-      <Add> (s7, [i64 2]) -> s11: i64
-      <CMPult> (s11, s7) -> s12: bool
-      <CondBr> (s12)
-      -> bb8, bb7
+      Add s7, [i64 2] -> s11: i64
+      CMPult s11, s7 -> s12: Bool
+      CondBr s12
+      => bb8, bb7
     bb6:
-      <Call> (f57, g16)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g16    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb7:
-      <Add> (s7, [i64 3]) -> s13: i64
-      <CMPult> (s13, s7) -> s14: bool
-      <CondBr> (s14)
-      -> bb10, bb9
+      Add s7, [i64 3] -> s13: i64
+      CMPult s13, s7 -> s14: Bool
+      CondBr s14
+      => bb10, bb9
     bb8:
-      <Call> (f57, g17)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g17    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb9:
-      <Add> (s7, [i64 4]) -> s15: i64
-      <CMPult> (s15, s7) -> s16: bool
-      <CondBr> (s16)
-      -> bb12, bb11
+      Add s7, [i64 4] -> s15: i64
+      CMPult s15, s7 -> s16: Bool
+      CondBr s16
+      => bb12, bb11
     bb10:
-      <Call> (f57, g18)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g18    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb11:
-      <Add> (s7, [i64 5]) -> s17: i64
-      <CMPult> (s17, s7) -> s18: bool
-      <CondBr> (s18)
-      -> bb14, bb13
+      Add s7, [i64 5] -> s17: i64
+      CMPult s17, s7 -> s18: Bool
+      CondBr s18
+      => bb14, bb13
     bb12:
-      <Call> (f57, g19)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g19    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb13:
-      <Add> (s7, [i64 6]) -> s19: i64
-      <CMPult> (s19, s7) -> s20: bool
-      <CondBr> (s20)
-      -> bb16, bb15
+      Add s7, [i64 6] -> s19: i64
+      CMPult s19, s7 -> s20: Bool
+      CondBr s20
+      => bb16, bb15
     bb14:
-      <Call> (f57, g20)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g20    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb15:
-      <Add> (s7, [i64 7]) -> s21: i64
-      <CMPult> (s21, s7) -> s22: bool
-      <CondBr> (s22)
-      -> bb18, bb17
+      Add s7, [i64 7] -> s21: i64
+      CMPult s21, s7 -> s22: Bool
+      CondBr s22
+      => bb18, bb17
     bb16:
-      <Call> (f57, g21)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g21    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb17:
-      <GEP> (a0, 8, [i64 0]) -> s23: i64
-      <Store> (s7, s23, 8)
-      <GEP> (a0, 8, [i64 1]) -> s24: i64
-      <Store> (s9, s24, 8)
-      <GEP> (a0, 8, [i64 2]) -> s25: i64
-      <Store> (s11, s25, 8)
-      <GEP> (a0, 8, [i64 3]) -> s26: i64
-      <Store> (s13, s26, 8)
-      <GEP> (a0, 8, [i64 4]) -> s27: i64
-      <Store> (s15, s27, 8)
-      <GEP> (a0, 8, [i64 5]) -> s28: i64
-      <Store> (s17, s28, 8)
-      <GEP> (a0, 8, [i64 6]) -> s29: i64
-      <Store> (s19, s29, 8)
-      <GEP> (a0, 8, [i64 7]) -> s30: i64
-      <Store> (s21, s30, 8)
-      <Copy> (s0, a0, [i64 64])
-      <Ret> ()
+      GEP a0, 8, [i64 0] -> s23: i64
+      Store s7, s23, 8
+      GEP a0, 8, [i64 1] -> s24: i64
+      Store s9, s24, 8
+      GEP a0, 8, [i64 2] -> s25: i64
+      Store s11, s25, 8
+      GEP a0, 8, [i64 3] -> s26: i64
+      Store s13, s26, 8
+      GEP a0, 8, [i64 4] -> s27: i64
+      Store s15, s27, 8
+      GEP a0, 8, [i64 5] -> s28: i64
+      Store s17, s28, 8
+      GEP a0, 8, [i64 6] -> s29: i64
+      Store s19, s29, 8
+      GEP a0, 8, [i64 7] -> s30: i64
+      Store s21, s30, 8
+      Copy s0, a0, [i64 64]
+      Ret 
     bb18:
-      <Call> (f57, g22)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g22    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f9] big_struct_roundtrip(s0: i64) -> i64 {
@@ -311,41 +311,41 @@
     a0 = size: 64, align: 8
   basic blocks:
     bb0:
-      <Call> (f39, a0, s0)    @return_big_struct
-      <Br> ()
-      -> bb3
+      Call f39, a0, s0    @return_big_struct
+      Br 
+      => bb3
     bb1:
-      <Ret> (s9)
+      Ret s9
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb4:
-      <GEP> (a0, 8, [i64 0]) -> s4: i64
-      <Load> (s4, 8) -> s5: i64
-      <Br> ()
-      -> bb6
+      GEP a0, 8, [i64 0] -> s4: i64
+      Load s4, 8 -> s5: i64
+      Br 
+      => bb6
     bb5:
-      <Call> (f59, [i64 0], [i64 8], g34)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      <Unreachable> ()
+      Call f59, [i64 0], [i64 8], g34    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
     bb6:
-      <GEP> (a0, 8, [i64 7]) -> s7: i64
-      <Load> (s7, 8) -> s8: i64
-      <Add> (s5, s8) -> s9: i64
-      <CMPult> (s9, s5) -> s10: bool
-      <CondBr> (s10)
-      -> bb9, bb8
+      GEP a0, 8, [i64 7] -> s7: i64
+      Load s7, 8 -> s8: i64
+      Add s5, s8 -> s9: i64
+      CMPult s9, s5 -> s10: Bool
+      CondBr s10
+      => bb9, bb8
     bb7:
-      <Call> (f59, [i64 7], [i64 8], g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      <Unreachable> ()
+      Call f59, [i64 7], [i64 8], g35    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
     bb8:
-      <Br> ()
-      -> bb2
+      Br 
+      => bb2
     bb9:
-      <Call> (f57, g36)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g36    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f10] bytes3_bump(s0: i32) -> i32 {
@@ -355,49 +355,49 @@
     a1 = size: 4, align: 1
   basic blocks:
     bb0:
-      <Store> (s0, a0, 1)
-      <Load> (a0, 1) -> s1: i8
-      <Add> (s1, [i8 1]) -> s2: i8
-      <CMPult> (s2, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Store s0, a0, 1
+      Load a0, 1 -> s1: i8
+      Add s1, [i8 1] -> s2: i8
+      CMPult s2, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <GEP> (a0, 1, [i64 1]) -> s6: i64
-      <Load> (s6, 1) -> s7: i8
-      <Add> (s7, [i8 2]) -> s8: i8
-      <CMPult> (s8, s7) -> s9: bool
-      <CondBr> (s9)
-      -> bb6, bb5
+      GEP a0, 1, [i64 1] -> s6: i64
+      Load s6, 1 -> s7: i8
+      Add s7, [i8 2] -> s8: i8
+      CMPult s8, s7 -> s9: Bool
+      CondBr s9
+      => bb6, bb5
     bb2:
-      <Invoke> (f57, g23)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g23    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s4: ptr, s5: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s4: ptr, s5: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <GEP> (a0, 1, [i64 2]) -> s10: i64
-      <Load> (s10, 1) -> s11: i8
-      <Add> (s11, [i8 3]) -> s12: i8
-      <CMPult> (s12, s11) -> s13: bool
-      <CondBr> (s13)
-      -> bb8, bb7
+      GEP a0, 1, [i64 2] -> s10: i64
+      Load s10, 1 -> s11: i8
+      Add s11, [i8 3] -> s12: i8
+      CMPult s12, s11 -> s13: Bool
+      CondBr s13
+      => bb8, bb7
     bb6:
-      <Invoke> (f57, g24)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g24    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb7:
-      <Store> (s2, a1, 1)
-      <GEP> (a1, 1, [i64 1]) -> s14: i64
-      <Store> (s8, s14, 1)
-      <GEP> (a1, 1, [i64 2]) -> s15: i64
-      <Store> (s12, s15, 1)
-      <Load> (a1, 1) -> s16: i32
-      <Ret> (s16)
+      Store s2, a1, 1
+      GEP a1, 1, [i64 1] -> s14: i64
+      Store s8, s14, 1
+      GEP a1, 1, [i64 2] -> s15: i64
+      Store s12, s15, 1
+      Load a1, 1 -> s16: i32
+      Ret s16
     bb8:
-      <Invoke> (f57, g25)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g25    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f11] bytes3_sum(s0: i32) -> i32 {
@@ -406,57 +406,57 @@
     a0 = size: 4, align: 1
   basic blocks:
     bb0:
-      <Store> (s0, a0, 1)
-      <Load> (a0, 1) -> s1: i8
-      <zExt> (s1) -> s2: i32
-      <GEP> (a0, 1, [i64 1]) -> s3: i64
-      <Load> (s3, 1) -> s4: i8
-      <zExt> (s4) -> s5: i32
-      <Add> (s2, s5) -> s6: i32
-      <CMPult> (s6, s2) -> s7: bool
-      <CondBr> (s7)
-      -> bb2, bb1
+      Store s0, a0, 1
+      Load a0, 1 -> s1: i8
+      zExt s1 -> s2: i32
+      GEP a0, 1, [i64 1] -> s3: i64
+      Load s3, 1 -> s4: i8
+      zExt s4 -> s5: i32
+      Add s2, s5 -> s6: i32
+      CMPult s6, s2 -> s7: Bool
+      CondBr s7
+      => bb2, bb1
     bb1:
-      <GEP> (a0, 1, [i64 2]) -> s10: i64
-      <Load> (s10, 1) -> s11: i8
-      <zExt> (s11) -> s12: i32
-      <Add> (s6, s12) -> s13: i32
-      <CMPult> (s13, s6) -> s14: bool
-      <CondBr> (s14)
-      -> bb6, bb5
+      GEP a0, 1, [i64 2] -> s10: i64
+      Load s10, 1 -> s11: i8
+      zExt s11 -> s12: i32
+      Add s6, s12 -> s13: i32
+      CMPult s13, s6 -> s14: Bool
+      CondBr s14
+      => bb6, bb5
     bb2:
-      <Invoke> (f57, g26)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g26    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s8: ptr, s9: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s8: ptr, s9: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <Ret> (s13)
+      Ret s13
     bb6:
-      <Invoke> (f57, g27)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g27    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f12] c_abi_point_transformer(s0: ptr !sret(24, 8), s1: ptr !byval(24, 8)) {
   basic blocks:
     bb0:
-      <Load> (s1, 8) -> s2: f64
-      <fMul> (s2, [f64 2]) -> s3: f64
-      <GEP> (s1, 1, [i64 8]) -> s4: i64
-      <Load> (s4, 8) -> s5: f64
-      <fMul> (s5, [f64 2]) -> s6: f64
-      <GEP> (s1, 1, [i64 16]) -> s7: i64
-      <Load> (s7, 8) -> s8: f64
-      <fMul> (s8, [f64 2]) -> s9: f64
-      <Store> (s3, s0, 8)
-      <GEP> (s0, 1, [i64 8]) -> s10: i64
-      <Store> (s6, s10, 8)
-      <GEP> (s0, 1, [i64 16]) -> s11: i64
-      <Store> (s9, s11, 8)
-      <Ret> ()
+      Load s1, 8 -> s2: f64
+      fMul s2, [f64 2] -> s3: f64
+      GEP s1, 1, [i64 8] -> s4: i64
+      Load s4, 8 -> s5: f64
+      fMul s5, [f64 2] -> s6: f64
+      GEP s1, 1, [i64 16] -> s7: i64
+      Load s7, 8 -> s8: f64
+      fMul s8, [f64 2] -> s9: f64
+      Store s3, s0, 8
+      GEP s0, 1, [i64 8] -> s10: i64
+      Store s6, s10, 8
+      GEP s0, 1, [i64 16] -> s11: i64
+      Store s9, s11, 8
+      Ret 
 }
 
 [f13] call_external_big(s0: i64) -> i64 {
@@ -465,15 +465,15 @@
     a0 = size: 64, align: 8
   basic blocks:
     bb0:
-      <Invoke> (f39, a0, s0)    @return_big_struct
-      -> bb2, bb1
+      Invoke f39, a0, s0    @return_big_struct
+      => bb2, bb1
     bb1:
-      <LandingPad> (1) -> s1: ptr, s2: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s1: ptr, s2: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb2:
-      <Call> (f61, a0) -> s3: i64    @external_big
-      <Ret> (s3)
+      Call f61, a0 -> s3: i64    @external_big
+      Ret s3
 }
 
 [f14] call_external_chain(s0: f64) -> f64 {
@@ -481,45 +481,45 @@
     a0 = size: 24, align: 8
   basic blocks:
     bb0:
-      <Call> (f62, a0, s0)    @external_make_point
-      <Call> (f63, a0, [f64 2]) -> s1: f64    @external_c_computation
-      <Ret> (s1)
+      Call f62, a0, s0    @external_make_point
+      Call f63, a0, [f64 2] -> s1: f64    @external_c_computation
+      Ret s1
 }
 
 [f15] call_external_many_args() -> i64 {
   basic blocks:
     bb0:
-      <Call> (f64, [i64 1], [i64 2], [i64 3], [i64 4], [i64 5], [i64 6], [i64 7], [i64 8], [f64 9], [f64 10]) -> s0: i64    @external_many_args
-      <Ret> (s0)
+      Call f64, [i64 1], [i64 2], [i64 3], [i64 4], [i64 5], [i64 6], [i64 7], [i64 8], [f64 9], [f64 10] -> s0: i64    @external_many_args
+      Ret s0
 }
 
 [f16] callback_target(s0: i64, s1: i64) -> i64 !never_delete {
   personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Mul> (s0, [i64 10]) -> s2: i64
-      <OverflowCheck> (1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Mul s0, [i64 10] -> s2: i64
+      OverflowCheck 1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Add> (s2, s1) -> s6: i64
-      <OverflowCheck> (1) -> s7: bool
-      <CondBr> (s7)
-      -> bb6, bb5
+      Add s2, s1 -> s6: i64
+      OverflowCheck 1 -> s7: Bool
+      CondBr s7
+      => bb6, bb5
     bb2:
-      <Invoke> (f65, g28)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      -> bb4, bb3
+      Invoke f65, g28    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s4: ptr, s5: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s4: ptr, s5: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <Ret> (s6)
+      Ret s6
     bb6:
-      <Invoke> (f57, g29)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g29    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f17] consume_big_and_args(s0: ptr, s1: i64, s2: f64) -> f64 {
@@ -528,100 +528,100 @@
     a1 = size: 8, align: 8
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb1:
-      phi [(bb0, [i64 0]), (bb10, s18)] -> p0: i64
-      phi [(bb0, [i64 0]), (bb10, s15)] -> p1: i64
-      <CMPult> (p0, [i64 8]) -> s4: bool
-      <CondBr> (s4)
-      -> bb3, bb2
+      phi (bb0, [i64 0]), (bb10, s18) -> p0: i64
+      phi (bb0, [i64 0]), (bb10, s15) -> p1: i64
+      CMPult p0, [i64 8] -> s4: Bool
+      CondBr s4
+      => bb3, bb2
     bb2:
-      <Add> (p1, s1) -> s6: i64
-      <CMPult> (s6, p1) -> s7: bool
-      <CondBr> (s7)
-      -> bb5, bb4
+      Add p1, s1 -> s6: i64
+      CMPult s6, p1 -> s7: Bool
+      CondBr s7
+      => bb5, bb4
     bb3:
-      <CMPult> (p0, [i64 8]) -> s11: bool
-      <CondBr> (s11)
-      -> bb6, bb7
+      CMPult p0, [i64 8] -> s11: Bool
+      CondBr s11
+      => bb6, bb7
     bb4:
-      <uTof> (s6) -> s8: f64
-      <fAdd> (s8, s2) -> s9: f64
-      <Ret> (s9)
+      uTof s6 -> s8: f64
+      fAdd s8, s2 -> s9: f64
+      Ret s9
     bb5:
-      <Call> (f57, g30)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g30    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb6:
-      <GEP> (s0, 8, p0) -> s12: i64
-      <Load> (s12, 8) -> s13: i64
-      <Add> (p1, s13) -> s15: i64
-      <CMPult> (s15, p1) -> s16: bool
-      <CondBr> (s16)
-      -> bb9, bb8
+      GEP s0, 8, p0 -> s12: i64
+      Load s12, 8 -> s13: i64
+      Add p1, s13 -> s15: i64
+      CMPult s15, p1 -> s16: Bool
+      CondBr s16
+      => bb9, bb8
     bb7:
-      <Call> (f59, p0, [i64 8], g31)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      <Unreachable> ()
+      Call f59, p0, [i64 8], g31    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
     bb8:
-      <Add> (p0, [i64 1]) -> s18: i64
-      <CMPult> (s18, p0) -> s19: bool
-      <CondBr> (s19)
-      -> bb11, bb10
+      Add p0, [i64 1] -> s18: i64
+      CMPult s18, p0 -> s19: Bool
+      CondBr s19
+      => bb11, bb10
     bb9:
-      <Call> (f57, g32)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g32    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb10:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb11:
-      <Call> (f57, g33)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g33    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f18] consume_big_struct(s0: ptr) -> i64 {
   basic blocks:
     bb0:
-      <CMPult> ([i64 0], [i64 8]) -> s1: bool
-      <CondBr> (s1)
-      -> bb1, bb2
+      CMPult [i64 0], [i64 8] -> s1: Bool
+      CondBr s1
+      => bb1, bb2
     bb1:
-      <GEP> (s0, 8, [i64 0]) -> s2: i64
-      <Load> (s2, 8) -> s3: i64
-      <CMPult> ([i64 7], [i64 8]) -> s4: bool
-      <CondBr> (s4)
-      -> bb3, bb4
+      GEP s0, 8, [i64 0] -> s2: i64
+      Load s2, 8 -> s3: i64
+      CMPult [i64 7], [i64 8] -> s4: Bool
+      CondBr s4
+      => bb3, bb4
     bb2:
-      <Call> (f59, [i64 0], [i64 8], g34)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      <Unreachable> ()
+      Call f59, [i64 0], [i64 8], g34    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
     bb3:
-      <GEP> (s0, 8, [i64 7]) -> s5: i64
-      <Load> (s5, 8) -> s6: i64
-      <Add> (s3, s6) -> s7: i64
-      <CMPult> (s7, s3) -> s8: bool
-      <CondBr> (s8)
-      -> bb6, bb5
+      GEP s0, 8, [i64 7] -> s5: i64
+      Load s5, 8 -> s6: i64
+      Add s3, s6 -> s7: i64
+      CMPult s7, s3 -> s8: Bool
+      CondBr s8
+      => bb6, bb5
     bb4:
-      <Call> (f59, [i64 7], [i64 8], g35)    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
-      <Unreachable> ()
+      Call f59, [i64 7], [i64 8], g35    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
     bb5:
-      <Ret> (s7)
+      Ret s7
     bb6:
-      <Call> (f57, g36)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g36    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f19] editor(s0: i8, s1: i8) -> (i8, i8) {
   basic blocks:
     bb0:
-      <Add> (s0, [i8 1]) -> s2: i8
-      <CMPult> (s2, s0) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s0, [i8 1] -> s2: i8
+      CMPult s2, s0 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Ret> (s2, s1)
+      Ret s2, s1
     bb2:
-      <Call> (f57, g37)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g37    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f20] fib(s0: i64) -> i64 {
@@ -629,308 +629,308 @@
     a0 = size: 8, align: 8
   basic blocks:
     bb0:
-      <CMPule> (s0, [i64 2]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPule s0, [i64 2] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Sub> (s0, [i64 1]) -> s2: i64
-      <CMPult> (s0, [i64 1]) -> s3: bool
-      <CondBr> (s3)
-      -> bb4, bb3
+      Sub s0, [i64 1] -> s2: i64
+      CMPult s0, [i64 1] -> s3: Bool
+      CondBr s3
+      => bb4, bb3
     bb2:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb3:
-      <Call> (f20, s2) -> s4: i64    @fib
-      <Sub> (s0, [i64 2]) -> s5: i64
-      <CMPult> (s0, [i64 2]) -> s6: bool
-      <CondBr> (s6)
-      -> bb6, bb5
+      Call f20, s2 -> s4: i64    @fib
+      Sub s0, [i64 2] -> s5: i64
+      CMPult s0, [i64 2] -> s6: Bool
+      CondBr s6
+      => bb6, bb5
     bb4:
-      <Call> (f56, g38)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g38    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb5:
-      <Call> (f20, s5) -> s7: i64    @fib
-      <Add> (s4, s7) -> s8: i64
-      <CMPult> (s8, s4) -> s9: bool
-      <CondBr> (s9)
-      -> bb8, bb7
+      Call f20, s5 -> s7: i64    @fib
+      Add s4, s7 -> s8: i64
+      CMPult s8, s4 -> s9: Bool
+      CondBr s9
+      => bb8, bb7
     bb6:
-      <Call> (f56, g39)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g39    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb7:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb8:
-      <Call> (f57, g40)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g40    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb9:
-      phi [(bb2, s0), (bb7, s8)] -> p0: i64
-      <Ret> (p0)
+      phi (bb2, s0), (bb7, s8) -> p0: i64
+      Ret p0
 }
 
 [f21] get_callback() -> ptr {
   basic blocks:
     bb0:
-      <Ret> (f16)    @callback_target
+      Ret f16    @callback_target
 }
 
 [f22] i128_mix(s0: i128, s1: i64, s2: i128) -> i128 {
   basic blocks:
     bb0:
-      <sExt> (s1) -> s3: i128
-      <Add> (s0, s3) -> s4: i128
-      <OverflowCheck> (1) -> s5: bool
-      <CondBr> (s5)
-      -> bb2, bb1
+      sExt s1 -> s3: i128
+      Add s0, s3 -> s4: i128
+      OverflowCheck 1 -> s5: Bool
+      CondBr s5
+      => bb2, bb1
     bb1:
-      <Add> (s4, s2) -> s6: i128
-      <OverflowCheck> (1) -> s7: bool
-      <CondBr> (s7)
-      -> bb4, bb3
+      Add s4, s2 -> s6: i128
+      OverflowCheck 1 -> s7: Bool
+      CondBr s7
+      => bb4, bb3
     bb2:
-      <Call> (f57, g41)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g41    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Ret> (s6)
+      Ret s6
     bb4:
-      <Call> (f57, g42)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g42    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f23] interleaved_args(s0: i64, s1: f64, s2: i64, s3: f64, s4: i64, s5: f64, s6: i64, s7: f64, s8: i64, s9: f64, s10: i64, s11: f64) -> f64 {
   basic blocks:
     bb0:
-      <Add> (s0, s2) -> s12: i64
-      <OverflowCheck> (1) -> s13: bool
-      <CondBr> (s13)
-      -> bb2, bb1
+      Add s0, s2 -> s12: i64
+      OverflowCheck 1 -> s13: Bool
+      CondBr s13
+      => bb2, bb1
     bb1:
-      <Add> (s12, s4) -> s14: i64
-      <OverflowCheck> (1) -> s15: bool
-      <CondBr> (s15)
-      -> bb4, bb3
+      Add s12, s4 -> s14: i64
+      OverflowCheck 1 -> s15: Bool
+      CondBr s15
+      => bb4, bb3
     bb2:
-      <Call> (f57, g43)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g43    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Add> (s14, s6) -> s16: i64
-      <OverflowCheck> (1) -> s17: bool
-      <CondBr> (s17)
-      -> bb6, bb5
+      Add s14, s6 -> s16: i64
+      OverflowCheck 1 -> s17: Bool
+      CondBr s17
+      => bb6, bb5
     bb4:
-      <Call> (f57, g44)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g44    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb5:
-      <Add> (s16, s8) -> s18: i64
-      <OverflowCheck> (1) -> s19: bool
-      <CondBr> (s19)
-      -> bb8, bb7
+      Add s16, s8 -> s18: i64
+      OverflowCheck 1 -> s19: Bool
+      CondBr s19
+      => bb8, bb7
     bb6:
-      <Call> (f57, g45)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g45    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb7:
-      <Add> (s18, s10) -> s20: i64
-      <OverflowCheck> (1) -> s21: bool
-      <CondBr> (s21)
-      -> bb10, bb9
+      Add s18, s10 -> s20: i64
+      OverflowCheck 1 -> s21: Bool
+      CondBr s21
+      => bb10, bb9
     bb8:
-      <Call> (f57, g46)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g46    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb9:
-      <sTof> (s20) -> s22: f64
-      <fAdd> (s22, s1) -> s23: f64
-      <fAdd> (s23, s3) -> s24: f64
-      <fAdd> (s24, s5) -> s25: f64
-      <fAdd> (s25, s7) -> s26: f64
-      <fAdd> (s26, s9) -> s27: f64
-      <fAdd> (s27, s11) -> s28: f64
-      <Ret> (s28)
+      sTof s20 -> s22: f64
+      fAdd s22, s1 -> s23: f64
+      fAdd s23, s3 -> s24: f64
+      fAdd s24, s5 -> s25: f64
+      fAdd s25, s7 -> s26: f64
+      fAdd s26, s9 -> s27: f64
+      fAdd s27, s11 -> s28: f64
+      Ret s28
     bb10:
-      <Call> (f57, g47)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g47    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
-[f24] is_even(s0: i64) -> bool {
+[f24] is_even(s0: i64) -> Bool {
   allocas:
     a0 = size: 1, align: 1
     a1 = size: 1, align: 1
   basic blocks:
     bb0:
-      <CMPeq> (s0, [i64 0]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPeq s0, [i64 0] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Sub> (s0, [i64 1]) -> s2: i64
-      <CMPult> (s0, [i64 1]) -> s3: bool
-      <CondBr> (s3)
-      -> bb4, bb3
+      Sub s0, [i64 1] -> s2: i64
+      CMPult s0, [i64 1] -> s3: Bool
+      CondBr s3
+      => bb4, bb3
     bb2:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb3:
-      <Br> ()
-      -> bb8
+      Br 
+      => bb8
     bb4:
-      <Call> (f56, g48)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g48    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb5:
-      phi [(bb2, [bool true]), (bb6, p1)] -> p0: bool
-      <Ret> (p0)
+      phi (bb2, [Bool true]), (bb6, p1) -> p0: Bool
+      Ret p0
     bb6:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb7:
-      <Br> ()
-      -> bb6
+      Br 
+      => bb6
     bb8:
-      <CMPeq> (s2, [i64 0]) -> s7: bool
-      <CondBr> (s7)
-      -> bb10, bb9
+      CMPeq s2, [i64 0] -> s7: Bool
+      CondBr s7
+      => bb10, bb9
     bb9:
-      <Sub> (s2, [i64 1]) -> s8: i64
-      <CMPult> (s2, [i64 1]) -> s9: bool
-      <CondBr> (s9)
-      -> bb12, bb11
+      Sub s2, [i64 1] -> s8: i64
+      CMPult s2, [i64 1] -> s9: Bool
+      CondBr s9
+      => bb12, bb11
     bb10:
-      <Br> ()
-      -> bb13
+      Br 
+      => bb13
     bb11:
-      <Call> (f24, s8) -> s10: bool    @is_even
-      <Br> ()
-      -> bb13
+      Call f24, s8 -> s10: Bool    @is_even
+      Br 
+      => bb13
     bb12:
-      <Call> (f56, g49)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g49    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb13:
-      phi [(bb10, [bool false]), (bb11, s10)] -> p1: bool
-      <Br> ()
-      -> bb7
+      phi (bb10, [Bool false]), (bb11, s10) -> p1: Bool
+      Br 
+      => bb7
 }
 
-[f25] is_odd(s0: i64) -> bool {
+[f25] is_odd(s0: i64) -> Bool {
   allocas:
     a0 = size: 1, align: 1
   basic blocks:
     bb0:
-      <CMPeq> (s0, [i64 0]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPeq s0, [i64 0] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Sub> (s0, [i64 1]) -> s2: i64
-      <CMPult> (s0, [i64 1]) -> s3: bool
-      <CondBr> (s3)
-      -> bb4, bb3
+      Sub s0, [i64 1] -> s2: i64
+      CMPult s0, [i64 1] -> s3: Bool
+      CondBr s3
+      => bb4, bb3
     bb2:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb3:
-      <Call> (f24, s2) -> s4: bool    @is_even
-      <Br> ()
-      -> bb5
+      Call f24, s2 -> s4: Bool    @is_even
+      Br 
+      => bb5
     bb4:
-      <Call> (f56, g49)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g49    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb5:
-      phi [(bb2, [bool false]), (bb3, s4)] -> p0: bool
-      <Ret> (p0)
+      phi (bb2, [Bool false]), (bb3, s4) -> p0: Bool
+      Ret p0
 }
 
 [f26] many_args(s0: i8, s1: i16, s2: i32, s3: i64, s4: f32, s5: f64, s6: i8, s7: i64, s8: i64) -> i64 {
   basic blocks:
     bb0:
-      <sExt> (s0) -> s9: i64
-      <sExt> (s1) -> s10: i64
-      <Add> (s9, s10) -> s11: i64
-      <OverflowCheck> (1) -> s12: bool
-      <CondBr> (s12)
-      -> bb2, bb1
+      sExt s0 -> s9: i64
+      sExt s1 -> s10: i64
+      Add s9, s10 -> s11: i64
+      OverflowCheck 1 -> s12: Bool
+      CondBr s12
+      => bb2, bb1
     bb1:
-      <sExt> (s2) -> s13: i64
-      <Add> (s11, s13) -> s14: i64
-      <OverflowCheck> (1) -> s15: bool
-      <CondBr> (s15)
-      -> bb4, bb3
+      sExt s2 -> s13: i64
+      Add s11, s13 -> s14: i64
+      OverflowCheck 1 -> s15: Bool
+      CondBr s15
+      => bb4, bb3
     bb2:
-      <Call> (f57, g50)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g50    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Add> (s14, s3) -> s16: i64
-      <OverflowCheck> (1) -> s17: bool
-      <CondBr> (s17)
-      -> bb6, bb5
+      Add s14, s3 -> s16: i64
+      OverflowCheck 1 -> s17: Bool
+      CondBr s17
+      => bb6, bb5
     bb4:
-      <Call> (f57, g51)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g51    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb5:
-      <fTos_sat> (s4) -> s18: i64
-      <Add> (s16, s18) -> s19: i64
-      <OverflowCheck> (1) -> s20: bool
-      <CondBr> (s20)
-      -> bb8, bb7
+      fTos_sat s4 -> s18: i64
+      Add s16, s18 -> s19: i64
+      OverflowCheck 1 -> s20: Bool
+      CondBr s20
+      => bb8, bb7
     bb6:
-      <Call> (f57, g52)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g52    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb7:
-      <fTos_sat> (s5) -> s21: i64
-      <Add> (s19, s21) -> s22: i64
-      <OverflowCheck> (1) -> s23: bool
-      <CondBr> (s23)
-      -> bb10, bb9
+      fTos_sat s5 -> s21: i64
+      Add s19, s21 -> s22: i64
+      OverflowCheck 1 -> s23: Bool
+      CondBr s23
+      => bb10, bb9
     bb8:
-      <Call> (f57, g53)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g53    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb9:
-      <zExt> (s6) -> s24: i64
-      <Add> (s22, s24) -> s25: i64
-      <OverflowCheck> (1) -> s26: bool
-      <CondBr> (s26)
-      -> bb12, bb11
+      zExt s6 -> s24: i64
+      Add s22, s24 -> s25: i64
+      OverflowCheck 1 -> s26: Bool
+      CondBr s26
+      => bb12, bb11
     bb10:
-      <Call> (f57, g54)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g54    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb11:
-      <Add> (s25, s7) -> s27: i64
-      <OverflowCheck> (1) -> s28: bool
-      <CondBr> (s28)
-      -> bb14, bb13
+      Add s25, s7 -> s27: i64
+      OverflowCheck 1 -> s28: Bool
+      CondBr s28
+      => bb14, bb13
     bb12:
-      <Call> (f57, g55)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g55    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb13:
-      <Add> (s27, s8) -> s29: i64
-      <OverflowCheck> (1) -> s30: bool
-      <CondBr> (s30)
-      -> bb16, bb15
+      Add s27, s8 -> s29: i64
+      OverflowCheck 1 -> s30: Bool
+      CondBr s30
+      => bb16, bb15
     bb14:
-      <Call> (f57, g56)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g56    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb15:
-      <Ret> (s29)
+      Ret s29
     bb16:
-      <Call> (f57, g57)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g57    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f27] many_floats(s0: f32, s1: f32, s2: f32, s3: f32, s4: f64, s5: f64, s6: f64, s7: f64, s8: f64, s9: f32, s10: f64) -> f64 {
   basic blocks:
     bb0:
-      <fExt> (s0) -> s11: f64
-      <fExt> (s1) -> s12: f64
-      <fAdd> (s11, s12) -> s13: f64
-      <fExt> (s2) -> s14: f64
-      <fAdd> (s13, s14) -> s15: f64
-      <fExt> (s3) -> s16: f64
-      <fAdd> (s15, s16) -> s17: f64
-      <fAdd> (s17, s4) -> s18: f64
-      <fAdd> (s18, s5) -> s19: f64
-      <fAdd> (s19, s6) -> s20: f64
-      <fAdd> (s20, s7) -> s21: f64
-      <fAdd> (s21, s8) -> s22: f64
-      <fExt> (s9) -> s23: f64
-      <fAdd> (s22, s23) -> s24: f64
-      <fAdd> (s24, s10) -> s25: f64
-      <Ret> (s25)
+      fExt s0 -> s11: f64
+      fExt s1 -> s12: f64
+      fAdd s11, s12 -> s13: f64
+      fExt s2 -> s14: f64
+      fAdd s13, s14 -> s15: f64
+      fExt s3 -> s16: f64
+      fAdd s15, s16 -> s17: f64
+      fAdd s17, s4 -> s18: f64
+      fAdd s18, s5 -> s19: f64
+      fAdd s19, s6 -> s20: f64
+      fAdd s20, s7 -> s21: f64
+      fAdd s21, s8 -> s22: f64
+      fExt s9 -> s23: f64
+      fAdd s22, s23 -> s24: f64
+      fAdd s24, s10 -> s25: f64
+      Ret s25
 }
 
 [f28] min_max(s0: i64, s1: i64) -> (i64, i64) {
@@ -938,19 +938,19 @@
     a0 = size: 16, align: 8
   basic blocks:
     bb0:
-      <CMPslt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPslt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, s1), (bb2, s0)] -> p0: i64
-      phi [(bb1, s0), (bb2, s1)] -> p1: i64
-      <Ret> (p0, p1)
+      phi (bb1, s1), (bb2, s0) -> p0: i64
+      phi (bb1, s0), (bb2, s1) -> p1: i64
+      Ret p0, p1
 }
 
 [f29] min_max_spread(s0: i64, s1: i64) -> i64 {
@@ -958,358 +958,358 @@
     a0 = size: 16, align: 8
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb1:
-      <Ret> (s4)
+      Ret s4
     bb2:
-      <Call> (f56, g58)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g58    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
     bb3:
-      <Sub> (p1, p0) -> s4: i64
-      <OverflowCheck> (1) -> s5: bool
-      <CondBr> (s5)
-      -> bb2, bb1
+      Sub p1, p0 -> s4: i64
+      OverflowCheck 1 -> s5: Bool
+      CondBr s5
+      => bb2, bb1
     bb4:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb5:
-      <CMPslt> (s0, s1) -> s8: bool
-      <CondBr> (s8)
-      -> bb7, bb6
+      CMPslt s0, s1 -> s8: Bool
+      CondBr s8
+      => bb7, bb6
     bb6:
-      <Br> ()
-      -> bb8
+      Br 
+      => bb8
     bb7:
-      <Br> ()
-      -> bb8
+      Br 
+      => bb8
     bb8:
-      phi [(bb6, s1), (bb7, s0)] -> p0: i64
-      phi [(bb6, s0), (bb7, s1)] -> p1: i64
-      <Br> ()
-      -> bb4
+      phi (bb6, s1), (bb7, s0) -> p0: i64
+      phi (bb6, s0), (bb7, s1) -> p1: i64
+      Br 
+      => bb4
 }
 
-[f30] narrow_args(s0: bool !zext, s1: i8, s2: i8, s3: i16, s4: i16, s5: i32) -> i64 {
+[f30] narrow_args(s0: Bool !zext, s1: i8, s2: i8, s3: i16, s4: i16, s5: i32) -> i64 {
   allocas:
     a0 = size: 8, align: 8
   basic blocks:
     bb0:
-      <CondBr> (s0)
-      -> bb2, bb1
+      CondBr s0
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i64 0]), (bb2, [i64 1])] -> p0: i64
-      <zExt> (s1) -> s6: i64
-      <Add> (p0, s6) -> s8: i64
-      <OverflowCheck> (1) -> s9: bool
-      <CondBr> (s9)
-      -> bb5, bb4
+      phi (bb1, [i64 0]), (bb2, [i64 1]) -> p0: i64
+      zExt s1 -> s6: i64
+      Add p0, s6 -> s8: i64
+      OverflowCheck 1 -> s9: Bool
+      CondBr s9
+      => bb5, bb4
     bb4:
-      <sExt> (s2) -> s10: i64
-      <Add> (s8, s10) -> s11: i64
-      <OverflowCheck> (1) -> s12: bool
-      <CondBr> (s12)
-      -> bb7, bb6
+      sExt s2 -> s10: i64
+      Add s8, s10 -> s11: i64
+      OverflowCheck 1 -> s12: Bool
+      CondBr s12
+      => bb7, bb6
     bb5:
-      <Call> (f57, g59)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g59    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb6:
-      <zExt> (s3) -> s13: i64
-      <Add> (s11, s13) -> s14: i64
-      <OverflowCheck> (1) -> s15: bool
-      <CondBr> (s15)
-      -> bb9, bb8
+      zExt s3 -> s13: i64
+      Add s11, s13 -> s14: i64
+      OverflowCheck 1 -> s15: Bool
+      CondBr s15
+      => bb9, bb8
     bb7:
-      <Call> (f57, g60)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g60    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb8:
-      <sExt> (s4) -> s16: i64
-      <Add> (s14, s16) -> s17: i64
-      <OverflowCheck> (1) -> s18: bool
-      <CondBr> (s18)
-      -> bb11, bb10
+      sExt s4 -> s16: i64
+      Add s14, s16 -> s17: i64
+      OverflowCheck 1 -> s18: Bool
+      CondBr s18
+      => bb11, bb10
     bb9:
-      <Call> (f57, g61)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g61    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb10:
-      <zExt> (s5) -> s19: i64
-      <Add> (s17, s19) -> s20: i64
-      <OverflowCheck> (1) -> s21: bool
-      <CondBr> (s21)
-      -> bb13, bb12
+      zExt s5 -> s19: i64
+      Add s17, s19 -> s20: i64
+      OverflowCheck 1 -> s21: Bool
+      CondBr s21
+      => bb13, bb12
     bb11:
-      <Call> (f57, g62)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g62    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb12:
-      <Ret> (s20)
+      Ret s20
     bb13:
-      <Call> (f57, g63)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g63    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f31] narrow_ret_i16(s0: i64) -> i16 {
   basic blocks:
     bb0:
-      <And> (s0, [i64 65535]) -> s1: i64
-      <Trunc> (s1) -> s2: i16
-      <Ret> (s2)
+      And s0, [i64 65535] -> s1: i64
+      Trunc s1 -> s2: i16
+      Ret s2
 }
 
 [f32] narrow_ret_u8(s0: i64) -> i8 {
   basic blocks:
     bb0:
-      <And> (s0, [i64 255]) -> s1: i64
-      <Trunc> (s1) -> s2: i8
-      <Ret> (s2)
+      And s0, [i64 255] -> s1: i64
+      Trunc s1 -> s2: i8
+      Ret s2
 }
 
 [f33] nested_calls(s0: i64, s1: i64) -> i64 {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Br> ()
-      -> bb10
+      Br 
+      => bb10
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Add> (s0, s1) -> s9: i64
-      <OverflowCheck> (1) -> s10: bool
-      <CondBr> (s10)
-      -> bb5, bb4
+      Add s0, s1 -> s9: i64
+      OverflowCheck 1 -> s10: Bool
+      CondBr s10
+      => bb5, bb4
     bb4:
-      <Add> (s9, [i64 1]) -> s11: i64
-      <OverflowCheck> (1) -> s12: bool
-      <CondBr> (s12)
-      -> bb7, bb6
+      Add s9, [i64 1] -> s11: i64
+      OverflowCheck 1 -> s12: Bool
+      CondBr s12
+      => bb7, bb6
     bb5:
-      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g5    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb6:
-      <Br> ()
-      -> bb2
+      Br 
+      => bb2
     bb7:
-      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g6    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb8:
-      <Br> ()
-      -> bb17
+      Br 
+      => bb17
     bb9:
-      <Br> ()
-      -> bb8
+      Br 
+      => bb8
     bb10:
-      <Add> (s1, s0) -> s16: i64
-      <OverflowCheck> (1) -> s17: bool
-      <CondBr> (s17)
-      -> bb12, bb11
+      Add s1, s0 -> s16: i64
+      OverflowCheck 1 -> s17: Bool
+      CondBr s17
+      => bb12, bb11
     bb11:
-      <Add> (s16, [i64 2]) -> s18: i64
-      <OverflowCheck> (1) -> s19: bool
-      <CondBr> (s19)
-      -> bb14, bb13
+      Add s16, [i64 2] -> s18: i64
+      OverflowCheck 1 -> s19: Bool
+      CondBr s19
+      => bb14, bb13
     bb12:
-      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g5    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb13:
-      <Br> ()
-      -> bb9
+      Br 
+      => bb9
     bb14:
-      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g6    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb15:
-      <Br> ()
-      -> bb24
+      Br 
+      => bb24
     bb16:
-      <Br> ()
-      -> bb15
+      Br 
+      => bb15
     bb17:
-      <Add> (s0, s0) -> s23: i64
-      <OverflowCheck> (1) -> s24: bool
-      <CondBr> (s24)
-      -> bb19, bb18
+      Add s0, s0 -> s23: i64
+      OverflowCheck 1 -> s24: Bool
+      CondBr s24
+      => bb19, bb18
     bb18:
-      <Add> (s23, [i64 3]) -> s25: i64
-      <OverflowCheck> (1) -> s26: bool
-      <CondBr> (s26)
-      -> bb21, bb20
+      Add s23, [i64 3] -> s25: i64
+      OverflowCheck 1 -> s26: Bool
+      CondBr s26
+      => bb21, bb20
     bb19:
-      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g5    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb20:
-      <Br> ()
-      -> bb16
+      Br 
+      => bb16
     bb21:
-      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g6    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb22:
-      <Ret> (s32)
+      Ret s32
     bb23:
-      <Br> ()
-      -> bb22
+      Br 
+      => bb22
     bb24:
-      <Add> (s11, s18) -> s30: i64
-      <OverflowCheck> (1) -> s31: bool
-      <CondBr> (s31)
-      -> bb26, bb25
+      Add s11, s18 -> s30: i64
+      OverflowCheck 1 -> s31: Bool
+      CondBr s31
+      => bb26, bb25
     bb25:
-      <Add> (s30, s25) -> s32: i64
-      <OverflowCheck> (1) -> s33: bool
-      <CondBr> (s33)
-      -> bb28, bb27
+      Add s30, s25 -> s32: i64
+      OverflowCheck 1 -> s33: Bool
+      CondBr s33
+      => bb28, bb27
     bb26:
-      <Call> (f57, g5)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g5    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb27:
-      <Br> ()
-      -> bb23
+      Br 
+      => bb23
     bb28:
-      <Call> (f57, g6)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g6    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f34] nested_struct_build(s0: ptr !sret(24, 8), s1: i32, s2: f64) {
   personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Add> (s1, [i32 1]) -> s3: i32
-      <OverflowCheck> (1) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Add s1, [i32 1] -> s3: i32
+      OverflowCheck 1 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <Add> (s1, [i32 2]) -> s7: i32
-      <OverflowCheck> (1) -> s8: bool
-      <CondBr> (s8)
-      -> bb6, bb5
+      Add s1, [i32 2] -> s7: i32
+      OverflowCheck 1 -> s8: Bool
+      CondBr s8
+      => bb6, bb5
     bb2:
-      <Invoke> (f57, g64)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g64    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s5: ptr, s6: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s5: ptr, s6: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <Add> (s1, [i32 3]) -> s9: i32
-      <OverflowCheck> (1) -> s10: bool
-      <CondBr> (s10)
-      -> bb8, bb7
+      Add s1, [i32 3] -> s9: i32
+      OverflowCheck 1 -> s10: Bool
+      CondBr s10
+      => bb8, bb7
     bb6:
-      <Invoke> (f57, g65)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g65    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb7:
-      <Store> (s1, s0, 8)
-      <GEP> (s0, 1, [i64 4]) -> s11: i64
-      <Store> (s3, s11, 4)
-      <GEP> (s0, 1, [i64 8]) -> s12: i64
-      <Store> (s7, s12, 8)
-      <GEP> (s12, 1, [i64 4]) -> s13: i64
-      <Store> (s9, s13, 4)
-      <GEP> (s0, 1, [i64 16]) -> s14: i64
-      <Store> (s2, s14, 8)
-      <Ret> ()
+      Store s1, s0, 8
+      GEP s0, 1, [i64 4] -> s11: i64
+      Store s3, s11, 4
+      GEP s0, 1, [i64 8] -> s12: i64
+      Store s7, s12, 8
+      GEP s12, 1, [i64 4] -> s13: i64
+      Store s9, s13, 4
+      GEP s0, 1, [i64 16] -> s14: i64
+      Store s2, s14, 8
+      Ret 
     bb8:
-      <Invoke> (f57, g66)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g66    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f35] nested_struct_sum(s0: ptr !byval(24, 8)) -> f64 {
   personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s1: i32
-      <GEP> (s0, 1, [i64 4]) -> s2: i64
-      <Load> (s2, 4) -> s3: i32
-      <Add> (s1, s3) -> s4: i32
-      <OverflowCheck> (1) -> s5: bool
-      <CondBr> (s5)
-      -> bb2, bb1
+      Load s0, 8 -> s1: i32
+      GEP s0, 1, [i64 4] -> s2: i64
+      Load s2, 4 -> s3: i32
+      Add s1, s3 -> s4: i32
+      OverflowCheck 1 -> s5: Bool
+      CondBr s5
+      => bb2, bb1
     bb1:
-      <GEP> (s0, 1, [i64 8]) -> s8: i64
-      <Load> (s8, 8) -> s9: i32
-      <Add> (s4, s9) -> s10: i32
-      <OverflowCheck> (1) -> s11: bool
-      <CondBr> (s11)
-      -> bb6, bb5
+      GEP s0, 1, [i64 8] -> s8: i64
+      Load s8, 8 -> s9: i32
+      Add s4, s9 -> s10: i32
+      OverflowCheck 1 -> s11: Bool
+      CondBr s11
+      => bb6, bb5
     bb2:
-      <Invoke> (f57, g67)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g67    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s6: ptr, s7: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s6: ptr, s7: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <GEP> (s0, 1, [i64 8]) -> s12: i64
-      <GEP> (s12, 1, [i64 4]) -> s13: i64
-      <Load> (s13, 4) -> s14: i32
-      <Add> (s10, s14) -> s15: i32
-      <OverflowCheck> (1) -> s16: bool
-      <CondBr> (s16)
-      -> bb8, bb7
+      GEP s0, 1, [i64 8] -> s12: i64
+      GEP s12, 1, [i64 4] -> s13: i64
+      Load s13, 4 -> s14: i32
+      Add s10, s14 -> s15: i32
+      OverflowCheck 1 -> s16: Bool
+      CondBr s16
+      => bb8, bb7
     bb6:
-      <Invoke> (f57, g68)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g68    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb7:
-      <sTof> (s15) -> s17: f64
-      <GEP> (s0, 1, [i64 16]) -> s18: i64
-      <Load> (s18, 8) -> s19: f64
-      <fMul> (s17, s19) -> s20: f64
-      <Ret> (s20)
+      sTof s15 -> s17: f64
+      GEP s0, 1, [i64 16] -> s18: i64
+      Load s18, 8 -> s19: f64
+      fMul s17, s19 -> s20: f64
+      Ret s20
     bb8:
-      <Invoke> (f57, g69)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g69    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f36] nested_tuple(s0: ptr !sret(32, 8), s1: i64, s2: f64) {
   basic blocks:
     bb0:
-      <Add> (s1, [i64 1]) -> s3: i64
-      <OverflowCheck> (1) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Add s1, [i64 1] -> s3: i64
+      OverflowCheck 1 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <fAdd> (s2, [f64 1]) -> s5: f64
-      <Store> (s1, s0, 8)
-      <GEP> (s0, 1, [i64 8]) -> s6: i64
-      <Store> (s3, s6, 8)
-      <GEP> (s0, 1, [i64 16]) -> s7: i64
-      <Store> (s2, s7, 8)
-      <GEP> (s7, 1, [i64 8]) -> s8: i64
-      <Store> (s5, s8, 8)
-      <Ret> ()
+      fAdd s2, [f64 1] -> s5: f64
+      Store s1, s0, 8
+      GEP s0, 1, [i64 8] -> s6: i64
+      Store s3, s6, 8
+      GEP s0, 1, [i64 16] -> s7: i64
+      Store s2, s7, 8
+      GEP s7, 1, [i64 8] -> s8: i64
+      Store s5, s8, 8
+      Ret 
     bb2:
-      <Call> (f57, g70)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g70    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f37] nth_ptr(s0: ptr, s1: i64) -> ptr {
   personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Invoke> (f0, s0, s1, g71) -> s4: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
-      -> bb2, bb1
+      Invoke f0, s0, s1, g71 -> s4: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
+      => bb2, bb1
     bb1:
-      <LandingPad> (1) -> s2: ptr, s3: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s2: ptr, s3: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb2:
-      <Ret> (s4)
+      Ret s4
 }
 
 [f38] pass_zst(s0: i64) -> i64 {
   basic blocks:
     bb0:
-      <Ret> (s0)
+      Ret s0
 }
 
 [f39] return_big_struct(s0: ptr !sret(64, 8), s1: i64) !never_delete {
@@ -1317,112 +1317,112 @@
     a0 = size: 64, align: 8
   basic blocks:
     bb0:
-      <Add> (s1, [i64 1]) -> s2: i64
-      <CMPult> (s2, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb2, bb1
+      Add s1, [i64 1] -> s2: i64
+      CMPult s2, s1 -> s3: Bool
+      CondBr s3
+      => bb2, bb1
     bb1:
-      <Add> (s1, [i64 2]) -> s4: i64
-      <CMPult> (s4, s1) -> s5: bool
-      <CondBr> (s5)
-      -> bb4, bb3
+      Add s1, [i64 2] -> s4: i64
+      CMPult s4, s1 -> s5: Bool
+      CondBr s5
+      => bb4, bb3
     bb2:
-      <Call> (f57, g72)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g72    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Add> (s1, [i64 3]) -> s6: i64
-      <CMPult> (s6, s1) -> s7: bool
-      <CondBr> (s7)
-      -> bb6, bb5
+      Add s1, [i64 3] -> s6: i64
+      CMPult s6, s1 -> s7: Bool
+      CondBr s7
+      => bb6, bb5
     bb4:
-      <Call> (f57, g73)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g73    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb5:
-      <Add> (s1, [i64 4]) -> s8: i64
-      <CMPult> (s8, s1) -> s9: bool
-      <CondBr> (s9)
-      -> bb8, bb7
+      Add s1, [i64 4] -> s8: i64
+      CMPult s8, s1 -> s9: Bool
+      CondBr s9
+      => bb8, bb7
     bb6:
-      <Call> (f57, g74)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g74    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb7:
-      <Add> (s1, [i64 5]) -> s10: i64
-      <CMPult> (s10, s1) -> s11: bool
-      <CondBr> (s11)
-      -> bb10, bb9
+      Add s1, [i64 5] -> s10: i64
+      CMPult s10, s1 -> s11: Bool
+      CondBr s11
+      => bb10, bb9
     bb8:
-      <Call> (f57, g75)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g75    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb9:
-      <Add> (s1, [i64 6]) -> s12: i64
-      <CMPult> (s12, s1) -> s13: bool
-      <CondBr> (s13)
-      -> bb12, bb11
+      Add s1, [i64 6] -> s12: i64
+      CMPult s12, s1 -> s13: Bool
+      CondBr s13
+      => bb12, bb11
     bb10:
-      <Call> (f57, g76)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g76    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb11:
-      <Add> (s1, [i64 7]) -> s14: i64
-      <CMPult> (s14, s1) -> s15: bool
-      <CondBr> (s15)
-      -> bb14, bb13
+      Add s1, [i64 7] -> s14: i64
+      CMPult s14, s1 -> s15: Bool
+      CondBr s15
+      => bb14, bb13
     bb12:
-      <Call> (f57, g77)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g77    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb13:
-      <GEP> (a0, 8, [i64 0]) -> s16: i64
-      <Store> (s1, s16, 8)
-      <GEP> (a0, 8, [i64 1]) -> s17: i64
-      <Store> (s2, s17, 8)
-      <GEP> (a0, 8, [i64 2]) -> s18: i64
-      <Store> (s4, s18, 8)
-      <GEP> (a0, 8, [i64 3]) -> s19: i64
-      <Store> (s6, s19, 8)
-      <GEP> (a0, 8, [i64 4]) -> s20: i64
-      <Store> (s8, s20, 8)
-      <GEP> (a0, 8, [i64 5]) -> s21: i64
-      <Store> (s10, s21, 8)
-      <GEP> (a0, 8, [i64 6]) -> s22: i64
-      <Store> (s12, s22, 8)
-      <GEP> (a0, 8, [i64 7]) -> s23: i64
-      <Store> (s14, s23, 8)
-      <Copy> (s0, a0, [i64 64])
-      <Ret> ()
+      GEP a0, 8, [i64 0] -> s16: i64
+      Store s1, s16, 8
+      GEP a0, 8, [i64 1] -> s17: i64
+      Store s2, s17, 8
+      GEP a0, 8, [i64 2] -> s18: i64
+      Store s4, s18, 8
+      GEP a0, 8, [i64 3] -> s19: i64
+      Store s6, s19, 8
+      GEP a0, 8, [i64 4] -> s20: i64
+      Store s8, s20, 8
+      GEP a0, 8, [i64 5] -> s21: i64
+      Store s10, s21, 8
+      GEP a0, 8, [i64 6] -> s22: i64
+      Store s12, s22, 8
+      GEP a0, 8, [i64 7] -> s23: i64
+      Store s14, s23, 8
+      Copy s0, a0, [i64 64]
+      Ret 
     bb14:
-      <Call> (f57, g78)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g78    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f40] returns_unit(s0: i64) {
   basic blocks:
     bb0:
-      <Ret> ()
+      Ret 
 }
 
-[f41] select_bool(s0: bool !zext, s1: i32, s2: i32) -> i32 {
+[f41] select_bool(s0: Bool !zext, s1: i32, s2: i32) -> i32 {
   allocas:
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CondBr> (s0)
-      -> bb2, bb1
+      CondBr s0
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, s2), (bb2, s1)] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, s2), (bb2, s1) -> p0: i32
+      Ret p0
 }
 
 [f42] split_registers(s0: i32, s1: f64) -> f64 {
   basic blocks:
     bb0:
-      <sTof> (s0) -> s2: f64
-      <fAdd> (s2, s1) -> s3: f64
-      <Ret> (s3)
+      sTof s0 -> s2: f64
+      fAdd s2, s1 -> s3: f64
+      Ret s3
 }
 
 [f43] struct16_swap(s0: i64, s1: i64) -> (i64, i64) {
@@ -1431,95 +1431,95 @@
     a1 = size: 16, align: 8
   basic blocks:
     bb0:
-      <Ret> (s1, s0)
+      Ret s1, s0
 }
 
 [f44] struct17_and_args(s0: ptr !byval(24, 8), s1: i64, s2: f64, s3: i64) -> f64 {
   personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s4: i64
-      <GEP> (s0, 1, [i64 8]) -> s5: i64
-      <Load> (s5, 8) -> s6: i64
-      <Add> (s4, s6) -> s7: i64
-      <CMPult> (s7, s4) -> s8: bool
-      <CondBr> (s8)
-      -> bb2, bb1
+      Load s0, 8 -> s4: i64
+      GEP s0, 1, [i64 8] -> s5: i64
+      Load s5, 8 -> s6: i64
+      Add s4, s6 -> s7: i64
+      CMPult s7, s4 -> s8: Bool
+      CondBr s8
+      => bb2, bb1
     bb1:
-      <GEP> (s0, 1, [i64 16]) -> s11: i64
-      <Load> (s11, 8) -> s12: i8
-      <zExt> (s12) -> s13: i64
-      <Add> (s7, s13) -> s14: i64
-      <CMPult> (s14, s7) -> s15: bool
-      <CondBr> (s15)
-      -> bb6, bb5
+      GEP s0, 1, [i64 16] -> s11: i64
+      Load s11, 8 -> s12: i8
+      zExt s12 -> s13: i64
+      Add s7, s13 -> s14: i64
+      CMPult s14, s7 -> s15: Bool
+      CondBr s15
+      => bb6, bb5
     bb2:
-      <Invoke> (f57, g79)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g79    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s9: ptr, s10: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s9: ptr, s10: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <Add> (s14, s1) -> s16: i64
-      <CMPult> (s16, s14) -> s17: bool
-      <CondBr> (s17)
-      -> bb8, bb7
+      Add s14, s1 -> s16: i64
+      CMPult s16, s14 -> s17: Bool
+      CondBr s17
+      => bb8, bb7
     bb6:
-      <Invoke> (f57, g80)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g80    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb7:
-      <Add> (s16, s3) -> s18: i64
-      <CMPult> (s18, s16) -> s19: bool
-      <CondBr> (s19)
-      -> bb10, bb9
+      Add s16, s3 -> s18: i64
+      CMPult s18, s16 -> s19: Bool
+      CondBr s19
+      => bb10, bb9
     bb8:
-      <Invoke> (f57, g81)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g81    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb9:
-      <uTof> (s18) -> s20: f64
-      <fAdd> (s20, s2) -> s21: f64
-      <Ret> (s21)
+      uTof s18 -> s20: f64
+      fAdd s20, s2 -> s21: f64
+      Ret s21
     bb10:
-      <Invoke> (f57, g82)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g82    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f45] struct17_sum(s0: ptr !byval(24, 8)) -> i64 {
   personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Load> (s0, 8) -> s1: i64
-      <GEP> (s0, 1, [i64 8]) -> s2: i64
-      <Load> (s2, 8) -> s3: i64
-      <Add> (s1, s3) -> s4: i64
-      <CMPult> (s4, s1) -> s5: bool
-      <CondBr> (s5)
-      -> bb2, bb1
+      Load s0, 8 -> s1: i64
+      GEP s0, 1, [i64 8] -> s2: i64
+      Load s2, 8 -> s3: i64
+      Add s1, s3 -> s4: i64
+      CMPult s4, s1 -> s5: Bool
+      CondBr s5
+      => bb2, bb1
     bb1:
-      <GEP> (s0, 1, [i64 16]) -> s8: i64
-      <Load> (s8, 8) -> s9: i8
-      <zExt> (s9) -> s10: i64
-      <Add> (s4, s10) -> s11: i64
-      <CMPult> (s11, s4) -> s12: bool
-      <CondBr> (s12)
-      -> bb6, bb5
+      GEP s0, 1, [i64 16] -> s8: i64
+      Load s8, 8 -> s9: i8
+      zExt s9 -> s10: i64
+      Add s4, s10 -> s11: i64
+      CMPult s11, s4 -> s12: Bool
+      CondBr s12
+      => bb6, bb5
     bb2:
-      <Invoke> (f57, g83)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g83    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s6: ptr, s7: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s6: ptr, s7: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <Ret> (s11)
+      Ret s11
     bb6:
-      <Invoke> (f57, g84)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g84    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
 }
 
 [f46] struct9_sum(s0: i64, s1: i64) -> i64 {
@@ -1528,28 +1528,28 @@
     a0 = size: 16, align: 8
   basic blocks:
     bb0:
-      <Store> (s0, a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s2: i64
-      <Store> (s1, s2, 8)
-      <Load> (a0, 8) -> s3: i64
-      <GEP> (a0, 1, [i64 8]) -> s4: i64
-      <Load> (s4, 8) -> s5: i8
-      <zExt> (s5) -> s6: i64
-      <Add> (s3, s6) -> s7: i64
-      <CMPult> (s7, s3) -> s8: bool
-      <CondBr> (s8)
-      -> bb2, bb1
+      Store s0, a0, 8
+      GEP a0, 1, [i64 8] -> s2: i64
+      Store s1, s2, 8
+      Load a0, 8 -> s3: i64
+      GEP a0, 1, [i64 8] -> s4: i64
+      Load s4, 8 -> s5: i8
+      zExt s5 -> s6: i64
+      Add s3, s6 -> s7: i64
+      CMPult s7, s3 -> s8: Bool
+      CondBr s8
+      => bb2, bb1
     bb1:
-      <Ret> (s7)
+      Ret s7
     bb2:
-      <Invoke> (f57, g85)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb4, bb3
+      Invoke f57, g85    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s9: ptr, s10: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s9: ptr, s10: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
 }
 
 [f47] sum_ptr(s0: ptr, s1: i64) -> i64 {
@@ -1559,66 +1559,66 @@
     a1 = size: 8, align: 8
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb1:
-      phi [(bb0, [i64 0]), (bb13, s25)] -> p0: i64
-      phi [(bb0, [i64 0]), (bb13, s22)] -> p1: i64
-      <CMPult> (p0, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb3, bb2
+      phi (bb0, [i64 0]), (bb13, s25) -> p0: i64
+      phi (bb0, [i64 0]), (bb13, s22) -> p1: i64
+      CMPult p0, s1 -> s3: Bool
+      CondBr s3
+      => bb3, bb2
     bb2:
-      <Ret> (p1)
+      Ret p1
     bb3:
-      <Invoke> (f0, s0, p0, g86) -> s8: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
-      -> bb5, bb4
+      Invoke f0, s0, p0, g86 -> s8: ptr    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPx3addCslFJ5zlOYuKy_6source
+      => bb5, bb4
     bb4:
-      <LandingPad> (1) -> s6: ptr, s7: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s6: ptr, s7: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb5:
-      <Cast> (s8) -> s9: ptr
-      <Cast> (s9) -> s10: i64
-      <And> (s10, [i64 7]) -> s12: i64
-      <CMPeq> (s12, [i64 0]) -> s13: bool
-      <CondBr> (s13)
-      -> bb6, bb7
+      Cast s8 -> s9: ptr
+      Cast s9 -> s10: i64
+      And s10, [i64 7] -> s12: i64
+      CMPeq s12, [i64 0] -> s13: Bool
+      CondBr s13
+      => bb6, bb7
     bb6:
-      <Cast> (s8) -> s14: ptr
-      <Cast> (s14) -> s15: i64
-      <CMPeq> (s15, [i64 0]) -> s17: bool
-      <And> (s17, [bool true]) -> s18: bool
-      <Not> (s18) -> s19: bool
-      <CondBr> (s19)
-      -> bb8, bb9
+      Cast s8 -> s14: ptr
+      Cast s14 -> s15: i64
+      CMPeq s15, [i64 0] -> s17: Bool
+      And s17, [Bool true] -> s18: Bool
+      Not s18 -> s19: Bool
+      CondBr s19
+      => bb8, bb9
     bb7:
-      <Call> (f66, [i64 8], s10, g87)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
-      <Unreachable> ()
+      Call f66, [i64 8], s10, g87    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
+      Unreachable 
     bb8:
-      <Load> (s8, 8) -> s20: i64
-      <Add> (p1, s20) -> s22: i64
-      <OverflowCheck> (1) -> s23: bool
-      <CondBr> (s23)
-      -> bb11, bb10
+      Load s8, 8 -> s20: i64
+      Add p1, s20 -> s22: i64
+      OverflowCheck 1 -> s23: Bool
+      CondBr s23
+      => bb11, bb10
     bb9:
-      <Call> (f67, g88)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
-      <Unreachable> ()
+      Call f67, g88    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
+      Unreachable 
     bb10:
-      <Add> (p0, [i64 1]) -> s25: i64
-      <CMPult> (s25, p0) -> s26: bool
-      <CondBr> (s26)
-      -> bb14, bb13
+      Add p0, [i64 1] -> s25: i64
+      CMPult s25, p0 -> s26: Bool
+      CondBr s26
+      => bb14, bb13
     bb11:
-      <Invoke> (f57, g89)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb12, bb4
+      Invoke f57, g89    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb12, bb4
     bb12:
-      <Unreachable> ()
+      Unreachable 
     bb13:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb14:
-      <Invoke> (f57, g90)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      -> bb12, bb4
+      Invoke f57, g90    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      => bb12, bb4
 }
 
 [f48] test_c_abi_call() -> f64 {
@@ -1626,125 +1626,125 @@
     a0 = size: 24, align: 8
   basic blocks:
     bb0:
-      <Store> ([f64 1.5], a0, 8)
-      <GEP> (a0, 1, [i64 8]) -> s0: i64
-      <Store> ([f64 2.5], s0, 8)
-      <GEP> (a0, 1, [i64 16]) -> s1: i64
-      <Store> ([f64 3.5], s1, 8)
-      <Call> (f63, a0, [f64 2]) -> s2: f64    @external_c_computation
-      <Ret> (s2)
+      Store [f64 1.5], a0, 8
+      GEP a0, 1, [i64 8] -> s0: i64
+      Store [f64 2.5], s0, 8
+      GEP a0, 1, [i64 16] -> s1: i64
+      Store [f64 3.5], s1, 8
+      Call f63, a0, [f64 2] -> s2: f64    @external_c_computation
+      Ret s2
 }
 
 [f49] triple(s0: ptr !sret(24, 8), s1: i32, s2: f64, s3: i64) {
   basic blocks:
     bb0:
-      <Add> (s1, [i32 1]) -> s4: i32
-      <OverflowCheck> (1) -> s5: bool
-      <CondBr> (s5)
-      -> bb2, bb1
+      Add s1, [i32 1] -> s4: i32
+      OverflowCheck 1 -> s5: Bool
+      CondBr s5
+      => bb2, bb1
     bb1:
-      <fMul> (s2, [f64 2]) -> s6: f64
-      <Sub> (s3, [i64 1]) -> s7: i64
-      <OverflowCheck> (1) -> s8: bool
-      <CondBr> (s8)
-      -> bb4, bb3
+      fMul s2, [f64 2] -> s6: f64
+      Sub s3, [i64 1] -> s7: i64
+      OverflowCheck 1 -> s8: Bool
+      CondBr s8
+      => bb4, bb3
     bb2:
-      <Call> (f57, g91)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g91    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <GEP> (s0, 1, [i64 8]) -> s9: i64
-      <Store> (s4, s9, 8)
-      <Store> (s6, s0, 8)
-      <GEP> (s0, 1, [i64 16]) -> s10: i64
-      <Store> (s7, s10, 8)
-      <Ret> ()
+      GEP s0, 1, [i64 8] -> s9: i64
+      Store s4, s9, 8
+      Store s6, s0, 8
+      GEP s0, 1, [i64 16] -> s10: i64
+      Store s7, s10, 8
+      Ret 
     bb4:
-      <Call> (f56, g92)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
-      <Unreachable> ()
+      Call f56, g92    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
+      Unreachable 
 }
 
 [f50] u128_add(s0: i128, s1: i128) -> i128 {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Ret> (s5)
+      Ret s5
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Add> (s0, s1) -> s5: i128
-      <Br> ()
-      -> bb2
+      Add s0, s1 -> s5: i128
+      Br 
+      => bb2
 }
 
 [f51] u128_late(s0: i64, s1: i64, s2: i64, s3: i64, s4: i64, s5: i128) -> i128 {
   basic blocks:
     bb0:
-      <Add> (s0, s1) -> s6: i64
-      <CMPult> (s6, s0) -> s7: bool
-      <CondBr> (s7)
-      -> bb2, bb1
+      Add s0, s1 -> s6: i64
+      CMPult s6, s0 -> s7: Bool
+      CondBr s7
+      => bb2, bb1
     bb1:
-      <Add> (s6, s2) -> s8: i64
-      <CMPult> (s8, s6) -> s9: bool
-      <CondBr> (s9)
-      -> bb4, bb3
+      Add s6, s2 -> s8: i64
+      CMPult s8, s6 -> s9: Bool
+      CondBr s9
+      => bb4, bb3
     bb2:
-      <Call> (f57, g93)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g93    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb3:
-      <Add> (s8, s3) -> s10: i64
-      <CMPult> (s10, s8) -> s11: bool
-      <CondBr> (s11)
-      -> bb6, bb5
+      Add s8, s3 -> s10: i64
+      CMPult s10, s8 -> s11: Bool
+      CondBr s11
+      => bb6, bb5
     bb4:
-      <Call> (f57, g94)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g94    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb5:
-      <Add> (s10, s4) -> s12: i64
-      <CMPult> (s12, s10) -> s13: bool
-      <CondBr> (s13)
-      -> bb8, bb7
+      Add s10, s4 -> s12: i64
+      CMPult s12, s10 -> s13: Bool
+      CondBr s13
+      => bb8, bb7
     bb6:
-      <Call> (f57, g95)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g95    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb7:
-      <zExt> (s12) -> s14: i128
-      <Add> (s14, s5) -> s15: i128
-      <CMPult> (s15, s14) -> s16: bool
-      <CondBr> (s16)
-      -> bb10, bb9
+      zExt s12 -> s14: i128
+      Add s14, s5 -> s15: i128
+      CMPult s15, s14 -> s16: Bool
+      CondBr s16
+      => bb10, bb9
     bb8:
-      <Call> (f57, g96)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g96    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
     bb9:
-      <Ret> (s15)
+      Ret s15
     bb10:
-      <Call> (f57, g97)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g97    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f52] user() -> (i8, i8) {
   basic blocks:
     bb0:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb1:
-      <Ret> ([i8 2], [i8 2])
+      Ret [i8 2], [i8 2]
     bb2:
-      <Br> ()
-      -> bb1
+      Br 
+      => bb1
     bb3:
-      <Br> ()
-      -> bb4
+      Br 
+      => bb4
     bb4:
-      <Br> ()
-      -> bb2
+      Br 
+      => bb2
     bb5:
-      <Call> (f57, g37)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
-      <Unreachable> ()
+      Call f57, g37    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
+      Unreachable 
 }
 
 [f53] vec2_dot(s0: f64, s1: f64) -> f32 {
@@ -1753,18 +1753,18 @@
     a1 = size: 8, align: 4
   basic blocks:
     bb0:
-      <Store> (s0, a0, 4)
-      <Store> (s1, a1, 4)
-      <Load> (a0, 4) -> s2: f32
-      <Load> (a1, 4) -> s3: f32
-      <fMul> (s2, s3) -> s4: f32
-      <GEP> (a0, 1, [i64 4]) -> s5: i64
-      <Load> (s5, 4) -> s6: f32
-      <GEP> (a1, 1, [i64 4]) -> s7: i64
-      <Load> (s7, 4) -> s8: f32
-      <fMul> (s6, s8) -> s9: f32
-      <fAdd> (s4, s9) -> s10: f32
-      <Ret> (s10)
+      Store s0, a0, 4
+      Store s1, a1, 4
+      Load a0, 4 -> s2: f32
+      Load a1, 4 -> s3: f32
+      fMul s2, s3 -> s4: f32
+      GEP a0, 1, [i64 4] -> s5: i64
+      Load s5, 4 -> s6: f32
+      GEP a1, 1, [i64 4] -> s7: i64
+      Load s7, 4 -> s8: f32
+      fMul s6, s8 -> s9: f32
+      fAdd s4, s9 -> s10: f32
+      Ret s10
 }
 
 [f54] vec2_scale(s0: f64, s1: f32) -> f64 {
@@ -1773,88 +1773,88 @@
     a1 = size: 8, align: 4
   basic blocks:
     bb0:
-      <Store> (s0, a0, 4)
-      <Load> (a0, 4) -> s2: f32
-      <fMul> (s2, s1) -> s3: f32
-      <GEP> (a0, 1, [i64 4]) -> s4: i64
-      <Load> (s4, 4) -> s5: f32
-      <fMul> (s5, s1) -> s6: f32
-      <Store> (s3, a1, 4)
-      <GEP> (a1, 1, [i64 4]) -> s7: i64
-      <Store> (s6, s7, 4)
-      <Load> (a1, 4) -> s8: f64
-      <Ret> (s8)
+      Store s0, a0, 4
+      Load a0, 4 -> s2: f32
+      fMul s2, s1 -> s3: f32
+      GEP a0, 1, [i64 4] -> s4: i64
+      Load s4, 4 -> s5: f32
+      fMul s5, s1 -> s6: f32
+      Store s3, a1, 4
+      GEP a1, 1, [i64 4] -> s7: i64
+      Store s6, s7, 4
+      Load a1, 4 -> s8: f64
+      Ret s8
 }
 
 [f55] write_out_params(s0: ptr, s1: ptr, s2: i64) {
   personality: f58    @rust_eh_personality
   basic blocks:
     bb0:
-      <Mul> (s2, [i64 2]) -> s3: i64
-      <OverflowCheck> (1) -> s4: bool
-      <CondBr> (s4)
-      -> bb2, bb1
+      Mul s2, [i64 2] -> s3: i64
+      OverflowCheck 1 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
     bb1:
-      <Cast> (s0) -> s7: ptr
-      <Cast> (s7) -> s8: i64
-      <Sub> ([i64 8], [i64 1]) -> s9: i64
-      <And> (s8, s9) -> s10: i64
-      <CMPeq> (s10, [i64 0]) -> s11: bool
-      <CondBr> (s11)
-      -> bb5, bb6
+      Cast s0 -> s7: ptr
+      Cast s7 -> s8: i64
+      Sub [i64 8], [i64 1] -> s9: i64
+      And s8, s9 -> s10: i64
+      CMPeq s10, [i64 0] -> s11: Bool
+      CondBr s11
+      => bb5, bb6
     bb2:
-      <Invoke> (f65, g98)    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
-      -> bb4, bb3
+      Invoke f65, g98    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
+      => bb4, bb3
     bb3:
-      <LandingPad> (1) -> s5: ptr, s6: i32
-      <Call> (f60)    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
-      <Unreachable> ()
+      LandingPad 1 -> s5: ptr, s6: i32
+      Call f60    @_RNvNtCs5bICpQ07Uc4_4core9panicking19panic_cannot_unwind
+      Unreachable 
     bb4:
-      <Unreachable> ()
+      Unreachable 
     bb5:
-      <Cast> (s0) -> s12: ptr
-      <Cast> (s12) -> s13: i64
-      <CMPne> ([i64 8], [i64 0]) -> s14: bool
-      <CMPeq> (s13, [i64 0]) -> s15: bool
-      <And> (s15, s14) -> s16: bool
-      <Not> (s16) -> s17: bool
-      <CondBr> (s17)
-      -> bb7, bb8
+      Cast s0 -> s12: ptr
+      Cast s12 -> s13: i64
+      CMPne [i64 8], [i64 0] -> s14: Bool
+      CMPeq s13, [i64 0] -> s15: Bool
+      And s15, s14 -> s16: Bool
+      Not s16 -> s17: Bool
+      CondBr s17
+      => bb7, bb8
     bb6:
-      <Call> (f66, [i64 8], s8, g99)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
-      <Unreachable> ()
+      Call f66, [i64 8], s8, g99    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
+      Unreachable 
     bb7:
-      <Store> (s3, s0, 8)
-      <sTof> (s2) -> s18: f64
-      <Cast> (s1) -> s19: ptr
-      <Cast> (s19) -> s20: i64
-      <Sub> ([i64 8], [i64 1]) -> s21: i64
-      <And> (s20, s21) -> s22: i64
-      <CMPeq> (s22, [i64 0]) -> s23: bool
-      <CondBr> (s23)
-      -> bb9, bb10
+      Store s3, s0, 8
+      sTof s2 -> s18: f64
+      Cast s1 -> s19: ptr
+      Cast s19 -> s20: i64
+      Sub [i64 8], [i64 1] -> s21: i64
+      And s20, s21 -> s22: i64
+      CMPeq s22, [i64 0] -> s23: Bool
+      CondBr s23
+      => bb9, bb10
     bb8:
-      <Call> (f67, g100)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
-      <Unreachable> ()
+      Call f67, g100    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
+      Unreachable 
     bb9:
-      <Cast> (s1) -> s24: ptr
-      <Cast> (s24) -> s25: i64
-      <CMPne> ([i64 8], [i64 0]) -> s26: bool
-      <CMPeq> (s25, [i64 0]) -> s27: bool
-      <And> (s27, s26) -> s28: bool
-      <Not> (s28) -> s29: bool
-      <CondBr> (s29)
-      -> bb11, bb12
+      Cast s1 -> s24: ptr
+      Cast s24 -> s25: i64
+      CMPne [i64 8], [i64 0] -> s26: Bool
+      CMPeq s25, [i64 0] -> s27: Bool
+      And s27, s26 -> s28: Bool
+      Not s28 -> s29: Bool
+      CondBr s29
+      => bb11, bb12
     bb10:
-      <Call> (f66, [i64 8], s20, g101)    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
-      <Unreachable> ()
+      Call f66, [i64 8], s20, g101    @_RNvNtCs5bICpQ07Uc4_4core9panicking36panic_misaligned_pointer_dereference
+      Unreachable 
     bb11:
-      <fDiv> (s18, [f64 2]) -> s30: f64
-      <Store> (s30, s1, 8)
-      <Ret> ()
+      fDiv s18, [f64 2] -> s30: f64
+      Store s30, s1, 8
+      Ret 
     bb12:
-      <Call> (f67, g102)    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
-      <Unreachable> ()
+      Call f67, g102    @_RNvNtCs5bICpQ07Uc4_4core9panicking30panic_null_pointer_dereference
+      Unreachable 
 }
 
 [f56] _RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow(s0: ptr) !extern

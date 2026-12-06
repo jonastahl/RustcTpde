@@ -3,18 +3,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f1] cmp_eq_i32(s0: i32, s1: i32) -> i32 {
@@ -22,18 +22,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f2] cmp_eq_i64(s0: i64, s1: i64) -> i32 {
@@ -41,18 +41,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f3] cmp_eq_i8(s0: i8, s1: i8) -> i32 {
@@ -60,18 +60,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f4] cmp_eq_u16(s0: i16, s1: i16) -> i32 {
@@ -79,18 +79,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f5] cmp_eq_u32(s0: i32, s1: i32) -> i32 {
@@ -98,18 +98,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f6] cmp_eq_u64(s0: i64, s1: i64) -> i32 {
@@ -117,18 +117,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f7] cmp_eq_u8(s0: i8, s1: i8) -> i32 {
@@ -136,18 +136,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPeq> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPeq s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f8] cmp_ge_i16(s0: i16, s1: i16) -> i32 {
@@ -155,18 +155,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f9] cmp_ge_i32(s0: i32, s1: i32) -> i32 {
@@ -174,18 +174,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f10] cmp_ge_i64(s0: i64, s1: i64) -> i32 {
@@ -193,18 +193,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f11] cmp_ge_i8(s0: i8, s1: i8) -> i32 {
@@ -212,18 +212,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f12] cmp_ge_u16(s0: i16, s1: i16) -> i32 {
@@ -231,18 +231,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPuge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPuge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f13] cmp_ge_u32(s0: i32, s1: i32) -> i32 {
@@ -250,18 +250,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPuge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPuge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f14] cmp_ge_u64(s0: i64, s1: i64) -> i32 {
@@ -269,18 +269,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPuge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPuge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f15] cmp_ge_u8(s0: i8, s1: i8) -> i32 {
@@ -288,18 +288,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPuge> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPuge s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f16] cmp_gt_i16(s0: i16, s1: i16) -> i32 {
@@ -307,18 +307,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsgt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsgt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f17] cmp_gt_i32(s0: i32, s1: i32) -> i32 {
@@ -326,18 +326,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsgt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsgt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f18] cmp_gt_i64(s0: i64, s1: i64) -> i32 {
@@ -345,18 +345,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsgt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsgt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f19] cmp_gt_i8(s0: i8, s1: i8) -> i32 {
@@ -364,18 +364,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsgt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsgt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f20] cmp_gt_u16(s0: i16, s1: i16) -> i32 {
@@ -383,18 +383,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPugt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPugt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f21] cmp_gt_u32(s0: i32, s1: i32) -> i32 {
@@ -402,18 +402,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPugt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPugt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f22] cmp_gt_u64(s0: i64, s1: i64) -> i32 {
@@ -421,18 +421,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPugt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPugt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f23] cmp_gt_u8(s0: i8, s1: i8) -> i32 {
@@ -440,18 +440,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPugt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPugt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f24] cmp_imm_i64(s0: i64) -> i32 {
@@ -459,18 +459,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPslt> (s0, [i64 -1]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPslt s0, [i64 -1] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f25] cmp_imm_i64_fits(s0: i64) -> i32 {
@@ -478,18 +478,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsge> (s0, [i64 2147483647]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPsge s0, [i64 2147483647] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f26] cmp_imm_i64_wide(s0: i64) -> i32 {
@@ -497,18 +497,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsge> (s0, [i64 2147483648]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPsge s0, [i64 2147483648] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f27] cmp_imm_i8(s0: i8) -> i32 {
@@ -516,18 +516,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsgt> (s0, [i8 -1]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPsgt s0, [i8 -1] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f28] cmp_imm_u16(s0: i16) -> i32 {
@@ -535,18 +535,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPuge> (s0, [i16 -32768]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPuge s0, [i16 -32768] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f29] cmp_imm_u32(s0: i32) -> i32 {
@@ -554,18 +554,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPuge> (s0, [i32 -2147483648]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPuge s0, [i32 -2147483648] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f30] cmp_imm_u64_wide(s0: i64) -> i32 {
@@ -573,18 +573,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPuge> (s0, [i64 -9223372036854775808]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPuge s0, [i64 -9223372036854775808] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f31] cmp_imm_u8(s0: i8) -> i32 {
@@ -592,18 +592,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPugt> (s0, [i8 -128]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPugt s0, [i8 -128] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f32] cmp_le_i16(s0: i16, s1: i16) -> i32 {
@@ -611,18 +611,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsle> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsle s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f33] cmp_le_i32(s0: i32, s1: i32) -> i32 {
@@ -630,18 +630,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsle> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsle s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f34] cmp_le_i64(s0: i64, s1: i64) -> i32 {
@@ -649,18 +649,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsle> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsle s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f35] cmp_le_i8(s0: i8, s1: i8) -> i32 {
@@ -668,18 +668,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPsle> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPsle s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f36] cmp_le_u16(s0: i16, s1: i16) -> i32 {
@@ -687,18 +687,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPule> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPule s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f37] cmp_le_u32(s0: i32, s1: i32) -> i32 {
@@ -706,18 +706,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPule> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPule s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f38] cmp_le_u64(s0: i64, s1: i64) -> i32 {
@@ -725,18 +725,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPule> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPule s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f39] cmp_le_u8(s0: i8, s1: i8) -> i32 {
@@ -744,18 +744,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPule> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPule s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f40] cmp_lt_i16(s0: i16, s1: i16) -> i32 {
@@ -763,18 +763,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPslt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPslt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f41] cmp_lt_i32(s0: i32, s1: i32) -> i32 {
@@ -782,18 +782,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPslt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPslt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f42] cmp_lt_i64(s0: i64, s1: i64) -> i32 {
@@ -801,18 +801,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPslt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPslt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f43] cmp_lt_i8(s0: i8, s1: i8) -> i32 {
@@ -820,18 +820,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPslt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPslt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f44] cmp_lt_u16(s0: i16, s1: i16) -> i32 {
@@ -839,18 +839,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPult> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPult s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f45] cmp_lt_u32(s0: i32, s1: i32) -> i32 {
@@ -858,18 +858,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPult> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPult s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f46] cmp_lt_u64(s0: i64, s1: i64) -> i32 {
@@ -877,18 +877,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPult> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPult s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f47] cmp_lt_u8(s0: i8, s1: i8) -> i32 {
@@ -896,18 +896,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPult> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPult s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f48] cmp_ne_i16(s0: i16, s1: i16) -> i32 {
@@ -915,18 +915,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f49] cmp_ne_i32(s0: i32, s1: i32) -> i32 {
@@ -934,18 +934,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f50] cmp_ne_i64(s0: i64, s1: i64) -> i32 {
@@ -953,18 +953,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f51] cmp_ne_i8(s0: i8, s1: i8) -> i32 {
@@ -972,18 +972,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f52] cmp_ne_u16(s0: i16, s1: i16) -> i32 {
@@ -991,18 +991,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f53] cmp_ne_u32(s0: i32, s1: i32) -> i32 {
@@ -1010,18 +1010,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f54] cmp_ne_u64(s0: i64, s1: i64) -> i32 {
@@ -1029,18 +1029,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f55] cmp_ne_u8(s0: i8, s1: i8) -> i32 {
@@ -1048,18 +1048,18 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPne> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPne s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
 [f56] cmp_nested_i32(s0: i32, s1: i32) -> i32 {
@@ -1067,39 +1067,39 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPslt> (s0, s1) -> s2: bool
-      <CondBr> (s2)
-      -> bb2, bb1
+      CMPslt s0, s1 -> s2: Bool
+      CondBr s2
+      => bb2, bb1
     bb1:
-      <CMPsgt> (s0, s1) -> s3: bool
-      <CondBr> (s3)
-      -> bb4, bb3
+      CMPsgt s0, s1 -> s3: Bool
+      CondBr s3
+      => bb4, bb3
     bb2:
-      <CMPslt> (s0, [i32 0]) -> s5: bool
-      <CondBr> (s5)
-      -> bb9, bb8
+      CMPslt s0, [i32 0] -> s5: Bool
+      CondBr s5
+      => bb9, bb8
     bb3:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb4:
-      <CMPslt> (s1, [i32 0]) -> s4: bool
-      <CondBr> (s4)
-      -> bb7, bb6
+      CMPslt s1, [i32 0] -> s4: Bool
+      CondBr s4
+      => bb7, bb6
     bb5:
-      phi [(bb3, [i32 5]), (bb6, [i32 4]), (bb7, [i32 3]), (bb8, [i32 2]), (bb9, [i32 1])] -> p0: i32
-      <Ret> (p0)
+      phi (bb3, [i32 5]), (bb6, [i32 4]), (bb7, [i32 3]), (bb8, [i32 2]), (bb9, [i32 1]) -> p0: i32
+      Ret p0
     bb6:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb7:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb8:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
     bb9:
-      <Br> ()
-      -> bb5
+      Br 
+      => bb5
 }
 
 [f57] simplebranch(s0: i32) -> i32 {
@@ -1107,17 +1107,17 @@
     a0 = size: 4, align: 4
   basic blocks:
     bb0:
-      <CMPugt> (s0, [i32 100]) -> s1: bool
-      <CondBr> (s1)
-      -> bb2, bb1
+      CMPugt s0, [i32 100] -> s1: Bool
+      CondBr s1
+      => bb2, bb1
     bb1:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb2:
-      <Br> ()
-      -> bb3
+      Br 
+      => bb3
     bb3:
-      phi [(bb1, [i32 252645135]), (bb2, [i32 -252645136])] -> p0: i32
-      <Ret> (p0)
+      phi (bb1, [i32 252645135]), (bb2, [i32 -252645136]) -> p0: i32
+      Ret p0
 }
 
