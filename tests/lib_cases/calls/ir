@@ -775,8 +775,8 @@
       Call f56, g48    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       Unreachable 
     bb5:
-      phi (bb2, [Bool true]), (bb6, p1) -> p0: Bool
-      Ret p0
+      phi (bb2, [Bool true]), (bb6, p0) -> p1: Bool
+      Ret p1
     bb6:
       Br 
       => bb5
@@ -803,7 +803,7 @@
       Call f56, g49    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       Unreachable 
     bb13:
-      phi (bb10, [Bool false]), (bb11, s10) -> p1: Bool
+      phi (bb10, [Bool false]), (bb11, s10) -> p0: Bool
       Br 
       => bb7
 }

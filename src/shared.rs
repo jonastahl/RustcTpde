@@ -23,6 +23,7 @@ mod ffi {
         args: Vec<ArgInfo>,
         slots: Vec<Slot>,
         phis: Vec<Phi>,
+        phi_ids: Vec<u32>,
 
         // tracks how many other functions this functions calls to determine leave functions
         // ignores invokes and extern functions as they cannot be inlined anyway

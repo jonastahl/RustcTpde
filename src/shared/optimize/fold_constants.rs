@@ -14,8 +14,8 @@ fn all_const(ops: &[u32]) -> bool {
 fn remove_phi_incoming(func: &mut ffi::Function, to: u32, from: u32) {
     let from = Value::new_raw(from).to_ffi();
     let block = &func.basic_blocks[to as usize];
-    let phis = block.phi_start as usize..(block.phi_start + block.phi_len) as usize;
-    for phi in &mut func.phis[phis] {
+    for index in block.phi_index(&func.phi_ids) {
+        let phi = &mut func.phis[index];
         let start = phi.incoming_start as usize;
         let incoming = &mut func.operands[start..start + phi.incoming_len as usize * 2];
         // There is one entry per edge, so only the first one of the block is removed
@@ -29,8 +29,8 @@ fn remove_phi_incoming(func: &mut ffi::Function, to: u32, from: u32) {
 
 fn rename(value: u32, known: &[Option<u32>], phis: &[u32], blocks: &[ffi::BasicBlock]) -> u32 {
     let value = match Value::from_ffi(value) {
-        Value::Phi(_, block, index) if !phis.is_empty() => {
-            phis[(blocks[block as usize].phi_start + index) as usize]
+        Value::Phi(_, index) if !phis.is_empty() => {
+            phis[index as usize]
         }
         _ => value,
     };
@@ -164,7 +164,7 @@ impl ModuleTpde {
         // The incoming values of a phi can be defined after it, so these are mapped last
         let func = &mut self.functions[function as usize];
         for bb in &func.basic_blocks {
-            for phi in &func.phis[bb.phis()] {
+            for phi in bb.phis(&func.phi_ids, &func.phis) {
                 for value in func.operands[phi.values()].iter_mut().skip(1).step_by(2) {
                     *value = rename(*value, &known, phis, &func.basic_blocks);
                 }

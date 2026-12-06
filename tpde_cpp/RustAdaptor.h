@@ -28,9 +28,6 @@ namespace IR {
   inline constexpr uint32_t MARKER_CONST_VECTOR = size_t{6} << (std::numeric_limits<std::uint32_t>::digits - 3);
   inline constexpr uint32_t MARKER_PHI = size_t{7} << (std::numeric_limits<std::uint32_t>::digits - 3);
 
-  inline constexpr uint32_t PHI_POS_BITS = 9;
-  inline constexpr uint32_t PHI_POS_MASK = (uint32_t{1} << PHI_POS_BITS) - 1;
-
   // Under MARKER_GLOBAL: set for an index into global_ptrs, clear for a global at offset 0.
   inline constexpr uint32_t GLOBAL_PTR_BIT = uint32_t{1} << (std::numeric_limits<std::uint32_t>::digits - 4);
 
@@ -97,14 +94,6 @@ namespace IR {
 
     [[nodiscard]] constexpr uint32_t content() const {
       return value & ~MARKER_BLOCK;
-    }
-
-    [[nodiscard]] constexpr uint32_t phi_block() const {
-      return content() >> PHI_POS_BITS;
-    }
-
-    [[nodiscard]] constexpr uint32_t phi_pos() const {
-      return content() & PHI_POS_MASK;
     }
 
     [[nodiscard]] constexpr uint32_t global_content() const {
@@ -222,6 +211,7 @@ namespace tpde_rust {
       std::span<ArgInfo> args;
       std::span<Slot> slots;
       std::span<Phi> phis;
+      std::span<u32> phi_ids;
       std::span<const u32> operands;
       std::span<Instruction> instructions;
       std::span<Alloca> allocas;
@@ -239,6 +229,7 @@ namespace tpde_rust {
     [[nodiscard]] std::span<ArgInfo> get_args() const { return cur_data.args; }
     [[nodiscard]] std::span<Slot> get_slots() const { return cur_data.slots; }
     [[nodiscard]] std::span<Phi> get_phis() const { return cur_data.phis; }
+    [[nodiscard]] std::span<u32> get_phi_ids() const { return cur_data.phi_ids; }
     [[nodiscard]] std::span<const u32> get_operands() const { return cur_data.operands; }
     [[nodiscard]] std::span<Instruction> get_instructions() const { return cur_data.instructions; }
     [[nodiscard]] std::span<Alloca> get_allocas() const { return cur_data.allocas; }
@@ -256,6 +247,7 @@ namespace tpde_rust {
     [[nodiscard]] std::span<ArgInfo> get_args() const { return view(cur_func->args); }
     [[nodiscard]] std::span<Slot> get_slots() const { return view(cur_func->slots); }
     [[nodiscard]] std::span<Phi> get_phis() const { return view(cur_func->phis); }
+    [[nodiscard]] std::span<u32> get_phi_ids() const { return view(cur_func->phi_ids); }
     [[nodiscard]] std::span<const u32> get_operands() const { return view(cur_func->operands); }
     [[nodiscard]] std::span<Instruction> get_instructions() const { return view(cur_func->instructions); }
     [[nodiscard]] std::span<Alloca> get_allocas() const { return view(cur_func->allocas); }
@@ -411,13 +403,14 @@ namespace tpde_rust {
 
     [[nodiscard]] auto block_phis(const IRBlockRef bb) const {
       const BasicBlock &block = get_basic_block(bb);
-      return std::views::iota(u32{0}, block.phi_len)
-        | std::views::transform([bb](const u32 idx) { return IR::Operand(IR::MARKER_PHI | bb << IR::PHI_POS_BITS | idx); });
+      return std::views::iota(block.phi_start, block.phi_start+block.phi_len)
+        | std::views::transform([this](const u32 id) {
+          return IR::Operand(IR::MARKER_PHI | this->get_phi_ids()[id]);
+        });
     }
 
     [[nodiscard]] u32 phi_index(const IRValueRef value) const {
-      assert(value.is_phi());
-      return get_basic_block(value.phi_block()).phi_start + value.phi_pos();
+      return value.content();
     }
 
     [[nodiscard]] u32 block_info(const IRBlockRef bb) {
@@ -563,6 +556,7 @@ namespace tpde_rust {
         .args = view(func->args),
         .slots = view(func->slots),
         .phis = view(func->phis),
+        .phi_ids = view(func->phi_ids),
         .operands = view(func->operands),
         .instructions = view(func->instructions),
         .allocas = view(func->allocas),

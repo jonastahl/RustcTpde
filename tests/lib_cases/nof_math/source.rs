@@ -1,4 +1,4 @@
-#![feature(core_intrinsics, funnel_shifts)]
+#![feature(core_intrinsics)]
 #![allow(internal_features)]
 
 // Addition and subtraction for every integer width the backend supports,

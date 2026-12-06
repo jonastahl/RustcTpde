@@ -613,13 +613,13 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, [i32 -1]), (bb2, s7) -> p0: i32
+      phi (bb1, [i32 -1]), (bb2, s7) -> p2: i32
       Br 
       => bb7
     bb4:
       Unreachable 
     bb5:
-      Ret p0
+      Ret p2
     bb6:
       Br 
       => bb5
@@ -693,8 +693,8 @@
       Br 
       => bb29
     bb23:
-      phi (bb21, [Bool false]), (bb27, [Bool true]) -> p1: Bool
-      CondBr p1
+      phi (bb21, [Bool false]), (bb27, [Bool true]) -> p0: Bool
+      CondBr p0
       => bb25, bb24
     bb24:
       Load a4, 8 -> s36: i32
@@ -761,13 +761,13 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, [i32 -1]), (bb2, s7) -> p0: i32
+      phi (bb1, [i32 -1]), (bb2, s7) -> p2: i32
       Br 
       => bb7
     bb4:
       Unreachable 
     bb5:
-      Ret p0
+      Ret p2
     bb6:
       Br 
       => bb5
@@ -841,8 +841,8 @@
       Br 
       => bb29
     bb23:
-      phi (bb21, [Bool false]), (bb27, [Bool true]) -> p1: Bool
-      CondBr p1
+      phi (bb21, [Bool false]), (bb27, [Bool true]) -> p0: Bool
+      CondBr p0
       => bb25, bb24
     bb24:
       Load a4, 8 -> s36: i32

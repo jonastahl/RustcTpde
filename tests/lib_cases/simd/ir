@@ -105,8 +105,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -145,8 +145,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 32] -> s56: i64
@@ -277,8 +277,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -317,8 +317,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 64] -> s56: i64
@@ -449,8 +449,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -489,8 +489,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 16] -> s56: i64
@@ -621,8 +621,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -661,8 +661,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 4] -> s56: i64
@@ -793,8 +793,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -833,8 +833,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 8] -> s56: i64
@@ -965,8 +965,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -1005,8 +1005,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 16] -> s56: i64
@@ -1137,8 +1137,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -1177,8 +1177,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 32] -> s56: i64
@@ -1309,8 +1309,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -1349,8 +1349,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 4] -> s56: i64
@@ -1481,8 +1481,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i64 0]), (bb20, s38) -> p0: i64
-      CMPule s21, p0 -> s40: Bool
+      phi (bb19, [i64 0]), (bb20, s38) -> p1: i64
+      CMPule s21, p1 -> s40: Bool
       CondBr s40
       => bb23, bb22
     bb22:
@@ -1521,8 +1521,8 @@
       Br 
       => bb32
     bb31:
-      phi (bb29, [Bool false]), (bb32, s57) -> p1: Bool
-      CondBr p1
+      phi (bb29, [Bool false]), (bb32, s57) -> p0: Bool
+      CondBr p0
       => bb37, bb36
     bb32:
       uRem s16, [i64 8] -> s56: i64
@@ -2394,10 +2394,10 @@
       Br 
       => bb22
     bb15:
-      phi (bb13, [v4i32 0x0]), (bb16, p1) -> p0: v4i32
-      Ret p0
+      phi (bb13, [v4i32 0x0]), (bb16, p2) -> p1: v4i32
+      Ret p1
     bb16:
-      phi (bb20, s35), (bb28, s40), (bb36, s58), (bb44, s70) -> p1: v4i32
+      phi (bb20, s35), (bb28, s40), (bb36, s58), (bb44, s70) -> p2: v4i32
       Br 
       => bb15
     bb17:
@@ -2410,7 +2410,7 @@
       Br 
       => bb18
     bb20:
-      simd_splat p2 -> s27: v4i64
+      simd_splat p0 -> s27: v4i64
       CMPult s25, s27 -> s28: v4i64
       simd_splat [i64 0] -> s29: v4i64
       CMPeq s28, s29 -> s30: v4i64
@@ -2445,7 +2445,7 @@
       Br 
       => bb27
     bb27:
-      phi (bb25, s77), (bb26, s78) -> p2: i64
+      phi (bb25, s77), (bb26, s78) -> p0: i64
       Br 
       => bb21
     bb28:
@@ -4738,8 +4738,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i8
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i8
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -4909,8 +4909,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i8
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i8
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -5081,8 +5081,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s71) -> p2: f64
-      Ret p2
+      phi (bb4, s2), (bb16, s71) -> p3: f64
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -5262,8 +5262,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s71) -> p2: f32
-      Ret p2
+      phi (bb4, s2), (bb16, s71) -> p3: f32
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -5442,8 +5442,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s60) -> p2: i32
-      Ret p2
+      phi (bb4, s2), (bb16, s60) -> p3: i32
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -5611,8 +5611,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i32
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i32
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -5782,8 +5782,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i32
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i32
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -5953,8 +5953,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i16
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i16
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -6124,8 +6124,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i16
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i16
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -6295,8 +6295,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i64
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i64
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -6466,8 +6466,8 @@
       Br 
       => bb17
     bb17:
-      phi (bb4, s2), (bb16, s63) -> p2: i64
-      Ret p2
+      phi (bb4, s2), (bb16, s63) -> p3: i64
+      Ret p3
     bb18:
       Unreachable 
     bb19:
@@ -16422,16 +16422,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, s20) -> p1: i64
+      phi (bb7, p2), (bb19, s20) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, [i64 0]) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, [i64 0]) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -16560,16 +16560,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, s14) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, s14) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, [i64 0]) -> p1: i64
+      phi (bb7, p2), (bb19, [i64 0]) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, [i64 0]) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, [i64 0]) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -16713,16 +16713,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, s8), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, s8), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, [i64 0]) -> p1: i64
+      phi (bb7, p2), (bb19, [i64 0]) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, [i64 0]) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, [i64 0]) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -16871,16 +16871,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, s20) -> p1: i64
+      phi (bb7, p2), (bb19, s20) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, [i64 0]) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, [i64 0]) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -17026,16 +17026,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, [i64 0]) -> p1: i64
+      phi (bb7, p2), (bb19, [i64 0]) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, s26) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, s26) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -17181,16 +17181,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, [i64 0]) -> p1: i64
+      phi (bb7, p2), (bb19, [i64 0]) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, s26) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, s26) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -17333,16 +17333,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, s20) -> p1: i64
+      phi (bb7, p2), (bb19, s20) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, [i64 0]) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, [i64 0]) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -17482,16 +17482,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, s14) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, s14) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, [i64 0]) -> p1: i64
+      phi (bb7, p2), (bb19, [i64 0]) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, [i64 0]) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, [i64 0]) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -17635,16 +17635,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, [i64 0]) -> p1: i64
+      phi (bb7, p2), (bb19, [i64 0]) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, s26) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, s26) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -17790,16 +17790,16 @@
       Br 
       => bb18
     bb7:
-      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p0: i64
+      phi (bb13, [i64 0]), (bb16, [i64 0]) -> p2: i64
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb19, [i64 0]) -> p1: i64
+      phi (bb7, p2), (bb19, [i64 0]) -> p1: i64
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb10, s26) -> p2: i64
-      Ret p2
+      phi (bb8, p1), (bb10, s26) -> p0: i64
+      Ret p0
     bb10:
       simd_bitmask s23 -> s25: i8
       zExt s25 -> s26: i64
@@ -20905,7 +20905,7 @@
       Br 
       => bb3
     bb1:
-      Ret p1
+      Ret p0
     bb2:
       Br 
       => bb1
@@ -20936,11 +20936,11 @@
       Br 
       => bb8
     bb8:
-      phi (bb6, s14), (bb7, s15) -> p0: Bool
+      phi (bb6, s14), (bb7, s15) -> p1: Bool
       Br 
       => bb9
     bb9:
-      phi (bb5, s16), (bb8, p0) -> p1: Bool
+      phi (bb5, s16), (bb8, p1) -> p0: Bool
       Br 
       => bb2
 }
@@ -23770,16 +23770,16 @@
       Br 
       => bb36
     bb7:
-      phi (bb10, [v4i32 0x0]), (bb34, [v4i32 0x0]) -> p0: v4i32
+      phi (bb10, [v4i32 0x0]), (bb34, [v4i32 0x0]) -> p2: v4i32
       Br 
       => bb8
     bb8:
-      phi (bb7, p0), (bb22, [v4i32 0x0]) -> p1: v4i32
+      phi (bb7, p2), (bb22, [v4i32 0x0]) -> p1: v4i32
       Br 
       => bb9
     bb9:
-      phi (bb8, p1), (bb46, s80) -> p2: v4i32
-      Ret p2
+      phi (bb8, p1), (bb46, s80) -> p0: v4i32
+      Ret p0
     bb10:
       Store s6, a0, 16
       Br 
@@ -30631,7 +30631,7 @@
       Br 
       => bb52
     bb1:
-      uDiv p4, [i64 4] -> s6: i64
+      uDiv p0, [i64 4] -> s6: i64
       Mul s6, [i64 4] -> s7: i64
       OverflowCheck 0 -> s8: Bool
       CondBr s8
@@ -30646,9 +30646,9 @@
       Call f1041, g273    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       Unreachable 
     bb5:
-      phi (bb17, s42), (bb47, [i64 0]) -> p0: i64
-      phi (bb17, s57), (bb47, s85) -> p1: v4f32
-      CMPult p0, s7 -> s11: Bool
+      phi (bb17, s42), (bb47, [i64 0]) -> p1: i64
+      phi (bb17, s57), (bb47, s85) -> p2: v4f32
+      CMPult p1, s7 -> s11: Bool
       CondBr s11
       => bb7, bb6
     bb6:
@@ -30658,36 +30658,36 @@
       Br 
       => bb33
     bb8:
-      phi (bb15, s30), (bb19, p0) -> p2: i64
-      phi (bb15, s28), (bb19, s45) -> p3: f32
+      phi (bb15, s30), (bb19, p1) -> p3: i64
+      phi (bb15, s28), (bb19, s45) -> p6: f32
       Br 
       => bb63
     bb9:
-      Ret p3
+      Ret p6
     bb10:
-      CMPult p2, s1 -> s19: Bool
+      CMPult p3, s1 -> s19: Bool
       CondBr s19
       => bb11, bb12
     bb11:
-      GEP s0, 4, p2 -> s20: i64
+      GEP s0, 4, p3 -> s20: i64
       Load s20, 4 -> s21: f32
-      CMPult p2, s3 -> s23: Bool
+      CMPult p3, s3 -> s23: Bool
       CondBr s23
       => bb13, bb14
     bb12:
-      Call f1030, p2, s1, g274    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s1, g274    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb13:
-      GEP s2, 4, p2 -> s24: i64
+      GEP s2, 4, p3 -> s24: i64
       Load s24, 4 -> s25: f32
       fMul s21, s25 -> s26: f32
-      fAdd p3, s26 -> s28: f32
-      Add p2, [i64 1] -> s30: i64
-      CMPult s30, p2 -> s31: Bool
+      fAdd p6, s26 -> s28: f32
+      Add p3, [i64 1] -> s30: i64
+      CMPult s30, p3 -> s31: Bool
       CondBr s31
       => bb16, bb15
     bb14:
-      Call f1030, p2, s3, g275    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s3, g275    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb15:
       Br 
@@ -30708,7 +30708,7 @@
       Br 
       => bb19
     bb21:
-      simd_reduce_add_ordered p1, [f32 -0] -> s45: f32
+      simd_reduce_add_ordered p2, [f32 -0] -> s45: f32
       Br 
       => bb20
     bb22:
@@ -30722,8 +30722,8 @@
       Br 
       => bb23
     bb25:
-      Add p0, [i64 4] -> s42: i64
-      CMPult s42, p0 -> s43: Bool
+      Add p1, [i64 4] -> s42: i64
+      CMPult s42, p1 -> s43: Bool
       CondBr s43
       => bb18, bb17
     bb26:
@@ -30739,7 +30739,7 @@
       Br 
       => bb28
     bb30:
-      fAdd p1, s49 -> s57: v4f32
+      fAdd p2, s49 -> s57: v4f32
       Br 
       => bb29
     bb31:
@@ -30759,16 +30759,16 @@
       Br 
       => bb34
     bb36:
-      CMPugt p0, s1 -> s68: Bool
+      CMPugt p1, s1 -> s68: Bool
       CondBr s68
       => bb38, bb37
     bb37:
-      Sub s1, p0 -> s69: i64
-      GEP s0, 4, p0 -> s70: i64
+      Sub s1, p1 -> s69: i64
+      GEP s0, 4, p1 -> s70: i64
       Br 
       => bb35
     bb38:
-      Call f1037, p0, s1, s1, g277    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s1, s1, g277    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb39:
       Call f188, s83, s82, g280 -> s39: v4f32    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj4_E10from_sliceCslFJ5zlOYuKy_6source
@@ -30787,16 +30787,16 @@
       Br 
       => bb42
     bb44:
-      CMPugt p0, s3 -> s81: Bool
+      CMPugt p1, s3 -> s81: Bool
       CondBr s81
       => bb46, bb45
     bb45:
-      Sub s3, p0 -> s82: i64
-      GEP s2, 4, p0 -> s83: i64
+      Sub s3, p1 -> s82: i64
+      GEP s2, 4, p1 -> s83: i64
       Br 
       => bb43
     bb46:
-      Call f1037, p0, s3, s3, g279    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s3, s3, g279    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb47:
       Br 
@@ -30844,11 +30844,11 @@
       Br 
       => bb60
     bb60:
-      phi (bb58, s94), (bb59, s95) -> p4: i64
+      phi (bb58, s94), (bb59, s95) -> p0: i64
       Br 
       => bb54
     bb61:
-      CMPult p2, p5 -> s16: Bool
+      CMPult p3, p4 -> s16: Bool
       CondBr s16
       => bb10, bb9
     bb62:
@@ -30884,7 +30884,7 @@
       Br 
       => bb71
     bb71:
-      phi (bb69, s105), (bb70, s106) -> p5: i64
+      phi (bb69, s105), (bb70, s106) -> p4: i64
       Br 
       => bb65
 }
@@ -30916,7 +30916,7 @@
       Br 
       => bb52
     bb1:
-      uDiv p4, [i64 16] -> s6: i64
+      uDiv p0, [i64 16] -> s6: i64
       Mul s6, [i64 16] -> s7: i64
       OverflowCheck 0 -> s8: Bool
       CondBr s8
@@ -30931,9 +30931,9 @@
       Call f1041, g284    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       Unreachable 
     bb5:
-      phi (bb17, s41), (bb47, [i64 0]) -> p0: i64
-      phi (bb17, s64), (bb47, s93) -> p1: v16f32
-      CMPult p0, s7 -> s10: Bool
+      phi (bb17, s41), (bb47, [i64 0]) -> p1: i64
+      phi (bb17, s64), (bb47, s93) -> p2: v16f32
+      CMPult p1, s7 -> s10: Bool
       CondBr s10
       => bb7, bb6
     bb6:
@@ -30943,36 +30943,36 @@
       Br 
       => bb33
     bb8:
-      phi (bb15, s29), (bb19, p0) -> p2: i64
-      phi (bb15, s27), (bb19, s45) -> p3: f32
+      phi (bb15, s29), (bb19, p1) -> p3: i64
+      phi (bb15, s27), (bb19, s45) -> p6: f32
       Br 
       => bb63
     bb9:
-      Ret p3
+      Ret p6
     bb10:
-      CMPult p2, s1 -> s18: Bool
+      CMPult p3, s1 -> s18: Bool
       CondBr s18
       => bb11, bb12
     bb11:
-      GEP s0, 4, p2 -> s19: i64
+      GEP s0, 4, p3 -> s19: i64
       Load s19, 4 -> s20: f32
-      CMPult p2, s3 -> s22: Bool
+      CMPult p3, s3 -> s22: Bool
       CondBr s22
       => bb13, bb14
     bb12:
-      Call f1030, p2, s1, g285    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s1, g285    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb13:
-      GEP s2, 4, p2 -> s23: i64
+      GEP s2, 4, p3 -> s23: i64
       Load s23, 4 -> s24: f32
       fMul s20, s24 -> s25: f32
-      fAdd p3, s25 -> s27: f32
-      Add p2, [i64 1] -> s29: i64
-      CMPult s29, p2 -> s30: Bool
+      fAdd p6, s25 -> s27: f32
+      Add p3, [i64 1] -> s29: i64
+      CMPult s29, p3 -> s30: Bool
       CondBr s30
       => bb16, bb15
     bb14:
-      Call f1030, p2, s3, g286    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s3, g286    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb15:
       Br 
@@ -30993,7 +30993,7 @@
       Br 
       => bb19
     bb21:
-      simd_reduce_add_ordered p1, [f32 -0] -> s45: f32
+      simd_reduce_add_ordered p2, [f32 -0] -> s45: f32
       Br 
       => bb20
     bb22:
@@ -31007,8 +31007,8 @@
       Br 
       => bb23
     bb25:
-      Add p0, [i64 16] -> s41: i64
-      CMPult s41, p0 -> s42: Bool
+      Add p1, [i64 16] -> s41: i64
+      CMPult s41, p1 -> s42: Bool
       CondBr s42
       => bb18, bb17
     bb26:
@@ -31024,7 +31024,7 @@
       Br 
       => bb28
     bb30:
-      fAdd p1, s52 -> s64: v16f32
+      fAdd p2, s52 -> s64: v16f32
       Br 
       => bb29
     bb31:
@@ -31045,16 +31045,16 @@
       Br 
       => bb34
     bb36:
-      CMPugt p0, s1 -> s75: Bool
+      CMPugt p1, s1 -> s75: Bool
       CondBr s75
       => bb38, bb37
     bb37:
-      Sub s1, p0 -> s76: i64
-      GEP s0, 4, p0 -> s77: i64
+      Sub s1, p1 -> s76: i64
+      GEP s0, 4, p1 -> s77: i64
       Br 
       => bb35
     bb38:
-      Call f1037, p0, s1, s1, g288    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s1, s1, g288    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb39:
       Call f182, a5, s90, s89, g291    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj10_E10from_sliceCslFJ5zlOYuKy_6source
@@ -31074,16 +31074,16 @@
       Br 
       => bb42
     bb44:
-      CMPugt p0, s3 -> s88: Bool
+      CMPugt p1, s3 -> s88: Bool
       CondBr s88
       => bb46, bb45
     bb45:
-      Sub s3, p0 -> s89: i64
-      GEP s2, 4, p0 -> s90: i64
+      Sub s3, p1 -> s89: i64
+      GEP s2, 4, p1 -> s90: i64
       Br 
       => bb43
     bb46:
-      Call f1037, p0, s3, s3, g290    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s3, s3, g290    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb47:
       Br 
@@ -31131,11 +31131,11 @@
       Br 
       => bb60
     bb60:
-      phi (bb58, s102), (bb59, s103) -> p4: i64
+      phi (bb58, s102), (bb59, s103) -> p0: i64
       Br 
       => bb54
     bb61:
-      CMPult p2, p5 -> s15: Bool
+      CMPult p3, p4 -> s15: Bool
       CondBr s15
       => bb10, bb9
     bb62:
@@ -31171,7 +31171,7 @@
       Br 
       => bb71
     bb71:
-      phi (bb69, s113), (bb70, s114) -> p5: i64
+      phi (bb69, s113), (bb70, s114) -> p4: i64
       Br 
       => bb65
 }
@@ -31203,7 +31203,7 @@
       Br 
       => bb52
     bb1:
-      uDiv p4, [i64 8] -> s6: i64
+      uDiv p0, [i64 8] -> s6: i64
       Mul s6, [i64 8] -> s7: i64
       OverflowCheck 0 -> s8: Bool
       CondBr s8
@@ -31218,9 +31218,9 @@
       Call f1041, g295    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       Unreachable 
     bb5:
-      phi (bb17, s41), (bb47, [i64 0]) -> p0: i64
-      phi (bb17, s64), (bb47, s93) -> p1: v8f32
-      CMPult p0, s7 -> s10: Bool
+      phi (bb17, s41), (bb47, [i64 0]) -> p1: i64
+      phi (bb17, s64), (bb47, s93) -> p2: v8f32
+      CMPult p1, s7 -> s10: Bool
       CondBr s10
       => bb7, bb6
     bb6:
@@ -31230,36 +31230,36 @@
       Br 
       => bb33
     bb8:
-      phi (bb15, s29), (bb19, p0) -> p2: i64
-      phi (bb15, s27), (bb19, s45) -> p3: f32
+      phi (bb15, s29), (bb19, p1) -> p3: i64
+      phi (bb15, s27), (bb19, s45) -> p6: f32
       Br 
       => bb63
     bb9:
-      Ret p3
+      Ret p6
     bb10:
-      CMPult p2, s1 -> s18: Bool
+      CMPult p3, s1 -> s18: Bool
       CondBr s18
       => bb11, bb12
     bb11:
-      GEP s0, 4, p2 -> s19: i64
+      GEP s0, 4, p3 -> s19: i64
       Load s19, 4 -> s20: f32
-      CMPult p2, s3 -> s22: Bool
+      CMPult p3, s3 -> s22: Bool
       CondBr s22
       => bb13, bb14
     bb12:
-      Call f1030, p2, s1, g296    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s1, g296    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb13:
-      GEP s2, 4, p2 -> s23: i64
+      GEP s2, 4, p3 -> s23: i64
       Load s23, 4 -> s24: f32
       fMul s20, s24 -> s25: f32
-      fAdd p3, s25 -> s27: f32
-      Add p2, [i64 1] -> s29: i64
-      CMPult s29, p2 -> s30: Bool
+      fAdd p6, s25 -> s27: f32
+      Add p3, [i64 1] -> s29: i64
+      CMPult s29, p3 -> s30: Bool
       CondBr s30
       => bb16, bb15
     bb14:
-      Call f1030, p2, s3, g297    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s3, g297    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb15:
       Br 
@@ -31280,7 +31280,7 @@
       Br 
       => bb19
     bb21:
-      simd_reduce_add_ordered p1, [f32 -0] -> s45: f32
+      simd_reduce_add_ordered p2, [f32 -0] -> s45: f32
       Br 
       => bb20
     bb22:
@@ -31294,8 +31294,8 @@
       Br 
       => bb23
     bb25:
-      Add p0, [i64 8] -> s41: i64
-      CMPult s41, p0 -> s42: Bool
+      Add p1, [i64 8] -> s41: i64
+      CMPult s41, p1 -> s42: Bool
       CondBr s42
       => bb18, bb17
     bb26:
@@ -31311,7 +31311,7 @@
       Br 
       => bb28
     bb30:
-      fAdd p1, s52 -> s64: v8f32
+      fAdd p2, s52 -> s64: v8f32
       Br 
       => bb29
     bb31:
@@ -31332,16 +31332,16 @@
       Br 
       => bb34
     bb36:
-      CMPugt p0, s1 -> s75: Bool
+      CMPugt p1, s1 -> s75: Bool
       CondBr s75
       => bb38, bb37
     bb37:
-      Sub s1, p0 -> s76: i64
-      GEP s0, 4, p0 -> s77: i64
+      Sub s1, p1 -> s76: i64
+      GEP s0, 4, p1 -> s77: i64
       Br 
       => bb35
     bb38:
-      Call f1037, p0, s1, s1, g299    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s1, s1, g299    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb39:
       Call f193, a5, s90, s89, g302    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimdfKj8_E10from_sliceCslFJ5zlOYuKy_6source
@@ -31361,16 +31361,16 @@
       Br 
       => bb42
     bb44:
-      CMPugt p0, s3 -> s88: Bool
+      CMPugt p1, s3 -> s88: Bool
       CondBr s88
       => bb46, bb45
     bb45:
-      Sub s3, p0 -> s89: i64
-      GEP s2, 4, p0 -> s90: i64
+      Sub s3, p1 -> s89: i64
+      GEP s2, 4, p1 -> s90: i64
       Br 
       => bb43
     bb46:
-      Call f1037, p0, s3, s3, g301    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s3, s3, g301    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb47:
       Br 
@@ -31418,11 +31418,11 @@
       Br 
       => bb60
     bb60:
-      phi (bb58, s102), (bb59, s103) -> p4: i64
+      phi (bb58, s102), (bb59, s103) -> p0: i64
       Br 
       => bb54
     bb61:
-      CMPult p2, p5 -> s15: Bool
+      CMPult p3, p4 -> s15: Bool
       CondBr s15
       => bb10, bb9
     bb62:
@@ -31458,7 +31458,7 @@
       Br 
       => bb71
     bb71:
-      phi (bb69, s113), (bb70, s114) -> p5: i64
+      phi (bb69, s113), (bb70, s114) -> p4: i64
       Br 
       => bb65
 }
@@ -31490,7 +31490,7 @@
       Br 
       => bb52
     bb1:
-      uDiv p4, [i64 4] -> s6: i64
+      uDiv p0, [i64 4] -> s6: i64
       Mul s6, [i64 4] -> s7: i64
       OverflowCheck 0 -> s8: Bool
       CondBr s8
@@ -31505,9 +31505,9 @@
       Call f1041, g306    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       Unreachable 
     bb5:
-      phi (bb17, s41), (bb47, [i64 0]) -> p0: i64
-      phi (bb17, s64), (bb47, s93) -> p1: v4f64
-      CMPult p0, s7 -> s10: Bool
+      phi (bb17, s41), (bb47, [i64 0]) -> p1: i64
+      phi (bb17, s64), (bb47, s93) -> p2: v4f64
+      CMPult p1, s7 -> s10: Bool
       CondBr s10
       => bb7, bb6
     bb6:
@@ -31517,36 +31517,36 @@
       Br 
       => bb33
     bb8:
-      phi (bb15, s29), (bb22, p0) -> p2: i64
-      phi (bb15, s27), (bb22, s52) -> p3: f64
+      phi (bb15, s29), (bb22, p1) -> p3: i64
+      phi (bb15, s27), (bb22, s52) -> p6: f64
       Br 
       => bb63
     bb9:
-      Ret p3
+      Ret p6
     bb10:
-      CMPult p2, s1 -> s18: Bool
+      CMPult p3, s1 -> s18: Bool
       CondBr s18
       => bb11, bb12
     bb11:
-      GEP s0, 8, p2 -> s19: i64
+      GEP s0, 8, p3 -> s19: i64
       Load s19, 8 -> s20: f64
-      CMPult p2, s3 -> s22: Bool
+      CMPult p3, s3 -> s22: Bool
       CondBr s22
       => bb13, bb14
     bb12:
-      Call f1030, p2, s1, g307    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s1, g307    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb13:
-      GEP s2, 8, p2 -> s23: i64
+      GEP s2, 8, p3 -> s23: i64
       Load s23, 8 -> s24: f64
       fMul s20, s24 -> s25: f64
-      fAdd p3, s25 -> s27: f64
-      Add p2, [i64 1] -> s29: i64
-      CMPult s29, p2 -> s30: Bool
+      fAdd p6, s25 -> s27: f64
+      Add p3, [i64 1] -> s29: i64
+      CMPult s29, p3 -> s30: Bool
       CondBr s30
       => bb16, bb15
     bb14:
-      Call f1030, p2, s3, g308    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s3, g308    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb15:
       Br 
@@ -31577,12 +31577,12 @@
       Br 
       => bb22
     bb24:
-      simd_reduce_add_ordered p1, [f64 -0] -> s52: f64
+      simd_reduce_add_ordered p2, [f64 -0] -> s52: f64
       Br 
       => bb23
     bb25:
-      Add p0, [i64 4] -> s41: i64
-      CMPult s41, p0 -> s42: Bool
+      Add p1, [i64 4] -> s41: i64
+      CMPult s41, p1 -> s42: Bool
       CondBr s42
       => bb18, bb17
     bb26:
@@ -31598,7 +31598,7 @@
       Br 
       => bb28
     bb30:
-      fAdd p1, s49 -> s64: v4f64
+      fAdd p2, s49 -> s64: v4f64
       Br 
       => bb29
     bb31:
@@ -31619,16 +31619,16 @@
       Br 
       => bb34
     bb36:
-      CMPugt p0, s1 -> s75: Bool
+      CMPugt p1, s1 -> s75: Bool
       CondBr s75
       => bb38, bb37
     bb37:
-      Sub s1, p0 -> s76: i64
-      GEP s0, 8, p0 -> s77: i64
+      Sub s1, p1 -> s76: i64
+      GEP s0, 8, p1 -> s77: i64
       Br 
       => bb35
     bb38:
-      Call f1037, p0, s1, s1, g310    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s1, s1, g310    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb39:
       Call f172, a5, s90, s89, g313    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj4_E10from_sliceCslFJ5zlOYuKy_6source
@@ -31648,16 +31648,16 @@
       Br 
       => bb42
     bb44:
-      CMPugt p0, s3 -> s88: Bool
+      CMPugt p1, s3 -> s88: Bool
       CondBr s88
       => bb46, bb45
     bb45:
-      Sub s3, p0 -> s89: i64
-      GEP s2, 8, p0 -> s90: i64
+      Sub s3, p1 -> s89: i64
+      GEP s2, 8, p1 -> s90: i64
       Br 
       => bb43
     bb46:
-      Call f1037, p0, s3, s3, g312    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s3, s3, g312    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb47:
       Br 
@@ -31705,11 +31705,11 @@
       Br 
       => bb60
     bb60:
-      phi (bb58, s102), (bb59, s103) -> p4: i64
+      phi (bb58, s102), (bb59, s103) -> p0: i64
       Br 
       => bb54
     bb61:
-      CMPult p2, p5 -> s15: Bool
+      CMPult p3, p4 -> s15: Bool
       CondBr s15
       => bb10, bb9
     bb62:
@@ -31745,7 +31745,7 @@
       Br 
       => bb71
     bb71:
-      phi (bb69, s113), (bb70, s114) -> p5: i64
+      phi (bb69, s113), (bb70, s114) -> p4: i64
       Br 
       => bb65
 }
@@ -31777,7 +31777,7 @@
       Br 
       => bb52
     bb1:
-      uDiv p4, [i64 8] -> s6: i64
+      uDiv p0, [i64 8] -> s6: i64
       Mul s6, [i64 8] -> s7: i64
       OverflowCheck 0 -> s8: Bool
       CondBr s8
@@ -31792,9 +31792,9 @@
       Call f1041, g317    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_mul_overflow
       Unreachable 
     bb5:
-      phi (bb17, s41), (bb47, [i64 0]) -> p0: i64
-      phi (bb17, s64), (bb47, s93) -> p1: v8f64
-      CMPult p0, s7 -> s10: Bool
+      phi (bb17, s41), (bb47, [i64 0]) -> p1: i64
+      phi (bb17, s64), (bb47, s93) -> p2: v8f64
+      CMPult p1, s7 -> s10: Bool
       CondBr s10
       => bb7, bb6
     bb6:
@@ -31804,36 +31804,36 @@
       Br 
       => bb33
     bb8:
-      phi (bb15, s29), (bb22, p0) -> p2: i64
-      phi (bb15, s27), (bb22, s52) -> p3: f64
+      phi (bb15, s29), (bb22, p1) -> p3: i64
+      phi (bb15, s27), (bb22, s52) -> p6: f64
       Br 
       => bb63
     bb9:
-      Ret p3
+      Ret p6
     bb10:
-      CMPult p2, s1 -> s18: Bool
+      CMPult p3, s1 -> s18: Bool
       CondBr s18
       => bb11, bb12
     bb11:
-      GEP s0, 8, p2 -> s19: i64
+      GEP s0, 8, p3 -> s19: i64
       Load s19, 8 -> s20: f64
-      CMPult p2, s3 -> s22: Bool
+      CMPult p3, s3 -> s22: Bool
       CondBr s22
       => bb13, bb14
     bb12:
-      Call f1030, p2, s1, g318    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s1, g318    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb13:
-      GEP s2, 8, p2 -> s23: i64
+      GEP s2, 8, p3 -> s23: i64
       Load s23, 8 -> s24: f64
       fMul s20, s24 -> s25: f64
-      fAdd p3, s25 -> s27: f64
-      Add p2, [i64 1] -> s29: i64
-      CMPult s29, p2 -> s30: Bool
+      fAdd p6, s25 -> s27: f64
+      Add p3, [i64 1] -> s29: i64
+      CMPult s29, p3 -> s30: Bool
       CondBr s30
       => bb16, bb15
     bb14:
-      Call f1030, p2, s3, g319    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Call f1030, p3, s3, g319    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
       Unreachable 
     bb15:
       Br 
@@ -31864,12 +31864,12 @@
       Br 
       => bb22
     bb24:
-      simd_reduce_add_ordered p1, [f64 -0] -> s52: f64
+      simd_reduce_add_ordered p2, [f64 -0] -> s52: f64
       Br 
       => bb23
     bb25:
-      Add p0, [i64 8] -> s41: i64
-      CMPult s41, p0 -> s42: Bool
+      Add p1, [i64 8] -> s41: i64
+      CMPult s41, p1 -> s42: Bool
       CondBr s42
       => bb18, bb17
     bb26:
@@ -31885,7 +31885,7 @@
       Br 
       => bb28
     bb30:
-      fAdd p1, s49 -> s64: v8f64
+      fAdd p2, s49 -> s64: v8f64
       Br 
       => bb29
     bb31:
@@ -31906,16 +31906,16 @@
       Br 
       => bb34
     bb36:
-      CMPugt p0, s1 -> s75: Bool
+      CMPugt p1, s1 -> s75: Bool
       CondBr s75
       => bb38, bb37
     bb37:
-      Sub s1, p0 -> s76: i64
-      GEP s0, 8, p0 -> s77: i64
+      Sub s1, p1 -> s76: i64
+      GEP s0, 8, p1 -> s77: i64
       Br 
       => bb35
     bb38:
-      Call f1037, p0, s1, s1, g321    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s1, s1, g321    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb39:
       Call f177, a5, s90, s89, g324    @_RNvMNtNtCs5bICpQ07Uc4_4core9core_simd6vectorINtB2_4SimddKj8_E10from_sliceCslFJ5zlOYuKy_6source
@@ -31935,16 +31935,16 @@
       Br 
       => bb42
     bb44:
-      CMPugt p0, s3 -> s88: Bool
+      CMPugt p1, s3 -> s88: Bool
       CondBr s88
       => bb46, bb45
     bb45:
-      Sub s3, p0 -> s89: i64
-      GEP s2, 8, p0 -> s90: i64
+      Sub s3, p1 -> s89: i64
+      GEP s2, 8, p1 -> s90: i64
       Br 
       => bb43
     bb46:
-      Call f1037, p0, s3, s3, g323    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
+      Call f1037, p1, s3, s3, g323    @_RNvNtNtCs5bICpQ07Uc4_4core5slice5index16slice_index_fail
       Unreachable 
     bb47:
       Br 
@@ -31992,11 +31992,11 @@
       Br 
       => bb60
     bb60:
-      phi (bb58, s102), (bb59, s103) -> p4: i64
+      phi (bb58, s102), (bb59, s103) -> p0: i64
       Br 
       => bb54
     bb61:
-      CMPult p2, p5 -> s15: Bool
+      CMPult p3, p4 -> s15: Bool
       CondBr s15
       => bb10, bb9
     bb62:
@@ -32032,7 +32032,7 @@
       Br 
       => bb71
     bb71:
-      phi (bb69, s113), (bb70, s114) -> p5: i64
+      phi (bb69, s113), (bb70, s114) -> p4: i64
       Br 
       => bb65
 }
@@ -42687,12 +42687,12 @@
       Br 
       => bb39
     bb1:
-      phi (bb8, s33), (bb28, p2) -> p0: ptr
-      phi (bb8, s67), (bb28, s61) -> p1: v16i16
+      phi (bb8, s33), (bb28, p1) -> p0: ptr
+      phi (bb8, s67), (bb28, s61) -> p6: v16i16
       Br 
       => bb16
     bb2:
-      Copy a4, p3, [i64 32]
+      Copy a4, p4, [i64 32]
       Br 
       => bb42
     bb3:
@@ -42707,7 +42707,7 @@
       Br 
       => bb5
     bb7:
-      simd_reduce_add_ordered p1, [i16 0] -> s28: i16
+      simd_reduce_add_ordered p6, [i16 0] -> s28: i16
       Br 
       => bb6
     bb8:
@@ -42734,7 +42734,7 @@
     bb13:
       Unreachable 
     bb14:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -42766,8 +42766,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb20, s47), (bb22, p0) -> p2: ptr
-      phi (bb20, s48), (bb22, [ptr 0x0]) -> p3: ptr
+      phi (bb20, s47), (bb22, p0) -> p1: ptr
+      phi (bb20, s48), (bb22, [ptr 0x0]) -> p4: ptr
       Br 
       => bb15
     bb22:
@@ -42799,7 +42799,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v16i16
+      Add p6, s25 -> s61: v16i16
       Br 
       => bb32
     bb34:
@@ -42896,12 +42896,12 @@
       Br 
       => bb39
     bb1:
-      phi (bb8, s33), (bb28, p2) -> p0: ptr
-      phi (bb8, s67), (bb28, s61) -> p1: v32i16
+      phi (bb8, s33), (bb28, p1) -> p0: ptr
+      phi (bb8, s67), (bb28, s61) -> p6: v32i16
       Br 
       => bb16
     bb2:
-      Copy a4, p3, [i64 64]
+      Copy a4, p4, [i64 64]
       Br 
       => bb42
     bb3:
@@ -42916,7 +42916,7 @@
       Br 
       => bb5
     bb7:
-      simd_reduce_add_ordered p1, [i16 0] -> s28: i16
+      simd_reduce_add_ordered p6, [i16 0] -> s28: i16
       Br 
       => bb6
     bb8:
@@ -42943,7 +42943,7 @@
     bb13:
       Unreachable 
     bb14:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -42975,8 +42975,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb20, s47), (bb22, p0) -> p2: ptr
-      phi (bb20, s48), (bb22, [ptr 0x0]) -> p3: ptr
+      phi (bb20, s47), (bb22, p0) -> p1: ptr
+      phi (bb20, s48), (bb22, [ptr 0x0]) -> p4: ptr
       Br 
       => bb15
     bb22:
@@ -43008,7 +43008,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v32i16
+      Add p6, s25 -> s61: v32i16
       Br 
       => bb32
     bb34:
@@ -43099,12 +43099,12 @@
       Br 
       => bb38
     bb1:
-      phi (bb7, s32), (bb30, p2) -> p0: ptr
-      phi (bb7, s60), (bb30, s58) -> p1: v4i32
+      phi (bb7, s32), (bb30, p1) -> p0: ptr
+      phi (bb7, s60), (bb30, s58) -> p6: v4i32
       Br 
       => bb15
     bb2:
-      Copy a4, p3, [i64 16]
+      Copy a4, p4, [i64 16]
       Br 
       => bb41
     bb3:
@@ -43141,7 +43141,7 @@
     bb12:
       Unreachable 
     bb13:
-      Cast p3 -> s15: i64
+      Cast p4 -> s15: i64
       CMPeq s15, [i64 0] -> s16: Bool
       Select s16, [i64 0], [i64 1] -> s17: i64
       Trunc s17 -> s18: Bool
@@ -43173,8 +43173,8 @@
       Br 
       => bb20
     bb20:
-      phi (bb19, s46), (bb21, p0) -> p2: ptr
-      phi (bb19, s47), (bb21, [ptr 0x0]) -> p3: ptr
+      phi (bb19, s46), (bb21, p0) -> p1: ptr
+      phi (bb19, s47), (bb21, [ptr 0x0]) -> p4: ptr
       Br 
       => bb14
     bb21:
@@ -43197,7 +43197,7 @@
       Br 
       => bb27
     bb29:
-      simd_reduce_add_ordered p1, [i32 0] -> s50: i32
+      simd_reduce_add_ordered p6, [i32 0] -> s50: i32
       Br 
       => bb28
     bb30:
@@ -43216,7 +43216,7 @@
       Br 
       => bb33
     bb35:
-      Add p1, s62 -> s58: v4i32
+      Add p6, s62 -> s58: v4i32
       Br 
       => bb34
     bb36:
@@ -43323,12 +43323,12 @@
       Br 
       => bb39
     bb1:
-      phi (bb5, s30), (bb28, p2) -> p0: ptr
-      phi (bb5, s67), (bb28, s61) -> p1: v16i32
+      phi (bb5, s30), (bb28, p1) -> p0: ptr
+      phi (bb5, s67), (bb28, s61) -> p6: v16i32
       Br 
       => bb13
     bb2:
-      Copy a4, p3, [i64 64]
+      Copy a4, p4, [i64 64]
       Br 
       => bb42
     bb3:
@@ -43360,7 +43360,7 @@
     bb10:
       Unreachable 
     bb11:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -43392,8 +43392,8 @@
       Br 
       => bb18
     bb18:
-      phi (bb17, s44), (bb19, p0) -> p2: ptr
-      phi (bb17, s45), (bb19, [ptr 0x0]) -> p3: ptr
+      phi (bb17, s44), (bb19, p0) -> p1: ptr
+      phi (bb17, s45), (bb19, [ptr 0x0]) -> p4: ptr
       Br 
       => bb12
     bb19:
@@ -43416,7 +43416,7 @@
       Br 
       => bb25
     bb27:
-      simd_reduce_add_ordered p1, [i32 0] -> s49: i32
+      simd_reduce_add_ordered p6, [i32 0] -> s49: i32
       Br 
       => bb26
     bb28:
@@ -43435,7 +43435,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v16i32
+      Add p6, s25 -> s61: v16i32
       Br 
       => bb32
     bb34:
@@ -43532,12 +43532,12 @@
       Br 
       => bb39
     bb1:
-      phi (bb5, s30), (bb28, p2) -> p0: ptr
-      phi (bb5, s67), (bb28, s61) -> p1: v8i32
+      phi (bb5, s30), (bb28, p1) -> p0: ptr
+      phi (bb5, s67), (bb28, s61) -> p6: v8i32
       Br 
       => bb13
     bb2:
-      Copy a4, p3, [i64 32]
+      Copy a4, p4, [i64 32]
       Br 
       => bb42
     bb3:
@@ -43569,7 +43569,7 @@
     bb10:
       Unreachable 
     bb11:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -43601,8 +43601,8 @@
       Br 
       => bb18
     bb18:
-      phi (bb17, s44), (bb19, p0) -> p2: ptr
-      phi (bb17, s45), (bb19, [ptr 0x0]) -> p3: ptr
+      phi (bb17, s44), (bb19, p0) -> p1: ptr
+      phi (bb17, s45), (bb19, [ptr 0x0]) -> p4: ptr
       Br 
       => bb12
     bb19:
@@ -43625,7 +43625,7 @@
       Br 
       => bb25
     bb27:
-      simd_reduce_add_ordered p1, [i32 0] -> s49: i32
+      simd_reduce_add_ordered p6, [i32 0] -> s49: i32
       Br 
       => bb26
     bb28:
@@ -43644,7 +43644,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v8i32
+      Add p6, s25 -> s61: v8i32
       Br 
       => bb32
     bb34:
@@ -43741,12 +43741,12 @@
       Br 
       => bb39
     bb1:
-      phi (bb5, s30), (bb28, p2) -> p0: ptr
-      phi (bb5, s67), (bb28, s61) -> p1: v4i64
+      phi (bb5, s30), (bb28, p1) -> p0: ptr
+      phi (bb5, s67), (bb28, s61) -> p6: v4i64
       Br 
       => bb13
     bb2:
-      Copy a4, p3, [i64 32]
+      Copy a4, p4, [i64 32]
       Br 
       => bb42
     bb3:
@@ -43778,7 +43778,7 @@
     bb10:
       Unreachable 
     bb11:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -43810,8 +43810,8 @@
       Br 
       => bb18
     bb18:
-      phi (bb17, s44), (bb19, p0) -> p2: ptr
-      phi (bb17, s45), (bb19, [ptr 0x0]) -> p3: ptr
+      phi (bb17, s44), (bb19, p0) -> p1: ptr
+      phi (bb17, s45), (bb19, [ptr 0x0]) -> p4: ptr
       Br 
       => bb12
     bb19:
@@ -43834,7 +43834,7 @@
       Br 
       => bb25
     bb27:
-      simd_reduce_add_ordered p1, [i64 0] -> s49: i64
+      simd_reduce_add_ordered p6, [i64 0] -> s49: i64
       Br 
       => bb26
     bb28:
@@ -43853,7 +43853,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v4i64
+      Add p6, s25 -> s61: v4i64
       Br 
       => bb32
     bb34:
@@ -43950,12 +43950,12 @@
       Br 
       => bb39
     bb1:
-      phi (bb5, s30), (bb28, p2) -> p0: ptr
-      phi (bb5, s67), (bb28, s61) -> p1: v8i64
+      phi (bb5, s30), (bb28, p1) -> p0: ptr
+      phi (bb5, s67), (bb28, s61) -> p6: v8i64
       Br 
       => bb13
     bb2:
-      Copy a4, p3, [i64 64]
+      Copy a4, p4, [i64 64]
       Br 
       => bb42
     bb3:
@@ -43987,7 +43987,7 @@
     bb10:
       Unreachable 
     bb11:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -44019,8 +44019,8 @@
       Br 
       => bb18
     bb18:
-      phi (bb17, s44), (bb19, p0) -> p2: ptr
-      phi (bb17, s45), (bb19, [ptr 0x0]) -> p3: ptr
+      phi (bb17, s44), (bb19, p0) -> p1: ptr
+      phi (bb17, s45), (bb19, [ptr 0x0]) -> p4: ptr
       Br 
       => bb12
     bb19:
@@ -44043,7 +44043,7 @@
       Br 
       => bb25
     bb27:
-      simd_reduce_add_ordered p1, [i64 0] -> s49: i64
+      simd_reduce_add_ordered p6, [i64 0] -> s49: i64
       Br 
       => bb26
     bb28:
@@ -44062,7 +44062,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v8i64
+      Add p6, s25 -> s61: v8i64
       Br 
       => bb32
     bb34:
@@ -44159,12 +44159,12 @@
       Br 
       => bb36
     bb1:
-      phi (bb5, s30), (bb28, p2) -> p0: ptr
-      phi (bb5, s64), (bb28, s61) -> p1: v32i8
+      phi (bb5, s30), (bb28, p1) -> p0: ptr
+      phi (bb5, s64), (bb28, s61) -> p6: v32i8
       Br 
       => bb13
     bb2:
-      Copy a4, p3, [i64 32]
+      Copy a4, p4, [i64 32]
       Br 
       => bb39
     bb3:
@@ -44196,7 +44196,7 @@
     bb10:
       Unreachable 
     bb11:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -44228,8 +44228,8 @@
       Br 
       => bb18
     bb18:
-      phi (bb17, s44), (bb19, p0) -> p2: ptr
-      phi (bb17, s45), (bb19, [ptr 0x0]) -> p3: ptr
+      phi (bb17, s44), (bb19, p0) -> p1: ptr
+      phi (bb17, s45), (bb19, [ptr 0x0]) -> p4: ptr
       Br 
       => bb12
     bb19:
@@ -44252,7 +44252,7 @@
       Br 
       => bb25
     bb27:
-      simd_reduce_add_ordered p1, [i8 0] -> s49: i8
+      simd_reduce_add_ordered p6, [i8 0] -> s49: i8
       Br 
       => bb26
     bb28:
@@ -44271,7 +44271,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v32i8
+      Add p6, s25 -> s61: v32i8
       Br 
       => bb32
     bb34:
@@ -44368,12 +44368,12 @@
       Br 
       => bb36
     bb1:
-      phi (bb5, s30), (bb28, p2) -> p0: ptr
-      phi (bb5, s64), (bb28, s61) -> p1: v64i8
+      phi (bb5, s30), (bb28, p1) -> p0: ptr
+      phi (bb5, s64), (bb28, s61) -> p6: v64i8
       Br 
       => bb13
     bb2:
-      Copy a4, p3, [i64 64]
+      Copy a4, p4, [i64 64]
       Br 
       => bb39
     bb3:
@@ -44405,7 +44405,7 @@
     bb10:
       Unreachable 
     bb11:
-      Cast p3 -> s14: i64
+      Cast p4 -> s14: i64
       CMPeq s14, [i64 0] -> s15: Bool
       Select s15, [i64 0], [i64 1] -> s16: i64
       Trunc s16 -> s17: Bool
@@ -44437,8 +44437,8 @@
       Br 
       => bb18
     bb18:
-      phi (bb17, s44), (bb19, p0) -> p2: ptr
-      phi (bb17, s45), (bb19, [ptr 0x0]) -> p3: ptr
+      phi (bb17, s44), (bb19, p0) -> p1: ptr
+      phi (bb17, s45), (bb19, [ptr 0x0]) -> p4: ptr
       Br 
       => bb12
     bb19:
@@ -44461,7 +44461,7 @@
       Br 
       => bb25
     bb27:
-      simd_reduce_add_ordered p1, [i8 0] -> s49: i8
+      simd_reduce_add_ordered p6, [i8 0] -> s49: i8
       Br 
       => bb26
     bb28:
@@ -44480,7 +44480,7 @@
       Br 
       => bb31
     bb33:
-      Add p1, s25 -> s61: v64i8
+      Add p6, s25 -> s61: v64i8
       Br 
       => bb32
     bb34:

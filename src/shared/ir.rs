@@ -1,6 +1,6 @@
 pub use super::ffi::ModuleTpde;
 use super::{ffi, ir};
-use crate::shared::ffi::{CalleeInfo, GlobalPtr};
+use crate::shared::ffi::{CalleeInfo, GlobalPtr, Phi};
 use crate::shared::optimize::OptConfig;
 use core::fmt::{Debug, Formatter};
 use rustc_attr_ir::Linkage;
@@ -29,7 +29,7 @@ pub enum Value {
     Func(Function),
     Global(Global),
     GlobalPtr(u32),
-    Phi(Function, u32, u32),
+    Phi(Function, u32),
 }
 
 #[derive(Copy, Clone, PartialEq, Debug)]
@@ -310,6 +310,7 @@ impl Module {
             personality: 0,
             slots: slots.iter().map(|ty| ffi::Slot { ty: *ty }).collect(),
             phis: vec![],
+            phi_ids: vec![],
             calling: 0,
             called_by: vec![],
             cost: 0,
@@ -927,11 +928,11 @@ impl Module {
 
     #[inline(always)]
     fn phi(&self, phi: Value) -> &ffi::Phi {
-        let Value::Phi(func, block, ind) = phi else {
+        let Value::Phi(func, ind) = phi else {
             panic!("Not a phi: {:?}", phi)
         };
         let func = &self.tpde.functions[func.0];
-        func.phi(block, ind)
+        &func.phis[ind as usize]
     }
 
     /// Reserve space for all the phis, later call set_phi_incoming to set the incoming values
@@ -1000,57 +1001,45 @@ impl Module {
 
 impl ffi::Function {
     pub(super) fn add_phi(&mut self, bb: BasicBlock, ty: Type, incoming_len: u32) -> Value {
-        assert!(
-            bb.index() < 1 << PHI_BLOCK_BITS,
-            "Too many blocks a single phi"
-        );
         let block = &mut self.basic_blocks[bb.index()];
-        assert!(
-            block.phi_len < 1 << PHI_POS_BITS,
-            "Too many phis in a block"
-        );
-
         {
             // Make sure there's enough space for the new phi
-            let phi_end = self.phis.len() as u32;
+            let phi_end = self.phi_ids.len() as u32;
             if block.phi_len == 0 {
                 block.phi_start = phi_end;
             } else if block.phi_start + block.phi_len != phi_end {
-                // move phis to the end if there's not enough space at the current spot
+                // move phi ids to the end if there's not enough space at the current spot
                 let start = block.phi_start as usize;
                 block.phi_start = phi_end;
                 let len = block.phi_len as usize;
-                self.phis.extend_from_within(start..start + len);
+                self.phi_ids.extend_from_within(start..start + len);
             }
         }
 
         // Insert the new phi
-        let index = block.phi_len;
+        let index = self.phis.len() as u32;
         block.phi_len += 1;
 
         let incoming_start = self.operands.len() as u32;
+        // reserving space in operands
         self.operands.extend(std::iter::repeat_n(
             Value::new_raw(0).to_ffi(),
             incoming_len as usize * 2,
         ));
+        self.phi_ids.push(index);
         self.phis.push(ffi::Phi {
             ty,
             incoming_start,
             incoming_len,
         });
-        Value::Phi(bb.function(), bb.index() as u32, index)
-    }
-
-    fn phi(&self, block: u32, ind: u32) -> &ffi::Phi {
-        let start = self.basic_blocks[block as usize].phi_start;
-        &self.phis[(start + ind) as usize]
+        Value::Phi(bb.function(), index)
     }
 
     pub(super) fn set_phi_incoming(&mut self, phi: Value, slot: u32, from: BasicBlock, value: u32) {
-        let Value::Phi(func, block, index) = phi else {
+        let Value::Phi(func, index) = phi else {
             panic!("Not a phi: {:?}", phi)
         };
-        let phi = self.phi(block, index);
+        let phi = self.phis[index as usize];
         assert!(slot < phi.incoming_len);
         let start = (phi.incoming_start + slot * 2) as usize;
         self.operands[start] = Value::new_raw(from.index() as u32).to_ffi();
@@ -1110,9 +1099,8 @@ impl ModuleTpde {
     pub fn type_of(&self, slot: u32, func: &ffi::Function) -> Option<Type> {
         Some(match Value::from_ffi(slot) {
             Value::Slot(_, v) => func.slots.get(v as usize)?.ty,
-            Value::Phi(_, block, index) => {
-                let bb = func.basic_blocks.get(block as usize)?;
-                func.phis.get((bb.phi_start + index) as usize)?.ty
+            Value::Phi(_,  index) => {
+                func.phis[index as usize].ty
             }
             Value::Const(c) => decode_const(&self.consts, c).0,
             Value::ConstVector(v) => self.const_vectors.get(v as usize)?.ty,
@@ -1133,10 +1121,6 @@ pub const MARKER_FUNC: Marker = 4_u32 << (u32::BITS - 3);
 pub const MARKER_GLOBAL: Marker = 5_u32 << (u32::BITS - 3);
 pub const MARKER_CONST_VECTOR: Marker = 6_u32 << (u32::BITS - 3);
 pub const MARKER_PHI: Marker = 7_u32 << (u32::BITS - 3);
-
-pub const PHI_POS_BITS: u32 = 9;
-pub const PHI_BLOCK_BITS: u32 = u32::BITS - 3 - PHI_POS_BITS;
-pub const PHI_POS_MASK: u32 = (1 << PHI_POS_BITS) - 1;
 
 // With the marker set it has an offset saved in global_ptrs,
 // otherwise it points directly to the global
@@ -1166,8 +1150,8 @@ impl Value {
         Self::Raw(u)
     }
 
-    pub fn new_phi(block: u32, index: u32) -> Self {
-        Self::Phi(Function(0), block, index)
+    pub fn new_phi(index: u32) -> Self {
+        Self::Phi(Function(0), index)
     }
 
     pub fn new_func(func: Function) -> Self {
@@ -1187,7 +1171,7 @@ impl Value {
             Self::Func(f) => (f.0 as u32) | MARKER_FUNC,
             Self::Global(g) => g.0 as u32 | MARKER_GLOBAL,
             Self::GlobalPtr(p) => *p | MARKER_GLOBAL | GLOBAL_PTR_BIT,
-            Self::Phi(_, block, index) => MARKER_PHI | block << PHI_POS_BITS | index,
+            Self::Phi(_, index) => MARKER_PHI | index,
             Self::ConstVector(v) => *v | MARKER_CONST_VECTOR,
             Self::Pair(..) => unreachable!("Only used for tracking during generation"),
         }
@@ -1224,18 +1208,12 @@ impl Value {
             return Self::Global(Global(g as usize));
         }
         if let Some(p) = Self::is(ffi, MARKER_PHI) {
-            return Self::Phi(Function(0), p >> PHI_POS_BITS, p & PHI_POS_MASK);
+            return Self::Phi(Function(0), p);
         }
         if let Some(v) = Self::is(ffi, MARKER_CONST_VECTOR) {
             return Self::ConstVector(v);
         }
         unreachable!()
-        // if let Some(u) = Self::is(ffi, MARKER_CPAIR) {
-        //     return Self::CPair(u);
-        // }
-        // if let Some(u) = Self::is(ffi, MARKER_PAIR) {
-        //     return Self::Pair(Function(0), u);
-        // }
     }
 
     pub fn get_func(&self) -> Option<Function> {
@@ -1260,7 +1238,7 @@ impl Debug for Value {
                 None => write!(f, "[const #{c}]"),
             },
             Self::GlobalPtr(p) => write!(f, "gp{p}"),
-            Self::Phi(_, block, ind) => write!(f, "p(bb{block}, {ind})"),
+            Self::Phi(_, ind) => write!(f, "p{ind}"),
             Self::Pair(..) => unreachable!("Only used for tracking during generation"),
         }
     }
@@ -1295,8 +1273,16 @@ impl ffi::BasicBlock {
         self.insts_start as usize..(self.insts_start + self.insts_len) as usize
     }
 
-    pub(super) fn phis(&self) -> Range<usize> {
+    pub(super) fn phi_ids(&self) -> Range<usize> {
         self.phi_start as usize..(self.phi_start + self.phi_len) as usize
+    }
+
+    pub(super) fn phi_index(&self, phi_ids: &[u32]) -> impl Iterator<Item=usize> {
+        phi_ids[self.phi_ids()].iter().map(|i| *i as usize)
+    }
+
+    pub(super) fn phis<'a>(&self, phi_ids: &[u32], phis: &'a [Phi]) -> impl Iterator<Item=&'a Phi> {
+        self.phi_index(phi_ids).map(|i| &phis[i])
     }
 }
 

@@ -135,13 +135,6 @@ impl ModuleTpde {
                         analysis.accesses[a as usize].track(o as u8, ty);
                         escape(&mut analysis, ops[0]);
                     }
-                    // InstructionKind::Copy
-                    // if let Value::Alloc(dst) = Value::from_ffi(ops[0])
-                    // && let Value::Alloc(src) = Value::from_ffi(ops[1])
-                    // => {
-                    //     let Value::Const(c) = Value::from_ffi(ops[2]) else { unreachable!() };
-                    //     analysis.copies.push(Copy { dst, src });
-                    // }
                     _ => {
                         // If we don't find a supported case, the alloca escapes
                         ops.iter().for_each(|&op| escape(&mut analysis, op));
@@ -152,7 +145,7 @@ impl ModuleTpde {
 
         for &bb_ind in order {
             let bb = &func.basic_blocks[bb_ind];
-            for phi in &func.phis[bb.phis()] {
+            for phi in bb.phis(&func.phi_ids, &func.phis) {
                 for [_, op] in func.operands[phi.values()].as_chunks().0 {
                     escape(&mut analysis, *op);
                 }
@@ -391,17 +384,15 @@ fn fill_current_def(
     }
 }
 
-fn phi_index(func: &ffi::Function, value: u32) -> Option<usize> {
-    let Value::Phi(_, block, index) = Value::from_ffi(value) else {
+fn phi_index(value: u32) -> Option<usize> {
+    let Value::Phi(_, index) = Value::from_ffi(value) else {
         return None;
     };
-    Some((func.basic_blocks[block as usize].phi_start + index) as usize)
+    Some(index as usize)
 }
 
 fn resolve(func: &ffi::Function, replaced: &[u32], mut value: u32) -> u32 {
-    while let Some(phi) = phi_index(func, value)
-        && replaced[phi] != NO_PHI
-    {
+    while let Some(phi) = phi_index(value) && replaced[phi] != NO_PHI {
         value = replaced[phi];
     }
     value
@@ -416,7 +407,7 @@ fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
         changed = false;
         for &bb_ind in order {
             let bb = &func.basic_blocks[bb_ind];
-            for phi_ind in bb.phis() {
+            for phi_ind in bb.phi_index(&func.phi_ids) {
                 if replaced[phi_ind] != NO_PHI {
                     continue;
                 }
@@ -425,7 +416,7 @@ fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
                 let mut same = None;
                 for [_, value] in func.operands[phi.values()].as_chunks().0 {
                     let value = resolve(func, &replaced, *value);
-                    if Some(value) == same || phi_index(func, value) == Some(phi_ind) {
+                    if Some(value) == same || phi_index(value) == Some(phi_ind) {
                         continue;
                     }
                     if same.is_some() {
@@ -436,7 +427,7 @@ fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
                 }
 
                 if trivial {
-                    // just use a default value if it's just self referencing
+                    // just use a default value if it's just self-referencing
                     replaced[phi_ind] =
                         same.unwrap_or_else(|| Value::new_inline_const(phi.ty, 0).to_ffi());
                     changed = true;
@@ -455,14 +446,14 @@ fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
         let bb = &mut func.basic_blocks[*bb_ind];
         let start = bb.phi_start as usize;
         let mut kept = 0;
-        for index in bb.phis() {
+        for id in bb.phi_ids() {
+            let index = func.phi_ids[id] as usize;
             if replaced[index] == NO_PHI {
-                renamed[index] = Value::Phi(ir::Function(0), *bb_ind as u32, kept as u32).to_ffi();
-                func.phis[start + kept] = func.phis[index];
+                renamed[index] = Value::Phi(ir::Function(0), index as u32).to_ffi();
+                func.phi_ids[start + kept] = func.phi_ids[id];
                 kept += 1;
             } else {
-                let value = resolve(func, &replaced, replaced[index]);
-                renamed[index] = phi_index(func, value).map_or(value, |kept| renamed[kept]);
+                renamed[index] = resolve(func, &replaced, replaced[index]);
             }
         }
         func.basic_blocks[*bb_ind].phi_len = kept as u32;

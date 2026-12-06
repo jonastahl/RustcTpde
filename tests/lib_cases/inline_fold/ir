@@ -221,11 +221,11 @@
       Call f8, g4    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       Unreachable 
     bb5:
-      phi (bb2, [i32 7]), (bb3, s3) -> p0: i32
-      Ret p0
+      phi (bb2, [i32 7]), (bb3, s3) -> p1: i32
+      Ret p1
     bb6:
-      Add p1, [i32 100] -> s3: i32
-      CMPult s3, p1 -> s4: Bool
+      Add p0, [i32 100] -> s3: i32
+      CMPult s3, p0 -> s4: Bool
       CondBr s4
       => bb4, bb3
     bb7:
@@ -279,7 +279,7 @@
       Call f7, g0    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       Unreachable 
     bb22:
-      phi (bb20, s18), (bb23, s20) -> p1: i32
+      phi (bb20, s18), (bb23, s20) -> p0: i32
       Br 
       => bb16
     bb23:

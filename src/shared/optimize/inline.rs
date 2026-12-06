@@ -108,8 +108,7 @@ fn replace_phi_predecessor(func: &mut ffi::Function, from: u32, to: u32) {
 
     for &target in &func.successors[new_block.successors()] {
         let target = &func.basic_blocks[target as usize];
-        for phi in
-            &func.phis[target.phi_start as usize..(target.phi_start + target.phi_len) as usize]
+        for phi in target.phis(&func.phi_ids, &func.phis)
         {
             let incoming = &mut func.operands
                 [phi.incoming_start as usize..(phi.incoming_start + phi.incoming_len * 2) as usize];
@@ -171,8 +170,8 @@ fn inline_call(
         insts_len: insts_len - offset - 1,
         phi_start: 0,
         phi_len: 0,
-        suc_start: suc_start,
-        suc_len: suc_len,
+        suc_start,
+        suc_len,
         info1: prev_cont,
         info2: 0,
     });
@@ -220,6 +219,7 @@ fn inline_call(
         callee_infos: caller.callee_infos.len() as u32,
         slots: caller.slots.len() as u32,
         phis: caller.phis.len() as u32,
+        phi_ids: caller.phi_ids.len() as u32,
         basic_blocks: caller.basic_blocks.len() as u32,
         successors: caller.successors.len() as u32,
         instructions: caller.instructions.len() as u32,
@@ -240,6 +240,7 @@ fn inline_call(
             &mut caller.instructions,
             new_ops,
             &mut caller.phis,
+            &mut caller.phi_ids,
             &mut caller.successors,
             &callee.operands,
             argument_mapping,
@@ -251,7 +252,7 @@ fn inline_call(
 
     let bb = &mut caller.basic_blocks[results_bb];
     bb.insts_start = caller.instructions.len() as u32;
-    bb.phi_start = caller.phis.len() as u32;
+    bb.phi_start = caller.phi_ids.len() as u32;
 
     for (i, to) in expected_slots.iter().enumerate() {
         let from = if let [ret] = returns.as_slice() {
@@ -263,13 +264,15 @@ fn inline_call(
                 caller.operands.push(Value::new_raw(ret.block).to_ffi());
                 caller.operands.push(value);
             }
+            let index = caller.phis.len() as u32;
             caller.phis.push(ffi::Phi {
                 ty: caller.slots[*to as usize].ty,
                 incoming_start,
                 incoming_len: returns.len() as u32,
             });
             bb.phi_len += 1;
-            Value::new_phi(results_bb as u32, bb.phi_len - 1).to_ffi()
+            caller.phi_ids.push(index);
+            Value::new_phi(index).to_ffi()
         };
         caller.instructions.push(ffi::Instruction {
             kind: InstructionKind::Mov,
@@ -323,6 +326,7 @@ struct InlineOffsets {
     callee_infos: u32,
     slots: u32,
     phis: u32,
+    phi_ids: u32,
     basic_blocks: u32,
     successors: u32,
     instructions: u32,
@@ -339,7 +343,9 @@ fn copy_inline_function(caller: &mut ffi::Function, callee: &ffi::Function) {
     caller.instructions.extend_from_slice(&callee.instructions);
     caller.operands.extend_from_slice(&callee.operands);
     caller.slots.extend_from_slice(&callee.slots);
+    let phi_offset = caller.phis.len() as u32;
     caller.phis.extend_from_slice(&callee.phis);
+    caller.phi_ids.extend(callee.phi_ids.iter().map(|&id| id + phi_offset));
 }
 
 // TODO reduce the amount of arguments
@@ -349,6 +355,7 @@ fn map_block(
     instructions: &mut [Instruction],
     operands: &mut [u32],
     phis: &mut [Phi],
+    phi_ids: &[u32],
     successors: &mut Vec<u32>,
     callee_operands: &[u32],
     argument_mapping: &[u32],
@@ -357,7 +364,7 @@ fn map_block(
     return_bb: u32,
 ) {
     bb.insts_start += inline_offsets.instructions;
-    bb.phi_start += inline_offsets.phis;
+    bb.phi_start += inline_offsets.phi_ids;
     bb.suc_start += inline_offsets.successors;
 
     for suc in &mut successors[bb.successors()] {
@@ -387,9 +394,8 @@ fn map_block(
     }
 
     {
-        let start = bb.phi_start as usize;
-        let end = start + bb.phi_len as usize;
-        for phi in &mut phis[start..end] {
+        for index in bb.phi_index(phi_ids) {
+            let phi = &mut phis[index];
             map_phi(phi, operands, argument_mapping, inline_offsets)
         }
     }
@@ -471,8 +477,8 @@ fn map_operands(operand: &mut u32, argument_mapping: &[u32], inline_offsets: &In
             };
         }
         Value::Alloc(a) => *operand = Value::Alloc(a + inline_offsets.allocas).to_ffi(),
-        Value::Phi(f, block, ind) => {
-            *operand = Value::Phi(f, block + inline_offsets.basic_blocks, ind).to_ffi()
+        Value::Phi(f, ind) => {
+            *operand = Value::Phi(f, inline_offsets.phis + ind).to_ffi()
         }
         _ => {}
     };

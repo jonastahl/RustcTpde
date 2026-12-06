@@ -179,12 +179,12 @@
       Call f19, g4    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       Unreachable 
     bb5:
-      Mul p0, [i32 1000] -> s3: i32
+      Mul p1, [i32 1000] -> s3: i32
       OverflowCheck 1 -> s4: Bool
       CondBr s4
       => bb2, bb1
     bb6:
-      phi (bb8, [i32 100]), (bb10, p1) -> p0: i32
+      phi (bb8, [i32 100]), (bb10, p0) -> p1: i32
       Br 
       => bb5
     bb7:
@@ -201,7 +201,7 @@
       Br 
       => bb6
     bb11:
-      phi (bb13, [i32 -1]), (bb14, [i32 0]), (bb15, [i32 1]) -> p1: i32
+      phi (bb13, [i32 -1]), (bb14, [i32 0]), (bb15, [i32 1]) -> p0: i32
       Br 
       => bb10
     bb12:
@@ -217,12 +217,12 @@
       Br 
       => bb11
     bb16:
-      Add s3, p2 -> s6: i32
+      Add s3, p3 -> s6: i32
       OverflowCheck 1 -> s7: Bool
       CondBr s7
       => bb4, bb3
     bb17:
-      phi (bb19, [i32 100]), (bb21, p3) -> p2: i32
+      phi (bb19, [i32 100]), (bb21, p2) -> p3: i32
       Br 
       => bb16
     bb18:
@@ -239,7 +239,7 @@
       Br 
       => bb17
     bb22:
-      phi (bb24, [i32 -1]), (bb25, [i32 0]), (bb26, [i32 1]) -> p3: i32
+      phi (bb24, [i32 -1]), (bb25, [i32 0]), (bb26, [i32 1]) -> p2: i32
       Br 
       => bb21
     bb23:
@@ -485,19 +485,19 @@
       Br 
       => bb1
     bb1:
-      phi (bb0, [i8 0]), (bb6, s10) -> p0: i8
-      phi (bb0, [i32 0]), (bb6, s7) -> p1: i32
-      CMPult p0, s0 -> s2: Bool
+      phi (bb0, [i8 0]), (bb6, s10) -> p1: i8
+      phi (bb0, [i32 0]), (bb6, s7) -> p2: i32
+      CMPult p1, s0 -> s2: Bool
       CondBr s2
       => bb3, bb2
     bb2:
-      Ret p1
+      Ret p2
     bb3:
       Br 
       => bb10
     bb4:
-      Add p0, [i8 1] -> s10: i8
-      CMPult s10, p0 -> s11: Bool
+      Add p1, [i8 1] -> s10: i8
+      CMPult s10, p1 -> s11: Bool
       CondBr s11
       => bb7, bb6
     bb5:
@@ -510,16 +510,16 @@
       Call f19, g9    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       Unreachable 
     bb8:
-      Add p1, p2 -> s7: i32
+      Add p2, p0 -> s7: i32
       OverflowCheck 1 -> s8: Bool
       CondBr s8
       => bb5, bb4
     bb9:
-      phi (bb11, [i32 -1]), (bb12, [i32 0]), (bb13, [i32 1]) -> p2: i32
+      phi (bb11, [i32 -1]), (bb12, [i32 0]), (bb13, [i32 1]) -> p0: i32
       Br 
       => bb8
     bb10:
-      Switch p0, [i8 0], [i8 1]
+      Switch p1, [i8 0], [i8 1]
       => bb11, bb12, bb13
     bb11:
       Br 

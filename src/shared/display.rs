@@ -143,26 +143,14 @@ struct FunctionPrinter<'a> {
     module: &'a ModuleTpde,
     index: usize,
     func: &'a ffi::Function,
-    phi_offsets: Vec<u32>,
 }
 
 impl<'a> FunctionPrinter<'a> {
     fn new(module: &'a ModuleTpde, index: usize, func: &'a ffi::Function) -> Self {
-        let mut offset = 0;
-        let phi_offsets = func
-            .basic_blocks
-            .iter()
-            .map(|bb| {
-                let start = offset;
-                offset += bb.phi_len;
-                start
-            })
-            .collect();
         Self {
             module,
             index,
             func,
-            phi_offsets,
         }
     }
 
@@ -178,10 +166,7 @@ impl<'a> FunctionPrinter<'a> {
         match slot {
             Value::Slot(_, v) => write!(out, "s{v}"),
             Value::Alloc(a) => write!(out, "a{a}"),
-            Value::Phi(_, block, index) => match self.phi_offsets.get(block as usize) {
-                Some(offset) => write!(out, "p{}", offset + index),
-                None => write!(out, "p(bb{block}, {index})"),
-            },
+            Value::Phi(_, index) => write!(out, "p{index}"),
             _ => write!(out, "{slot:?}"),
         }
     }
@@ -295,11 +280,9 @@ impl<'a> FunctionPrinter<'a> {
         let mut referenced = vec![];
         writeln!(f, "    bb{index}:")?;
 
-        let phi_start = block.phi_start as usize;
-        for (i, phi) in func.phis[phi_start..phi_start + block.phi_len as usize]
-            .iter()
-            .enumerate()
+        for i in block.phi_index(&func.phi_ids)
         {
+            let phi = &func.phis[i];
             let mut line = String::from("      phi ");
             let start = phi.incoming_start as usize;
             let incoming = &func.operands[start..start + phi.incoming_len as usize * 2];
@@ -317,7 +300,7 @@ impl<'a> FunctionPrinter<'a> {
             write!(line, " -> ")?;
             self.write_typed(
                 &mut line,
-                Value::Phi(super::ir::Function(0), index, i as u32),
+                Value::Phi(super::ir::Function(0), i as u32),
                 &mut referenced,
             )?;
             write_name_comment(self.module, &mut line, &referenced)?;
