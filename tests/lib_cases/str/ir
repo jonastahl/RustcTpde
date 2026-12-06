@@ -19,14 +19,14 @@
       <Ret> (g1)
 }
 
-[g0] HELLO_WORLD size: 16 bytes, align: 8, init !mut {
+[g0] HELLO_WORLD size: 16 bytes, align: 8, init {
   0000  00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00 00  |................|
 
   relocations:
     0x0 g2
 }
 
-[g1] USER size: 24 bytes, align: 8, init !mut {
+[g1] USER size: 24 bytes, align: 8, init {
   0000  00 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00  |................|
   0010  01 00 00 00 00 00 00 00                          |........|
 

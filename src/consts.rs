@@ -40,6 +40,11 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
 
         module.global_set_align(g, alloc.align.bytes() as u32);
 
+
+        if alloc.mutability == Mutability::Mut {
+            module.global_set_mutable(g);
+        }
+
         fn append_chunks_of_bytes(
             cx: &CodegenCx,
             module: &mut Module,
@@ -129,7 +134,7 @@ impl<'tcx> StaticCodegenMethods for CodegenCx<'_, 'tcx> {
         let g = self.module.borrow_mut().add_global(
             &global_name,
             Linkage::Internal,
-            Mutability::Mut,
+            Mutability::Not,
             Binding::Definition,
         );
 

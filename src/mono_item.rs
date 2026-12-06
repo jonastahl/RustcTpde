@@ -1,8 +1,8 @@
+use rustc_ast::Mutability;
 use crate::context::CodegenCx;
 use crate::shared::ir::{Binding, Function, Global};
 use rustc_attr_ir::{InlineAttr, Linkage, OptimizeAttr};
 use rustc_codegen_ssa::traits::{LayoutTypeCodegenMethods, PreDefineCodegenMethods};
-use rustc_middle::mir::Mutability;
 use rustc_middle::mono::Visibility;
 use rustc_middle::ty;
 use rustc_middle::ty::layout::FnAbiOf;
@@ -22,7 +22,7 @@ impl CodegenCx<'_, '_> {
         let global =
             self.module
                 .borrow_mut()
-                .add_global(symbol_name, linkage, Mutability::Mut, binding);
+                .add_global(symbol_name, linkage, Mutability::Not, binding);
         self.globals.borrow_mut().insert(def_id, global);
         global
     }

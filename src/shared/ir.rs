@@ -397,6 +397,10 @@ impl Module {
         self.tpde.globals[global.0].thread_loc = true;
     }
 
+    pub fn global_set_mutable(&mut self, global: Global) {
+        self.tpde.globals[global.0].read_only = false;
+    }
+
     pub fn global_add_init_chunk(&mut self, global: Global, chunk: &[u8]) {
         let global = &mut self.tpde.globals[global.0];
 
