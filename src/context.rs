@@ -8,6 +8,7 @@ use rustc_attr_ir::Linkage;
 use rustc_codegen_ssa::traits::MiscCodegenMethods;
 use rustc_data_structures::base_n::{ALPHANUMERIC_ONLY, ToBaseN};
 use rustc_data_structures::fx::FxHashMap;
+use rustc_middle::mir::interpret::AllocId;
 use rustc_middle::mono::{CodegenUnit, Visibility};
 use rustc_middle::ty;
 use rustc_middle::ty::layout::HasTyCtxt;
@@ -18,7 +19,6 @@ use rustc_span::sym;
 use std::cell::{Cell, OnceCell, RefCell};
 use std::marker::PhantomData;
 use std::ops::{Deref, DerefMut};
-use rustc_middle::mir::interpret::AllocId;
 
 pub struct GenericCx<'tpde, T: Borrow<SCx<'tpde>>>(pub T, PhantomData<SCx<'tpde>>);
 pub struct SCx<'tpde> {

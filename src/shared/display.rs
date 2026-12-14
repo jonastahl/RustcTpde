@@ -280,8 +280,7 @@ impl<'a> FunctionPrinter<'a> {
         let mut referenced = vec![];
         writeln!(f, "    bb{index}:")?;
 
-        for i in block.phi_index(&func.phi_ids)
-        {
+        for i in block.phi_index(&func.phi_ids) {
             let phi = &func.phis[i];
             let mut line = String::from("      phi ");
             let start = phi.incoming_start as usize;

@@ -392,7 +392,9 @@ fn phi_index(value: u32) -> Option<usize> {
 }
 
 fn resolve(func: &ffi::Function, replaced: &[u32], mut value: u32) -> u32 {
-    while let Some(phi) = phi_index(value) && replaced[phi] != NO_PHI {
+    while let Some(phi) = phi_index(value)
+        && replaced[phi] != NO_PHI
+    {
         value = replaced[phi];
     }
     value

@@ -1099,9 +1099,7 @@ impl ModuleTpde {
     pub fn type_of(&self, slot: u32, func: &ffi::Function) -> Option<Type> {
         Some(match Value::from_ffi(slot) {
             Value::Slot(_, v) => func.slots.get(v as usize)?.ty,
-            Value::Phi(_,  index) => {
-                func.phis[index as usize].ty
-            }
+            Value::Phi(_, index) => func.phis[index as usize].ty,
             Value::Const(c) => decode_const(&self.consts, c).0,
             Value::ConstVector(v) => self.const_vectors.get(v as usize)?.ty,
             Value::Alloc(_) | Value::Func(_) | Value::Global(_) | Value::GlobalPtr(_) => Type::ptr,
@@ -1277,11 +1275,15 @@ impl ffi::BasicBlock {
         self.phi_start as usize..(self.phi_start + self.phi_len) as usize
     }
 
-    pub(super) fn phi_index(&self, phi_ids: &[u32]) -> impl Iterator<Item=usize> {
+    pub(super) fn phi_index(&self, phi_ids: &[u32]) -> impl Iterator<Item = usize> {
         phi_ids[self.phi_ids()].iter().map(|i| *i as usize)
     }
 
-    pub(super) fn phis<'a>(&self, phi_ids: &[u32], phis: &'a [Phi]) -> impl Iterator<Item=&'a Phi> {
+    pub(super) fn phis<'a>(
+        &self,
+        phi_ids: &[u32],
+        phis: &'a [Phi],
+    ) -> impl Iterator<Item = &'a Phi> {
         self.phi_index(phi_ids).map(|i| &phis[i])
     }
 }

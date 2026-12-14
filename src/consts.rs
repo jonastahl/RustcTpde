@@ -40,7 +40,6 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
 
         module.global_set_align(g, alloc.align.bytes() as u32);
 
-
         if alloc.mutability == Mutability::Mut {
             module.global_set_mutable(g);
         }

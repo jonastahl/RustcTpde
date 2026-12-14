@@ -1,6 +1,6 @@
-use rustc_ast::Mutability;
 use crate::context::CodegenCx;
 use crate::shared::ir::{Binding, Function, Global};
+use rustc_ast::Mutability;
 use rustc_attr_ir::{InlineAttr, Linkage, OptimizeAttr};
 use rustc_codegen_ssa::traits::{LayoutTypeCodegenMethods, PreDefineCodegenMethods};
 use rustc_middle::mono::Visibility;

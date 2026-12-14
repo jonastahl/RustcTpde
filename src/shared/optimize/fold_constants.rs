@@ -29,9 +29,7 @@ fn remove_phi_incoming(func: &mut ffi::Function, to: u32, from: u32) {
 
 fn rename(value: u32, known: &[Option<u32>], phis: &[u32], blocks: &[ffi::BasicBlock]) -> u32 {
     let value = match Value::from_ffi(value) {
-        Value::Phi(_, index) if !phis.is_empty() => {
-            phis[index as usize]
-        }
+        Value::Phi(_, index) if !phis.is_empty() => phis[index as usize],
         _ => value,
     };
     match Value::from_ffi(value) {
