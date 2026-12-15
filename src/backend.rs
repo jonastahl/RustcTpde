@@ -115,7 +115,9 @@ impl WriteBackendMethods for TpdeCodegenBackend {
     ) {
         let _timer = prof.generic_activity_with_arg("TPDE_module_optimize", &*module.name);
 
+        write_ir_stats("before", &module.module_llvm.tpde_mut());
         module.module_llvm.optimize();
+        write_ir_stats("after", &module.module_llvm.tpde_mut());
     }
 
     fn optimize_and_codegen_thin(

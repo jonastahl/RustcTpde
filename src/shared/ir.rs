@@ -2,10 +2,11 @@ pub use super::ffi::ModuleTpde;
 use super::{ffi, ir};
 use crate::shared::ffi::{CalleeInfo, GlobalPtr, Phi};
 use crate::shared::optimize::OptConfig;
-use core::fmt::{Debug, Formatter};
+use core::fmt::{Debug, Display, Formatter};
 use rustc_attr_ir::Linkage;
 use rustc_codegen_ssa::traits::ReturnSlot;
 use rustc_middle::mir::Mutability;
+use std::io::Write;
 use std::ops::Range;
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
@@ -1341,5 +1342,284 @@ pub fn convert_atomic_order(order: rustc_middle::ty::AtomicOrdering) -> AtomicOr
         rustc_middle::ty::AtomicOrdering::Acquire => AtomicOrdering::Acquire,
         rustc_middle::ty::AtomicOrdering::AcqRel => AtomicOrdering::AcquireRelease,
         rustc_middle::ty::AtomicOrdering::SeqCst => AtomicOrdering::SequentiallyConsistent,
+    }
+}
+
+pub fn dominating_order(func: &ffi::Function) -> Vec<usize> {
+    let mut stack = vec![0];
+    let mut seen = vec![false; func.basic_blocks.len()];
+
+    let mut order = Vec::with_capacity(func.basic_blocks.len());
+    while let Some(bb_ind) = stack.pop() {
+        if std::mem::replace(&mut seen[bb_ind], true) {
+            continue;
+        }
+
+        let bb = &func.basic_blocks[bb_ind];
+        stack.extend(func.successors[bb.successors()].iter().map(|&s| s as usize));
+        order.push(bb_ind);
+    }
+    order
+}
+
+#[derive(Default)]
+struct ElementStats {
+    len: usize,    // used part of vec
+    cap: usize,    // capacity of vec
+    unused: usize, // e.g. dead functions
+    elem: usize,   // size of element
+}
+impl ElementStats {
+    fn statify_single<T>(&mut self, v: &Vec<T>, dead: bool) {
+        self.statify(v, dead, &[]);
+    }
+    fn statify<T>(&mut self, v: &Vec<T>, dead: bool, unused: &[bool]) {
+        if dead {
+            self.unused += v.len();
+        } else {
+            self.unused += unused.iter().filter(|&&b| !b).count();
+        }
+        self.len += v.len();
+        self.cap += v.capacity();
+        self.elem = size_of::<T>();
+    }
+    fn statify_str(&mut self, v: &String, dead: bool) {
+        if dead {
+            self.unused += v.len();
+        }
+        self.len += v.len();
+        self.cap += v.capacity();
+        self.elem = 1;
+    }
+}
+impl Display for ElementStats {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+        write!(
+            f,
+            "{{ \"len\": {}, \"unused\": {}, \"cap\": {}, \"elem\": {} }}",
+            self.len, self.unused, self.cap, self.elem
+        )
+    }
+}
+#[derive(Default)]
+struct Stats {
+    functions: ElementStats,
+    name: ElementStats,
+    decls: i32,
+    consts: ElementStats,
+    globals: ElementStats,
+    global_ptrs: ElementStats,
+    const_vectors: ElementStats,
+    const_vector_data: ElementStats,
+
+    noops: i32,
+
+    slots: ElementStats,
+    phis: ElementStats,
+    phi_ids: ElementStats,
+    called_by: ElementStats,
+    operands: ElementStats,
+    instructions: ElementStats,
+    allocas: ElementStats,
+    basic_blocks: ElementStats,
+    successors: ElementStats,
+    callee_infos: ElementStats,
+
+    global_data: ElementStats,
+    global_relocs: ElementStats,
+}
+impl Stats {
+    fn to_json(&self, phase: &str) -> String {
+        format!(
+            "{{ \"phase\": \"{phase}\", \"stats\": {{ \"names\": {}, \"functions\": {}, \"decls\": {}, \"consts\": {}, \"globals\": {}, \"global_ptrs\": {}, \"const_vectors\": {}, \"const_vector_data\": {}, \"noops\": {}, \"slots\": {}, \"phis\": {}, \"phi_ids\": {}, \"called_by\": {}, \"operands\": {}, \"instructions\": {}, \"allocas\": {}, \"basic_blocks\": {}, \"successors\": {}, \"callee_infos\": {}, \"global_data\": {}, \"global_relocs\": {} }} }}",
+            self.name,
+            self.functions,
+            self.decls,
+            self.consts,
+            self.globals,
+            self.global_ptrs,
+            self.const_vectors,
+            self.const_vector_data,
+            self.noops,
+            self.slots,
+            self.phis,
+            self.phi_ids,
+            self.called_by,
+            self.operands,
+            self.instructions,
+            self.allocas,
+            self.basic_blocks,
+            self.successors,
+            self.callee_infos,
+            self.global_data,
+            self.global_relocs
+        )
+    }
+}
+impl ModuleTpde {
+    /// This is kinda redundant to byte_size, but it takes even more time of the self perf so we
+    /// do it separately
+    pub fn ir_stats_json(&self, phase: &str) -> String {
+        let mut stats = Stats::default();
+
+        let mut used_func = vec![false; self.functions.len()];
+        let mut used_const = vec![false; self.consts.len()];
+        let mut used_const_vec = vec![false; self.const_vectors.len()];
+        let mut used_global_ptr = vec![false; self.global_ptrs.len()];
+
+        for (f_id, f) in self.functions.iter().enumerate() {
+            let dead = f.flags.dead;
+            if !dead {
+                used_func[f_id] = true;
+            }
+
+            stats.name.statify_str(&f.name, dead);
+            for c in &f.callee_infos {
+                stats.callee_infos.statify_single(&c.info, dead);
+            }
+
+            if f.basic_blocks.is_empty() && !dead {
+                stats.decls += 1;
+            }
+
+            let mut used_block = vec![false; f.basic_blocks.len()];
+            if !dead && !f.basic_blocks.is_empty() {
+                let mut stack = vec![0usize];
+                while let Some(b) = stack.pop() {
+                    if used_block[b] {
+                        continue;
+                    }
+                    used_block[b] = true;
+                    stack.extend(
+                        f.successors[f.basic_blocks[b].successors()]
+                            .iter()
+                            .map(|&s| s as usize),
+                    );
+                }
+            }
+            stats
+                .basic_blocks
+                .statify(&f.basic_blocks, dead, &used_block);
+
+            let mut used_inst = vec![false; f.instructions.len()];
+            let mut used_ops = vec![false; f.operands.len()];
+            let mut used_phi = vec![false; f.phis.len()];
+            let mut used_phi_ids = vec![false; f.phi_ids.len()];
+            let mut used_succ = vec![false; f.successors.len()];
+            let mut used_slot = vec![false; f.slots.len()];
+            let mut used_alloca = vec![false; f.allocas.len()];
+            let mut used_callee_info = vec![false; f.callee_infos.len()];
+            for (b, bb) in f
+                .basic_blocks
+                .iter()
+                .enumerate()
+                .filter(|(b, _)| used_block[*b])
+            {
+                for i in bb.insts() {
+                    let instr = &f.instructions[i];
+                    if instr.kind == InstructionKind::Noop {
+                        stats.noops += 1;
+                    } else {
+                        used_inst[i] = true;
+                    }
+                    if instr.kind == InstructionKind::Call || instr.kind == InstructionKind::Invoke
+                    {
+                        let ops = &f.operands[instr.ops()];
+                        match Value::from_ffi(ops[0]) {
+                            Value::Func(func) => {}
+                            _ => {
+                                let Value::Raw(r) = Value::from_ffi(ops[1]) else {
+                                    unreachable!()
+                                };
+                                used_callee_info[r as usize] = true;
+                            }
+                        }
+                    }
+                    for o in instr.ops() {
+                        used_ops[o] = true;
+                    }
+                    if instr.has_result {
+                        used_slot[instr.result as usize] = true;
+                    }
+                }
+                for i in bb.phi_ids() {
+                    used_phi_ids[i] = true;
+                    let phi_id = f.phi_ids[i] as usize;
+                    used_phi[phi_id] = true;
+                    for o in f.phis[phi_id].values() {
+                        used_ops[o] = true;
+                    }
+                }
+                for i in bb.successors() {
+                    used_succ[i] = true;
+                }
+            }
+
+            // count them extra as they appear in multiple places
+            for (o, &op) in f.operands.iter().enumerate().filter(|(b, _)| used_ops[*b]) {
+                match Value::from_ffi(op) {
+                    Value::Slot(_, s) => used_slot[s as usize] = true,
+                    Value::Alloc(a) => used_alloca[a as usize] = true,
+                    Value::Const(c) if c & INLINE_CONST_BIT == 0 => used_const[c as usize] = true,
+                    Value::GlobalPtr(g) => used_global_ptr[g as usize] = true,
+                    Value::ConstVector(v) => used_const_vec[v as usize] = true,
+                    Value::Phi(_, p) if p < used_phi.len() as u32 => used_phi[p as usize] = true,
+                    _ => {}
+                }
+            }
+
+            stats.slots.statify(&f.slots, dead, &used_slot);
+            stats.phis.statify(&f.phis, dead, &used_phi);
+            stats.phi_ids.statify(&f.phi_ids, dead, &used_phi_ids);
+            stats.called_by.statify_single(&f.called_by, dead);
+            stats.operands.statify(&f.operands, dead, &used_ops);
+            stats
+                .instructions
+                .statify(&f.instructions, dead, &used_inst);
+            stats.allocas.statify(&f.allocas, dead, &used_alloca);
+            stats.successors.statify(&f.successors, dead, &used_succ);
+            stats
+                .callee_infos
+                .statify(&f.callee_infos, dead, &used_callee_info);
+        }
+
+        stats.functions.statify(&self.functions, false, &used_func);
+        stats.consts.statify(&self.consts, false, &used_const);
+        stats
+            .const_vectors
+            .statify(&self.const_vectors, false, &used_const_vec);
+        stats.globals.statify_single(&self.globals, false);
+        stats
+            .global_ptrs
+            .statify(&self.global_ptrs, false, &used_global_ptr);
+
+        for g in &self.globals {
+            stats.name.statify_str(&g.name, false);
+            stats.global_data.statify_single(&g.data, false);
+            stats.global_relocs.statify_single(&g.relocations, false);
+        }
+        for c in &self.const_vectors {
+            stats.const_vector_data.statify_single(&c.data, false);
+        }
+
+        stats.to_json(phase)
+    }
+}
+
+/// collect and print some more statistics about the IR
+pub fn write_ir_stats(phase: &str, module: &ModuleTpde) {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let Some(path) = std::env::var_os("TPDE_IR_STATS") else {
+        return;
+    };
+
+    let data = module.ir_stats_json(phase);
+    let _guard = LOCK.lock().unwrap();
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = writeln!(file, "{data}");
     }
 }
