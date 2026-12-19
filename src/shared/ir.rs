@@ -1086,7 +1086,7 @@ impl ModuleTpde {
     }
 
     pub fn add_const(&mut self, ty: Type, data: u128) -> Value {
-        if data < INLINE_CONST_LIMIT {
+        if data <= INLINE_CONST_LIMIT {
             return Value::new_inline_const(ty, data as u32);
         }
         let consts = &mut self.consts;
