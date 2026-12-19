@@ -190,8 +190,7 @@ impl<'a> FunctionPrinter<'a> {
             .instructions
             .iter()
             .find(|inst| inst.kind == InstructionKind::Ret)?;
-        let start = ret.ops_start as usize;
-        self.func.operands[start..start + ret.ops_len as usize]
+        self.func.operands[ret.ops.range()]
             .iter()
             .map(|&op| self.module.type_of(op, self.func))
             .collect()
@@ -283,8 +282,8 @@ impl<'a> FunctionPrinter<'a> {
         for i in block.phi_index(&func.phi_ids) {
             let phi = &func.phis[i];
             let mut line = String::from("      phi ");
-            let start = phi.incoming_start as usize;
-            let incoming = &func.operands[start..start + phi.incoming_len as usize * 2];
+            let start = phi.incoming.start as usize;
+            let incoming = &func.operands[start..start + phi.incoming.len as usize * 2];
             for (j, pair) in incoming.chunks(2).enumerate() {
                 if j != 0 {
                     line.push_str(", ");
@@ -307,14 +306,13 @@ impl<'a> FunctionPrinter<'a> {
             writeln!(f, "{line}")?;
         }
 
-        let start = block.insts_start as usize;
-        let insts = &func.instructions[start..start + block.insts_len as usize];
+        let insts = &func.instructions[block.insts.range()];
         let mut iter = insts.iter().peekable();
         while let Some(inst) = iter.next() {
             let mut line = String::new();
             write!(line, "      {:?} ", inst.kind)?;
-            let ops_start = inst.ops_start as usize;
-            let ops = &func.operands[ops_start..ops_start + inst.ops_len as usize];
+            let ops_start = inst.ops.start as usize;
+            let ops = &func.operands[ops_start..ops_start + inst.ops.len as usize];
             let is_call = matches!(inst.kind, InstructionKind::Call | InstructionKind::Invoke);
             for (i, &op) in ops.iter().enumerate() {
                 if i != 0 {

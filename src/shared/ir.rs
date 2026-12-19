@@ -1,6 +1,6 @@
 pub use super::ffi::ModuleTpde;
 use super::{ffi, ir};
-use crate::shared::ffi::{CalleeInfo, GlobalPtr, Phi};
+use crate::shared::ffi::{CalleeInfo, GlobalPtr, Phi, RangeRef};
 use crate::shared::optimize::OptConfig;
 use core::fmt::{Debug, Display, Formatter};
 use rustc_attr_ir::Linkage;
@@ -537,12 +537,9 @@ impl Module {
     pub fn add_basic_block(self: &mut Self, func: &Function) -> BasicBlock {
         let function = self.get_function_mut(func);
         function.basic_blocks.push(ffi::BasicBlock {
-            insts_start: 0,
-            insts_len: 0,
-            phi_start: 0,
-            phi_len: 0,
-            suc_start: 0,
-            suc_len: 0,
+            insts: RangeRef::default(),
+            phis: RangeRef::default(),
+            sucs: RangeRef::default(),
             info1: 0,
             info2: 0,
         });
@@ -701,7 +698,7 @@ impl Module {
             if !self.tpde.functions[callee.0].flags.extern_link {
                 let caller = &mut self.tpde.functions[bb.function().0];
                 caller.calling += 1;
-                let instr = caller.basic_blocks[bb.index()].insts_len;
+                let instr = caller.basic_blocks[bb.index()].insts.len;
                 self.tpde.functions[callee.0]
                     .called_by
                     .push(ffi::InstructionReference {
@@ -726,37 +723,37 @@ impl Module {
         // Sometimes the ssa generater jumps to other blocks, this happens just rarely
         // In this case we just copy everything of the block written so far to the end
         let end = function.instructions.len() as u32;
-        if block.insts_len == 0 {
-            block.insts_start = end;
-        } else if block.insts_start + block.insts_len != end {
-            let start = block.insts_start as usize;
+        if block.insts.len == 0 {
+            block.insts.start = end;
+        } else if block.insts.start + block.insts.len != end {
             function
                 .instructions
-                .extend_from_within(start..start + block.insts_len as usize);
-            block.insts_start = end;
+                .extend_from_within(block.insts.range());
+            block.insts.start = end;
         }
 
-        let ops_start = function.operands.len() as u32;
+        let op_start = function.operands.len() as u32;
         function.operands.extend(ops.iter().map(|s| s.to_ffi()));
 
         function.instructions.push(ffi::Instruction {
             kind: instr,
-            ops_start,
-            ops_len: ops.len() as u32,
+            ops: RangeRef {
+                start: op_start,
+                len: ops.len() as u32,
+            },
             has_result: ret.num_ret() >= 1,
             result: ret.result_a(),
         });
-        block.insts_len += 1;
+        block.insts.len += 1;
 
         if ret.num_ret() >= 2 {
             function.instructions.push(ffi::Instruction {
                 kind: InstructionKind::AddRet,
-                ops_start,
-                ops_len: 0,
+                ops: RangeRef::default(),
                 has_result: true,
                 result: ret.result_b(),
             });
-            block.insts_len += 1;
+            block.insts.len += 1;
         }
 
         ret.result()
@@ -770,8 +767,8 @@ impl Module {
             .successors
             .extend(successors.into_iter().map(|s| s.index as u32));
         let block = &mut function.basic_blocks[bb.index()];
-        block.suc_start = start as u32;
-        block.suc_len = (function.successors.len() - start) as u32;
+        block.sucs.start = start as u32;
+        block.sucs.len = (function.successors.len() - start) as u32;
     }
 
     pub fn add_call(
@@ -1006,20 +1003,18 @@ impl ffi::Function {
         {
             // Make sure there's enough space for the new phi
             let phi_end = self.phi_ids.len() as u32;
-            if block.phi_len == 0 {
-                block.phi_start = phi_end;
-            } else if block.phi_start + block.phi_len != phi_end {
+            if block.phis.len == 0 {
+                block.phis.start = phi_end;
+            } else if block.phis.start + block.phis.len != phi_end {
                 // move phi ids to the end if there's not enough space at the current spot
-                let start = block.phi_start as usize;
-                block.phi_start = phi_end;
-                let len = block.phi_len as usize;
-                self.phi_ids.extend_from_within(start..start + len);
+                self.phi_ids.extend_from_within(block.phis.range());
+                block.phis.start = phi_end;
             }
         }
 
         // Insert the new phi
         let index = self.phis.len() as u32;
-        block.phi_len += 1;
+        block.phis.len += 1;
 
         let incoming_start = self.operands.len() as u32;
         // reserving space in operands
@@ -1030,8 +1025,10 @@ impl ffi::Function {
         self.phi_ids.push(index);
         self.phis.push(ffi::Phi {
             ty,
-            incoming_start,
-            incoming_len,
+            incoming: RangeRef {
+                start: incoming_start,
+                len: incoming_len,
+            }
         });
         Value::Phi(bb.function(), index)
     }
@@ -1041,8 +1038,8 @@ impl ffi::Function {
             panic!("Not a phi: {:?}", phi)
         };
         let phi = self.phis[index as usize];
-        assert!(slot < phi.incoming_len);
-        let start = (phi.incoming_start + slot * 2) as usize;
+        assert!(slot < phi.incoming.len);
+        let start = (phi.incoming.start + slot * 2) as usize;
         self.operands[start] = Value::new_raw(from.index() as u32).to_ffi();
         self.operands[start + 1] = value;
     }
@@ -1259,21 +1256,21 @@ impl BasicBlock {
 
 impl ffi::Instruction {
     pub(super) fn ops(&self) -> Range<usize> {
-        self.ops_start as usize..(self.ops_start + self.ops_len) as usize
+        self.ops.range()
     }
 }
 
 impl ffi::BasicBlock {
     pub(super) fn successors(&self) -> Range<usize> {
-        self.suc_start as usize..(self.suc_start + self.suc_len) as usize
+        self.sucs.range()
     }
 
     pub(super) fn insts(&self) -> Range<usize> {
-        self.insts_start as usize..(self.insts_start + self.insts_len) as usize
+        self.insts.range()
     }
 
     pub(super) fn phi_ids(&self) -> Range<usize> {
-        self.phi_start as usize..(self.phi_start + self.phi_len) as usize
+        self.phis.range()
     }
 
     pub(super) fn phi_index(&self, phi_ids: &[u32]) -> impl Iterator<Item = usize> {
@@ -1291,7 +1288,7 @@ impl ffi::BasicBlock {
 
 impl ffi::Phi {
     pub(super) fn values(&self) -> Range<usize> {
-        self.incoming_start as usize..(self.incoming_start + self.incoming_len * 2) as usize
+        self.incoming.start as usize..(self.incoming.start + self.incoming.len * 2) as usize
     }
 }
 
@@ -1621,5 +1618,15 @@ pub fn write_ir_stats(phase: &str, module: &ModuleTpde) {
         .open(path)
     {
         let _ = writeln!(file, "{data}");
+    }
+}
+
+impl RangeRef {
+    pub fn range(&self) -> Range<usize> {
+        self.start as usize..(self.start + self.len) as usize
+    }
+
+    pub fn range_u32(&self) -> Range<u32> {
+        self.start..(self.start + self.len)
     }
 }

@@ -1,6 +1,6 @@
 use super::OptConfig;
 use crate::shared::ffi;
-use crate::shared::ffi::{BasicBlock, Instruction, InstructionReference, Phi};
+use crate::shared::ffi::{BasicBlock, Instruction, InstructionReference, Phi, RangeRef};
 use crate::shared::ir::{ArgKind, InstructionKind, ModuleTpde, Value};
 use std::collections::BTreeSet;
 
@@ -110,7 +110,7 @@ fn replace_phi_predecessor(func: &mut ffi::Function, from: u32, to: u32) {
         let target = &func.basic_blocks[target as usize];
         for phi in target.phis(&func.phi_ids, &func.phis) {
             let incoming = &mut func.operands
-                [phi.incoming_start as usize..(phi.incoming_start + phi.incoming_len * 2) as usize];
+                [phi.incoming.start as usize..(phi.incoming.start + phi.incoming.len * 2) as usize];
             for block in incoming.iter_mut().step_by(2) {
                 if *block == from {
                     *block = to;
@@ -130,21 +130,21 @@ fn inline_call(
 ) -> bool {
     let (block, offset) = {
         let (mut block, mut offset) = (site.block as usize, site.instr);
-        while offset >= caller.basic_blocks[block].insts_len {
-            offset -= caller.basic_blocks[block].insts_len;
+        while offset >= caller.basic_blocks[block].insts.len {
+            offset -= caller.basic_blocks[block].insts.len;
             block = caller.basic_blocks[block].info1 as usize;
         }
         (block, offset)
     };
     let (insts_start, insts_len) = (
-        caller.basic_blocks[block].insts_start,
-        caller.basic_blocks[block].insts_len,
+        caller.basic_blocks[block].insts.start,
+        caller.basic_blocks[block].insts.len,
     );
     let call_idx = (insts_start + offset) as usize;
 
     let call = &caller.instructions[call_idx];
-    let args_start = call.ops_start as usize + 1;
-    let args_end = args_start + call.ops_len as usize - 1;
+    let args_start = call.ops.start as usize + 1;
+    let args_end = args_start + call.ops.len as usize - 1;
     if !can_inline_call(caller, callee, &caller.operands[args_start..args_end]) {
         return false;
     }
@@ -159,18 +159,18 @@ fn inline_call(
     // split up the block after the call, continuation gets all the successors
     let cont_idx = caller.basic_blocks.len() as u32;
     let cur = &mut caller.basic_blocks[block];
-    cur.insts_len = offset + 1;
+    cur.insts.len = offset + 1;
     let prev_cont = cur.info1;
     cur.info1 = cont_idx;
-    let (suc_start, suc_len) = (cur.suc_start, cur.suc_len);
+    let sucs = cur.sucs;
 
     caller.basic_blocks.push(BasicBlock {
-        insts_start: call_idx as u32 + 1,
-        insts_len: insts_len - offset - 1,
-        phi_start: 0,
-        phi_len: 0,
-        suc_start,
-        suc_len,
+        insts: RangeRef {
+            start: call_idx as u32 + 1,
+            len: insts_len - offset - 1,
+        },
+        phis: RangeRef::default(),
+        sucs,
         info1: prev_cont,
         info2: 0,
     });
@@ -178,12 +178,12 @@ fn inline_call(
 
     let results_bb = caller.basic_blocks.len();
     caller.basic_blocks.push(BasicBlock {
-        insts_start: 0,
-        insts_len: 0,
-        phi_start: 0,
-        phi_len: 0,
-        suc_start: caller.successors.len() as u32,
-        suc_len: 1,
+        insts: RangeRef::default(),
+        phis: RangeRef::default(),
+        sucs: RangeRef {
+            start: caller.successors.len() as u32,
+            len: 1,
+        },
         info1: 0,
         info2: 0,
     });
@@ -191,12 +191,12 @@ fn inline_call(
 
     // switch to a br instruction jumping to the first basic block of the inlined function
     let cur = &mut caller.basic_blocks[block];
-    cur.suc_start = caller.successors.len() as u32;
-    cur.suc_len = 1;
+    cur.sucs.start = caller.successors.len() as u32;
+    cur.sucs.len = 1;
     caller.successors.push(caller.basic_blocks.len() as u32);
     let call = &mut caller.instructions[call_idx];
     call.kind = InstructionKind::Br;
-    call.ops_len = 0;
+    call.ops.len = 0;
 
     let expected_slots: &[u32] = if call.has_result {
         let result = call.result;
@@ -250,33 +250,37 @@ fn inline_call(
     }
 
     let bb = &mut caller.basic_blocks[results_bb];
-    bb.insts_start = caller.instructions.len() as u32;
-    bb.phi_start = caller.phi_ids.len() as u32;
+    bb.insts.start = caller.instructions.len() as u32;
+    bb.phis.start = caller.phi_ids.len() as u32;
 
     for (i, to) in expected_slots.iter().enumerate() {
         let from = if let [ret] = returns.as_slice() {
-            caller.operands[ret.ops_start as usize + i]
+            caller.operands[ret.ops.start as usize + i]
         } else {
             let incoming_start = caller.operands.len() as u32;
             for ret in returns.iter() {
-                let value = caller.operands[ret.ops_start as usize + i];
+                let value = caller.operands[ret.ops.start as usize + i];
                 caller.operands.push(Value::new_raw(ret.block).to_ffi());
                 caller.operands.push(value);
             }
             let index = caller.phis.len() as u32;
             caller.phis.push(ffi::Phi {
                 ty: caller.slots[*to as usize].ty,
-                incoming_start,
-                incoming_len: returns.len() as u32,
+                incoming: RangeRef {
+                    start: incoming_start,
+                    len: returns.len() as u32,
+                }
             });
-            bb.phi_len += 1;
+            bb.phis.len += 1;
             caller.phi_ids.push(index);
             Value::new_phi(index).to_ffi()
         };
         caller.instructions.push(ffi::Instruction {
             kind: InstructionKind::Mov,
-            ops_start: caller.operands.len() as u32,
-            ops_len: 1,
+            ops: RangeRef {
+                start: caller.operands.len() as u32,
+                len: 1,
+            },
             has_result: true,
             result: *to,
         });
@@ -284,13 +288,15 @@ fn inline_call(
     }
     caller.instructions.push(ffi::Instruction {
         kind: InstructionKind::Br,
-        ops_start: caller.operands.len() as u32,
-        ops_len: 0,
+        ops: RangeRef {
+            start: caller.operands.len() as u32,
+            len: 0,
+        },
         has_result: false,
         result: 0,
     });
 
-    bb.insts_len = caller.instructions.len() as u32 - bb.insts_start;
+    bb.insts.len = caller.instructions.len() as u32 - bb.insts.start;
 
     true
 }
@@ -316,8 +322,7 @@ fn can_inline_call(caller: &ffi::Function, callee: &ffi::Function, args: &[u32])
 
 struct ReturnSite {
     block: u32,
-    ops_start: u32,
-    ops_len: u32,
+    ops: RangeRef,
 }
 
 struct InlineOffsets {
@@ -364,17 +369,17 @@ fn map_block(
     returns: &mut Vec<ReturnSite>,
     return_bb: u32,
 ) {
-    bb.insts_start += inline_offsets.instructions;
-    bb.phi_start += inline_offsets.phi_ids;
-    bb.suc_start += inline_offsets.successors;
+    bb.insts.start += inline_offsets.instructions;
+    bb.phis.start += inline_offsets.phi_ids;
+    bb.sucs.start += inline_offsets.successors;
 
     for suc in &mut successors[bb.successors()] {
         *suc += inline_offsets.basic_blocks;
     }
 
     {
-        let start = bb.insts_start as usize;
-        let end = start + bb.insts_len as usize;
+        let start = bb.insts.start as usize;
+        let end = start + bb.insts.len as usize;
         for instr in &mut instructions[start..end] {
             let returned = map_instruction(
                 instr,
@@ -387,8 +392,8 @@ fn map_block(
                 return_bb,
             );
             if returned {
-                bb.suc_start = successors.len() as u32;
-                bb.suc_len = 1;
+                bb.sucs.start = successors.len() as u32;
+                bb.sucs.len = 1;
                 successors.push(return_bb);
             }
         }
@@ -413,8 +418,8 @@ fn map_instruction(
     return_bb: u32,
 ) -> bool {
     {
-        let start = instr.ops_start as usize;
-        let end = start + instr.ops_len as usize;
+        let start = instr.ops.start as usize;
+        let end = start + instr.ops.len as usize;
         for op in &mut operands[start..end] {
             map_operands(op, argument_mapping, inline_offsets);
         }
@@ -423,23 +428,23 @@ fn map_instruction(
     // map: call
     match instr.kind {
         InstructionKind::Call | InstructionKind::Invoke => {
-            let info = instr.ops_start as usize + 1;
+            let info = instr.ops.start as usize + 1;
 
             // map the raw callee_info if the original callee is a val
             if matches!(
-                Value::from_ffi(callee_operands[instr.ops_start as usize]),
+                Value::from_ffi(callee_operands[instr.ops.start as usize]),
                 Value::Slot(..) | Value::Phi(..)
             ) {
                 if matches!(
-                    Value::from_ffi(operands[instr.ops_start as usize]),
+                    Value::from_ffi(operands[instr.ops.start as usize]),
                     Value::Func(_)
                 ) {
                     // The argument made it a direct call, which has no callee info
                     operands.copy_within(
-                        info + 1..instr.ops_start as usize + instr.ops_len as usize,
+                        info + 1..instr.ops.start as usize + instr.ops.len as usize,
                         info,
                     );
-                    instr.ops_len -= 1;
+                    instr.ops.len -= 1;
                 } else {
                     operands[info] += inline_offsets.callee_infos;
                 }
@@ -448,19 +453,21 @@ fn map_instruction(
         InstructionKind::Ret => {
             returns.push(ReturnSite {
                 block: block_index,
-                ops_start: instr.ops_start + inline_offsets.operands,
-                ops_len: instr.ops_len,
+                ops: RangeRef {
+                    start: instr.ops.start + inline_offsets.operands,
+                    len: instr.ops.len,
+                }
             });
 
             instr.kind = InstructionKind::Br;
-            instr.ops_len = 0;
+            instr.ops.len = 0;
             return true;
         }
         _ => {}
     }
 
     // map the start ops of the operands
-    instr.ops_start += inline_offsets.operands;
+    instr.ops.start += inline_offsets.operands;
     if instr.has_result {
         instr.result += inline_offsets.slots;
     }
@@ -489,13 +496,13 @@ fn map_phi(
     argument_mapping: &[u32],
     inline_offsets: &InlineOffsets,
 ) {
-    let start = phi.incoming_start as usize;
-    let incoming = &mut operands[start..start + phi.incoming_len as usize * 2];
+    let start = phi.incoming.start as usize;
+    let incoming = &mut operands[start..start + phi.incoming.len as usize * 2];
     for block in incoming.iter_mut().step_by(2) {
         *block += inline_offsets.basic_blocks;
     }
     for val in incoming {
         map_operands(val, argument_mapping, inline_offsets);
     }
-    phi.incoming_start += inline_offsets.operands;
+    phi.incoming.start += inline_offsets.operands;
 }

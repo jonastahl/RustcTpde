@@ -171,11 +171,10 @@ impl ModuleTpde {
         for &bb_ind in order {
             let bb = &func.basic_blocks[bb_ind];
 
-            let insts_start = bb.insts_start as usize;
-            for instr_index in insts_start..insts_start + bb.insts_len as usize {
+            for instr_index in bb.insts.range() {
                 let instr = &mut func.instructions[instr_index];
-                let start = instr.ops_start as usize;
-                let ops = &mut func.operands[start..start + instr.ops_len as usize];
+                let start = instr.ops.start as usize;
+                let ops = &mut func.operands[instr.ops.range()];
                 let instr_kind = instr.kind;
 
                 match instr_kind {
@@ -188,7 +187,7 @@ impl ModuleTpde {
                     }
                     InstructionKind::Load if let Some((var, ty)) = promoted.var(ops[0]) => {
                         instr.kind = InstructionKind::Mov;
-                        instr.ops_len = 1;
+                        instr.ops.len = 1;
                         let local_var = local_vars[var];
                         func.operands[start] = if local_var != u32::MAX {
                             local_var
@@ -219,7 +218,7 @@ impl ModuleTpde {
 
 fn make_noop(instr: &mut ffi::Instruction) {
     instr.kind = InstructionKind::Noop;
-    instr.ops_len = 0;
+    instr.ops.len = 0;
     instr.has_result = false;
 }
 
@@ -446,7 +445,7 @@ fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
     let mut renamed = vec![NO_PHI; func.phis.len()];
     for bb_ind in order {
         let bb = &mut func.basic_blocks[*bb_ind];
-        let start = bb.phi_start as usize;
+        let start = bb.phis.start as usize;
         let mut kept = 0;
         for id in bb.phi_ids() {
             let index = func.phi_ids[id] as usize;
@@ -458,7 +457,7 @@ fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
                 renamed[index] = resolve(func, &replaced, replaced[index]);
             }
         }
-        func.basic_blocks[*bb_ind].phi_len = kept as u32;
+        func.basic_blocks[*bb_ind].phis.len = kept as u32;
     }
     renamed
 }
@@ -509,7 +508,7 @@ impl Function {
             for &suc in &self.successors[bb.successors()] {
                 preds_count[suc as usize] += 1;
             }
-            all_preds_count += bb.suc_len as usize;
+            all_preds_count += bb.sucs.len as usize;
         }
         let mut preds_starts: Vec<u32> = vec![0; block_len];
         {

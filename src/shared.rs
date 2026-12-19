@@ -17,6 +17,12 @@ mod ffi {
         const_vectors: Vec<ConstVector>,
     }
 
+    #[derive(Default, Copy, Clone)]
+    struct RangeRef {
+        start: u32,
+        len: u32,
+    }
+
     pub struct Function {
         name: String,
         has_ret: bool,
@@ -126,12 +132,9 @@ mod ffi {
 
     #[derive(Clone)]
     pub struct BasicBlock {
-        insts_start: u32,
-        insts_len: u32,
-        suc_start: u32,
-        suc_len: u32,
-        phi_start: u32,
-        phi_len: u32,
+        insts: RangeRef,
+        sucs: RangeRef,
+        phis: RangeRef,
         info1: u32,
         info2: u32,
     }
@@ -150,8 +153,7 @@ mod ffi {
     #[derive(Copy, Clone)]
     pub struct Phi {
         ty: Type,
-        incoming_start: u32,
-        incoming_len: u32,
+        incoming: RangeRef,
     }
 
     #[derive(Debug, Copy, Clone, Default)]
@@ -408,8 +410,7 @@ mod ffi {
     #[derive(Copy, Clone)]
     pub struct Instruction {
         kind: InstructionKind,
-        ops_start: u32,
-        ops_len: u32,
+        ops: RangeRef,
         has_result: bool,
         result: u32,
     }

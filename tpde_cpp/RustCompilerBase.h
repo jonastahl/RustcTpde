@@ -2019,7 +2019,7 @@ namespace tpde_rust {
     // build the eh table
     IRBlockRef normal_block_ref = cur_succs()[0];
     IRBlockRef unwind_block_ref = cur_succs()[1];
-    const bool unwind_block_has_phi = this->adaptor->get_basic_block(unwind_block_ref).phi_len != 0;
+    const bool unwind_block_has_phi = this->adaptor->get_basic_block(unwind_block_ref).phis.len != 0;
 
     const BasicBlock& normal_block = this->adaptor->get_basic_block(normal_block_ref);
     auto unwind_label =
@@ -2067,7 +2067,7 @@ namespace tpde_rust {
       this->release_spilled_regs(spilled);
     }
 
-    const IR::Instr lp = this->adaptor->get_instruction(this->adaptor->get_basic_block(unwind_block_ref).insts_start);
+    const IR::Instr lp = this->adaptor->get_instruction(this->adaptor->get_basic_block(unwind_block_ref).insts.start);
     assert(lp.is(InstructionKind::LandingPad));
     const auto kind = static_cast<LandingPadKind>(lp.op(0).content());
 

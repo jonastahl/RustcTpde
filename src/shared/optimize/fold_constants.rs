@@ -16,13 +16,13 @@ fn remove_phi_incoming(func: &mut ffi::Function, to: u32, from: u32) {
     let block = &func.basic_blocks[to as usize];
     for index in block.phi_index(&func.phi_ids) {
         let phi = &mut func.phis[index];
-        let start = phi.incoming_start as usize;
-        let incoming = &mut func.operands[start..start + phi.incoming_len as usize * 2];
+        let start = phi.incoming.start as usize;
+        let incoming = &mut func.operands[start..start + phi.incoming.len as usize * 2];
         // There is one entry per edge, so only the first one of the block is removed
         if let Some(pos) = incoming.iter().step_by(2).position(|&b| b == from) {
-            let last = phi.incoming_len as usize - 1;
+            let last = phi.incoming.len as usize - 1;
             incoming.copy_within(last * 2..last * 2 + 2, pos * 2);
-            phi.incoming_len -= 1;
+            phi.incoming.len -= 1;
         }
     }
 }
@@ -60,16 +60,16 @@ impl ModuleTpde {
             if std::mem::replace(&mut seen[block], true) {
                 continue;
             }
-            let start = func.basic_blocks[block].insts_start as usize;
-            let end = start + func.basic_blocks[block].insts_len as usize;
+            let start = func.basic_blocks[block].insts.start as usize;
+            let end = start + func.basic_blocks[block].insts.len as usize;
             let (mut read, mut write) = (start, start);
 
             while read < end {
                 let func = &mut self.functions[function as usize];
                 let mut instr = func.instructions[read];
                 read += 1;
-                let ops = instr.ops_start as usize;
-                let mut ops_end = ops + instr.ops_len as usize;
+                let ops = instr.ops.start as usize;
+                let mut ops_end = ops + instr.ops.len as usize;
 
                 for op in &mut func.operands[ops..ops_end] {
                     *op = rename(*op, &known, phis, &func.basic_blocks);
@@ -85,12 +85,12 @@ impl ModuleTpde {
                         continue;
                     }
                     InstructionKind::Call | InstructionKind::Invoke
-                        if instr.ops_len > 1
+                        if instr.ops.len > 1
                             && let Value::Func(_) = Value::from_ffi(func.operands[ops])
                             && matches!(Value::from_ffi(func.operands[ops + 1]), Value::Raw(_)) =>
                     {
                         func.operands.copy_within(ops + 2..ops_end, ops + 1);
-                        instr.ops_len -= 1;
+                        instr.ops.len -= 1;
                         ops_end -= 1;
                     }
                     _ => {}
@@ -110,7 +110,7 @@ impl ModuleTpde {
                         let check = func.instructions[read];
                         read += 1;
                         let signed = matches!(
-                            Value::from_ffi(func.operands[check.ops_start as usize]),
+                            Value::from_ffi(func.operands[check.ops.start as usize]),
                             Value::Raw(1)
                         );
                         let func = &self.functions[function as usize];
@@ -130,13 +130,13 @@ impl ModuleTpde {
                     let func = &mut self.functions[function as usize];
                     let bb = &mut func.basic_blocks[block];
 
-                    let dropped = func.successors[bb.suc_start as usize + taken as usize];
+                    let dropped = func.successors[bb.sucs.start as usize + taken as usize];
                     if !taken {
-                        bb.suc_start += 1;
+                        bb.sucs.start += 1;
                     }
-                    bb.suc_len = 1;
+                    bb.sucs.len = 1;
                     instr.kind = InstructionKind::Br;
-                    instr.ops_len = 0;
+                    instr.ops.len = 0;
                     remove_phi_incoming(func, dropped, block as u32);
                 }
 
@@ -150,11 +150,11 @@ impl ModuleTpde {
             let func = &mut self.functions[function as usize];
             for stale in &mut func.instructions[write..end] {
                 stale.kind = InstructionKind::Unreachable;
-                stale.ops_len = 0;
+                stale.ops.len = 0;
                 stale.has_result = false;
             }
             let bb = &mut func.basic_blocks[block];
-            bb.insts_len = (write - start) as u32;
+            bb.insts.len = (write - start) as u32;
 
             stack.extend(func.successors[bb.successors()].iter().map(|&s| s as usize));
         }

@@ -141,7 +141,7 @@ namespace IR {
     }
 
     [[nodiscard]] u32 num_ops() const {
-      return instruction.ops_len;
+      return instruction.ops.len;
     }
 
     [[nodiscard]] Operand op(size_t i) const;
@@ -384,15 +384,15 @@ namespace tpde_rust {
 
     [[nodiscard]] auto block_succs(IRBlockRef bb) const {
       const BasicBlock& block = get_basic_block(bb);
-      return get_successors().subspan(block.suc_start, block.suc_len);
+      return get_successors().subspan(block.sucs.start, block.sucs.len);
     }
 
     [[nodiscard]] auto block_insts(const IRBlockRef bb) {
       const BasicBlock &block = get_basic_block(bb);
       
       const u32 defs = bb == cur_entry_block() ? static_cast<u32>(overaligned_allocas.size()) : 0;
-      return std::ranges::views::iota(u32{0}, defs + block.insts_len)
-        | std::views::transform([defs, start = block.insts_start](const u32 i) -> IRInstRef {
+      return std::ranges::views::iota(u32{0}, defs + block.insts.len)
+        | std::views::transform([defs, start = block.insts.start](const u32 i) -> IRInstRef {
           if (i < defs) [[unlikely]] {
             return OVERALIGNED_DEF | i;
           } else {
@@ -403,7 +403,7 @@ namespace tpde_rust {
 
     [[nodiscard]] auto block_phis(const IRBlockRef bb) const {
       const BasicBlock &block = get_basic_block(bb);
-      return std::views::iota(block.phi_start, block.phi_start+block.phi_len)
+      return std::views::iota(block.phis.start, block.phis.start+block.phis.len)
         | std::views::transform([this](const u32 id) {
           return IR::Operand(IR::MARKER_PHI | this->get_phi_ids()[id]);
         });
@@ -477,7 +477,7 @@ namespace tpde_rust {
       };
 
       const Phi &phi = get_phis()[phi_index(value)];
-      return PHIRef{get_operands().subspan(phi.incoming_start, size_t{phi.incoming_len} * 2)};
+      return PHIRef{get_operands().subspan(phi.incoming.start, size_t{phi.incoming.len} * 2)};
     }
 
     [[nodiscard]] u32 val_alloca_size(IRValueRef val) const {
@@ -657,10 +657,10 @@ namespace tpde_rust {
 }
 
 inline IR::Operand IR::Instr::op(size_t i) const {
-  assert(i < instruction.ops_len);
-  return IR::Operand(adaptor.get_operands()[instruction.ops_start + i]);
+  assert(i < instruction.ops.len);
+  return IR::Operand(adaptor.get_operands()[instruction.ops.start + i]);
 }
 
 inline IR::OperandView IR::Instr::ops() const {
-  return OperandView(adaptor.get_operands().subspan(instruction.ops_start, instruction.ops_len), ToOperand{});
+  return OperandView(adaptor.get_operands().subspan(instruction.ops.start, instruction.ops.len), ToOperand{});
 }
