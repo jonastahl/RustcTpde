@@ -197,14 +197,14 @@ Disassembly of section .text:
 	sub    $0x58,%rsp
 	lea    0x1(%rsi),%rax
 	cmp    %rsi,%rax
-	jb     <repeat_big+0xba>
+	jb     <repeat_big+0xc8>
 	lea    0x2(%rsi),%rcx
 	cmp    %rsi,%rcx
-	jb     <repeat_big+0xac>
+	jb     <repeat_big+0xba>
 	mov    %rsi,%rdx
 	lea    0x3(%rdx),%ebx
 	cmp    %edx,%ebx
-	jb     <repeat_big+0x9e>
+	jb     <repeat_big+0xac>
 	mov    %rsi,-0x50(%rbp)
 	mov    %rax,-0x48(%rbp)
 	mov    %rcx,-0x40(%rbp)
@@ -213,40 +213,44 @@ Disassembly of section .text:
 	xor    %eax,%eax
 	mov    %rax,-0x58(%rbp)
 	cmpq   $0x3,-0x58(%rbp)
-	jae    <repeat_big+0x99>
+	jae    <repeat_big+0xa7>
 	mov    -0x58(%rbp),%rax
 	mov    %rax,%rcx
 	mov    $0x20,%edx
 	imul   %rdx,%rcx
 	mov    -0x30(%rbp),%rdx
 	lea    (%rdx,%rcx,1),%rcx
-	lea    -0x50(%rbp),%rbx
-	mov    (%rbx),%rsi
-	mov    %rsi,(%rcx)
-	mov    0x8(%rbx),%rsi
-	mov    %rsi,0x8(%rcx)
-	mov    0x10(%rbx),%rsi
-	mov    %rsi,0x10(%rcx)
-	mov    0x18(%rbx),%rsi
-	mov    %rsi,0x18(%rcx)
+	mov    -0x50(%rbp),%rbx
+	mov    %rbx,(%rcx)
+	lea    0x8(%rcx),%rcx
+	mov    -0x48(%rbp),%rbx
+	mov    %rbx,(%rcx)
+	lea    0x8(%rcx),%rcx
+	mov    -0x40(%rbp),%rbx
+	mov    %rbx,(%rcx)
+	lea    0x8(%rcx),%rcx
+	mov    -0x38(%rbp),%rbx
+	mov    %rbx,(%rcx)
+	lea    -0x30(%rbp),%rbx
+	lea    0x8(%rcx),%rcx
 	lea    0x1(%rax),%rcx
 	mov    %rcx,-0x58(%rbp)
 	jmp    <repeat_big+0x4a>
-	jmp    <repeat_big+0xc8>
-	lea    -0x8(%rip),%rdi        # <repeat_big+0x9d>
-	call   <repeat_big+0xaa>
-	ud2
+	jmp    <repeat_big+0xd6>
 	lea    -0x8(%rip),%rdi        # <repeat_big+0xab>
 	call   <repeat_big+0xb8>
 	ud2
 	lea    -0x8(%rip),%rdi        # <repeat_big+0xb9>
 	call   <repeat_big+0xc6>
 	ud2
+	lea    -0x8(%rip),%rdi        # <repeat_big+0xc7>
+	call   <repeat_big+0xd4>
+	ud2
 	add    $0x58,%rsp
 	pop    %rbx
 	pop    %rbp
 	ret
-	nop
+	nopl   (%rax)
 
 <repeat_f64>:
 	push   %rbp

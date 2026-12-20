@@ -290,7 +290,6 @@ mod ffi {
         Store,
         Load,
         GEP,
-        Copy,
 
         Select,
 
