@@ -15,7 +15,7 @@ impl CodegenCx<'_, '_> {
         &self,
         def_id: DefId,
         linkage: Linkage,
-        visibility: Visibility,
+        _visibility: Visibility,
         binding: Binding,
         symbol_name: &str,
     ) -> Global {
@@ -124,7 +124,7 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
         instance: Instance<'tcx>,
         symbol_name: &str,
         linkage: Linkage,
-        visibility: Visibility,
+        _visibility: Visibility,
         binding: Binding,
     ) -> Function {
         let fn_abi: &FnAbi<'tcx, Ty<'tcx>> = self.fn_abi_of_instance(instance, ty::List::empty());

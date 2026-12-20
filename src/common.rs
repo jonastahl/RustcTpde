@@ -95,7 +95,7 @@ impl<'tcx> ConstCodegenMethods for CodegenCx<'_, 'tcx> {
         self.module.borrow_mut().add_const(ty, u)
     }
 
-    fn const_real(&self, t: Self::Type, val: f64) -> Self::Value {
+    fn const_real(&self, _ty: Self::Type, _val: f64) -> Self::Value {
         todo!()
     }
 
@@ -129,16 +129,16 @@ impl<'tcx> ConstCodegenMethods for CodegenCx<'_, 'tcx> {
         self.module.borrow().const_data(v).map(|v| v as u64)
     }
 
-    fn const_to_opt_u128(&self, v: Self::Value, sign_ext: bool) -> Option<u128> {
+    fn const_to_opt_u128(&self, v: Self::Value, _sign_ext: bool) -> Option<u128> {
         self.module.borrow().const_data(v)
     }
 
     fn scalar_to_backend_with_pac(
         &self,
         cv: Scalar,
-        layout: rustc_abi::Scalar,
+        _layout: rustc_abi::Scalar,
         ty: Self::Type,
-        schema: Option<&PointerAuthSchema>,
+        _schema: Option<&PointerAuthSchema>,
     ) -> Self::Value {
         match ty {
             FullType::Single(ty) => {
@@ -165,7 +165,7 @@ impl<'tcx> ConstCodegenMethods for CodegenCx<'_, 'tcx> {
                 };
                 self.module.borrow_mut().add_const(ty, data)
             }
-            FullType::Pair(ty_a, ty_b, offset_b) => {
+            FullType::Pair(_ty_a, _ty_b_, _offset_b) => {
                 todo!()
             }
             _ => todo!(),
@@ -183,7 +183,7 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
     pub fn ptr_to_backend(&self, ptr: Pointer<CtfeProvenance>) -> Value {
         let (prov, offset) = ptr.prov_and_relative_offset();
         let global_alloc = self.tcx.global_alloc(prov.alloc_id());
-        let base_addr_space = global_alloc.address_space(self);
+        let _base_addr_space = global_alloc.address_space(self);
         match global_alloc {
             GlobalAlloc::Static(def_id) => {
                 assert!(self.tcx.is_static(def_id));

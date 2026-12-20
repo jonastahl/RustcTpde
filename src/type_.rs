@@ -74,11 +74,6 @@ impl<'tpde, CX: Borrow<SCx<'tpde>>> GenericCx<'tpde, CX> {
         let mut slots: Vec<Type> = vec![];
         let mut arg_infos: Vec<ArgInfo> = vec![];
 
-        let add_ty = |ty: Type| {
-            slots.push(ty);
-            arg_infos.push(ArgInfo::default());
-        };
-
         for ty in args {
             match ty {
                 FullType::Single(ty) => {
@@ -166,7 +161,7 @@ impl<'tpde, CX: Borrow<SCx<'tpde>>> BaseTypeCodegenMethods for GenericCx<'tpde, 
         FullType::Single(Type::ptr)
     }
 
-    fn type_ptr_ext(&self, address_space: AddressSpace) -> Self::Type {
+    fn type_ptr_ext(&self, _address_space: AddressSpace) -> Self::Type {
         self.type_ptr()
     }
 
@@ -295,11 +290,10 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                     });
                 }
                 PassMode::Indirect {
-                    attrs,
                     mode: IndirectMode::Pointer,
                     ..
                 }
-                | PassMode::IndirectUnsized { attrs, .. } => {
+                | PassMode::IndirectUnsized { .. } => {
                     slots.push(Type::ptr);
                     arg_infos.push(ArgInfo::default());
                 }
@@ -318,7 +312,7 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
                         slots.push(ty);
                         arg_infos.push(ArgInfo::default())
                     }
-                    FullType::Pair(a, b, offset_b) => {
+                    FullType::Pair(a, b, _) => {
                         slots.push(a);
                         arg_infos.push(ArgInfo::default());
                         slots.push(b);
@@ -425,7 +419,7 @@ impl<'tcx> LayoutTypeCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
         index
     }
 
-    fn fn_ptr_backend_type(&self, fn_abi: &FnAbi<'tcx, Ty<'tcx>>) -> Self::Type {
+    fn fn_ptr_backend_type(&self, _: &FnAbi<'tcx, Ty<'tcx>>) -> Self::Type {
         FullType::Single(Type::ptr)
     }
 
@@ -442,7 +436,7 @@ impl<'tcx> LayoutTypeCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
         &self,
         layout: TyAndLayout<'tcx>,
         index: usize,
-        immediate: bool,
+        _immediate: bool,
     ) -> Self::Type {
         let BackendRepr::ScalarPair { a, b, b_offset: _ } = layout.backend_repr else {
             bug!("Has to be a pair")

@@ -30,8 +30,6 @@ use std::sync::Arc;
 pub struct TpdeCodegenBackend();
 
 pub struct ModuleBuffer();
-pub struct OwnedTargetMachine();
-pub struct ThinData();
 
 impl TpdeCodegenBackend {
     pub fn new() -> TpdeCodegenBackend {
@@ -64,7 +62,7 @@ impl ExtraBackendMethods for TpdeCodegenBackend {
         &self,
         tcx: TyCtxt<'_>,
         cgu_name: Symbol,
-        bitcode_needed: bool,
+        _bitcode_needed: bool,
     ) -> (ModuleCodegen<Self::Module>, u64) {
         base::compile_codegen_unit(tcx, cgu_name)
     }
@@ -78,40 +76,40 @@ impl WriteBackendMethods for TpdeCodegenBackend {
     type ModuleBuffer = ModuleBuffer;
     type ThinData = ();
 
-    fn target_machine_factory(&self, sess: &Session) -> TargetMachineFactoryFn<Self> {
+    fn target_machine_factory(&self, _sess: &Session) -> TargetMachineFactoryFn<Self> {
         Arc::new(|_, _| ())
     }
 
     fn optimize_and_codegen_fat_lto(
-        sess: &Session,
-        cgcx: &CodegenContext,
-        shared_emitter: &SharedEmitter,
-        tm_factory: TargetMachineFactoryFn<Self>,
-        exported_symbols_for_lto: &[String],
-        each_linked_rlib_for_lto: &[PathBuf],
-        modules: Vec<FatLtoInput<Self>>,
+        _sess: &Session,
+        _cgcx: &CodegenContext,
+        _shared_emitter: &SharedEmitter,
+        _tm_factory: TargetMachineFactoryFn<Self>,
+        _exported_symbols_for_lto: &[String],
+        _each_linked_rlib_for_lto: &[PathBuf],
+        _modules: Vec<FatLtoInput<Self>>,
     ) -> CompiledModule {
         unimplemented!()
     }
 
     fn run_thin_lto(
-        cgcx: &CodegenContext,
-        prof: &SelfProfilerRef,
-        incr_comp_session: Option<&BorrowedIncrCompSession>,
-        dcx: DiagCtxtHandle<'_>,
-        exported_symbols_for_lto: &[String],
-        each_linked_rlib_for_lto: &[PathBuf],
-        modules: Vec<ThinLtoInput<Self>>,
+        _cgcx: &CodegenContext,
+        _prof: &SelfProfilerRef,
+        _incr_comp_session: Option<&BorrowedIncrCompSession>,
+        _dcx: DiagCtxtHandle<'_>,
+        _exported_symbols_for_lto: &[String],
+        _each_linked_rlib_for_lto: &[PathBuf],
+        _modules: Vec<ThinLtoInput<Self>>,
     ) -> (Vec<ThinModule<Self>>, Vec<WorkProduct>) {
         unimplemented!()
     }
 
     fn optimize(
-        cgcx: &CodegenContext,
+        _cgcx: &CodegenContext,
         prof: &SelfProfilerRef,
-        shared_emitter: &SharedEmitter,
+        _shared_emitter: &SharedEmitter,
         module: &mut ModuleCodegen<Self::Module>,
-        config: &ModuleConfig,
+        _config: &ModuleConfig,
     ) {
         let _timer = prof.generic_activity_with_arg("TPDE_module_optimize", &*module.name);
 
@@ -121,11 +119,11 @@ impl WriteBackendMethods for TpdeCodegenBackend {
     }
 
     fn optimize_and_codegen_thin(
-        cgcx: &CodegenContext,
-        prof: &SelfProfilerRef,
-        shared_emitter: &SharedEmitter,
-        tm_factory: TargetMachineFactoryFn<Self>,
-        thin: ThinModule<Self>,
+        _cgcx: &CodegenContext,
+        _prof: &SelfProfilerRef,
+        _shared_emitter: &SharedEmitter,
+        _tm_factory: TargetMachineFactoryFn<Self>,
+        _thin: ThinModule<Self>,
     ) -> CompiledModule {
         unimplemented!()
     }
@@ -142,7 +140,7 @@ impl WriteBackendMethods for TpdeCodegenBackend {
         back::write::codegen(cgcx, prof, dcx, module, config)
     }
 
-    fn serialize_module(module: Self::Module, is_thin: bool) -> Self::ModuleBuffer {
+    fn serialize_module(_module: Self::Module, _is_thin: bool) -> Self::ModuleBuffer {
         unimplemented!()
     }
 }
@@ -178,7 +176,7 @@ impl CodegenBackend for TpdeCodegenBackend {
         ongoing_codegen: Box<dyn Any>,
         sess: &Session,
         incr_comp_session: Option<&IncrCompSession>,
-        outputs: &OutputFilenames,
+        _outputs: &OutputFilenames,
         crate_info: &CrateInfo,
     ) -> (CompiledModules, WorkProductMap) {
         ongoing_codegen

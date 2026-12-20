@@ -81,7 +81,7 @@ impl<'tpde, 'tcx> ArgAbiBuilderMethods<'tcx> for Builder<'_, 'tpde, 'tcx> {
 
     fn store_arg(
         &mut self,
-        arg_abi: &ArgAbi<'tcx, Ty<'tcx>>,
+        _arg_abi: &ArgAbi<'tcx, Ty<'tcx>>,
         val: Self::Value,
         dst: PlaceRef<'tcx, Self::Value>,
     ) {
@@ -116,9 +116,9 @@ impl<'tcx> HasTypingEnv<'tcx> for CodegenCx<'_, 'tcx> {
 impl<'tcx> LayoutOfHelpers<'tcx> for Builder<'_, '_, 'tcx> {
     fn handle_layout_err(
         &self,
-        err: LayoutError<'tcx>,
-        span: Span,
-        ty: Ty<'tcx>,
+        _err: LayoutError<'tcx>,
+        _span: Span,
+        _ty: Ty<'tcx>,
     ) -> <Self::LayoutOfResult as MaybeResult<TyAndLayout<'tcx>>>::Error {
         todo!()
     }
@@ -127,9 +127,9 @@ impl<'tcx> LayoutOfHelpers<'tcx> for Builder<'_, '_, 'tcx> {
 impl<'tcx> LayoutOfHelpers<'tcx> for CodegenCx<'_, 'tcx> {
     fn handle_layout_err(
         &self,
-        err: LayoutError<'tcx>,
-        span: Span,
-        ty: Ty<'tcx>,
+        _err: LayoutError<'tcx>,
+        _span: Span,
+        _ty: Ty<'tcx>,
     ) -> <Self::LayoutOfResult as MaybeResult<TyAndLayout<'tcx>>>::Error {
         todo!()
     }
@@ -138,9 +138,9 @@ impl<'tcx> LayoutOfHelpers<'tcx> for CodegenCx<'_, 'tcx> {
 impl<'tcx> FnAbiOfHelpers<'tcx> for Builder<'_, '_, 'tcx> {
     fn handle_fn_abi_err(
         &self,
-        err: FnAbiError<'tcx>,
-        span: Span,
-        fn_abi_request: FnAbiRequest<'tcx>,
+        _err: FnAbiError<'tcx>,
+        _span: Span,
+        _fn_abi_request: FnAbiRequest<'tcx>,
     ) -> <Self::FnAbiOfResult as MaybeResult<&'tcx FnAbi<'tcx, Ty<'tcx>>>>::Error {
         todo!()
     }
@@ -149,9 +149,9 @@ impl<'tcx> FnAbiOfHelpers<'tcx> for Builder<'_, '_, 'tcx> {
 impl<'tcx> FnAbiOfHelpers<'tcx> for CodegenCx<'_, 'tcx> {
     fn handle_fn_abi_err(
         &self,
-        err: FnAbiError<'tcx>,
-        span: Span,
-        fn_abi_request: FnAbiRequest<'tcx>,
+        _err: FnAbiError<'tcx>,
+        _span: Span,
+        _fn_abi_request: FnAbiRequest<'tcx>,
     ) -> <Self::FnAbiOfResult as MaybeResult<&'tcx FnAbi<'tcx, Ty<'tcx>>>>::Error {
         todo!()
     }

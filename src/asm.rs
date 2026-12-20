@@ -13,12 +13,12 @@ impl<'tcx> AsmBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
     fn codegen_inline_asm(
         &mut self,
         template: &[InlineAsmTemplatePiece],
-        operands: &[InlineAsmOperandRef<'tcx, Self>],
-        options: InlineAsmOptions,
+        _: &[InlineAsmOperandRef<'tcx, Self>],
+        _: InlineAsmOptions,
         line_spans: &[Span],
         instance: Instance<'_>,
         dest: Option<Self::BasicBlock>,
-        catch_funclet: Option<(Self::BasicBlock, Option<&Self::Funclet>)>,
+        _: Option<(Self::BasicBlock, Option<&Self::Funclet>)>,
     ) {
         let tcx = self.tcx;
         let span = line_spans
@@ -51,15 +51,15 @@ impl<'tcx> AsmCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
     fn codegen_global_asm(
         &mut self,
         template: &[InlineAsmTemplatePiece],
-        operands: &[GlobalAsmOperandRef<'tcx>],
-        options: InlineAsmOptions,
-        line_spans: &[Span],
-        extra_rust_target_features: &[String],
+        _: &[GlobalAsmOperandRef<'tcx>],
+        _: InlineAsmOptions,
+        _: &[Span],
+        _: &[String],
     ) {
         todo!("global asm: {template:?}")
     }
 
-    fn mangled_name(&self, instance: Instance<'tcx>) -> String {
+    fn mangled_name(&self, _: Instance<'tcx>) -> String {
         todo!()
     }
 }

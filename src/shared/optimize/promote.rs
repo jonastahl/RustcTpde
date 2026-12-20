@@ -15,10 +15,6 @@ struct Access {
     len: u8,
     escaped: bool,
 }
-struct MemCopy {
-    src: u32,
-    dst: u32,
-}
 struct Analysis {
     referring: Vec<Option<(u32, u32)>>,
     accesses: Vec<Access>,
@@ -390,7 +386,7 @@ fn phi_index(value: u32) -> Option<usize> {
     Some(index as usize)
 }
 
-fn resolve(func: &ffi::Function, replaced: &[u32], mut value: u32) -> u32 {
+fn resolve(_: &ffi::Function, replaced: &[u32], mut value: u32) -> u32 {
     while let Some(phi) = phi_index(value)
         && replaced[phi] != NO_PHI
     {

@@ -27,7 +27,7 @@ fn remove_phi_incoming(func: &mut ffi::Function, to: u32, from: u32) {
     }
 }
 
-fn rename(value: u32, known: &[Option<u32>], phis: &[u32], blocks: &[ffi::BasicBlock]) -> u32 {
+fn rename(value: u32, known: &[Option<u32>], phis: &[u32]) -> u32 {
     let value = match Value::from_ffi(value) {
         Value::Phi(_, index) if !phis.is_empty() => phis[index as usize],
         _ => value,
@@ -72,7 +72,7 @@ impl ModuleTpde {
                 let mut ops_end = ops + instr.ops.len as usize;
 
                 for op in &mut func.operands[ops..ops_end] {
-                    *op = rename(*op, &known, phis, &func.basic_blocks);
+                    *op = rename(*op, &known, phis);
                 }
 
                 let func = &mut self.functions[function as usize];
@@ -164,7 +164,7 @@ impl ModuleTpde {
         for bb in &func.basic_blocks {
             for phi in bb.phis(&func.phi_ids, &func.phis) {
                 for value in func.operands[phi.values()].iter_mut().skip(1).step_by(2) {
-                    *value = rename(*value, &known, phis, &func.basic_blocks);
+                    *value = rename(*value, &known, phis);
                 }
             }
         }

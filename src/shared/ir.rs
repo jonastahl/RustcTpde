@@ -40,7 +40,6 @@ pub enum FullType {
     Memory { sized: bool, size: u32 },
 }
 
-pub struct FunctionSignatureRef(usize);
 #[derive(Clone)]
 pub struct FunctionSignature {
     pub slots: Vec<Type>,
@@ -527,13 +526,6 @@ impl Module {
             .unwrap_or_else(|| panic!("Function not found"))
     }
 
-    fn get_function(&self, func: &Function) -> &ffi::Function {
-        self.tpde
-            .functions
-            .get(func.0)
-            .unwrap_or_else(|| panic!("Function not found"))
-    }
-
     pub fn add_basic_block(self: &mut Self, func: &Function) -> BasicBlock {
         let function = self.get_function_mut(func);
         function.basic_blocks.push(ffi::BasicBlock {
@@ -544,28 +536,6 @@ impl Module {
             info2: 0,
         });
         BasicBlock::new(*func, function.basic_blocks.len() - 1)
-    }
-
-    fn get_basic_block_mut_helper(
-        func: &mut ffi::Function,
-        bb: BasicBlock,
-    ) -> &mut ffi::BasicBlock {
-        func.basic_blocks
-            .get_mut(bb.index())
-            .unwrap_or_else(|| panic!("Basic block not found"))
-    }
-
-    fn get_basic_block_mut(&mut self, bb: BasicBlock) -> &mut ffi::BasicBlock {
-        let function = self.get_function_mut(&bb.function());
-        Module::get_basic_block_mut_helper(function, bb)
-    }
-
-    fn get_basic_block(&self, bb: BasicBlock) -> &ffi::BasicBlock {
-        let function = self.get_function(&bb.function());
-        function
-            .basic_blocks
-            .get(bb.index())
-            .unwrap_or_else(|| panic!("Basic block not found"))
     }
 
     #[inline]
@@ -1034,7 +1004,7 @@ impl ffi::Function {
     }
 
     pub(super) fn set_phi_incoming(&mut self, phi: Value, slot: u32, from: BasicBlock, value: u32) {
-        let Value::Phi(func, index) = phi else {
+        let Value::Phi(_, index) = phi else {
             panic!("Not a phi: {:?}", phi)
         };
         let phi = self.phis[index as usize];
@@ -1342,23 +1312,6 @@ pub fn convert_atomic_order(order: rustc_middle::ty::AtomicOrdering) -> AtomicOr
     }
 }
 
-pub fn dominating_order(func: &ffi::Function) -> Vec<usize> {
-    let mut stack = vec![0];
-    let mut seen = vec![false; func.basic_blocks.len()];
-
-    let mut order = Vec::with_capacity(func.basic_blocks.len());
-    while let Some(bb_ind) = stack.pop() {
-        if std::mem::replace(&mut seen[bb_ind], true) {
-            continue;
-        }
-
-        let bb = &func.basic_blocks[bb_ind];
-        stack.extend(func.successors[bb.successors()].iter().map(|&s| s as usize));
-        order.push(bb_ind);
-    }
-    order
-}
-
 #[derive(Default)]
 struct ElementStats {
     len: usize,    // used part of vec
@@ -1506,7 +1459,7 @@ impl ModuleTpde {
             let mut used_slot = vec![false; f.slots.len()];
             let mut used_alloca = vec![false; f.allocas.len()];
             let mut used_callee_info = vec![false; f.callee_infos.len()];
-            for (b, bb) in f
+            for (_, bb) in f
                 .basic_blocks
                 .iter()
                 .enumerate()
@@ -1523,7 +1476,7 @@ impl ModuleTpde {
                     {
                         let ops = &f.operands[instr.ops()];
                         match Value::from_ffi(ops[0]) {
-                            Value::Func(func) => {}
+                            Value::Func(..) => {}
                             _ => {
                                 let Value::Raw(r) = Value::from_ffi(ops[1]) else {
                                     unreachable!()
@@ -1553,7 +1506,7 @@ impl ModuleTpde {
             }
 
             // count them extra as they appear in multiple places
-            for (o, &op) in f.operands.iter().enumerate().filter(|(b, _)| used_ops[*b]) {
+            for (_, &op) in f.operands.iter().enumerate().filter(|(b, _)| used_ops[*b]) {
                 match Value::from_ffi(op) {
                     Value::Slot(_, s) => used_slot[s as usize] = true,
                     Value::Alloc(a) => used_alloca[a as usize] = true,

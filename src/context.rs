@@ -199,7 +199,7 @@ impl<'tcx> MiscCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
     fn get_fn_addr(
         &self,
         instance: Instance<'tcx>,
-        pointer_auth_schema: Option<&PointerAuthSchema>,
+        _pointer_auth_schema: Option<&PointerAuthSchema>,
     ) -> Self::Value {
         Value::new_func(self.get_fn(instance))
     }
@@ -237,11 +237,11 @@ impl<'tcx> MiscCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
         self.tcx.sess
     }
 
-    fn set_frame_pointer_type(&self, llfn: Self::Function) {
+    fn set_frame_pointer_type(&self, _llfn: Self::Function) {
         // We just don't use it
     }
 
-    fn apply_target_cpu_attr(&self, llfn: Self::Function) {
+    fn apply_target_cpu_attr(&self, _llfn: Self::Function) {
         // We are not that specialized
     }
 

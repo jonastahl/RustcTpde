@@ -56,7 +56,7 @@ pub fn codegen(
                 "Copying bitcode file to obj file: {}",
                 obj_out.to_str().expect("path to str")
             );
-            if let Err(err) = link_or_copy(&bc_out, &obj_out) {
+            if let Err(_) = link_or_copy(&bc_out, &obj_out) {
                 todo!()
             }
 

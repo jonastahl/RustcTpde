@@ -458,21 +458,3 @@ mod ffi {
         offset: u32,
     }
 }
-
-struct BlockDebug<'a> {
-    index: u32,
-    block: &'a ffi::BasicBlock,
-    function: &'a ffi::Function,
-}
-
-struct InstructionDebug<'a> {
-    inst: &'a ffi::Instruction,
-    operands: &'a [u32],
-}
-
-struct PhiDebug<'a> {
-    block: u32,
-    index: u32,
-    phi: &'a ffi::Phi,
-    operands: &'a [u32],
-}

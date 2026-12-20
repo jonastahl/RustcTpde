@@ -1,5 +1,4 @@
 #![feature(rustc_private)]
-#![allow(unused_variables, dead_code)]
 
 extern crate alloc;
 extern crate core;

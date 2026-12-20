@@ -12,7 +12,7 @@ use rustc_session::config::DebugInfo;
 use rustc_span::bug;
 use rustc_symbol_mangling::mangle_internal_symbol;
 
-pub fn codegen(tcx: TyCtxt<'_>, scx: SimpleCx<'_>, module_name: &str, methods: &[AllocatorMethod]) {
+pub fn codegen(tcx: TyCtxt<'_>, scx: SimpleCx<'_>, _module_name: &str, methods: &[AllocatorMethod]) {
     let usize = match tcx.sess.target.pointer_width {
         16 => scx.type_i16(),
         32 => scx.type_i32(),
@@ -99,14 +99,14 @@ pub fn codegen(tcx: TyCtxt<'_>, scx: SimpleCx<'_>, module_name: &str, methods: &
 }
 
 fn create_wrapper_function(
-    tcx: TyCtxt<'_>,
+    _tcx: TyCtxt<'_>,
     scx: &SimpleCx<'_>,
     from_name: &str,
     to_name: Option<&str>,
     args: &[FullType],
     output: Option<FullType>,
-    no_return: bool,
-    attrs: &CodegenFnAttrs,
+    _no_return: bool,
+    _attrs: &CodegenFnAttrs,
 ) {
     let module = &mut scx.module.borrow_mut();
 

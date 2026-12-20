@@ -33,7 +33,7 @@ pub enum IsInitOrFini {
     No,
 }
 impl<'tcx> CodegenCx<'_, 'tcx> {
-    pub fn const_alloc_to_tpde(&self, g: Global, alloc: &Allocation, is_init_fini: IsInitOrFini) {
+    pub fn const_alloc_to_tpde(&self, g: Global, alloc: &Allocation, _is_init_fini: IsInitOrFini) {
         let mut module = self.module.borrow_mut();
         let dl = &self.tcx.data_layout;
         let pointer_size = dl.pointer_size().bytes() as usize;
@@ -95,16 +95,6 @@ impl<'tcx> CodegenCx<'_, 'tcx> {
             .expect("could not read relocation pointer") as u64;
 
             {
-                let address_space = self.tcx.global_alloc(prov.alloc_id()).address_space(self);
-
-                let schema = if self.sess().pointer_authentication() {
-                    match is_init_fini {
-                        IsInitOrFini::Yes => self.sess().pointer_authentication_init_fini(),
-                        IsInitOrFini::No => self.sess().pointer_authentication_functions(),
-                    }
-                } else {
-                    None
-                };
                 let ptr = Pointer::new(prov, Size::from_bytes(ptr_offset));
 
                 drop(module);

@@ -48,7 +48,7 @@ impl ModuleTpde {
                     .expect("Self recursive function already skipped");
 
                 if inline {
-                    all_inlined &= inline_call(caller, callee, &site, &mut returns, config.promote);
+                    all_inlined &= inline_call(caller, callee, &site, &mut returns);
                     to_optimize.insert(site.func);
                 }
 
@@ -126,7 +126,6 @@ fn inline_call(
     callee: &ffi::Function,
     site: &InstructionReference,
     returns: &mut Vec<ReturnSite>,
-    track_access: bool,
 ) -> bool {
     let (block, offset) = {
         let (mut block, mut offset) = (site.block as usize, site.instr);
@@ -389,7 +388,6 @@ fn map_block(
                 argument_mapping,
                 inline_offsets,
                 returns,
-                return_bb,
             );
             if returned {
                 bb.sucs.start = successors.len() as u32;
@@ -415,7 +413,6 @@ fn map_instruction(
     argument_mapping: &[u32],
     inline_offsets: &InlineOffsets,
     returns: &mut Vec<ReturnSite>,
-    return_bb: u32,
 ) -> bool {
     {
         let start = instr.ops.start as usize;

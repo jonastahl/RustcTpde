@@ -102,12 +102,12 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         self.basic_block
     }
 
-    fn set_span(&mut self, span: Span) {}
+    fn set_span(&mut self, _span: Span) {}
 
     fn append_block(
         cx: &'a Self::CodegenCx,
         tpde_fn: Self::Function,
-        name: &str,
+        _name: &str,
     ) -> Self::BasicBlock {
         cx.module.borrow_mut().add_basic_block(&tpde_fn)
     }
@@ -202,15 +202,15 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
     fn invoke(
         &mut self,
         func_sig: Self::FunctionSignature,
-        fn_attrs: Option<&CodegenFnAttrs>,
-        fn_abi: Option<&FnAbi<'tcx, Ty<'tcx>>>,
+        _fn_attrs: Option<&CodegenFnAttrs>,
+        _fn_abi: Option<&FnAbi<'tcx, Ty<'tcx>>>,
         fn_val: Self::Value,
         return_slot: ReturnSlot<Self::Value>,
         args: &[Self::Value],
         then: Self::BasicBlock,
         catch: Self::BasicBlock,
-        funclet: Option<&Self::Funclet>,
-        instance: Option<Instance<'tcx>>,
+        _funclet: Option<&Self::Funclet>,
+        _instance: Option<Instance<'tcx>>,
     ) -> Self::Value {
         let func_sig = &self.function_signatures.borrow()[func_sig];
 
@@ -464,7 +464,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         rhs: Self::Value,
     ) -> (Self::Value, Self::Value) {
         let (size, signed) = ty.int_size_and_signed(self.tcx);
-        let width = size.bits();
+        let _width = size.bits();
 
         let res = match oop {
             OverflowOp::Sub => self.sub(lhs, rhs),
@@ -499,7 +499,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         val
     }
 
-    fn to_immediate_scalar(&mut self, val: Self::Value, scalar: rustc_abi::Scalar) -> Self::Value {
+    fn to_immediate_scalar(&mut self, val: Self::Value, _scalar: rustc_abi::Scalar) -> Self::Value {
         // TODO
         val
     }
@@ -519,7 +519,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         )
     }
 
-    fn alloca_with_ty(&mut self, layout: TyAndLayout<'tcx>) -> Self::Value {
+    fn alloca_with_ty(&mut self, _layout: TyAndLayout<'tcx>) -> Self::Value {
         todo!()
     }
 
@@ -552,7 +552,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         ptr: Self::Value,
         order: AtomicOrdering,
         volatile: bool,
-        size: rustc_abi::Size,
+        _size: rustc_abi::Size,
     ) -> Self::Value {
         let FullType::Single(ty) = ty else { todo!() };
 
@@ -652,14 +652,14 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         self.switch_to_block(next_bb);
     }
 
-    fn range_metadata(&mut self, load: Self::Value, range: rustc_abi::WrappingRange) {}
+    fn range_metadata(&mut self, _load: Self::Value, _range: rustc_abi::WrappingRange) {}
 
-    fn nonnull_metadata(&mut self, load: Self::Value) {}
+    fn nonnull_metadata(&mut self, _load: Self::Value) {}
 
     fn store(&mut self, val: Self::Value, ptr: Self::Value, align: rustc_abi::Align) {
         let module = &mut self.module.borrow_mut();
         match module.type_of_slot(val) {
-            FullType::Single(ty) => {
+            FullType::Single(_) => {
                 self.store_single(module, val, ptr, align);
             }
             FullType::Pair(..) => {
@@ -675,7 +675,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         val: Self::Value,
         ptr: Self::Value,
         align: rustc_abi::Align,
-        flags: MemFlags,
+        _flags: MemFlags,
     ) {
         self.store(val, ptr, align)
     }
@@ -686,10 +686,10 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         ptr: Self::Value,
         order: AtomicOrdering,
         volatile: bool,
-        size: rustc_abi::Size,
+        _size: rustc_abi::Size,
     ) {
         let module = &mut self.module.borrow_mut();
-        let FullType::Single(ty) = module.type_of_slot(val) else {
+        let FullType::Single(_ty) = module.type_of_slot(val) else {
             todo!()
         };
 
@@ -863,7 +863,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         src_align: rustc_abi::Align,
         size: Self::Value,
         flags: MemFlags,
-        tt: Option<FncTree>,
+        _tt: Option<FncTree>,
     ) {
         // Avoid having memcpy calls for small constant sizes, will be split up in backend
         match self.const_to_opt_uint(size) {
@@ -979,8 +979,8 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         ptr: Self::Value,
         fill_byte: Self::Value,
         size: Self::Value,
-        align: rustc_abi::Align,
-        flags: MemFlags,
+        _align: rustc_abi::Align,
+        _flags: MemFlags,
     ) {
         let func = self.cx.get_lib_fn(LibFunc::MemSet);
         self.module.borrow_mut().add_instruction(
@@ -990,7 +990,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         );
     }
 
-    fn vscale(&mut self, ty: Self::Type) -> Self::Value {
+    fn vscale(&mut self, _ty: Self::Type) -> Self::Value {
         todo!()
     }
 
@@ -1008,7 +1008,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         )
     }
 
-    fn va_arg(&mut self, list: Self::Value, ty: Self::Type) -> Self::Value {
+    fn va_arg(&mut self, _list: Self::Value, _ty: Self::Type) -> Self::Value {
         todo!()
     }
 
@@ -1053,8 +1053,6 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         let module = &mut self.module.borrow_mut();
         let (slot_a, slot_b, offset_b) = module.extract_vals(agg_val);
 
-        let func = self.basic_block.function();
-
         match idx {
             0 => module.add_pair(elt, slot_b, offset_b),
             1 => module.add_pair(slot_a, elt, offset_b),
@@ -1076,7 +1074,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         self.landing_pad(pers_fn, LandingPadKind::Filter);
     }
 
-    fn resume(&mut self, exn0: Self::Value, exn1: Self::Value) {
+    fn resume(&mut self, exn0: Self::Value, _exn1: Self::Value) {
         self.module.borrow_mut().add_instruction(
             self.basic_block,
             InstructionKind::Resume,
@@ -1084,28 +1082,28 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         );
     }
 
-    fn cleanup_pad(&mut self, parent: Option<Self::Value>, args: &[Self::Value]) -> Self::Funclet {
+    fn cleanup_pad(&mut self, _parent: Option<Self::Value>, _args: &[Self::Value]) -> Self::Funclet {
         unimplemented!("Only for windows")
     }
 
-    fn cleanup_ret(&mut self, funclet: &Self::Funclet, unwind: Option<Self::BasicBlock>) {
+    fn cleanup_ret(&mut self, _funclet: &Self::Funclet, _unwind: Option<Self::BasicBlock>) {
         unimplemented!("Only for windows")
     }
 
-    fn catch_pad(&mut self, parent: Self::Value, args: &[Self::Value]) -> Self::Funclet {
+    fn catch_pad(&mut self, _parent: Self::Value, _args: &[Self::Value]) -> Self::Funclet {
         unimplemented!("Only for windows")
     }
 
     fn catch_switch(
         &mut self,
-        parent: Option<Self::Value>,
-        unwind: Option<Self::BasicBlock>,
-        handlers: &[Self::BasicBlock],
+        _parent: Option<Self::Value>,
+        _unwind: Option<Self::BasicBlock>,
+        _handlers: &[Self::BasicBlock],
     ) -> Self::Value {
         unimplemented!("Windows not supported")
     }
 
-    fn get_funclet_cleanuppad(&self, funclet: &Self::Funclet) -> Self::Value {
+    fn get_funclet_cleanuppad(&self, _funclet: &Self::Funclet) -> Self::Value {
         unimplemented!("Windows not supported")
     }
 
@@ -1116,7 +1114,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         src: Self::Value,
         order: AtomicOrdering,
         failure_order: AtomicOrdering,
-        weak: bool,
+        _weak: bool,
     ) -> (Self::Value, Self::Value) {
         use rustc_middle::ty::AtomicOrdering::*;
         let merged_order: ir::AtomicOrdering = match (order, failure_order) {
@@ -1146,7 +1144,7 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         dst: Self::Value,
         src: Self::Value,
         order: AtomicOrdering,
-        ret_ptr: bool,
+        _ret_ptr: bool,
     ) -> Self::Value {
         let op = convert_atomic_op(op);
         let order = convert_atomic_order(order);
@@ -1179,22 +1177,22 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         )
     }
 
-    fn set_invariant_load(&mut self, load: Self::Value) {}
+    fn set_invariant_load(&mut self, _load: Self::Value) {}
 
-    fn lifetime_start(&mut self, ptr: Self::Value, size: rustc_abi::Size) {}
+    fn lifetime_start(&mut self, _ptr: Self::Value, _size: rustc_abi::Size) {}
 
-    fn lifetime_end(&mut self, ptr: Self::Value, size: rustc_abi::Size) {}
+    fn lifetime_end(&mut self, _ptr: Self::Value, _size: rustc_abi::Size) {}
 
     fn call(
         &mut self,
         func_sig: Self::FunctionSignature,
-        caller_attrs: Option<&CodegenFnAttrs>,
-        fn_abi: Option<&FnAbi<'tcx, Ty<'tcx>>>,
+        _caller_attrs: Option<&CodegenFnAttrs>,
+        _fn_abi: Option<&FnAbi<'tcx, Ty<'tcx>>>,
         fn_val: Self::Value,
         return_slot: ReturnSlot<Self::Value>,
         args: &[Self::Value],
-        funclet: Option<&Self::Funclet>,
-        callee_instance: Option<Instance<'tcx>>,
+        _funclet: Option<&Self::Funclet>,
+        _callee_instance: Option<Instance<'tcx>>,
     ) -> Self::Value {
         let func_sig = &self.function_signatures.borrow()[func_sig];
 
@@ -1206,19 +1204,19 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
 
     fn tail_call(
         &mut self,
-        llty: Self::FunctionSignature,
-        caller_attrs: Option<&CodegenFnAttrs>,
-        fn_abi: &FnAbi<'tcx, Ty<'tcx>>,
-        llfn: Self::Value,
-        return_slot: ReturnSlot<Self::Value>,
-        args: &[Self::Value],
-        funclet: Option<&Self::Funclet>,
-        callee_instance: Option<Instance<'tcx>>,
+        _llty: Self::FunctionSignature,
+        _caller_attrs: Option<&CodegenFnAttrs>,
+        _fn_abi: &FnAbi<'tcx, Ty<'tcx>>,
+        _llfn: Self::Value,
+        _return_slot: ReturnSlot<Self::Value>,
+        _args: &[Self::Value],
+        _funclet: Option<&Self::Funclet>,
+        _callee_instance: Option<Instance<'tcx>>,
     ) {
         unimplemented!()
     }
 
-    fn apply_attrs_to_cleanup_callsite(&mut self, llret: Self::Value) {}
+    fn apply_attrs_to_cleanup_callsite(&mut self, _llret: Self::Value) {}
 }
 
 impl<'a, 'tpde, 'tcx> Builder<'a, 'tpde, 'tcx> {

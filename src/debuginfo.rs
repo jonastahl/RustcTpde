@@ -11,82 +11,82 @@ use std::ops::Range;
 impl<'tcx> DebugInfoBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
     fn dbg_scope_fn(
         &mut self,
-        instance: Instance<'tcx>,
-        fn_abi: &FnAbi<'tcx, Ty<'tcx>>,
-        maybe_definition_llfn: Option<Self::Function>,
+        _instance: Instance<'tcx>,
+        _fn_abi: &FnAbi<'tcx, Ty<'tcx>>,
+        _maybe_definition_llfn: Option<Self::Function>,
     ) -> Self::DIScope {
         todo!()
     }
 
     fn dbg_create_lexical_block(
         &mut self,
-        pos: BytePos,
-        parent_scope: Self::DIScope,
+        _pos: BytePos,
+        _parent_scope: Self::DIScope,
     ) -> Self::DIScope {
         todo!()
     }
 
     fn dbg_location_clone_with_discriminator(
         &mut self,
-        loc: Self::DILocation,
-        discriminator: u32,
+        _loc: Self::DILocation,
+        _discriminator: u32,
     ) -> Option<Self::DILocation> {
         todo!()
     }
 
     fn dbg_loc(
         &mut self,
-        scope: Self::DIScope,
-        inlined_at: Option<Self::DILocation>,
-        span: Span,
+        _scope: Self::DIScope,
+        _inlined_at: Option<Self::DILocation>,
+        _span: Span,
     ) -> Self::DILocation {
         todo!()
     }
 
     fn extend_scope_to_file(
         &mut self,
-        scope_metadata: Self::DIScope,
-        file: &SourceFile,
+        _scope_metadata: Self::DIScope,
+        _file: &SourceFile,
     ) -> Self::DIScope {
         todo!()
     }
 
     fn create_dbg_var(
         &mut self,
-        variable_name: Symbol,
-        variable_type: Ty<'tcx>,
-        scope_metadata: Self::DIScope,
-        variable_kind: VariableKind,
-        span: Span,
+        _variable_name: Symbol,
+        _variable_type: Ty<'tcx>,
+        _scope_metadata: Self::DIScope,
+        _variable_kind: VariableKind,
+        _span: Span,
     ) -> Self::DIVariable {
         todo!()
     }
 
     fn dbg_var_addr(
         &mut self,
-        dbg_var: Self::DIVariable,
-        dbg_loc: Self::DILocation,
-        variable_alloca: Self::Value,
-        direct_offset: Size,
-        indirect_offsets: &[Size],
-        fragment: &Option<Range<Size>>,
+        _dbg_var: Self::DIVariable,
+        _dbg_loc: Self::DILocation,
+        _variable_alloca: Self::Value,
+        _direct_offset: Size,
+        _indirect_offsets: &[Size],
+        _fragment: &Option<Range<Size>>,
     ) {
         todo!()
     }
 
     fn dbg_var_value(
         &mut self,
-        dbg_var: Self::DIVariable,
-        dbg_loc: Self::DILocation,
-        value: Self::Value,
-        direct_offset: Size,
-        indirect_offsets: &[Size],
-        fragment: &Option<Range<Size>>,
+        _dbg_var: Self::DIVariable,
+        _dbg_loc: Self::DILocation,
+        _wvalue: Self::Value,
+        _direct_offset: Size,
+        _indirect_offsets: &[Size],
+        _fragment: &Option<Range<Size>>,
     ) {
         todo!()
     }
 
-    fn set_dbg_loc(&mut self, dbg_loc: Self::DILocation) {
+    fn set_dbg_loc(&mut self, _dbg_loc: Self::DILocation) {
         todo!()
     }
 
@@ -98,7 +98,7 @@ impl<'tcx> DebugInfoBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
         // todo!()
     }
 
-    fn set_var_name(&mut self, value: Self::Value, name: &str) {
+    fn set_var_name(&mut self, _value: Self::Value, _name: &str) {
         // TODO
         // todo!()
     }
@@ -107,9 +107,9 @@ impl<'tcx> DebugInfoBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
 impl<'tcx> DebugInfoCodegenMethods<'tcx> for CodegenCx<'_, 'tcx> {
     fn create_vtable_debuginfo(
         &self,
-        ty: Ty<'tcx>,
-        trait_ref: Option<ExistentialTraitRef<'tcx>>,
-        vtable: Self::Value,
+        _wty: Ty<'tcx>,
+        _trait_ref: Option<ExistentialTraitRef<'tcx>>,
+        _vtable: Self::Value,
     ) {
         // TODO
         // todo!()

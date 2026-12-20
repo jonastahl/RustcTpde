@@ -117,7 +117,7 @@ impl<'tcx> IntrinsicCallBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
                         });
                     return IntrinsicResult::Err(err);
                 }
-                let (size, signed) = ty.int_size_and_signed(self.tcx);
+                let (_, signed) = ty.int_size_and_signed(self.tcx);
 
                 let is_add = name == sym::saturating_add;
                 let lhs = args[0].immediate();
@@ -808,7 +808,7 @@ impl<'tcx> IntrinsicCallBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
         &mut self,
         instance: Instance<'tcx>,
         args: &[OperandRef<'tcx, Self::Value>],
-        is_cleanup: bool,
+        _is_cleanup: bool,
     ) -> Self::Value {
         let name = self.tcx.item_name(instance.def_id());
 
@@ -1140,32 +1140,32 @@ impl<'tcx> IntrinsicCallBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
             .add_instruction(self.basic_block, InstructionKind::Abort, &[])
     }
 
-    fn assume(&mut self, val: Self::Value) {
+    fn assume(&mut self, _val: Self::Value) {
         // Just some tips for the optimizer
     }
 
-    fn expect(&mut self, cond: Self::Value, expected: bool) -> Self::Value {
+    fn expect(&mut self, cond: Self::Value, _expected: bool) -> Self::Value {
         cond
     }
 
     fn type_checked_load(
         &mut self,
-        llvtable: Self::Value,
-        vtable_byte_offset: u64,
-        typeid: &[u8],
+        _llvtable: Self::Value,
+        _vtable_byte_offset: u64,
+        _typeid: &[u8],
     ) -> Self::Value {
         todo!()
     }
 
-    fn va_start(&mut self, val: Self::Value) {
+    fn va_start(&mut self, _val: Self::Value) {
         todo!()
     }
 
-    fn retag_mem(&mut self, place: Self::Value, info: &RetagInfo<Self::Value>) {
+    fn retag_mem(&mut self, _place: Self::Value, _info: &RetagInfo<Self::Value>) {
         todo!()
     }
 
-    fn retag_reg(&mut self, ptr: Self::Value, info: &RetagInfo<Self::Value>) -> Self::Value {
+    fn retag_reg(&mut self, _ptr: Self::Value, _info: &RetagInfo<Self::Value>) -> Self::Value {
         todo!()
     }
 
