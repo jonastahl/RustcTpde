@@ -126,7 +126,7 @@ Disassembly of section .text:
 	ret
 	nop
 	rex.XB add %eax,(%r8)
-	add    %dh,-0x5ffffff(%rip)        # <swap_u8+0xfffffffff9ff8c32>
+	add    %dh,-0x5ffffff(%rip)        # <swap_u8+0xfffffffff9ff8c92>
 	add    %al,(%rax)
 	add    %ch,%ah
 	add    %al,(%rax)
@@ -3303,87 +3303,83 @@ Disassembly of section .text:
 	mov    %rsp,%rbp
 	push   %rbx
 	push   %r12
-	sub    $0xa0,%rsp
+	sub    $0x90,%rsp
 	mov    %rsi,-0x70(%rbp)
 	mov    %rdi,-0x78(%rbp)
 	xor    %eax,%eax
 	mov    %rax,-0x80(%rbp)
-	xor    %eax,%eax
-	mov    %rax,-0x88(%rbp)
 	mov    -0x80(%rbp),%rax
 	mov    -0x70(%rbp),%rcx
 	cmp    %rcx,%rax
 	setb   %dl
 	test   $0x1,%dl
-	jne    <cas_increment+0x5f>
-	mov    %rax,-0x90(%rbp)
+	jne    <cas_increment+0x51>
 	xor    %edx,%edx
-	mov    %rdx,-0x98(%rbp)
-	mov    -0x88(%rbp),%rdx
-	mov    %rdx,-0xa0(%rbp)
-	jmp    <cas_increment+0x8e>
+	mov    %rdx,-0x88(%rbp)
+	xor    %edx,%edx
+	mov    %rdx,-0x90(%rbp)
+	mov    %rax,-0x98(%rbp)
+	jmp    <cas_increment+0x80>
 	mov    -0x80(%rbp),%rax
 	lea    0x1(%rax),%rcx
 	cmp    %rax,%rcx
-	jb     <cas_increment+0x217>
+	jb     <cas_increment+0x1fb>
 	lea    0x1(%rax),%rcx
-	mov    %rcx,-0x90(%rbp)
-	mov    $0x1,%ecx
+	mov    $0x1,%edx
+	mov    %rdx,-0x88(%rbp)
+	mov    %rax,-0x90(%rbp)
 	mov    %rcx,-0x98(%rbp)
-	mov    %rax,-0xa0(%rbp)
-	mov    -0x98(%rbp),%rax
+	mov    -0x88(%rbp),%rax
 	test   $0x1,%al
-	je     <cas_increment+0x212>
+	je     <cas_increment+0x1f6>
 	mov    -0x78(%rbp),%rax
 	xor    %ecx,%ecx
-	mov    %rax,-0x98(%rbp)
+	mov    %rax,-0x88(%rbp)
 	cmp    $0x4,%rcx
-	ja     <cas_increment+0xc6>
-	lea    0x1a5(%rip),%rdx        # <cas_increment+0x260>
+	ja     <cas_increment+0xb8>
+	lea    0x197(%rip),%rdx        # <cas_increment+0x244>
 	mov    (%rdx,%rcx,4),%ecx
 	sub    %rcx,%rdx
 	jmp    *%rdx
 	nopl   (%rax)
-	jmp    <cas_increment+0x18c>
+	jmp    <cas_increment+0x170>
 	mov    (%rax),%rcx
-	mov    %rcx,-0xa8(%rbp)
-	jmp    <cas_increment+0x101>
-	mov    -0x98(%rbp),%rax
+	mov    %rcx,-0x90(%rbp)
+	jmp    <cas_increment+0xf3>
+	mov    -0x88(%rbp),%rax
 	mov    (%rax),%rcx
-	mov    %rcx,-0xa8(%rbp)
-	jmp    <cas_increment+0x101>
-	mov    -0x98(%rbp),%rax
+	mov    %rcx,-0x90(%rbp)
+	jmp    <cas_increment+0xf3>
+	mov    -0x88(%rbp),%rax
 	mov    (%rax),%rax
-	mov    %rax,-0xa8(%rbp)
-	mov    -0xa8(%rbp),%rax
-	mov    %rax,-0x98(%rbp)
-	mov    -0xa8(%rbp),%rax
-	mov    %rax,-0xb0(%rbp)
-	mov    -0xb0(%rbp),%rax
+	mov    %rax,-0x90(%rbp)
+	mov    -0x90(%rbp),%rax
+	mov    %rax,-0x88(%rbp)
+	mov    -0x90(%rbp),%rax
+	mov    %rax,-0xa0(%rbp)
+	mov    -0xa0(%rbp),%rax
 	lea    0x1(%rax),%rbx
 	cmp    %rax,%rbx
-	jb     <cas_increment+0x204>
+	jb     <cas_increment+0x1e8>
 	mov    -0x78(%rbp),%rcx
 	mov    %rcx,%rdi
-	mov    -0x98(%rbp),%rsi
+	mov    -0x88(%rbp),%rsi
 	mov    %rbx,%rdx
 	mov    $0x3,%ecx
 	xor    %r8d,%r8d
-	call   <cas_increment+0x14f>
+	call   <cas_increment+0x141>
 	mov    %rax,%rbx
 	mov    %rdx,%r12
 	test   $0x1,%bl
-	jne    <cas_increment+0x17c>
-	mov    -0x90(%rbp),%rax
+	jne    <cas_increment+0x160>
+	mov    -0x98(%rbp),%rax
 	mov    %rax,-0x80(%rbp)
-	mov    -0xa0(%rbp),%rax
-	mov    %rax,-0x88(%rbp)
-	jmp    <cas_increment+0x25>
-	mov    %r12,-0x98(%rbp)
-	mov    %r12,-0xb0(%rbp)
-	jmp    <cas_increment+0x11d>
+	jmp    <cas_increment+0x1c>
+	mov    %r12,-0x88(%rbp)
+	mov    %r12,-0xa0(%rbp)
+	jmp    <cas_increment+0x10f>
 	ud2
-	lea    -0x8(%rip),%rax        # <cas_increment+0x18d>
+	lea    -0x8(%rip),%rax        # <cas_increment+0x171>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -3395,10 +3391,10 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <cas_increment+0x1ba>
-	call   <cas_increment+0x1c7>
+	lea    -0x8(%rip),%rdx        # <cas_increment+0x19e>
+	call   <cas_increment+0x1ab>
 	ud2
-	lea    -0x8(%rip),%rax        # <cas_increment+0x1c8>
+	lea    -0x8(%rip),%rax        # <cas_increment+0x1ac>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -3410,14 +3406,14 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <cas_increment+0x1f5>
-	call   <cas_increment+0x202>
+	lea    -0x8(%rip),%rdx        # <cas_increment+0x1d9>
+	call   <cas_increment+0x1e6>
 	ud2
-	lea    -0x8(%rip),%rdi        # <cas_increment+0x203>
-	call   <cas_increment+0x210>
+	lea    -0x8(%rip),%rdi        # <cas_increment+0x1e7>
+	call   <cas_increment+0x1f4>
 	ud2
-	jmp    <cas_increment+0x254>
-	lea    -0x8(%rip),%rax        # <cas_increment+0x216>
+	jmp    <cas_increment+0x238>
+	lea    -0x8(%rip),%rax        # <cas_increment+0x1fa>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -3430,24 +3426,25 @@ Disassembly of section .text:
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
 	xor    %edx,%edx
-	lea    -0x8(%rip),%rcx        # <cas_increment+0x245>
-	call   <cas_increment+0x252>
+	lea    -0x8(%rip),%rcx        # <cas_increment+0x229>
+	call   <cas_increment+0x236>
 	ud2
-	add    $0xa0,%rsp
+	add    $0x90,%rsp
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	xchg   %eax,%ebp
-	add    %eax,(%rax)
-	add    %dl,%dl
+	xchg   %eax,(%rcx)
 	add    %al,(%rax)
-	add    %al,-0x68ffffff(%rsi)
+	rolb   %cl,(%rax)
 	add    %al,(%rax)
-	add    %dh,0x1(%rax)
+	js     <cas_increment+0x24f>
 	add    %al,(%rax)
-	nopw   0x0(%rax,%rax,1)
-	nopl   (%rax)
+	xchg   %eax,%edi
+	add    %al,(%rax)
+	add    %ah,0x1(%rdx)
+	add    %al,(%rax)
+	nopl   0x0(%rax,%rax,1)
 
 <cas_ptr>:
 	push   %rbp
@@ -3952,7 +3949,7 @@ Disassembly of section .text:
 	add    %al,(%rax)
 	add    %dl,(%rdx)
 	add    %al,(%rax)
-	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc01d>
+	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc05d>
 	(bad)
 	rex
 	...
@@ -4004,7 +4001,7 @@ Disassembly of section .text:
 	add    %al,(%rax)
 	add    %dl,(%rdx)
 	add    %al,(%rax)
-	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc0bd>
+	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc0fd>
 	(bad)
 	rex
 	...
@@ -4056,7 +4053,7 @@ Disassembly of section .text:
 	add    %al,(%rax)
 	add    %dl,(%rdx)
 	add    %al,(%rax)
-	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc15d>
+	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc19d>
 	(bad)
 	rex
 	...
@@ -4108,7 +4105,7 @@ Disassembly of section .text:
 	add    %al,(%rax)
 	add    %dl,(%rdx)
 	add    %al,(%rax)
-	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc1fd>
+	add    %cl,0xf000000(%rip)        # <swap_u8+0xeffc23d>
 	(bad)
 	rex
 	...
@@ -4225,7 +4222,7 @@ Disassembly of section .text:
 	imul   $0x550000,(%rax),%eax
 	add    %al,(%rax)
 	add    %al,(%r8)
-	add    %ch,0x19000000(%rip)        # <swap_u8+0x18ffc361>
+	add    %ch,0x19000000(%rip)        # <swap_u8+0x18ffc3a1>
 	add    %al,(%rax)
 	add    %ah,0xf(%rsi)
 	(bad)
@@ -7229,156 +7226,152 @@ Disassembly of section .text:
 	push   %rbx
 	push   %r12
 	push   %r13
-	sub    $0x88,%rsp
+	sub    $0x78,%rsp
 	mov    %rdx,-0x60(%rbp)
 	mov    %rsi,-0x68(%rbp)
 	mov    %rdi,-0x70(%rbp)
 	xor    %eax,%eax
 	mov    %rax,-0x78(%rbp)
-	xor    %eax,%eax
-	mov    %rax,-0x80(%rbp)
 	mov    -0x78(%rbp),%rax
 	mov    -0x60(%rbp),%rcx
 	cmp    %rcx,%rax
 	setb   %dl
 	test   $0x1,%dl
-	jne    <locked_increment+0x5f>
-	mov    %rax,-0x88(%rbp)
+	jne    <locked_increment+0x51>
 	xor    %edx,%edx
-	mov    %rdx,-0x90(%rbp)
-	mov    -0x80(%rbp),%rdx
-	mov    %rdx,-0x98(%rbp)
-	jmp    <locked_increment+0x8e>
+	mov    %rdx,-0x80(%rbp)
+	xor    %edx,%edx
+	mov    %rdx,-0x88(%rbp)
+	mov    %rax,-0x90(%rbp)
+	jmp    <locked_increment+0x7d>
 	mov    -0x78(%rbp),%rax
 	lea    0x1(%rax),%rcx
 	cmp    %rax,%rcx
-	jb     <locked_increment+0x405>
+	jb     <locked_increment+0x3d4>
 	lea    0x1(%rax),%rcx
-	mov    %rcx,-0x88(%rbp)
-	mov    $0x1,%ecx
+	mov    $0x1,%edx
+	mov    %rdx,-0x80(%rbp)
+	mov    %rax,-0x88(%rbp)
 	mov    %rcx,-0x90(%rbp)
-	mov    %rax,-0x98(%rbp)
-	mov    -0x90(%rbp),%rax
+	mov    -0x80(%rbp),%rax
 	test   $0x1,%al
-	je     <locked_increment+0x400>
+	je     <locked_increment+0x3cf>
 	mov    -0x70(%rbp),%rax
 	mov    -0x70(%rbp),%rbx
 	mov    $0x1,%r12d
 	mov    $0x2,%eax
 	cmp    $0x4,%rax
-	ja     <locked_increment+0xcc>
-	lea    0x38f(%rip),%rcx        # <locked_increment+0x450>
+	ja     <locked_increment+0xb8>
+	lea    0x36f(%rip),%rcx        # <locked_increment+0x41c>
 	mov    (%rcx,%rax,4),%eax
 	sub    %rax,%rcx
 	jmp    *%rcx
 	nopl   (%rax)
-	jmp    <locked_increment+0x288>
+	jmp    <locked_increment+0x257>
 	mov    %r12d,%eax
 	xchg   %al,(%rbx)
 	movzbl %al,%ecx
 	mov    %ecx,%r13d
-	jmp    <locked_increment+0x11b>
+	jmp    <locked_increment+0x107>
 	mov    %r12d,%eax
 	xchg   %al,(%rbx)
 	movzbl %al,%ecx
 	mov    %ecx,%r13d
-	jmp    <locked_increment+0x11b>
+	jmp    <locked_increment+0x107>
 	mov    %r12d,%eax
 	xchg   %al,(%rbx)
 	movzbl %al,%ecx
 	mov    %ecx,%r13d
-	jmp    <locked_increment+0x11b>
+	jmp    <locked_increment+0x107>
 	mov    %r12d,%eax
 	xchg   %al,(%rbx)
 	movzbl %al,%ecx
 	mov    %ecx,%r13d
-	jmp    <locked_increment+0x11b>
+	jmp    <locked_increment+0x107>
 	xchg   %r12b,(%rbx)
 	movzbl %r12b,%eax
 	mov    %eax,%r13d
 	test   %r13b,%r13b
 	setne  %bl
 	test   $0x1,%bl
-	je     <locked_increment+0x131>
+	je     <locked_increment+0x11d>
 	pause
-	jmp    <locked_increment+0x9d>
+	jmp    <locked_increment+0x89>
 	mov    -0x68(%rbp),%rax
 	xor    %ecx,%ecx
-	mov    %rax,-0x90(%rbp)
+	mov    %rax,-0x80(%rbp)
 	cmp    $0x4,%rcx
-	ja     <locked_increment+0x15a>
-	lea    0x315(%rip),%rdx        # <locked_increment+0x464>
+	ja     <locked_increment+0x143>
+	lea    0x2f8(%rip),%rdx        # <locked_increment+0x430>
 	mov    (%rdx,%rcx,4),%ecx
 	sub    %rcx,%rdx
 	jmp    *%rdx
 	nopl   (%rax)
-	jmp    <locked_increment+0x28a>
+	jmp    <locked_increment+0x259>
 	mov    (%rax),%rcx
-	mov    %rcx,-0xa0(%rbp)
-	jmp    <locked_increment+0x195>
-	mov    -0x90(%rbp),%rax
+	mov    %rcx,-0x88(%rbp)
+	jmp    <locked_increment+0x178>
+	mov    -0x80(%rbp),%rax
 	mov    (%rax),%rcx
-	mov    %rcx,-0xa0(%rbp)
-	jmp    <locked_increment+0x195>
-	mov    -0x90(%rbp),%rax
+	mov    %rcx,-0x88(%rbp)
+	jmp    <locked_increment+0x178>
+	mov    -0x80(%rbp),%rax
 	mov    (%rax),%rax
-	mov    %rax,-0xa0(%rbp)
-	mov    -0xa0(%rbp),%rax
+	mov    %rax,-0x88(%rbp)
+	mov    -0x88(%rbp),%rax
 	lea    0x1(%rax),%rcx
 	cmp    %rax,%rcx
-	jb     <locked_increment+0x3f2>
+	jb     <locked_increment+0x3c1>
 	mov    -0x68(%rbp),%rax
 	xor    %edx,%edx
-	mov    %rax,-0xa0(%rbp)
-	mov    %rcx,-0x90(%rbp)
+	mov    %rax,-0x88(%rbp)
+	mov    %rcx,-0x80(%rbp)
 	cmp    $0x4,%rdx
-	ja     <locked_increment+0x1d9>
-	lea    0x2aa(%rip),%rbx        # <locked_increment+0x478>
+	ja     <locked_increment+0x1b9>
+	lea    0x296(%rip),%rbx        # <locked_increment+0x444>
 	mov    (%rbx,%rdx,4),%edx
 	sub    %rdx,%rbx
 	jmp    *%rbx
 	nopl   (%rax)
-	jmp    <locked_increment+0x302>
+	jmp    <locked_increment+0x2d1>
 	mov    %rcx,(%rax)
-	jmp    <locked_increment+0x20d>
-	mov    -0xa0(%rbp),%rax
-	mov    -0x90(%rbp),%rcx
+	jmp    <locked_increment+0x1e7>
+	mov    -0x88(%rbp),%rax
+	mov    -0x80(%rbp),%rcx
 	mov    %rcx,(%rax)
-	jmp    <locked_increment+0x20d>
-	mov    -0x90(%rbp),%rax
-	mov    -0xa0(%rbp),%rcx
+	jmp    <locked_increment+0x1e7>
+	mov    -0x80(%rbp),%rax
+	mov    -0x88(%rbp),%rcx
 	xchg   %rax,(%rcx)
 	mov    -0x70(%rbp),%rax
 	mov    -0x70(%rbp),%rax
 	xor    %ecx,%ecx
 	mov    $0x1,%edx
-	mov    %rax,-0xa0(%rbp)
+	mov    %rax,-0x88(%rbp)
 	mov    %cl,-0x52(%rbp)
 	cmp    $0x4,%rdx
-	ja     <locked_increment+0x242>
-	lea    0x255(%rip),%rbx        # <locked_increment+0x48c>
+	ja     <locked_increment+0x21c>
+	lea    0x247(%rip),%rbx        # <locked_increment+0x458>
 	mov    (%rbx,%rdx,4),%edx
 	sub    %rdx,%rbx
 	jmp    *%rbx
 	nopl   (%rax)
-	jmp    <locked_increment+0x37a>
+	jmp    <locked_increment+0x349>
 	mov    %cl,(%rax)
-	jmp    <locked_increment+0x26d>
-	mov    -0xa0(%rbp),%rax
+	jmp    <locked_increment+0x247>
+	mov    -0x88(%rbp),%rax
 	movzbl -0x52(%rbp),%ecx
 	mov    %cl,(%rax)
-	jmp    <locked_increment+0x26d>
+	jmp    <locked_increment+0x247>
 	movzbl -0x52(%rbp),%eax
-	mov    -0xa0(%rbp),%rcx
+	mov    -0x88(%rbp),%rcx
 	xchg   %al,(%rcx)
-	mov    -0x88(%rbp),%rax
+	mov    -0x90(%rbp),%rax
 	mov    %rax,-0x78(%rbp)
-	mov    -0x98(%rbp),%rax
-	mov    %rax,-0x80(%rbp)
-	jmp    <locked_increment+0x28>
+	jmp    <locked_increment+0x1f>
 	ud2
 	ud2
-	lea    -0x8(%rip),%rax        # <locked_increment+0x28b>
+	lea    -0x8(%rip),%rax        # <locked_increment+0x25a>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -7390,10 +7383,10 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <locked_increment+0x2b8>
-	call   <locked_increment+0x2c5>
+	lea    -0x8(%rip),%rdx        # <locked_increment+0x287>
+	call   <locked_increment+0x294>
 	ud2
-	lea    -0x8(%rip),%rax        # <locked_increment+0x2c6>
+	lea    -0x8(%rip),%rax        # <locked_increment+0x295>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -7405,11 +7398,11 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <locked_increment+0x2f3>
-	call   <locked_increment+0x300>
+	lea    -0x8(%rip),%rdx        # <locked_increment+0x2c2>
+	call   <locked_increment+0x2cf>
 	ud2
 	ud2
-	lea    -0x8(%rip),%rax        # <locked_increment+0x303>
+	lea    -0x8(%rip),%rax        # <locked_increment+0x2d2>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -7421,10 +7414,10 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <locked_increment+0x330>
-	call   <locked_increment+0x33d>
+	lea    -0x8(%rip),%rdx        # <locked_increment+0x2ff>
+	call   <locked_increment+0x30c>
 	ud2
-	lea    -0x8(%rip),%rax        # <locked_increment+0x33e>
+	lea    -0x8(%rip),%rax        # <locked_increment+0x30d>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -7436,11 +7429,11 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <locked_increment+0x36b>
-	call   <locked_increment+0x378>
+	lea    -0x8(%rip),%rdx        # <locked_increment+0x33a>
+	call   <locked_increment+0x347>
 	ud2
 	ud2
-	lea    -0x8(%rip),%rax        # <locked_increment+0x37b>
+	lea    -0x8(%rip),%rax        # <locked_increment+0x34a>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -7452,10 +7445,10 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <locked_increment+0x3a8>
-	call   <locked_increment+0x3b5>
+	lea    -0x8(%rip),%rdx        # <locked_increment+0x377>
+	call   <locked_increment+0x384>
 	ud2
-	lea    -0x8(%rip),%rax        # <locked_increment+0x3b6>
+	lea    -0x8(%rip),%rax        # <locked_increment+0x385>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -7467,14 +7460,14 @@ Disassembly of section .text:
 	or     $0x1,%rdx
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
-	lea    -0x8(%rip),%rdx        # <locked_increment+0x3e3>
-	call   <locked_increment+0x3f0>
+	lea    -0x8(%rip),%rdx        # <locked_increment+0x3b2>
+	call   <locked_increment+0x3bf>
 	ud2
-	lea    -0x8(%rip),%rdi        # <locked_increment+0x3f1>
-	call   <locked_increment+0x3fe>
+	lea    -0x8(%rip),%rdi        # <locked_increment+0x3c0>
+	call   <locked_increment+0x3cd>
 	ud2
-	jmp    <locked_increment+0x442>
-	lea    -0x8(%rip),%rax        # <locked_increment+0x404>
+	jmp    <locked_increment+0x411>
+	lea    -0x8(%rip),%rax        # <locked_increment+0x3d3>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -7487,44 +7480,51 @@ Disassembly of section .text:
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
 	xor    %edx,%edx
-	lea    -0x8(%rip),%rcx        # <locked_increment+0x433>
-	call   <locked_increment+0x440>
+	lea    -0x8(%rip),%rcx        # <locked_increment+0x402>
+	call   <locked_increment+0x40f>
 	ud2
-	add    $0x88,%rsp
+	add    $0x78,%rsp
 	pop    %r13
 	pop    %r12
 	pop    %rbx
 	pop    %rbp
 	ret
-	jg     <locked_increment+0x455>
-	add    %al,(%rax)
-	outsl  (%rsi),(%dx)
+	pop    %rdi
 	add    (%rax),%eax
-	add    %bl,0x3(%rdi)
+	add    %cl,0x3(%rdi)
 	add    %al,(%rax)
-	rex.WRXB add (%r8),%r8
-	add    %bh,(%rdi)
+	(bad)
 	add    (%rax),%eax
-	add    %al,-0x27fffffd(%rip)        # <swap_u8+0xffffffffd7ffeaac>
-	add    %eax,(%rax)
-	add    %dh,%dh
+	add    %ch,(%rdi)
+	add    (%rax),%eax
+	add    %bl,(%rdi)
+	add    (%rax),%eax
+	add    %ch,%al
 	add    (%rax),%al
-	add    %bl,-0x1fffffff(%rbp)
-	add    (%rax),%al
-	add    %bl,-0x6dfffffe(%rdx)
-	add    (%rax),%al
-	add    %dh,0x0(%rcx,%rax,1)
-	add    %bh,(%rcx)
-	add    %eax,(%rax)
-	add    %bh,0x0(%rdx,%rax,1)
-	add    %al,0x2(%rbp)
-	add    %al,(%rax)
-	ds add (%rax),%al
-	add    %dl,(%rax)
-	add    %eax,(%rax)
 	add    %dl,%ch
+	add    %eax,(%rax)
+	add    %bl,%cl
+	add    (%rax),%al
+	add    %bl,-0x39ffffff(%rdx)
+	add    (%rax),%al
+	add    %al,0x7e000002(%rsi)
+	add    (%rax),%al
+	add    %dh,0x1(%rcx)
 	add    %al,(%rax)
-	add    %ch,(%rdx,%rax,1)
+	ss add %eax,(%rax)
+	add    %ch,0x2(%rbx)
+	add    %al,(%rax)
+	(bad)
+	add    (%rax),%al
+	add    %dh,(%rax)
+	add    (%rax),%al
+	add    %cl,-0x2dffffff(%rip)        # <swap_u8+0xffffffffd1ffeae6>
+	add    %al,(%rax)
+	add    %bl,(%rsi)
+	add    (%rax),%al
+	add    %cl,(%rdi)
+	(bad)
+	rex
 	...
 
 <next_id>:
@@ -7575,7 +7575,7 @@ Disassembly of section .text:
 	add    %al,(%rax)
 	(bad)
 	add    %al,(%rax)
-	add    %dl,0x66000000(%rip)        # <swap_u8+0x65ffeb85>
+	add    %dl,0x66000000(%rip)        # <swap_u8+0x65ffeb95>
 	nopl   0x0(%rax,%rax,1)
 	nopl   (%rax)
 
@@ -8060,63 +8060,60 @@ Disassembly of section .text:
 	mov    %rdi,-0x60(%rbp)
 	xor    %eax,%eax
 	mov    %rax,-0x68(%rbp)
-	xor    %eax,%eax
-	mov    %rax,-0x70(%rbp)
 	mov    -0x68(%rbp),%rax
 	mov    -0x58(%rbp),%rcx
 	cmp    %rcx,%rax
 	setb   %bl
 	test   $0x1,%bl
-	jne    <rmw_increment+0x49>
-	mov    %rax,%rbx
+	jne    <rmw_increment+0x41>
+	xor    %ebx,%ebx
 	xor    %r12d,%r12d
-	mov    -0x70(%rbp),%r13
-	jmp    <rmw_increment+0x6a>
+	mov    %rax,%r13
+	jmp    <rmw_increment+0x61>
 	mov    -0x68(%rbp),%rax
 	lea    0x1(%rax),%rcx
 	cmp    %rax,%rcx
-	jb     <rmw_increment+0x109>
+	jb     <rmw_increment+0xf6>
 	lea    0x1(%rax),%r14
-	mov    %r14,%rbx
-	mov    $0x1,%r12d
-	mov    %rax,%r13
-	test   $0x1,%r12b
-	je     <rmw_increment+0x104>
-	mov    -0x60(%rbp),%r12
+	mov    $0x1,%ebx
+	mov    %rax,%r12
+	mov    %r14,%r13
+	test   $0x1,%bl
+	je     <rmw_increment+0xf1>
+	mov    -0x60(%rbp),%rbx
 	xor    %eax,%eax
 	cmp    $0x4,%rax
-	ja     <rmw_increment+0x96>
-	lea    0xc9(%rip),%rcx        # <rmw_increment+0x154>
+	ja     <rmw_increment+0x8c>
+	lea    0xbf(%rip),%rcx        # <rmw_increment+0x140>
 	mov    (%rcx,%rax,4),%eax
 	sub    %rax,%rcx
 	jmp    *%rcx
 	nopl   (%rax)
-	jmp    <rmw_increment+0x102>
+	jmp    <rmw_increment+0xef>
 	mov    $0x1,%eax
-	lock xadd %rax,(%r12)
-	mov    %rax,%r14
-	jmp    <rmw_increment+0xf5>
+	lock xadd %rax,(%rbx)
+	mov    %rax,%r12
+	jmp    <rmw_increment+0xe6>
 	mov    $0x1,%eax
-	lock xadd %rax,(%r12)
-	mov    %rax,%r14
-	jmp    <rmw_increment+0xf5>
+	lock xadd %rax,(%rbx)
+	mov    %rax,%r12
+	jmp    <rmw_increment+0xe6>
 	mov    $0x1,%eax
-	lock xadd %rax,(%r12)
-	mov    %rax,%r14
-	jmp    <rmw_increment+0xf5>
+	lock xadd %rax,(%rbx)
+	mov    %rax,%r12
+	jmp    <rmw_increment+0xe6>
 	mov    $0x1,%eax
-	lock xadd %rax,(%r12)
-	mov    %rax,%r14
-	jmp    <rmw_increment+0xf5>
+	lock xadd %rax,(%rbx)
+	mov    %rax,%r12
+	jmp    <rmw_increment+0xe6>
 	mov    $0x1,%eax
-	lock xadd %rax,(%r12)
-	mov    %rax,%r14
-	mov    %rbx,-0x68(%rbp)
-	mov    %r13,-0x70(%rbp)
-	jmp    <rmw_increment+0x23>
+	lock xadd %rax,(%rbx)
+	mov    %rax,%r12
+	mov    %r13,-0x68(%rbp)
+	jmp    <rmw_increment+0x1d>
 	ud2
-	jmp    <rmw_increment+0x146>
-	lea    -0x8(%rip),%rax        # <rmw_increment+0x108>
+	jmp    <rmw_increment+0x133>
+	lea    -0x8(%rip),%rax        # <rmw_increment+0xf5>
 	mov    $0x1,%ecx
 	and    $0x3f,%ecx
 	mov    %ecx,%ecx
@@ -8129,8 +8126,8 @@ Disassembly of section .text:
 	mov    %rax,%rdi
 	mov    %rdx,%rsi
 	xor    %edx,%edx
-	lea    -0x8(%rip),%rcx        # <rmw_increment+0x137>
-	call   <rmw_increment+0x144>
+	lea    -0x8(%rip),%rcx        # <rmw_increment+0x124>
+	call   <rmw_increment+0x131>
 	ud2
 	add    $0x50,%rsp
 	pop    %r14
@@ -8139,14 +8136,19 @@ Disassembly of section .text:
 	pop    %rbx
 	pop    %rbp
 	ret
-	nop
-	mov    $0xa6000000,%ecx
+	scas   (%rdi),%eax
 	add    %al,(%rax)
-	add    %dl,-0x80000000(%rbx)
+	add    %bl,-0x75000000(%rbp)
 	add    %al,(%rax)
-	add    %ch,0x0(%rbp)
+	add    %bh,0x0(%rcx)
 	add    %al,(%rax)
-	nopl   0x0(%rax,%rax,1)
+	add    %al,(%eax)
+	add    %ah,0xf(%rsi)
+	(bad)
+	test   %al,(%rax)
+	add    %al,(%rax)
+	add    %al,(%rax)
+	nopl   (%rax)
 
 <spin_lock>:
 	push   %rbp

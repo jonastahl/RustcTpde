@@ -367,9 +367,6 @@
       => bb5, bb4
     bb2:
       LandingPad 0 -> s2: ptr, s3: i32
-      Store s2, a1, 8
-      GEP a1, 1, [i64 8] -> s4: i64
-      Store s3, s4, 8
       Br 
       => bb1
     bb3:
@@ -380,10 +377,7 @@
       Call f20    @_RNvNtCs5bICpQ07Uc4_4core9panicking16panic_in_cleanup
       Unreachable 
     bb5:
-      Load a1, 8 -> s8: ptr
-      GEP a1, 1, [i64 8] -> s9: i64
-      Load s9, 8 -> s10: i32
-      Resume s8
+      Resume s2
     bb6:
       Ret s5
     bb7:

@@ -236,9 +236,6 @@ impl Module {
     /// Runs the optimizations selected by the optimization level
     pub fn optimize(&mut self) {
         self.tpde.inline_functions(self.opt);
-        if self.opt.promote {
-            self.tpde.promote_allocas();
-        }
     }
 
     /// Whether the access infos needed by the promotion have to be collected

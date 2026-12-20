@@ -653,16 +653,14 @@
       CondBr s6
       => bb1, bb2
     bb1:
-      Store [Bool true], a0, 1
       Br 
       => bb3
     bb2:
       CMPeq s2, [i64 0] -> s7: Bool
-      Store s7, a0, 1
       Br 
       => bb3
     bb3:
-      Load a0, 1 -> s8: Bool
+      phi (bb1, [Bool true]), (bb2, s7) -> p0: Bool
       Invoke f7, s0, s3 -> s11: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       => bb5, bb4
     bb4:
@@ -676,7 +674,7 @@
       Br 
       => bb8
     bb7:
-      CondBr s8
+      CondBr p0
       => bb10, bb9
     bb8:
       Br 
@@ -704,8 +702,7 @@
       Br 
       => bb16
     bb15:
-      Load a0, 1 -> s17: Bool
-      CondBr s17
+      CondBr p0
       => bb18, bb17
     bb16:
       Br 
@@ -772,17 +769,11 @@
       => bb8, bb5
     bb7:
       Cast s1 -> s18: ptr
-      Store s18, a0, 8
-      Store s2, a1, 8
-      Load a0, 8 -> s19: ptr
-      Invoke f7, s19, s2 -> s20: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
+      Invoke f7, s18, s2 -> s20: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       => bb15, bb1
     bb8:
       Cast s1 -> s11: ptr
-      Store s11, a0, 8
-      Store s2, a1, 8
-      Load a0, 8 -> s12: ptr
-      Invoke f7, s12, s2 -> s13: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
+      Invoke f7, s11, s2 -> s13: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       => bb10, bb1
     bb9:
       Cast g12 -> s22: ptr
@@ -794,9 +785,7 @@
       Call f38, s22, s27, [Bool false], s4    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
       Unreachable 
     bb10:
-      Store s13, a2, 1
-      Load a2, 1 -> s14: Bool
-      CondBr s14
+      CondBr s13
       => bb12, bb11
     bb11:
       Br 
@@ -813,9 +802,7 @@
     bb14:
       Ret 
     bb15:
-      Store s20, a2, 1
-      Load a2, 1 -> s21: Bool
-      CondBr s21
+      CondBr s20
       => bb16, bb11
     bb16:
       Br 

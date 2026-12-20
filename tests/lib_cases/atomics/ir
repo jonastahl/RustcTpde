@@ -16,17 +16,17 @@
       Br 
       => bb2
     bb2:
-      phi (bb1, p0), (bb7, s19) -> p1: i32
+      phi (bb1, p2), (bb7, s19) -> p3: i32
       Br 
       => bb15
     bb3:
-      zExt p2 -> s12: i64
+      zExt p0 -> s12: i64
       Trunc s12 -> s13: Bool
       CondBr s13
       => bb4, bb5
     bb4:
       Cast s0 -> s16: ptr
-      Call f18, s16, p1, p3, s1, s2 -> s18: i32, s19: i32    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source
+      Call f18, s16, p3, p1, s1, s2 -> s18: i32, s19: i32    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakmECslFJ5zlOYuKy_6source
       Br 
       => bb6
     bb5:
@@ -45,7 +45,7 @@
       => bb9
     bb9:
       phi (bb5, [i32 1]), (bb8, s18) -> p5: i32
-      phi (bb5, p1), (bb8, s19) -> p6: i32
+      phi (bb5, p3), (bb8, s19) -> p6: i32
       Ret p5, p6
     bb10:
       Unreachable 
@@ -69,7 +69,7 @@
       Br 
       => bb16
     bb18:
-      Mul p1, [i32 2] -> s39: i32
+      Mul p3, [i32 2] -> s39: i32
       OverflowCheck 0 -> s40: Bool
       CondBr s40
       => bb20, bb19
@@ -83,8 +83,8 @@
       Br 
       => bb21
     bb21:
-      phi (bb19, [i32 1]), (bb20, s42) -> p2: i32
-      phi (bb19, s39), (bb20, s44) -> p3: i32
+      phi (bb19, [i32 1]), (bb20, s42) -> p0: i32
+      phi (bb19, s39), (bb20, s44) -> p1: i32
       Br 
       => bb17
     bb22:
@@ -130,7 +130,7 @@
       Br 
       => bb31
     bb31:
-      phi (bb26, s52), (bb28, s59), (bb30, s66) -> p0: i32
+      phi (bb26, s52), (bb28, s59), (bb30, s66) -> p2: i32
       Br 
       => bb23
 }
@@ -1660,7 +1660,7 @@
       Br 
       => bb3
     bb1:
-      Ret s13, s15
+      Ret p0, p1
     bb2:
       Br 
       => bb1
@@ -1670,24 +1670,17 @@
       CondBr s7
       => bb5, bb4
     bb4:
-      GEP a0, 1, [i64 4] -> s8: i64
-      Store s6, s8, 4
-      Store [i32 1], a0, 4
       Br 
       => bb6
     bb5:
       Load g46+0, 4 -> s9: i32
       GEP g46+0, 4, [i64 1] -> s10: i64
       Load s10, 4 -> s11: i32
-      Store s9, a0, 4
-      GEP a0, 1, [i64 4] -> s12: i64
-      Store s11, s12, 4
       Br 
       => bb6
     bb6:
-      Load a0, 4 -> s13: i32
-      GEP a0, 4, [i64 1] -> s14: i64
-      Load s14, 4 -> s15: i32
+      phi (bb4, [i32 1]), (bb5, s9) -> p0: i32
+      phi (bb4, s6), (bb5, s11) -> p1: i32
       Br 
       => bb2
 }
@@ -1716,32 +1709,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 1, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 1, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 1, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 1, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 1, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f23] _RNvMs16_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB6_6AtomicjE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dso_local !dead {
@@ -1809,32 +1797,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 1, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 1, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 1, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 1, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 1, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f25] _RNvMs2_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicbE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: Bool !zext, s2: i8) -> Bool !internal !dso_local !dead {
@@ -1862,67 +1845,55 @@
       Unreachable 
     bb4:
       Atomic_rmw 0, s4, [i8 1], 0 -> s6: i8
-      Store s6, a2, 1
       Br 
       => bb9
     bb5:
       Atomic_rmw 0, s4, [i8 1], 1 -> s7: i8
-      Store s7, a2, 1
       Br 
       => bb9
     bb6:
       Atomic_rmw 0, s4, [i8 1], 2 -> s8: i8
-      Store s8, a2, 1
       Br 
       => bb9
     bb7:
       Atomic_rmw 0, s4, [i8 1], 3 -> s9: i8
-      Store s9, a2, 1
       Br 
       => bb9
     bb8:
       Atomic_rmw 0, s4, [i8 1], 4 -> s10: i8
-      Store s10, a2, 1
       Br 
       => bb9
     bb9:
-      Load a2, 1 -> s11: i8
-      CMPne s11, [i8 0] -> s12: Bool
-      Store s12, a0, 1
+      phi (bb4, s6), (bb5, s7), (bb6, s8), (bb7, s9), (bb8, s10) -> p0: i8
+      CMPne p0, [i8 0] -> s12: Bool
       Br 
       => bb10
     bb10:
-      Load a0, 1 -> s23: Bool
-      Ret s23
+      phi (bb9, s12), (bb16, s22) -> p1: Bool
+      Ret p1
     bb11:
       Atomic_rmw 6, s14, [i8 1], 0 -> s16: i8
-      Store s16, a1, 1
       Br 
       => bb16
     bb12:
       Atomic_rmw 6, s14, [i8 1], 1 -> s17: i8
-      Store s17, a1, 1
       Br 
       => bb16
     bb13:
       Atomic_rmw 6, s14, [i8 1], 2 -> s18: i8
-      Store s18, a1, 1
       Br 
       => bb16
     bb14:
       Atomic_rmw 6, s14, [i8 1], 3 -> s19: i8
-      Store s19, a1, 1
       Br 
       => bb16
     bb15:
       Atomic_rmw 6, s14, [i8 1], 4 -> s20: i8
-      Store s20, a1, 1
       Br 
       => bb16
     bb16:
-      Load a1, 1 -> s21: i8
-      CMPne s21, [i8 0] -> s22: Bool
-      Store s22, a0, 1
+      phi (bb11, s16), (bb12, s17), (bb13, s18), (bb14, s19), (bb15, s20) -> p2: i8
+      CMPne p2, [i8 0] -> s22: Bool
       Br 
       => bb10
 }
@@ -1938,29 +1909,19 @@
       Cast s1 -> s7: i8
       Cast s2 -> s8: i8
       Call f13, s6, s7, s8, s3, s4 -> s9: Bool, s10: i8    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic23atomic_compare_exchangehECslFJ5zlOYuKy_6source
-      Store s9, a1, 1
-      GEP a1, 1, [i64 1] -> s11: i64
-      Store s10, s11, 1
-      Load a1, 1 -> s12: Bool
-      GEP a1, 1, [i64 1] -> s13: i64
-      Load s13, 1 -> s14: i8
-      zExt s12 -> s15: i64
+      zExt s9 -> s15: i64
       Trunc s15 -> s16: Bool
       CondBr s16
       => bb1, bb2
     bb1:
-      GEP a1, 1, [i64 1] -> s21: i64
-      Load s21, 1 -> s22: i8
-      CMPne s22, [i8 0] -> s23: Bool
+      CMPne s10, [i8 0] -> s23: Bool
       GEP a0, 1, [i64 1] -> s24: i64
       Store s23, s24, 1
       Store [Bool true], a0, 1
       Br 
       => bb3
     bb2:
-      GEP a1, 1, [i64 1] -> s17: i64
-      Load s17, 1 -> s18: i8
-      CMPne s18, [i8 0] -> s19: Bool
+      CMPne s10, [i8 0] -> s19: Bool
       GEP a0, 1, [i64 1] -> s20: i64
       Store s19, s20, 1
       Store [Bool false], a0, 1
@@ -1985,7 +1946,7 @@
       Br 
       => bb3
     bb1:
-      CMPne s24, [i8 0] -> s5: Bool
+      CMPne p0, [i8 0] -> s5: Bool
       Ret s5
     bb2:
       Br 
@@ -1998,7 +1959,6 @@
       Unreachable 
     bb5:
       Atomic_load s3, 0, 0 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb10
     bb6:
@@ -2012,7 +1972,6 @@
       Unreachable 
     bb7:
       Atomic_load s3, 2, 0 -> s16: i8
-      Store s16, a0, 1
       Br 
       => bb10
     bb8:
@@ -2026,11 +1985,10 @@
       Unreachable 
     bb9:
       Atomic_load s3, 4, 0 -> s23: i8
-      Store s23, a0, 1
       Br 
       => bb10
     bb10:
-      Load a0, 1 -> s24: i8
+      phi (bb5, s9), (bb7, s16), (bb9, s23) -> p0: i8
       Br 
       => bb2
 }
@@ -2050,32 +2008,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 0, s4, s5, 0 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 0, s4, s5, 1 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 0, s4, s5, 2 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 0, s4, s5, 3 -> s10: i8
-      Store s10, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 0, s4, s5, 4 -> s11: i8
-      Store s11, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s12: i8
-      CMPne s12, [i8 0] -> s13: Bool
+      phi (bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11) -> p0: i8
+      CMPne p0, [i8 0] -> s13: Bool
       Ret s13
 }
 
@@ -2148,32 +2101,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 5, s4, s5, 0 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 5, s4, s5, 1 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 5, s4, s5, 2 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 5, s4, s5, 3 -> s10: i8
-      Store s10, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 5, s4, s5, 4 -> s11: i8
-      Store s11, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s12: i8
-      CMPne s12, [i8 0] -> s13: Bool
+      phi (bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11) -> p0: i8
+      CMPne p0, [i8 0] -> s13: Bool
       Ret s13
 }
 
@@ -2192,32 +2140,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 3, s4, s5, 0 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 3, s4, s5, 1 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 3, s4, s5, 2 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 3, s4, s5, 3 -> s10: i8
-      Store s10, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 3, s4, s5, 4 -> s11: i8
-      Store s11, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s12: i8
-      CMPne s12, [i8 0] -> s13: Bool
+      phi (bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11) -> p0: i8
+      CMPne p0, [i8 0] -> s13: Bool
       Ret s13
 }
 
@@ -2236,32 +2179,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 6, s4, s5, 0 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 6, s4, s5, 1 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 6, s4, s5, 2 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 6, s4, s5, 3 -> s10: i8
-      Store s10, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 6, s4, s5, 4 -> s11: i8
-      Store s11, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s12: i8
-      CMPne s12, [i8 0] -> s13: Bool
+      phi (bb2, s7), (bb3, s8), (bb4, s9), (bb5, s10), (bb6, s11) -> p0: i8
+      CMPne p0, [i8 0] -> s13: Bool
       Ret s13
 }
 
@@ -2426,25 +2364,18 @@
       CondBr s3
       => bb2, bb1
     bb1:
-      GEP a0, 1, [i64 4] -> s4: i64
-      Store s2, s4, 4
-      Store [i32 1], a0, 4
       Br 
       => bb3
     bb2:
       Load g46+0, 4 -> s5: i32
       GEP g46+0, 4, [i64 1] -> s6: i64
       Load s6, 4 -> s7: i32
-      Store s5, a0, 4
-      GEP a0, 1, [i64 4] -> s8: i64
-      Store s7, s8, 4
       Br 
       => bb3
     bb3:
-      Load a0, 4 -> s9: i32
-      GEP a0, 4, [i64 1] -> s10: i64
-      Load s10, 4 -> s11: i32
-      Ret s9, s11
+      phi (bb1, [i32 1]), (bb2, s5) -> p0: i32
+      phi (bb1, s2), (bb2, s7) -> p1: i32
+      Ret p0, p1
 }
 
 [f38] _RNvMs6_NtCs5bICpQ07Uc4_4core3numm12wrapping_add(s0: i32, s1: i32) -> i32 !internal !dso_local !always_inline !dead {
@@ -2471,7 +2402,7 @@
       Br 
       => bb3
     bb1:
-      Ret s22
+      Ret p0
     bb2:
       Br 
       => bb1
@@ -2483,7 +2414,6 @@
       Unreachable 
     bb5:
       Atomic_load s2, 0, 0 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb10
     bb6:
@@ -2497,7 +2427,6 @@
       Unreachable 
     bb7:
       Atomic_load s2, 2, 0 -> s14: i8
-      Store s14, a0, 1
       Br 
       => bb10
     bb8:
@@ -2511,11 +2440,10 @@
       Unreachable 
     bb9:
       Atomic_load s2, 4, 0 -> s21: i8
-      Store s21, a0, 1
       Br 
       => bb10
     bb10:
-      Load a0, 1 -> s22: i8
+      phi (bb5, s7), (bb7, s14), (bb9, s21) -> p0: i8
       Br 
       => bb2
 }
@@ -2533,32 +2461,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 0, s3, s1, 0 -> s5: i8
-      Store s5, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 0, s3, s1, 1 -> s6: i8
-      Store s6, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 0, s3, s1, 2 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 0, s3, s1, 3 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 0, s3, s1, 4 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s10: i8
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i8
+      Ret p0
 }
 
 [f42] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) !internal !dso_local !dead {
@@ -2626,32 +2549,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 1, s3, s1, 0 -> s5: i8
-      Store s5, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 1, s3, s1, 1 -> s6: i8
-      Store s6, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 1, s3, s1, 2 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 1, s3, s1, 3 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 1, s3, s1, 4 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s10: i8
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i8
+      Ret p0
 }
 
 [f44] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
@@ -2667,32 +2585,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 3, s3, s1, 0 -> s5: i8
-      Store s5, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 3, s3, s1, 1 -> s6: i8
-      Store s6, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 3, s3, s1, 2 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 3, s3, s1, 3 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 3, s3, s1, 4 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s10: i8
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i8
+      Ret p0
 }
 
 [f45] _RNvMsA_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomichE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
@@ -2708,32 +2621,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 9, s3, s1, 0 -> s5: i8
-      Store s5, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 9, s3, s1, 1 -> s6: i8
-      Store s6, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 9, s3, s1, 2 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 9, s3, s1, 3 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 9, s3, s1, 4 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s10: i8
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i8
+      Ret p0
 }
 
 [f46] _RNvMsE_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicsE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dso_local !dead {
@@ -2749,32 +2657,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 2, s3, s1, 0 -> s5: i16
-      Store s5, a0, 2
       Br 
       => bb7
     bb3:
       Atomic_rmw 2, s3, s1, 1 -> s6: i16
-      Store s6, a0, 2
       Br 
       => bb7
     bb4:
       Atomic_rmw 2, s3, s1, 2 -> s7: i16
-      Store s7, a0, 2
       Br 
       => bb7
     bb5:
       Atomic_rmw 2, s3, s1, 3 -> s8: i16
-      Store s8, a0, 2
       Br 
       => bb7
     bb6:
       Atomic_rmw 2, s3, s1, 4 -> s9: i16
-      Store s9, a0, 2
       Br 
       => bb7
     bb7:
-      Load a0, 2 -> s10: i16
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i16
+      Ret p0
 }
 
 [f47] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i16, s3: i8, s4: i8) -> (i16, i16) !internal !dso_local !dead {
@@ -2794,7 +2697,7 @@
       Br 
       => bb3
     bb1:
-      Ret s22
+      Ret p0
     bb2:
       Br 
       => bb1
@@ -2806,7 +2709,6 @@
       Unreachable 
     bb5:
       Atomic_load s2, 0, 0 -> s7: i16
-      Store s7, a0, 2
       Br 
       => bb10
     bb6:
@@ -2820,7 +2722,6 @@
       Unreachable 
     bb7:
       Atomic_load s2, 2, 0 -> s14: i16
-      Store s14, a0, 2
       Br 
       => bb10
     bb8:
@@ -2834,11 +2735,10 @@
       Unreachable 
     bb9:
       Atomic_load s2, 4, 0 -> s21: i16
-      Store s21, a0, 2
       Br 
       => bb10
     bb10:
-      Load a0, 2 -> s22: i16
+      phi (bb5, s7), (bb7, s14), (bb9, s21) -> p0: i16
       Br 
       => bb2
 }
@@ -2856,32 +2756,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 0, s3, s1, 0 -> s5: i16
-      Store s5, a0, 2
       Br 
       => bb7
     bb3:
       Atomic_rmw 0, s3, s1, 1 -> s6: i16
-      Store s6, a0, 2
       Br 
       => bb7
     bb4:
       Atomic_rmw 0, s3, s1, 2 -> s7: i16
-      Store s7, a0, 2
       Br 
       => bb7
     bb5:
       Atomic_rmw 0, s3, s1, 3 -> s8: i16
-      Store s8, a0, 2
       Br 
       => bb7
     bb6:
       Atomic_rmw 0, s3, s1, 4 -> s9: i16
-      Store s9, a0, 2
       Br 
       => bb7
     bb7:
-      Load a0, 2 -> s10: i16
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i16
+      Ret p0
 }
 
 [f50] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) !internal !dso_local !dead {
@@ -2949,32 +2844,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 1, s3, s1, 0 -> s5: i16
-      Store s5, a0, 2
       Br 
       => bb7
     bb3:
       Atomic_rmw 1, s3, s1, 1 -> s6: i16
-      Store s6, a0, 2
       Br 
       => bb7
     bb4:
       Atomic_rmw 1, s3, s1, 2 -> s7: i16
-      Store s7, a0, 2
       Br 
       => bb7
     bb5:
       Atomic_rmw 1, s3, s1, 3 -> s8: i16
-      Store s8, a0, 2
       Br 
       => bb7
     bb6:
       Atomic_rmw 1, s3, s1, 4 -> s9: i16
-      Store s9, a0, 2
       Br 
       => bb7
     bb7:
-      Load a0, 2 -> s10: i16
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i16
+      Ret p0
 }
 
 [f52] _RNvMsI_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomictE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i16, s2: i8) -> i16 !internal !dso_local !dead {
@@ -2990,32 +2880,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 6, s3, s1, 0 -> s5: i16
-      Store s5, a0, 2
       Br 
       => bb7
     bb3:
       Atomic_rmw 6, s3, s1, 1 -> s6: i16
-      Store s6, a0, 2
       Br 
       => bb7
     bb4:
       Atomic_rmw 6, s3, s1, 2 -> s7: i16
-      Store s7, a0, 2
       Br 
       => bb7
     bb5:
       Atomic_rmw 6, s3, s1, 3 -> s8: i16
-      Store s8, a0, 2
       Br 
       => bb7
     bb6:
       Atomic_rmw 6, s3, s1, 4 -> s9: i16
-      Store s9, a0, 2
       Br 
       => bb7
     bb7:
-      Load a0, 2 -> s10: i16
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i16
+      Ret p0
 }
 
 [f53] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dso_local !dead {
@@ -3039,32 +2924,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 7, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 7, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 7, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 7, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 7, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f55] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
@@ -3080,32 +2960,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 8, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 8, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 8, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 8, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 8, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f56] _RNvMsM_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomiclE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
@@ -3121,32 +2996,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 2, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 2, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 2, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 2, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 2, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f57] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
@@ -3162,32 +3032,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 4, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 4, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 4, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 4, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 4, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f58] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i32, s3: i8, s4: i8) -> (i32, i32) !internal !dso_local !dead {
@@ -3207,7 +3072,7 @@
       Br 
       => bb3
     bb1:
-      Ret s22
+      Ret p0
     bb2:
       Br 
       => bb1
@@ -3219,7 +3084,6 @@
       Unreachable 
     bb5:
       Atomic_load s2, 0, 0 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb10
     bb6:
@@ -3233,7 +3097,6 @@
       Unreachable 
     bb7:
       Atomic_load s2, 2, 0 -> s14: i32
-      Store s14, a0, 4
       Br 
       => bb10
     bb8:
@@ -3247,11 +3110,10 @@
       Unreachable 
     bb9:
       Atomic_load s2, 4, 0 -> s21: i32
-      Store s21, a0, 4
       Br 
       => bb10
     bb10:
-      Load a0, 4 -> s22: i32
+      phi (bb5, s7), (bb7, s14), (bb9, s21) -> p0: i32
       Br 
       => bb2
 }
@@ -3269,32 +3131,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 0, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 0, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 0, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 0, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 0, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f61] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) !internal !dso_local !dead {
@@ -3362,32 +3219,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 5, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 5, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 5, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 5, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 5, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f63] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE8from_ptrCslFJ5zlOYuKy_6source(s0: ptr) -> ptr !internal !dso_local !dead {
@@ -3410,32 +3262,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 1, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 1, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 1, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 1, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 1, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f65] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_andCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
@@ -3451,32 +3298,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 3, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 3, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 3, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 3, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 3, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f66] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
@@ -3492,32 +3334,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 9, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 9, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 9, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 9, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 9, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f67] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
@@ -3533,32 +3370,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 10, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 10, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 10, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 10, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 10, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f68] _RNvMsQ_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicmE9fetch_xorCslFJ5zlOYuKy_6source(s0: ptr, s1: i32, s2: i8) -> i32 !internal !dso_local !dead {
@@ -3574,32 +3406,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 6, s3, s1, 0 -> s5: i32
-      Store s5, a0, 4
       Br 
       => bb7
     bb3:
       Atomic_rmw 6, s3, s1, 1 -> s6: i32
-      Store s6, a0, 4
       Br 
       => bb7
     bb4:
       Atomic_rmw 6, s3, s1, 2 -> s7: i32
-      Store s7, a0, 4
       Br 
       => bb7
     bb5:
       Atomic_rmw 6, s3, s1, 3 -> s8: i32
-      Store s8, a0, 4
       Br 
       => bb7
     bb6:
       Atomic_rmw 6, s3, s1, 4 -> s9: i32
-      Store s9, a0, 4
       Br 
       => bb7
     bb7:
-      Load a0, 4 -> s10: i32
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i32
+      Ret p0
 }
 
 [f69] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
@@ -3615,32 +3442,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 8, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 8, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 8, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 8, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 8, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f70] _RNvMsU_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicxE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
@@ -3656,32 +3478,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 2, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 2, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 2, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 2, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 2, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f71] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE10fetch_nandCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
@@ -3697,32 +3514,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 4, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 4, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 4, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 4, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 4, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f72] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE16compare_exchangeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i64, s3: i8, s4: i8) -> (i64, i64) !internal !dso_local !dead {
@@ -3750,7 +3562,7 @@
       Br 
       => bb3
     bb1:
-      Ret s22
+      Ret p0
     bb2:
       Br 
       => bb1
@@ -3762,7 +3574,6 @@
       Unreachable 
     bb5:
       Atomic_load s2, 0, 0 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb10
     bb6:
@@ -3776,7 +3587,6 @@
       Unreachable 
     bb7:
       Atomic_load s2, 2, 0 -> s14: i64
-      Store s14, a0, 8
       Br 
       => bb10
     bb8:
@@ -3790,11 +3600,10 @@
       Unreachable 
     bb9:
       Atomic_load s2, 4, 0 -> s21: i64
-      Store s21, a0, 8
       Br 
       => bb10
     bb10:
-      Load a0, 8 -> s22: i64
+      phi (bb5, s7), (bb7, s14), (bb9, s21) -> p0: i64
       Br 
       => bb2
 }
@@ -3812,32 +3621,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 0, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 0, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 0, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 0, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 0, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f76] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE5storeCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) !internal !dso_local !dead {
@@ -3905,32 +3709,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 5, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 5, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 5, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 5, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 5, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f78] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_addCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
@@ -3946,32 +3745,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 1, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 1, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 1, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 1, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 1, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f79] _RNvMsY_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicyE9fetch_minCslFJ5zlOYuKy_6source(s0: ptr, s1: i64, s2: i8) -> i64 !internal !dso_local !dead {
@@ -3987,32 +3781,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 10, s3, s1, 0 -> s5: i64
-      Store s5, a0, 8
       Br 
       => bb7
     bb3:
       Atomic_rmw 10, s3, s1, 1 -> s6: i64
-      Store s6, a0, 8
       Br 
       => bb7
     bb4:
       Atomic_rmw 10, s3, s1, 2 -> s7: i64
-      Store s7, a0, 8
       Br 
       => bb7
     bb5:
       Atomic_rmw 10, s3, s1, 3 -> s8: i64
-      Store s8, a0, 8
       Br 
       => bb7
     bb6:
       Atomic_rmw 10, s3, s1, 4 -> s9: i64
-      Store s9, a0, 8
       Br 
       => bb7
     bb7:
-      Load a0, 8 -> s10: i64
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i64
+      Ret p0
 }
 
 [f80] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_maxCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
@@ -4028,32 +3817,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 7, s3, s1, 0 -> s5: i8
-      Store s5, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 7, s3, s1, 1 -> s6: i8
-      Store s6, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 7, s3, s1, 2 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 7, s3, s1, 3 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 7, s3, s1, 4 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s10: i8
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i8
+      Ret p0
 }
 
 [f81] _RNvMsw_NtNtCs5bICpQ07Uc4_4core4sync6atomicINtB5_6AtomicaE9fetch_subCslFJ5zlOYuKy_6source(s0: ptr, s1: i8, s2: i8) -> i8 !internal !dso_local !dead {
@@ -4069,32 +3853,27 @@
       Unreachable 
     bb2:
       Atomic_rmw 2, s3, s1, 0 -> s5: i8
-      Store s5, a0, 1
       Br 
       => bb7
     bb3:
       Atomic_rmw 2, s3, s1, 1 -> s6: i8
-      Store s6, a0, 1
       Br 
       => bb7
     bb4:
       Atomic_rmw 2, s3, s1, 2 -> s7: i8
-      Store s7, a0, 1
       Br 
       => bb7
     bb5:
       Atomic_rmw 2, s3, s1, 3 -> s8: i8
-      Store s8, a0, 1
       Br 
       => bb7
     bb6:
       Atomic_rmw 2, s3, s1, 4 -> s9: i8
-      Store s9, a0, 1
       Br 
       => bb7
     bb7:
-      Load a0, 1 -> s10: i8
-      Ret s10
+      phi (bb2, s5), (bb3, s6), (bb4, s7), (bb5, s8), (bb6, s9) -> p0: i8
+      Ret p0
 }
 
 [f82] _RNvNtCs5bICpQ07Uc4_4core10intrinsics9cold_pathCslFJ5zlOYuKy_6source() !internal !dso_local !dead {
@@ -4594,8 +4373,7 @@
       Br 
       => bb11
     bb1:
-      phi (bb9, [i64 0]), (bb34, p3) -> p0: i64
-      phi (bb9, [i64 0]), (bb34, p9) -> p10: i64
+      phi (bb9, [i64 0]), (bb34, p6) -> p3: i64
       Br 
       => bb14
     bb2:
@@ -4604,10 +4382,10 @@
     bb3:
       Ret 
     bb4:
-      phi (bb7, s62), (bb37, p13) -> p14: i64
-      phi (bb7, s62), (bb37, p13) -> p15: i64
-      Add p15, [i64 1] -> s11: i64
-      CMPult s11, p15 -> s12: Bool
+      phi (bb7, s62), (bb37, p2) -> p11: i64
+      phi (bb7, s62), (bb37, p2) -> p12: i64
+      Add p12, [i64 1] -> s11: i64
+      CMPult s11, p12 -> s12: Bool
       CondBr s12
       => bb6, bb5
     bb5:
@@ -4631,7 +4409,7 @@
       Br 
       => bb10
     bb12:
-      Trunc p8 -> s7: Bool
+      Trunc p0 -> s7: Bool
       CondBr s7
       => bb2, bb3
     bb13:
@@ -4656,9 +4434,9 @@
       Br 
       => bb26
     bb20:
-      phi (bb18, p0), (bb24, s43) -> p3: i64
-      phi (bb18, [i64 0]), (bb24, [i64 1]) -> p8: i64
-      phi (bb18, p10), (bb24, p0) -> p9: i64
+      phi (bb18, [i64 0]), (bb24, [i64 1]) -> p0: i64
+      phi (bb18, [i64 0]), (bb24, p3) -> p1: i64
+      phi (bb18, p3), (bb24, s43) -> p6: i64
       Br 
       => bb16
     bb21:
@@ -4668,7 +4446,7 @@
       Br 
       => bb21
     bb23:
-      CMPult p0, s1 -> s40: Bool
+      CMPult p3, s1 -> s40: Bool
       Br 
       => bb22
     bb24:
@@ -4684,7 +4462,7 @@
       Br 
       => bb31
     bb28:
-      Add p0, [i64 1] -> s43: i64
+      Add p3, [i64 1] -> s43: i64
       Br 
       => bb25
     bb29:
@@ -4694,8 +4472,8 @@
       Br 
       => bb29
     bb31:
-      Add p0, [i64 1] -> s47: i64
-      CMPult s47, p0 -> s48: Bool
+      Add p3, [i64 1] -> s47: i64
+      CMPult s47, p3 -> s48: Bool
       CondBr s48
       => bb33, bb32
     bb32:
@@ -4719,7 +4497,7 @@
       => bb34
     bb36:
       Cast s0 -> s60: ptr
-      Call f19, s60, p14, s11, [i8 3], [i8 0] -> s61: i64, s62: i64    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source
+      Call f19, s60, p11, s11, [i8 3], [i8 0] -> s61: i64, s62: i64    @_RINvNtNtCs5bICpQ07Uc4_4core4sync6atomic28atomic_compare_exchange_weakyECslFJ5zlOYuKy_6source
       Br 
       => bb35
     bb37:
@@ -4775,7 +4553,7 @@
       Br 
       => bb49
     bb49:
-      phi (bb44, s70), (bb46, s77), (bb48, s84) -> p13: i64
+      phi (bb44, s70), (bb46, s77), (bb48, s84) -> p2: i64
       Br 
       => bb41
 }
@@ -4998,9 +4776,9 @@
       Br 
       => bb6
     bb3:
-      phi (bb1, [i64 0]), (bb14, [i64 1]) -> p1: i64
-      phi (bb1, [i64 0]), (bb14, p4) -> p2: i64
-      Ret p1, p2
+      phi (bb1, [i64 0]), (bb14, [i64 1]) -> p2: i64
+      phi (bb1, [i64 0]), (bb14, p0) -> p3: i64
+      Ret p2, p3
     bb4:
       Br 
       => bb16
@@ -5094,7 +4872,7 @@
       Br 
       => bb26
     bb26:
-      phi (bb21, s23), (bb23, s30), (bb25, s37) -> p4: i64
+      phi (bb21, s23), (bb23, s30), (bb25, s37) -> p0: i64
       Br 
       => bb18
     bb27:
@@ -5109,7 +4887,7 @@
       Br 
       => bb32
     bb30:
-      CMPne p0, [i8 0] -> s44: Bool
+      CMPne p1, [i8 0] -> s44: Bool
       Br 
       => bb28
     bb31:
@@ -5152,7 +4930,7 @@
       Br 
       => bb39
     bb39:
-      phi (bb34, s48), (bb36, s55), (bb38, s62) -> p0: i8
+      phi (bb34, s48), (bb36, s55), (bb38, s62) -> p1: i8
       Br 
       => bb31
 }
@@ -7374,8 +7152,7 @@
       Br 
       => bb9
     bb1:
-      phi (bb7, [i64 0]), (bb64, p6) -> p0: i64
-      phi (bb7, [i64 0]), (bb64, p15) -> p16: i64
+      phi (bb7, [i64 0]), (bb64, p10) -> p4: i64
       Br 
       => bb12
     bb2:
@@ -7401,7 +7178,7 @@
       Br 
       => bb8
     bb10:
-      Trunc p14 -> s8: Bool
+      Trunc p0 -> s8: Bool
       CondBr s8
       => bb2, bb3
     bb11:
@@ -7426,9 +7203,9 @@
       Br 
       => bb24
     bb18:
-      phi (bb16, p0), (bb22, s33) -> p6: i64
-      phi (bb16, [i64 0]), (bb22, [i64 1]) -> p14: i64
-      phi (bb16, p16), (bb22, p0) -> p15: i64
+      phi (bb16, [i64 0]), (bb22, [i64 1]) -> p0: i64
+      phi (bb16, [i64 0]), (bb22, p4) -> p1: i64
+      phi (bb16, p4), (bb22, s33) -> p10: i64
       Br 
       => bb14
     bb19:
@@ -7438,7 +7215,7 @@
       Br 
       => bb19
     bb21:
-      CMPult p0, s2 -> s30: Bool
+      CMPult p4, s2 -> s30: Bool
       Br 
       => bb20
     bb22:
@@ -7454,7 +7231,7 @@
       Br 
       => bb29
     bb26:
-      Add p0, [i64 1] -> s33: i64
+      Add p4, [i64 1] -> s33: i64
       Br 
       => bb23
     bb27:
@@ -7464,8 +7241,8 @@
       Br 
       => bb27
     bb29:
-      Add p0, [i64 1] -> s37: i64
-      CMPult s37, p0 -> s38: Bool
+      Add p4, [i64 1] -> s37: i64
+      CMPult s37, p4 -> s38: Bool
       CondBr s38
       => bb31, bb30
     bb30:
@@ -7544,8 +7321,8 @@
       Br 
       => bb50
     bb50:
-      phi (bb45, s55), (bb46, s56), (bb47, s57), (bb48, s58), (bb49, s59) -> p22: i8
-      CMPne p22, [i8 0] -> s61: Bool
+      phi (bb45, s55), (bb46, s56), (bb47, s57), (bb48, s58), (bb49, s59) -> p2: i8
+      CMPne p2, [i8 0] -> s61: Bool
       Br 
       => bb42
     bb51:
@@ -7670,8 +7447,8 @@
       Br 
       => bb71
     bb80:
-      Add p23, [i64 1] -> s10: i64
-      CMPult s10, p23 -> s11: Bool
+      Add p3, [i64 1] -> s10: i64
+      CMPult s10, p3 -> s11: Bool
       CondBr s11
       => bb5, bb4
     bb81:
@@ -7724,7 +7501,7 @@
       Br 
       => bb92
     bb92:
-      phi (bb87, s112), (bb89, s119), (bb91, s126) -> p23: i64
+      phi (bb87, s112), (bb89, s119), (bb91, s126) -> p3: i64
       Br 
       => bb84
 }
@@ -8070,7 +7847,7 @@
       Br 
       => bb13
     bb13:
-      phi (bb8, s12), (bb9, s13), (bb10, s14), (bb11, s15), (bb12, s16) -> p1: i64
+      phi (bb8, s12), (bb9, s13), (bb10, s14), (bb11, s15), (bb12, s16) -> p0: i64
       Br 
       => bb5
     bb14:
@@ -8107,7 +7884,7 @@
       Br 
       => bb23
     bb23:
-      phi (bb18, s23), (bb19, s24), (bb20, s25), (bb21, s26), (bb22, s27) -> p0: i32
+      phi (bb18, s23), (bb19, s24), (bb20, s25), (bb21, s26), (bb22, s27) -> p1: i32
       Br 
       => bb15
     bb24:
@@ -8220,8 +7997,7 @@
       Br 
       => bb7
     bb1:
-      phi (bb5, [i64 0]), (bb30, p2) -> p0: i64
-      phi (bb5, [i64 0]), (bb30, p7) -> p8: i64
+      phi (bb5, [i64 0]), (bb30, p5) -> p3: i64
       Br 
       => bb10
     bb2:
@@ -8241,7 +8017,7 @@
       Br 
       => bb6
     bb8:
-      Trunc p6 -> s7: Bool
+      Trunc p0 -> s7: Bool
       CondBr s7
       => bb2, bb3
     bb9:
@@ -8266,9 +8042,9 @@
       Br 
       => bb22
     bb16:
-      phi (bb14, p0), (bb20, s30) -> p2: i64
-      phi (bb14, [i64 0]), (bb20, [i64 1]) -> p6: i64
-      phi (bb14, p8), (bb20, p0) -> p7: i64
+      phi (bb14, [i64 0]), (bb20, [i64 1]) -> p0: i64
+      phi (bb14, [i64 0]), (bb20, p3) -> p1: i64
+      phi (bb14, p3), (bb20, s30) -> p5: i64
       Br 
       => bb12
     bb17:
@@ -8278,7 +8054,7 @@
       Br 
       => bb17
     bb19:
-      CMPult p0, s1 -> s27: Bool
+      CMPult p3, s1 -> s27: Bool
       Br 
       => bb18
     bb20:
@@ -8294,7 +8070,7 @@
       Br 
       => bb27
     bb24:
-      Add p0, [i64 1] -> s30: i64
+      Add p3, [i64 1] -> s30: i64
       Br 
       => bb21
     bb25:
@@ -8304,8 +8080,8 @@
       Br 
       => bb25
     bb27:
-      Add p0, [i64 1] -> s34: i64
-      CMPult s34, p0 -> s35: Bool
+      Add p3, [i64 1] -> s34: i64
+      CMPult s34, p3 -> s35: Bool
       CondBr s35
       => bb29, bb28
     bb28:
@@ -8354,7 +8130,7 @@
       Br 
       => bb39
     bb39:
-      phi (bb34, s47), (bb35, s48), (bb36, s49), (bb37, s50), (bb38, s51) -> p10: i64
+      phi (bb34, s47), (bb35, s48), (bb36, s49), (bb37, s50), (bb38, s51) -> p2: i64
       Br 
       => bb31
 }

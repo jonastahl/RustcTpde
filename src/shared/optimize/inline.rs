@@ -27,11 +27,19 @@ impl ModuleTpde {
 
         // Used over hash set for determinism
         let mut to_optimize: BTreeSet<u32> = BTreeSet::new();
+        let mut pending: Vec<u32> = vec![];
 
         for &f in self.postorder().iter().rev() {
             // only fold a function once all of it's callees are removed
-            if self.functions[f].calling == 0 && to_optimize.remove(&(f as u32)) {
-                self.fold_constants(f as u32, &[]);
+            if self.functions[f].calling == 0 {
+                if to_optimize.remove(&(f as u32)) {
+                    self.fold_constants(f as u32, &[]);
+                }
+                if config.promote {
+                    self.promote_allocas(f);
+                }
+            } else {
+                pending.push(f as u32);
             }
 
             let inline = is_inlinable(&self.functions[f], config.inline_cost);
@@ -61,8 +69,13 @@ impl ModuleTpde {
             }
         }
 
-        for f in to_optimize {
-            self.fold_constants(f, &[]);
+        for f in pending {
+            if to_optimize.contains(&f) {
+                self.fold_constants(f, &[]);
+            }
+            if config.promote {
+                self.promote_allocas(f as usize);
+            }
         }
     }
 

@@ -31,44 +31,42 @@ impl ModuleTpde {
     /// Assignment Form
     /// for purely sealed blocks and only for promotable allocas
     /// We iterate twice, once to find all the load and stores and again to promote them
-    pub fn promote_allocas(&mut self) {
-        for func_id in 0..self.functions.len() {
-            let func = &self.functions[func_id];
-            if func.flags.dead || func.allocas.is_empty() {
-                continue;
-            }
+    pub fn promote_allocas(&mut self, func_id: usize) {
+        let func = &self.functions[func_id];
+        if func.flags.dead || func.allocas.is_empty() {
+            return;
+        }
 
-            let order = dominating_order(func);
-            let analysis = self.analyze(&order, func_id);
+        let order = dominating_order(func);
+        let analysis = self.analyze(&order, func_id);
 
-            let mut current_def = Defs::new();
-            let mut first_var = vec![None; func.allocas.len()];
-            {
-                let bb_len = func.basic_blocks.len();
-                for (a, access) in analysis.accesses.iter().enumerate() {
-                    if !access.escaped && access.len > 0 {
-                        first_var[a] = Some(current_def.add_val(bb_len));
-                        for _ in 1..access.len {
-                            current_def.add_val(bb_len);
-                        }
+        let mut current_def = Defs::new();
+        let mut first_var = vec![None; func.allocas.len()];
+        {
+            let bb_len = func.basic_blocks.len();
+            for (a, access) in analysis.accesses.iter().enumerate() {
+                if !access.escaped && access.len > 0 {
+                    first_var[a] = Some(current_def.add_val(bb_len));
+                    for _ in 1..access.len {
+                        current_def.add_val(bb_len);
                     }
                 }
-                if current_def.empty() {
-                    continue;
-                }
             }
-            let promoted = Promoted {
-                analysis,
-                first_var,
-            };
-
-            let func = &self.functions[func_id];
-            fill_current_def(func, &order, &promoted, &mut current_def);
-            let preds = func.build_predecessor();
-            self.promote(func_id, &order, &promoted, preds, current_def);
-            let renamed = remove_trivial_phis(&mut self.functions[func_id], &order);
-            self.fold_constants(func_id as u32, &renamed);
+            if current_def.empty() {
+                return;
+            }
         }
+        let promoted = Promoted {
+            analysis,
+            first_var,
+        };
+
+        let func = &self.functions[func_id];
+        fill_current_def(func, &order, &promoted, &mut current_def);
+        let preds = func.build_predecessor();
+        self.promote(func_id, &order, &promoted, preds, current_def);
+        let renamed = remove_trivial_phis(&mut self.functions[func_id], &order);
+        self.fold_constants(func_id as u32, &renamed);
     }
 
     fn analyze(&self, order: &[usize], func_id: usize) -> Analysis {

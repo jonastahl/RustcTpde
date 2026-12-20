@@ -37,8 +37,8 @@ impl OptConfig {
                 ));
             };
             let enabled = match value {
-                "yes" | "y" | "on" | "true" => true,
-                "no" | "n" | "off" | "false" => false,
+                "yes" => true,
+                "no" => false,
                 _ => sess.dcx().fatal(format!(
                     "invalid value `{value}` for backend option `{key}`, expected yes/no"
                 )),
