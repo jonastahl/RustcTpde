@@ -63,7 +63,7 @@ impl ModuleTpde {
 
         let func = &self.functions[func_id];
         fill_current_def(func, &order, &promoted, &mut current_def);
-        let preds = func.build_predecessor();
+        let preds = func.build_predecessor(&order);
         self.promote(func_id, &order, &promoted, preds, current_def);
         let renamed = remove_trivial_phis(&mut self.functions[func_id], &order);
         self.fold_constants(func_id as u32, &renamed);
@@ -493,12 +493,13 @@ impl Preds {
     }
 }
 impl Function {
-    fn build_predecessor(&self) -> Preds {
+    fn build_predecessor(&self, order: &[usize]) -> Preds {
         let block_len = self.basic_blocks.len();
 
         let mut preds_count: Vec<u32> = vec![0; block_len];
         let mut all_preds_count: usize = 0;
-        for bb in &self.basic_blocks {
+        for &i in order {
+            let bb = &self.basic_blocks[i];
             for &suc in &self.successors[bb.successors()] {
                 preds_count[suc as usize] += 1;
             }
@@ -516,7 +517,8 @@ impl Function {
         let mut preds: Vec<u32> = vec![0; all_preds_count];
         {
             let mut cur = preds_starts.clone();
-            for (i, bb) in self.basic_blocks.iter().enumerate() {
+            for &i in order {
+                let bb = &self.basic_blocks[i];
                 for &suc in &self.successors[bb.successors()] {
                     preds[cur[suc as usize] as usize] = i as u32;
                     cur[suc as usize] += 1;

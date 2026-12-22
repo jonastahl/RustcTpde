@@ -215,7 +215,7 @@
       Call f8, g4    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       Unreachable 
     bb5:
-      phi (bb2, [i32 7]), (bb3, s3) -> p1: i32
+      phi (bb3, s3), (bb2, [i32 7]) -> p1: i32
       Ret p1
     bb6:
       Add p0, [i32 100] -> s3: i32

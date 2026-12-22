@@ -172,7 +172,7 @@
       Br 
       => bb8
     bb8:
-      phi (bb6, [Bool true]), (bb7, [Bool false]) -> p0: Bool
+      phi (bb7, [Bool false]), (bb6, [Bool true]) -> p0: Bool
       Invoke f7, s3, [i64 1] -> s17: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       => bb10, bb9
     bb9:
@@ -282,7 +282,7 @@
       Br 
       => bb8
     bb8:
-      phi (bb6, [Bool true]), (bb7, [Bool false]) -> p0: Bool
+      phi (bb7, [Bool false]), (bb6, [Bool true]) -> p0: Bool
       Invoke f7, s3, [i64 8] -> s17: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       => bb10, bb9
     bb9:
@@ -660,7 +660,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, [Bool true]), (bb2, s7) -> p0: Bool
+      phi (bb2, s7), (bb1, [Bool true]) -> p0: Bool
       Invoke f7, s0, s3 -> s11: Bool    @_RNvMNtNtCs5bICpQ07Uc4_4core3ptr9const_ptrPu13is_aligned_toCslFJ5zlOYuKy_6source
       => bb5, bb4
     bb4:

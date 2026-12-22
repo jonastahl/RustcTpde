@@ -478,13 +478,38 @@ Disassembly of section .text:
 <byte_get>:
 	push   %rbp
 	mov    %rsp,%rbp
-	sub    $0x30,%rsp
-	lea    -0x8(%rip),%rdi        # <byte_get+0x7>
-	call   <byte_get+0x14>
-	add    $0x30,%rsp
+	push   %rbx
+	push   %r12
+	push   %r13
+	sub    $0x38,%rsp
+	lea    -0x8(%rip),%rax        # <byte_get+0xc>
+	mov    (%rax),%rcx
+	xor    %edi,%edi
+	call   *%rcx
+	mov    %rax,%rbx
+	mov    %rbx,%rax
+	test   %rax,%rax
+	je     <byte_get+0x38>
+	movzbl (%rbx),%r12d
+	xor    %ebx,%ebx
+	mov    %r12d,%r13d
+	jmp    <byte_get+0x40>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	movzbl %bl,%ebx
+	test   $0x1,%bl
+	je     <byte_get+0x5a>
+	lea    -0x8(%rip),%rdi        # <byte_get+0x4b>
+	call   <byte_get+0x58>
+	ud2
+	mov    %r13d,%eax
+	add    $0x38,%rsp
+	pop    %r13
+	pop    %r12
+	pop    %rbx
 	pop    %rbp
 	ret
-	nopw   0x0(%rax,%rax,1)
+	nopl   0x0(%rax,%rax,1)
 
 <byte_set>:
 	push   %rbp
@@ -523,34 +548,126 @@ Disassembly of section .text:
 <counter_add>:
 	push   %rbp
 	mov    %rsp,%rbp
-	sub    $0x30,%rsp
-	mov    %rdi,-0x30(%rbp)
-	lea    -0x8(%rip),%rdi        # <counter_add+0xb>
-	lea    -0x30(%rbp),%rsi
-	call   <counter_add+0x1c>
-	add    $0x30,%rsp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0x50,%rsp
+	mov    %rdi,%rbx
+	lea    -0x8(%rip),%rax        # <counter_add+0x11>
+	mov    (%rax),%rcx
+	xor    %edi,%edi
+	call   *%rcx
+	mov    %rax,%r12
+	mov    %r12,%rax
+	test   %rax,%rax
+	je     <counter_add+0x52>
+	mov    %r12,%rax
+	mov    (%rax),%r13
+	lea    0x0(%r13,%rbx,1),%r14
+	mov    %r12,%rax
+	mov    (%rax),%rcx
+	mov    %r14,(%rax)
+	mov    (%r12),%rbx
+	xor    %r12d,%r12d
+	mov    %rbx,%r13
+	jmp    <counter_add+0x5b>
+	mov    $0x1,%r12d
+	xor    %r13d,%r13d
+	test   $0x1,%r12b
+	je     <counter_add+0x73>
+	lea    -0x8(%rip),%rdi        # <counter_add+0x64>
+	call   <counter_add+0x71>
+	ud2
+	mov    %r13,%rax
+	add    $0x50,%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
 	pop    %rbp
 	ret
 	nopw   0x0(%rax,%rax,1)
-	nopl   0x0(%rax,%rax,1)
+	nopl   0x0(%rax)
 
 <counter_get>:
 	push   %rbp
 	mov    %rsp,%rbp
-	sub    $0x30,%rsp
-	lea    -0x8(%rip),%rdi        # <counter_get+0x7>
-	call   <counter_get+0x14>
-	add    $0x30,%rsp
+	push   %rbx
+	push   %r12
+	push   %r13
+	sub    $0x58,%rsp
+	lea    -0x8(%rip),%rax        # <counter_get+0xc>
+	mov    (%rax),%rcx
+	xor    %edi,%edi
+	call   *%rcx
+	mov    %rax,%rbx
+	mov    %rbx,%rax
+	test   %rax,%rax
+	je     <counter_get+0x37>
+	mov    (%rbx),%r12
+	xor    %ebx,%ebx
+	mov    %r12,%r13
+	jmp    <counter_get+0x3f>
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	test   $0x1,%bl
+	je     <counter_get+0x56>
+	lea    -0x8(%rip),%rdi        # <counter_get+0x47>
+	call   <counter_get+0x54>
+	ud2
+	mov    %r13,%rax
+	add    $0x58,%rsp
+	pop    %r13
+	pop    %r12
+	pop    %rbx
 	pop    %rbp
 	ret
 	nopw   0x0(%rax,%rax,1)
+	nopl   (%rax)
 
 <zeroed_bump>:
 	push   %rbp
 	mov    %rsp,%rbp
-	sub    $0x30,%rsp
-	lea    -0x8(%rip),%rdi        # <zeroed_bump+0x7>
-	call   <zeroed_bump+0x14>
-	add    $0x30,%rsp
+	push   %rbx
+	push   %r12
+	push   %r13
+	sub    $0x48,%rsp
+	lea    -0x8(%rip),%rax        # <zeroed_bump+0xc>
+	mov    (%rax),%rcx
+	xor    %edi,%edi
+	call   *%rcx
+	mov    %rax,%rbx
+	mov    %rbx,%rax
+	test   %rax,%rax
+	je     <zeroed_bump+0x61>
+	mov    %rbx,%rax
+	mov    (%rax),%r12d
+	lea    0x1(%r12),%r13d
+	cmp    %r12d,%r13d
+	jb     <zeroed_bump+0x53>
+	mov    %rbx,%rax
+	mov    (%rax),%ecx
+	mov    %r13d,(%rax)
+	mov    (%rbx),%r12d
+	xor    %ebx,%ebx
+	mov    %r12d,%r13d
+	jmp    <zeroed_bump+0x69>
+	lea    -0x8(%rip),%rdi        # <zeroed_bump+0x52>
+	call   <zeroed_bump+0x5f>
+	ud2
+	mov    $0x1,%ebx
+	xor    %r13d,%r13d
+	mov    %ebx,%ebx
+	test   $0x1,%bl
+	je     <zeroed_bump+0x82>
+	lea    -0x8(%rip),%rdi        # <zeroed_bump+0x73>
+	call   <zeroed_bump+0x80>
+	ud2
+	mov    %r13d,%eax
+	add    $0x48,%rsp
+	pop    %r13
+	pop    %r12
+	pop    %rbx
 	pop    %rbp
 	ret

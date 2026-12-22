@@ -154,6 +154,7 @@ impl ModuleTpde {
                 stale.has_result = false;
             }
             let bb = &mut func.basic_blocks[block];
+
             bb.insts.len = (write - start) as u32;
 
             stack.extend(func.successors[bb.successors()].iter().map(|&s| s as usize));
@@ -168,6 +169,12 @@ impl ModuleTpde {
                 }
             }
         }
+
+        // recalculate the cost
+        func.cost = func.basic_blocks.iter().enumerate()
+            .filter(|(i, _)| seen[*i])
+            .map(|(_, bb)| bb.insts.len)
+            .sum();
     }
 
     fn eval_const(&self, kind: InstructionKind, ops: &[u32]) -> Option<u128> {

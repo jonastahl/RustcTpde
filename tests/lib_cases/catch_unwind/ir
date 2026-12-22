@@ -607,7 +607,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, [i32 -1]), (bb2, s7) -> p2: i32
+      phi (bb2, s7), (bb1, [i32 -1]) -> p2: i32
       Br 
       => bb7
     bb4:
@@ -755,7 +755,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, [i32 -1]), (bb2, s7) -> p2: i32
+      phi (bb2, s7), (bb1, [i32 -1]) -> p2: i32
       Br 
       => bb7
     bb4:

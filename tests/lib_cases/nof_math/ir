@@ -407,7 +407,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s0), (bb2, s9) -> p0: i8
+      phi (bb2, s9), (bb1, s0) -> p0: i8
       Ret p0
 }
 
@@ -432,7 +432,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s1), (bb2, s9) -> p0: i8
+      phi (bb2, s9), (bb1, s1) -> p0: i8
       Ret p0
 }
 
@@ -457,7 +457,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s0), (bb2, s9) -> p0: i16
+      phi (bb2, s9), (bb1, s0) -> p0: i16
       Ret p0
 }
 
@@ -482,7 +482,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s1), (bb2, s9) -> p0: i16
+      phi (bb2, s9), (bb1, s1) -> p0: i16
       Ret p0
 }
 
@@ -505,7 +505,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s0), (bb2, s7) -> p0: i32
+      phi (bb2, s7), (bb1, s0) -> p0: i32
       Ret p0
 }
 
@@ -528,7 +528,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s1), (bb2, s7) -> p0: i32
+      phi (bb2, s7), (bb1, s1) -> p0: i32
       Ret p0
 }
 
@@ -553,7 +553,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s0), (bb2, s9) -> p0: i64
+      phi (bb2, s9), (bb1, s0) -> p0: i64
       Ret p0
 }
 
@@ -578,7 +578,7 @@
       Br 
       => bb3
     bb3:
-      phi (bb1, s1), (bb2, s9) -> p0: i64
+      phi (bb2, s9), (bb1, s1) -> p0: i64
       Ret p0
 }
 

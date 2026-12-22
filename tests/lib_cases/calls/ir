@@ -696,7 +696,7 @@
       Call f57, g40    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_add_overflow
       Unreachable 
     bb9:
-      phi (bb2, s0), (bb7, s8) -> p0: i64
+      phi (bb7, s8), (bb2, s0) -> p0: i64
       Ret p0
 }
 
@@ -806,7 +806,7 @@
       Call f56, g48    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       Unreachable 
     bb5:
-      phi (bb2, [Bool true]), (bb6, p0) -> p1: Bool
+      phi (bb6, p0), (bb2, [Bool true]) -> p1: Bool
       Ret p1
     bb6:
       Br 
@@ -834,7 +834,7 @@
       Call f56, g49    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       Unreachable 
     bb13:
-      phi (bb10, [Bool false]), (bb11, s10) -> p0: Bool
+      phi (bb11, s10), (bb10, [Bool false]) -> p0: Bool
       Br 
       => bb7
 }
@@ -863,7 +863,7 @@
       Call f56, g49    @_RNvNtNtCs5bICpQ07Uc4_4core9panicking11panic_const24panic_const_sub_overflow
       Unreachable 
     bb5:
-      phi (bb2, [Bool false]), (bb3, s4) -> p0: Bool
+      phi (bb3, s4), (bb2, [Bool false]) -> p0: Bool
       Ret p0
 }
 
