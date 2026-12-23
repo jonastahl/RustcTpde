@@ -281,7 +281,7 @@ fn inline_call(
                 incoming: RangeRef {
                     start: incoming_start,
                     len: returns.len() as u32,
-                }
+                },
             });
             bb.phis.len += 1;
             caller.phi_ids.push(index);
@@ -466,7 +466,7 @@ fn map_instruction(
                 ops: RangeRef {
                     start: instr.ops.start + inline_offsets.operands,
                     len: instr.ops.len,
-                }
+                },
             });
 
             instr.kind = InstructionKind::Br;

@@ -171,7 +171,10 @@ impl ModuleTpde {
         }
 
         // recalculate the cost
-        func.cost = func.basic_blocks.iter().enumerate()
+        func.cost = func
+            .basic_blocks
+            .iter()
+            .enumerate()
             .filter(|(i, _)| seen[*i])
             .map(|(_, bb)| bb.insts.len)
             .sum();

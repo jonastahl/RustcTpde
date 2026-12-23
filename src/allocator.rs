@@ -12,7 +12,12 @@ use rustc_session::config::DebugInfo;
 use rustc_span::bug;
 use rustc_symbol_mangling::mangle_internal_symbol;
 
-pub fn codegen(tcx: TyCtxt<'_>, scx: SimpleCx<'_>, _module_name: &str, methods: &[AllocatorMethod]) {
+pub fn codegen(
+    tcx: TyCtxt<'_>,
+    scx: SimpleCx<'_>,
+    _module_name: &str,
+    methods: &[AllocatorMethod],
+) {
     let usize = match tcx.sess.target.pointer_width {
         16 => scx.type_i16(),
         32 => scx.type_i32(),

@@ -1082,7 +1082,11 @@ impl<'a, 'tpde, 'tcx> BuilderMethods<'a, 'tcx> for Builder<'a, 'tpde, 'tcx> {
         );
     }
 
-    fn cleanup_pad(&mut self, _parent: Option<Self::Value>, _args: &[Self::Value]) -> Self::Funclet {
+    fn cleanup_pad(
+        &mut self,
+        _parent: Option<Self::Value>,
+        _args: &[Self::Value],
+    ) -> Self::Funclet {
         unimplemented!("Only for windows")
     }
 
