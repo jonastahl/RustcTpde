@@ -4225,7 +4225,7 @@ namespace tpde_rust {
         }
       }
       // Large globals get their own section, which makes allows parallel copying for the linker
-      const bool own_section = !global.flags.only_local || global.size >= (64u << 10);
+      const bool own_section = global.size >= 64u << 10;
       SecRef sec = own_section ? this->assembler.create_section(kind)
                                : this->assembler.get_default_section(kind);
 
