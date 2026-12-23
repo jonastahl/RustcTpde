@@ -436,7 +436,10 @@ fn remove_trivial_phis(func: &mut ffi::Function, order: &[usize]) -> Vec<u32> {
         return vec![];
     }
 
-    let mut renamed = vec![NO_PHI; func.phis.len()];
+    // without changes, a phi is just renamed to itself
+    let mut renamed: Vec<u32> = (0..func.phis.len() as u32)
+        .map(|index| Value::Phi(ir::Function(0), index).to_ffi())
+        .collect();
     for bb_ind in order {
         let bb = &mut func.basic_blocks[*bb_ind];
         let start = bb.phis.start as usize;
