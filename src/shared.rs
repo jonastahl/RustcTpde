@@ -383,6 +383,7 @@ mod ffi {
         pmaddwd,
         pmaddubsw,
         pmulhrsw,
+        pshufb,
         simd_shift,
         simd_minmax,
         simd_approx,

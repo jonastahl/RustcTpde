@@ -467,6 +467,7 @@ namespace tpde_rust::x64 {
         case 0: ASM(SSE_PSADBWrr, dst.cur_reg(), src_reg); break;
         case 1: ASM(SSE_PMADDWDrr, dst.cur_reg(), src_reg); break;
         case 3: ASM(SSE_PMULHRSWrr, dst.cur_reg(), src_reg); break;
+        case 4: ASM(SSE_PSHUFBrr, dst.cur_reg(), src_reg); break;
         default: ASM(SSE_PMADDUBSWrr, dst.cur_reg(), src_reg); break;
       }
       res.part(i).set_value(std::move(dst));

@@ -819,33 +819,11 @@ impl<'tcx> IntrinsicCallBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
                 &[],
                 Type::Void,
             ),
-            "pshufb" | "pshufb128" => {
-                let (a, idx) = (args[0].immediate(), args[1].immediate());
-                let FullType::Single(vec_ty) = self.val_ty(a) else {
-                    bug!()
-                };
-                let (_, nelem) = crate::shared::ir::vector_info(vec_ty)
-                    .map(|(e, n)| (e, n))
-                    .expect("pshufb on non-vector");
-                let zero = self.const_u8(0);
-                let i64_ty = self.type_i64();
-                let mut res = a;
-                for i in 0..nelem as u64 {
-                    let i_const = self.const_usize(i);
-                    let sel = self.extract_element(idx, i_const);
-                    let sel_idx = self.zext(sel, i64_ty);
-                    let elem = self.extract_element(a, sel_idx);
-                    let neg = self.icmp(rustc_codegen_ssa::common::IntPredicate::IntSLT, sel, zero);
-                    let elem = self.select(neg, zero, elem);
-                    res = self.module.borrow_mut().add_instruction_ret(
-                        self.basic_block,
-                        InstructionKind::simd_insert,
-                        &[res, i_const, elem],
-                        vec_ty,
-                    );
-                }
-                res
-            }
+            "pshufb" | "pshufb128" => self.module.borrow_mut().add_instruction_ret_first(
+                self.basic_block,
+                InstructionKind::pmulhrsw,
+                &[args[0].immediate(), args[1].immediate()],
+            ),
             "psadbw" => {
                 let (a, b) = (args[0].immediate(), args[1].immediate());
                 let FullType::Single(in_ty) = self.val_ty(a) else {
