@@ -3482,8 +3482,8 @@ namespace tpde_rust {
             const i64 lo = sign ? -(i64{1} << (dst_bits - 1)) : 0;
             const i64 hi = sign ? (i64{1} << (dst_bits - 1)) - 1 : (i64{1} << dst_bits) - 1;
             ValuePartRef clamped{this, dst_bank};
-            derived()->encode_smini32(std::move(out), ValuePartRef{this, u64(hi) & 0xffff'ffff, 4, dst_bank}, clamped);
-            derived()->encode_smaxi32(std::move(clamped), ValuePartRef{this, u64(lo) & 0xffff'ffff, 4, dst_bank}, out);
+            derived()->encode_smini32(ValuePartRef{this, u64(hi) & 0xffff'ffff, 4, dst_bank}, std::move(out), clamped);
+            derived()->encode_smaxi32(ValuePartRef{this, u64(lo) & 0xffff'ffff, 4, dst_bank}, std::move(clamped), out);
           }
           break;
         }

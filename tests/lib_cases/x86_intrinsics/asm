@@ -1,0 +1,1919 @@
+In archive tests/lib_cases/x86_intrinsics/actual_obj:
+
+lib.rmeta:     file format elf64-x86-64
+
+
+lib.rmeta-link:     file format elf64-x86-64
+
+
+actual_obj.source.fc706701d17b29a0-cgu.0.rcgu.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha19__mm_sha1rnds4_epu32Kl0_ECslFJ5zlOYuKy_6source>:
+	sha1rnds4 $0x0,%xmm1,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nop
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha19__mm_sha1rnds4_epu32Kl3_ECslFJ5zlOYuKy_6source>:
+	sha1rnds4 $0x3,%xmm1,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nop
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864f16c12__mm_cvtps_phKl0_ECslFJ5zlOYuKy_6source>:
+	vcvtps2ph $0x0,%xmm0,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864f16c12__mm_cvtps_phKl3_ECslFJ5zlOYuKy_6source>:
+	vcvtps2ph $0x3,%xmm0,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864f16c15__mm256_cvtps_phKl0_ECslFJ5zlOYuKy_6source>:
+	push   %rbp
+	mov    %rsp,%rbp
+	sub    $0x30,%rsp
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rdi),%xmm0
+	movups 0x10(%rdi),%xmm1
+	vcvtps2ph $0x0,%xmm0,%xmm0
+	vcvtps2ph $0x0,%xmm1,%xmm1
+	punpcklqdq %xmm1,%xmm0
+	mov    %rbp,%rsp
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl0_ECslFJ5zlOYuKy_6source>:
+	pclmullqlqdq %xmm1,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl10_ECslFJ5zlOYuKy_6source>:
+	pclmullqhqdq %xmm1,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl11_ECslFJ5zlOYuKy_6source>:
+	pclmulhqhqdq %xmm1,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl1_ECslFJ5zlOYuKy_6source>:
+	pclmulhqlqdq %xmm1,%xmm0
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RNvXNtNtNtCs5bICpQ07Uc4_4core4iter6traits7collectINtNtNtB8_3ops5range5RangejENtB2_12IntoIterator9into_iterCslFJ5zlOYuKy_6source>:
+	mov    %rdi,%rax
+	mov    %rsi,%rdx
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<_RNvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	mov    %rdi,%rbx
+	mov    (%rbx),%r12
+	mov    0x8(%rbx),%r13
+	mov    %r12,%r14
+	cmp    %r13,%r14
+	je     <_RNvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0x30>
+	lea    0x1(%r14),%r14
+	mov    %r14,(%rbx)
+	mov    %r12,%rbx
+	jmp    <_RNvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0x32>
+	xor    %ebx,%ebx
+	mov    %rbx,%rax
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	xchg   %ax,%ax
+
+<_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0x20,%rsp
+	mov    %rdi,%rbx
+	lea    0x8(%rbx),%rax
+	mov    %rax,%r12
+	mov    (%rbx),%rax
+	mov    (%r12),%r12
+	cmp    %r12,%rax
+	setb   %r12b
+	test   $0x1,%r12b
+	jne    <_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source+0x3c>
+	xor    %r12d,%r12d
+	xor    %r13d,%r13d
+	jmp    <_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source+0x5c>
+	mov    (%rbx),%r14
+	lea    0x1(%r14),%rax
+	cmp    %r14,%rax
+	jb     <_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source+0x67>
+	lea    0x1(%r14),%rax
+	mov    %rax,(%rbx)
+	mov    $0x1,%r12d
+	mov    %r14,%r13
+	mov    %r12,%rax
+	mov    %r13,%rdx
+	jmp    <_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source+0xa4>
+	lea    -0x8(%rip),%rax        # <_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source+0x66>
+	mov    $0x1,%ecx
+	and    $0x3f,%ecx
+	mov    %ecx,%ecx
+	mov    %rcx,-0x30(%rbp)
+	mov    $0xba,%edx
+	mov    -0x30(%rbp),%rbx
+	mov    %ebx,%ecx
+	shl    %cl,%rdx
+	or     $0x1,%rdx
+	mov    %rax,%rdi
+	mov    %rdx,%rsi
+	xor    %edx,%edx
+	lea    -0x8(%rip),%rcx        # <_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source+0x95>
+	call   <_RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source+0xa2>
+	ud2
+	add    $0x20,%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+
+<_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0x20,%rsp
+	mov    %rdi,%rbx
+	lea    0x8(%rbx),%rax
+	mov    %rax,%r12
+	mov    (%rbx),%rax
+	mov    (%r12),%r12
+	cmp    %r12,%rax
+	setb   %r12b
+	test   $0x1,%r12b
+	jne    <_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0x3c>
+	xor    %r12d,%r12d
+	xor    %r13d,%r13d
+	jmp    <_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0x5c>
+	mov    (%rbx),%r14
+	lea    0x1(%r14),%rax
+	cmp    %r14,%rax
+	jb     <_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0x67>
+	lea    0x1(%r14),%rax
+	mov    %rax,(%rbx)
+	mov    $0x1,%r12d
+	mov    %r14,%r13
+	mov    %r12,%rax
+	mov    %r13,%rdx
+	jmp    <_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0xa4>
+	lea    -0x8(%rip),%rax        # <_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0x66>
+	mov    $0x1,%ecx
+	and    $0x3f,%ecx
+	mov    %ecx,%ecx
+	mov    %rcx,-0x30(%rbp)
+	mov    $0xba,%edx
+	mov    -0x30(%rbp),%rbx
+	mov    %ebx,%ecx
+	shl    %cl,%rdx
+	or     $0x1,%rdx
+	mov    %rax,%rdi
+	mov    %rdx,%rsi
+	xor    %edx,%edx
+	lea    -0x8(%rip),%rcx        # <_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0x95>
+	call   <_RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source+0xa2>
+	ud2
+	add    $0x20,%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+
+<_RNvXs_NtNtCs5bICpQ07Uc4_4core5slice4iterRShNtNtNtNtB8_4iter6traits7collect12IntoIterator9into_iterCslFJ5zlOYuKy_6source>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	mov    %rsi,%rbx
+	mov    %rdi,%r12
+	mov    %r12,%rax
+	lea    (%rax,%rbx,1),%rax
+	mov    %rax,%rbx
+	mov    %r12,%rax
+	mov    %rbx,%rdx
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopl   0x0(%rax,%rax,1)
+
+<add_u256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0xa0,%rsp
+	mov    %rdi,-0x60(%rbp)
+	lea    -0x50(%rbp),%rdi
+	mov    %rsi,-0x30(%rbp)
+	xor    %esi,%esi
+	mov    %rdx,-0xb8(%rbp)
+	mov    $0x20,%edx
+	call   <add_u256+0x31>
+	xor    %eax,%eax
+	mov    %rax,-0xc0(%rbp)
+	xor    %eax,%eax
+	mov    %al,-0x52(%rbp)
+	cmpq   $0x4,-0xc0(%rbp)
+	setb   %bl
+	test   $0x1,%bl
+	jne    <add_u256+0x64>
+	xor    %ebx,%ebx
+	xor    %r12d,%r12d
+	mov    -0xc0(%rbp),%r13
+	jmp    <add_u256+0x87>
+	mov    -0xc0(%rbp),%rax
+	lea    0x1(%rax),%rcx
+	cmp    %rax,%rcx
+	jb     <add_u256+0x1c2>
+	lea    0x1(%rax),%r14
+	mov    $0x1,%ebx
+	mov    %rax,%r12
+	mov    %r14,%r13
+	test   $0x1,%bl
+	je     <add_u256+0x142>
+	cmp    $0x4,%r12
+	jae    <add_u256+0x12c>
+	mov    -0x30(%rbp),%rax
+	mov    (%rax,%r12,8),%rbx
+	cmp    $0x4,%r12
+	jae    <add_u256+0x116>
+	mov    -0xb8(%rbp),%rcx
+	mov    (%rcx,%r12,8),%r14
+	cmp    $0x4,%r12
+	jae    <add_u256+0x100>
+	lea    -0x50(%rbp,%r12,8),%rdx
+	cmpb   $0x0,-0x52(%rbp)
+	setne  %sil
+	movzbl %sil,%esi
+	lea    (%rbx,%r14,1),%r14
+	lea    (%r14,%rsi,1),%rsi
+	cmp    %rbx,%r14
+	setb   %bl
+	cmp    %r14,%rsi
+	setb   %dil
+	mov    %ebx,%r14d
+	or     %edi,%r14d
+	mov    %rsi,(%rdx)
+	mov    %r13,-0xc0(%rbp)
+	mov    %r14b,-0x52(%rbp)
+	jmp    <add_u256+0x3f>
+	mov    %r12,%rdi
+	mov    $0x4,%esi
+	lea    -0x8(%rip),%rdx        # <add_u256+0x107>
+	call   <add_u256+0x114>
+	ud2
+	mov    %r12,%rdi
+	mov    $0x4,%esi
+	lea    -0x8(%rip),%rdx        # <add_u256+0x11d>
+	call   <add_u256+0x12a>
+	ud2
+	mov    %r12,%rdi
+	mov    $0x4,%esi
+	lea    -0x8(%rip),%rdx        # <add_u256+0x133>
+	call   <add_u256+0x140>
+	ud2
+	mov    -0x50(%rbp),%rax
+	mov    %rax,-0xa0(%rbp)
+	mov    -0x48(%rbp),%rax
+	mov    %rax,-0x98(%rbp)
+	mov    -0x40(%rbp),%rax
+	mov    %rax,-0x90(%rbp)
+	mov    -0x38(%rbp),%rax
+	mov    %rax,-0x88(%rbp)
+	lea    -0x30(%rbp),%rax
+	lea    -0x80(%rbp),%rax
+	mov    -0xa0(%rbp),%rax
+	mov    -0x60(%rbp),%rcx
+	mov    %rax,(%rcx)
+	lea    0x8(%rcx),%rax
+	mov    -0x98(%rbp),%rdx
+	mov    %rdx,(%rax)
+	lea    0x8(%rax),%rax
+	mov    -0x90(%rbp),%rdx
+	mov    %rdx,(%rax)
+	lea    0x8(%rax),%rax
+	mov    -0x88(%rbp),%rdx
+	mov    %rdx,(%rax)
+	lea    -0x80(%rbp),%rdx
+	lea    0x8(%rax),%rax
+	movzbl -0x52(%rbp),%eax
+	mov    %al,0x20(%rcx)
+	jmp    <add_u256+0x1ff>
+	lea    -0x8(%rip),%rax        # <add_u256+0x1c1>
+	mov    $0x1,%ecx
+	and    $0x3f,%ecx
+	mov    %ecx,%ecx
+	mov    %rcx,-0x60(%rbp)
+	mov    $0xba,%edx
+	mov    -0x60(%rbp),%rbx
+	mov    %ebx,%ecx
+	shl    %cl,%rdx
+	or     $0x1,%rdx
+	mov    %rax,%rdi
+	mov    %rdx,%rsi
+	xor    %edx,%edx
+	lea    -0x8(%rip),%rcx        # <add_u256+0x1f0>
+	call   <add_u256+0x1fd>
+	ud2
+	add    $0xa0,%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nop
+
+<addcarry_u32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %edi,%ebx
+	mov    %esi,%r12d
+	mov    %edx,%r13d
+	test   %bl,%bl
+	setne  %al
+	movzbl %al,%eax
+	lea    (%r12,%r13,1),%r13d
+	lea    0x0(%r13,%rax,1),%ebx
+	cmp    %r12d,%r13d
+	setb   %al
+	cmp    %r13d,%ebx
+	setb   %cl
+	mov    %eax,%r12d
+	or     %ecx,%r12d
+	mov    %r12d,%eax
+	mov    %ebx,%edx
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+
+<addcarry_u64>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %edi,%ebx
+	mov    %rsi,%r12
+	mov    %rdx,%r13
+	test   %bl,%bl
+	setne  %al
+	movzbl %al,%eax
+	lea    (%r12,%r13,1),%r13
+	lea    0x0(%r13,%rax,1),%rbx
+	cmp    %r12,%r13
+	setb   %al
+	cmp    %r13,%rbx
+	setb   %cl
+	mov    %eax,%r12d
+	or     %ecx,%r12d
+	mov    %r12d,%eax
+	mov    %rbx,%rdx
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+
+<clmul_00>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pclmullqlqdq %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<clmul_01>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pclmulhqlqdq %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<clmul_10>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pclmullqhqdq %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<clmul_11>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pclmulhqhqdq %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<cmpeq_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpeqps %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<cmple_ss>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpless %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<cmplt_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpltps %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<cmplt_sd>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpltsd %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<cmpneq_pd>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpneqpd %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<cmpnle_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpnleps %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<cmpord_pd>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpordpd %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<cmpunord_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	cmpunordps %xmm0,%xmm1
+	movups %xmm1,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<crc32_bytes>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	xor    %eax,%eax
+	not    %eax
+	mov    %rdi,%rcx
+	lea    (%rcx,%rsi,1),%rcx
+	mov    %rcx,-0x60(%rbp)
+	mov    %rdi,-0x68(%rbp)
+	mov    %eax,-0x30(%rbp)
+	mov    -0x60(%rbp),%rax
+	mov    -0x68(%rbp),%rbx
+	cmp    %rax,%rbx
+	je     <crc32_bytes+0x46>
+	lea    0x1(%rbx),%rbx
+	mov    %rbx,%r12
+	mov    -0x68(%rbp),%rax
+	mov    %rax,%rbx
+	mov    %r12,%r13
+	jmp    <crc32_bytes+0x4c>
+	xor    %ebx,%ebx
+	mov    -0x68(%rbp),%r13
+	mov    %rbx,%rax
+	test   %rax,%rax
+	sete   %al
+	test   $0x1,%al
+	mov    $0x0,%eax
+	mov    $0x1,%ecx
+	cmove  %rcx,%rax
+	test   $0x1,%al
+	je     <crc32_bytes+0x85>
+	movzbl (%rbx),%r12d
+	mov    -0x30(%rbp),%eax
+	crc32  %r12b,%eax
+	mov    %eax,%ebx
+	mov    %r13,-0x68(%rbp)
+	mov    %ebx,-0x30(%rbp)
+	jmp    <crc32_bytes+0x1f>
+	mov    -0x30(%rbp),%eax
+	not    %eax
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+
+<crc32_u16>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %edi,%ebx
+	mov    %esi,%r12d
+	crc32  %r12w,%ebx
+	mov    %ebx,%r13d
+	mov    %r13d,%eax
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopl   0x0(%rax,%rax,1)
+
+<crc32_u32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %edi,%ebx
+	mov    %esi,%r12d
+	crc32  %r12d,%ebx
+	mov    %ebx,%r13d
+	mov    %r13d,%eax
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+
+<crc32_u64>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %rdi,%rbx
+	mov    %rsi,%r12
+	crc32  %r12,%rbx
+	mov    %rbx,%r13
+	mov    %r13,%rax
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopl   0x0(%rax,%rax,1)
+
+<crc32_u8>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %edi,%ebx
+	mov    %esi,%r12d
+	crc32  %r12b,%ebx
+	mov    %ebx,%r13d
+	mov    %r13d,%eax
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+
+<cvtps_epi32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	cvtps2dq %xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	xchg   %ax,%ax
+
+<cvtps_epi32_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	sub    $0x20,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	cvtps2dq %xmm0,%xmm0
+	cvtps2dq %xmm1,%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x10(%rbp),%rsp
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<cvtps_ph_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	sub    $0x28,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	vcvtps2ph $0x0,%xmm0,%xmm0
+	vcvtps2ph $0x0,%xmm1,%xmm1
+	punpcklqdq %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	lea    -0x8(%rbp),%rsp
+	pop    %rbx
+	pop    %rbp
+	ret
+	xchg   %ax,%ax
+
+<cvtps_ph_nearest>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	vcvtps2ph $0x0,%xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<cvtps_ph_zero>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	vcvtps2ph $0x3,%xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<cvttps_epi32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	cvttps2dq %xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	xchg   %ax,%ax
+
+<lddqu>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	mov    %rdi,%rbx
+	mov    %rsi,%r12
+	movups (%r12),%xmm0
+	movups %xmm0,(%rbx)
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<lddqu_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	sub    $0x18,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	mov    %rsi,%r13
+	movups 0x0(%r13),%xmm0
+	movups 0x10(%r13),%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x18(%rbp),%rsp
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+
+<madd_epi16>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pmaddwd %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<madd_epi16_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0x10,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r13
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r14
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups 0x10(%rdx),%xmm3
+	movups %xmm0,0x0(%r13)
+	movups %xmm1,0x10(%r13)
+	movups 0x0(%r13),%xmm0
+	movups 0x10(%r13),%xmm1
+	movups %xmm2,(%r14)
+	movups %xmm3,0x10(%r14)
+	movups (%r14),%xmm2
+	movups 0x10(%r14),%xmm3
+	pmaddwd %xmm2,%xmm0
+	pmaddwd %xmm3,%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x20(%rbp),%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	xchg   %ax,%ax
+
+<maddubs_epi16>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pmaddubsw %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<maddubs_epi16_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0x10,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r13
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r14
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups 0x10(%rdx),%xmm3
+	movups %xmm0,0x0(%r13)
+	movups %xmm1,0x10(%r13)
+	movups 0x0(%r13),%xmm0
+	movups 0x10(%r13),%xmm1
+	movups %xmm2,(%r14)
+	movups %xmm3,0x10(%r14)
+	movups (%r14),%xmm2
+	movups 0x10(%r14),%xmm3
+	pmaddubsw %xmm2,%xmm0
+	pmaddubsw %xmm3,%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x20(%rbp),%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<max_pd>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	maxpd  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<max_pd_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	sub    $0x28,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups 0x10(%rdx),%xmm3
+	maxpd  %xmm2,%xmm0
+	maxpd  %xmm3,%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x8(%rbp),%rsp
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopw   0x0(%rax,%rax,1)
+
+<max_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	maxps  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<max_sd>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	maxsd  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<max_ss>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	maxss  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<min_pd>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	minpd  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<min_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	minps  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<min_ps_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	sub    $0x28,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups 0x10(%rdx),%xmm3
+	minps  %xmm2,%xmm0
+	minps  %xmm3,%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x8(%rbp),%rsp
+	pop    %rbx
+	pop    %rbp
+	ret
+	nop
+
+<min_sd>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	minsd  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<min_ss>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	minss  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<mulhrs_epi16>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pmulhrsw %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<mulhrs_epi16_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0x10,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r13
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r14
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups 0x10(%rdx),%xmm3
+	movups %xmm0,0x0(%r13)
+	movups %xmm1,0x10(%r13)
+	movups 0x0(%r13),%xmm0
+	movups 0x10(%r13),%xmm1
+	movups %xmm2,(%r14)
+	movups %xmm3,0x10(%r14)
+	movups (%r14),%xmm2
+	movups 0x10(%r14),%xmm3
+	pmulhrsw %xmm2,%xmm0
+	pmulhrsw %xmm3,%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x20(%rbp),%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<pause>:
+	pause
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopl   0x0(%rax)
+
+<rcp_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	rcpps  %xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopl   (%rax)
+
+<rcp_ps_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	sub    $0x28,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	rcpps  %xmm0,%xmm0
+	rcpps  %xmm1,%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x8(%rbp),%rsp
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   (%rax)
+
+<rcp_ss>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	rcpss  %xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	xchg   %ax,%ax
+
+<rdtsc>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	rdtsc
+	shl    $0x20,%rdx
+	or     %rdx,%rax
+	mov    %rax,%rbx
+	mov    %rbx,%rax
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<rdtscp>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	lea    -0x30(%rbp),%rbx
+	rdtscp
+	mov    %ecx,(%rbx)
+	shl    $0x20,%rdx
+	or     %rdx,%rax
+	mov    %rax,%r12
+	mov    -0x30(%rbp),%r13d
+	mov    %r12,%rax
+	mov    %r13d,%edx
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   (%rax)
+
+<rsqrt_ps>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	rsqrtps %xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopl   (%rax)
+
+<rsqrt_ss>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	rsqrtss %xmm0,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	xchg   %ax,%ax
+
+<sad_epu8>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psadbw %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sad_epu8_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	sub    $0x18,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r13
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups 0x10(%rdx),%xmm3
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm2,0x0(%r13)
+	movups %xmm3,0x10(%r13)
+	movups 0x0(%r13),%xmm2
+	movups 0x10(%r13),%xmm3
+	psadbw %xmm2,%xmm0
+	psadbw %xmm3,%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x18(%rbp),%rsp
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nop
+
+<sha1msg1>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	sha1msg1 %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sha1msg2>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	sha1msg2 %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sha1nexte>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	sha1nexte %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sha1rnds4_0>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	sha1rnds4 $0x0,%xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<sha1rnds4_3>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	sha1rnds4 $0x3,%xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<sha256msg1>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	sha256msg1 %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sha256msg2>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	sha256msg2 %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sha256rnds2>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	movups (%rcx),%xmm2
+	movapd %xmm0,-0x40(%rbp)
+	movapd %xmm2,%xmm0
+	movapd -0x40(%rbp),%xmm2
+	sha256rnds2 %xmm0,%xmm1,%xmm2
+	movups %xmm2,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<shuffle_epi8>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pshufb %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax)
+
+<shuffle_epi8_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	push   %r14
+	sub    $0x10,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r13
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r14
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups 0x10(%rdx),%xmm3
+	movups %xmm0,0x0(%r13)
+	movups %xmm1,0x10(%r13)
+	movups 0x0(%r13),%xmm0
+	movups 0x10(%r13),%xmm1
+	movups %xmm2,(%r14)
+	movups %xmm3,0x10(%r14)
+	movups (%r14),%xmm2
+	movups 0x10(%r14),%xmm3
+	pshufb %xmm2,%xmm0
+	pshufb %xmm3,%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x20(%rbp),%rsp
+	pop    %r14
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<sll_epi16>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psllw  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sll_epi32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	pslld  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sll_epi32_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	sub    $0x18,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r13
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups %xmm0,0x0(%r13)
+	movups %xmm1,0x10(%r13)
+	movups 0x0(%r13),%xmm0
+	movups 0x10(%r13),%xmm1
+	pslld  %xmm2,%xmm0
+	pslld  %xmm2,%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x18(%rbp),%rsp
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<sll_epi64>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psllq  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sra_epi16>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psraw  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<sra_epi16_256>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	sub    $0x18,%rsp
+	mov    %rdi,%rbx
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r12
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%r13
+	sub    $0x20,%rsp
+	and    $0xffffffffffffffe0,%rsp
+	mov    %rsp,%rax
+	movups (%rsi),%xmm0
+	movups 0x10(%rsi),%xmm1
+	movups (%rdx),%xmm2
+	movups %xmm0,0x0(%r13)
+	movups %xmm1,0x10(%r13)
+	movups 0x0(%r13),%xmm0
+	movups 0x10(%r13),%xmm1
+	psraw  %xmm2,%xmm0
+	psraw  %xmm2,%xmm1
+	movups %xmm0,(%r12)
+	movups %xmm1,0x10(%r12)
+	movups (%r12),%xmm0
+	movups 0x10(%r12),%xmm1
+	movups %xmm0,(%rbx)
+	movups %xmm1,0x10(%rbx)
+	lea    -0x18(%rbp),%rsp
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+
+<sra_epi32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psrad  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<srl_epi16>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psrlw  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<srl_epi32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psrld  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<srl_epi64>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	mov    %rdi,%rbx
+	movups (%rsi),%xmm0
+	movups (%rdx),%xmm1
+	psrlq  %xmm1,%xmm0
+	movups %xmm0,(%rbx)
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopl   0x0(%rax,%rax,1)
+
+<subborrow_u32>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %edi,%ebx
+	mov    %esi,%r12d
+	mov    %edx,%r13d
+	test   %bl,%bl
+	setne  %al
+	movzbl %al,%eax
+	mov    %r12d,%ecx
+	sub    %r13d,%ecx
+	mov    %ecx,%ebx
+	sub    %eax,%ebx
+	cmp    %r13d,%r12d
+	setb   %dl
+	cmp    %eax,%ecx
+	setb   %al
+	mov    %edx,%r12d
+	or     %eax,%r12d
+	mov    %r12d,%eax
+	mov    %ebx,%edx
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+
+<subborrow_u64>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	push   %r12
+	push   %r13
+	mov    %edi,%ebx
+	mov    %rsi,%r12
+	mov    %rdx,%r13
+	test   %bl,%bl
+	setne  %al
+	movzbl %al,%eax
+	mov    %r12,%rcx
+	sub    %r13,%rcx
+	mov    %rcx,%rbx
+	sub    %rax,%rbx
+	cmp    %r13,%r12
+	setb   %dl
+	cmp    %rax,%rcx
+	setb   %al
+	mov    %edx,%r12d
+	or     %eax,%r12d
+	mov    %r12d,%eax
+	mov    %rbx,%rdx
+	pop    %r13
+	pop    %r12
+	pop    %rbx
+	pop    %rbp
+	ret
+	nopw   0x0(%rax,%rax,1)
+	nopl   (%rax)
+
+<xgetbv0>:
+	push   %rbp
+	mov    %rsp,%rbp
+	push   %rbx
+	xor    %ecx,%ecx
+	xgetbv
+	shl    $0x20,%rdx
+	or     %rdx,%rax
+	mov    %rax,%rbx
+	mov    %rbx,%rax
+	pop    %rbx
+	pop    %rbp
+	ret

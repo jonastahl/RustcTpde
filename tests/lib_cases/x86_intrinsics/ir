@@ -1,0 +1,4149 @@
+[f0] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha19__mm_sha1rnds4_epu32Kl0_ECslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      sha s7, s9, 0, 3 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f1] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha19__mm_sha1rnds4_epu32Kl3_ECslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      sha s7, s9, 3, 3 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f2] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864f16c12__mm_cvtps_phKl0_ECslFJ5zlOYuKy_6source(s0: v4f32) -> v2i64 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      simd_cvt s0, 2 -> s2: v8i16
+      Cast s2 -> s3: v2i64
+      Ret s3
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb2
+}
+
+[f3] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864f16c12__mm_cvtps_phKl3_ECslFJ5zlOYuKy_6source(s0: v4f32) -> v2i64 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      simd_cvt s0, 14 -> s2: v8i16
+      Cast s2 -> s3: v2i64
+      Ret s3
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb2
+}
+
+[f4] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864f16c15__mm256_cvtps_phKl0_ECslFJ5zlOYuKy_6source(s0: ptr) -> v2i64 {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s0, 32 -> s1: v8f32
+      Br 
+      => bb3
+    bb1:
+      simd_cvt s1, 3 -> s3: v8i16
+      Cast s3 -> s4: v2i64
+      Ret s4
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb2
+}
+
+[f5] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl0_ECslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 {
+  basic blocks:
+    bb0:
+      clmul s0, s1, 0 -> s2: v2i64
+      Ret s2
+}
+
+[f6] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl10_ECslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 {
+  basic blocks:
+    bb0:
+      clmul s0, s1, 2 -> s2: v2i64
+      Ret s2
+}
+
+[f7] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl11_ECslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 {
+  basic blocks:
+    bb0:
+      clmul s0, s1, 3 -> s2: v2i64
+      Ret s2
+}
+
+[f8] _RINvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x869pclmulqdq20__mm_clmulepi64_si128Kl1_ECslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 {
+  basic blocks:
+    bb0:
+      clmul s0, s1, 1 -> s2: v2i64
+      Ret s2
+}
+
+[f9] _RNvMs1P_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m128i8as_i16x8CslFJ5zlOYuKy_6source(s0: v2i64) -> v8i16 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Cast s0 -> s1: v8i16
+      Ret s1
+}
+
+[f10] _RNvMs1P_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m128i8as_i32x4CslFJ5zlOYuKy_6source(s0: v2i64) -> v4i32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Cast s0 -> s1: v4i32
+      Ret s1
+}
+
+[f11] _RNvMs1P_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m128i8as_i64x2CslFJ5zlOYuKy_6source(s0: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Ret s0
+}
+
+[f12] _RNvMs1P_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m128i8as_i8x16CslFJ5zlOYuKy_6source(s0: v2i64) -> v16i8 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Cast s0 -> s1: v16i8
+      Ret s1
+}
+
+[f13] _RNvMs1P_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m128i8as_u8x16CslFJ5zlOYuKy_6source(s0: v2i64) -> v16i8 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Cast s0 -> s1: v16i8
+      Ret s1
+}
+
+[f14] _RNvMs1Y_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m256i8as_i32x8CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s2: v4i64
+      Store s2, s0, 32
+      Ret 
+}
+
+[f15] _RNvMs1Y_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m256i8as_i8x32CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s2: v4i64
+      Store s2, s0, 32
+      Ret 
+}
+
+[f16] _RNvMs1Y_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m256i8as_u8x32CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s2: v4i64
+      Store s2, s0, 32
+      Ret 
+}
+
+[f17] _RNvMs1Y_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_7___m256i9as_i16x16CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s2: v4i64
+      Store s2, s0, 32
+      Ret 
+}
+
+[f18] _RNvMs2g_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_6___m1288as_f32x4CslFJ5zlOYuKy_6source(s0: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Ret s0
+}
+
+[f19] _RNvMs2k_NtNtCs5bICpQ07Uc4_4core9core_arch3x86NtB6_6___m2568as_f32x8CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s2: v8f32
+      Store s2, s0, 32
+      Ret 
+}
+
+[f20] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863adx13__addcarry_u32CslFJ5zlOYuKy_6source(s0: i8, s1: i32, s2: i32, s3: ptr) -> i8 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      CMPne s0, [i8 0] -> s4: Bool
+      zExt s4 -> s5: i32
+      Add s1, s2 -> s6: i32
+      Add s6, s5 -> s7: i32
+      CMPult s6, s1 -> s8: Bool
+      CMPult s7, s6 -> s9: Bool
+      Cast s8 -> s10: i8
+      Cast s9 -> s11: i8
+      Or s10, s11 -> s12: i8
+      Store s7, s3, 4
+      Ret s12
+}
+
+[f21] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863adx14__subborrow_u32CslFJ5zlOYuKy_6source(s0: i8, s1: i32, s2: i32, s3: ptr) -> i8 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      CMPne s0, [i8 0] -> s4: Bool
+      zExt s4 -> s5: i32
+      Sub s1, s2 -> s6: i32
+      Sub s6, s5 -> s7: i32
+      CMPult s1, s2 -> s8: Bool
+      CMPult s6, s5 -> s9: Bool
+      Cast s8 -> s10: i8
+      Cast s9 -> s11: i8
+      Or s10, s11 -> s12: i8
+      Store s7, s3, 4
+      Ret s12
+}
+
+[f22] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863avx13__mm256_max_pdCslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4f64
+      Load s2, 32 -> s4: v4f64
+      simd_minmax s3, s4, 3 -> s5: v4f64
+      Store s5, s0, 32
+      Ret 
+}
+
+[f23] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863avx13__mm256_min_psCslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v8f32
+      Load s2, 32 -> s4: v8f32
+      simd_minmax s3, s4, 0 -> s5: v8f32
+      Store s5, s0, 32
+      Ret 
+}
+
+[f24] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863avx13__mm256_rcp_psCslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s2: v8f32
+      simd_approx s2, 0 -> s3: v8f32
+      Store s3, s0, 32
+      Ret 
+}
+
+[f25] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863avx18__mm256_cvtps_epi32CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s2: v8f32
+      simd_cvt s2, 0 -> s3: v8i32
+      Store s3, s0, 32
+      Ret 
+}
+
+[f26] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863avx18__mm256_lddqu_si256CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Cast s1 -> s2: ptr
+      Load s2, 1 -> s3: v32i8
+      Store s3, s0, 32
+      Ret 
+}
+
+[f27] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha18__mm_sha1msg1_epu32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      sha s7, s9, 0 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f28] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha18__mm_sha1msg2_epu32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      sha s7, s9, 1 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f29] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha19__mm_sha1nexte_epu32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      sha s7, s9, 2 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f30] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha20__mm_sha256msg1_epu32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      sha s7, s9, 4 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f31] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha20__mm_sha256msg2_epu32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      sha s7, s9, 5 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f32] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sha21__mm_sha256rnds2_epu32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64, s2: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s9: v4i32
+      Br 
+      => bb2
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s11: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s9, s11, s13, 6 -> s6: v4i32
+      Cast s6 -> s7: v2i64
+      Ret s7
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s2 -> s13: v4i32
+      Br 
+      => bb8
+}
+
+[f33] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse10__mm_max_psCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 1 -> s2: v4f32
+      Ret s2
+}
+
+[f34] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse10__mm_max_ssCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 5 -> s2: v4f32
+      Ret s2
+}
+
+[f35] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse10__mm_min_psCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 0 -> s2: v4f32
+      Ret s2
+}
+
+[f36] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse10__mm_min_ssCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 4 -> s2: v4f32
+      Ret s2
+}
+
+[f37] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse10__mm_rcp_psCslFJ5zlOYuKy_6source(s0: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_approx s0, 0 -> s1: v4f32
+      Ret s1
+}
+
+[f38] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse10__mm_rcp_ssCslFJ5zlOYuKy_6source(s0: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_approx s0, 2 -> s1: v4f32
+      Ret s1
+}
+
+[f39] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse12__mm_cmpeq_psCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s0, s1, 0 -> s2: v4f32
+      Ret s2
+}
+
+[f40] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse12__mm_cmple_ssCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s0, s1, 10 -> s2: v4f32
+      Ret s2
+}
+
+[f41] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse12__mm_cmplt_psCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s0, s1, 4 -> s2: v4f32
+      Ret s2
+}
+
+[f42] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse12__mm_rsqrt_psCslFJ5zlOYuKy_6source(s0: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_approx s0, 1 -> s1: v4f32
+      Ret s1
+}
+
+[f43] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse12__mm_rsqrt_ssCslFJ5zlOYuKy_6source(s0: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_approx s0, 3 -> s1: v4f32
+      Ret s1
+}
+
+[f44] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse13__mm_cmpnle_psCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s0, s1, 24 -> s2: v4f32
+      Ret s2
+}
+
+[f45] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x863sse15__mm_cmpunord_psCslFJ5zlOYuKy_6source(s0: v4f32, s1: v4f32) -> v4f32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s1, s0, 12 -> s2: v4f32
+      Ret s2
+}
+
+[f46] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864avx215__mm256_sad_epu8CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: ptr) !internal !dso_local !dead {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s4: v32i8
+      Load s2, 32 -> s5: v4i64
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Store s3, a0, 32
+      Br 
+      => bb2
+    bb4:
+      Load a2, 32 -> s6: v32i8
+      psadbw s4, s6 -> s7: v4i64
+      Store s7, s0, 32
+      Ret 
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s5, a2, 32
+      Br 
+      => bb5
+}
+
+[f47] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864avx216__mm256_sll_epi32CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: v2i64) !internal !dso_local !dead {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s4: v8i32
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Store s3, a0, 32
+      Br 
+      => bb2
+    bb4:
+      simd_shift s4, s11, 1 -> s6: v8i32
+      Store s6, s0, 32
+      Ret 
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s2 -> s11: v4i32
+      Br 
+      => bb5
+}
+
+[f48] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864avx216__mm256_sra_epi16CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: v2i64) !internal !dso_local !dead {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s4: v16i16
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Store s3, a0, 32
+      Br 
+      => bb2
+    bb4:
+      simd_shift s4, s11, 6 -> s6: v16i16
+      Store s6, s0, 32
+      Ret 
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s2 -> s11: v8i16
+      Br 
+      => bb5
+}
+
+[f49] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864avx217__mm256_madd_epi16CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: ptr) !internal !dso_local !dead {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s4: v16i16
+      Load s2, 32 -> s5: v4i64
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Store s3, a0, 32
+      Br 
+      => bb2
+    bb4:
+      Load a2, 32 -> s6: v16i16
+      pmaddwd s4, s6 -> s7: v8i32
+      Store s7, s0, 32
+      Ret 
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s5, a2, 32
+      Br 
+      => bb5
+}
+
+[f50] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864avx219__mm256_mulhrs_epi16CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: ptr) !internal !dso_local !dead {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s4: v16i16
+      Load s2, 32 -> s5: v4i64
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Store s3, a0, 32
+      Br 
+      => bb2
+    bb4:
+      Load a2, 32 -> s6: v16i16
+      pmulhrsw s4, s6 -> s7: v16i16
+      Store s7, s0, 32
+      Ret 
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s5, a2, 32
+      Br 
+      => bb5
+}
+
+[f51] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864avx219__mm256_shuffle_epi8CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: ptr) !internal !dso_local !dead {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s4: v32i8
+      Load s2, 32 -> s5: v4i64
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Store s3, a0, 32
+      Br 
+      => bb2
+    bb4:
+      Load a2, 32 -> s6: v32i8
+      pshufb s4, s6 -> s7: v32i8
+      Store s7, s0, 32
+      Ret 
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s5, a2, 32
+      Br 
+      => bb5
+}
+
+[f52] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864avx220__mm256_maddubs_epi16CslFJ5zlOYuKy_6source(s0: ptr !sret(32, 32), s1: ptr, s2: ptr) !internal !dso_local !dead {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 32 -> s3: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s4: v32i8
+      Load s2, 32 -> s5: v4i64
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Store s3, a0, 32
+      Br 
+      => bb2
+    bb4:
+      Load a2, 32 -> s6: v32i8
+      pmaddubsw s4, s6 -> s7: v16i16
+      Store s7, s0, 32
+      Ret 
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s5, a2, 32
+      Br 
+      => bb5
+}
+
+[f53] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse210__mm_max_pdCslFJ5zlOYuKy_6source(s0: v2f64, s1: v2f64) -> v2f64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 3 -> s2: v2f64
+      Ret s2
+}
+
+[f54] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse210__mm_max_sdCslFJ5zlOYuKy_6source(s0: v2f64, s1: v2f64) -> v2f64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 7 -> s2: v2f64
+      Ret s2
+}
+
+[f55] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse210__mm_min_pdCslFJ5zlOYuKy_6source(s0: v2f64, s1: v2f64) -> v2f64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 2 -> s2: v2f64
+      Ret s2
+}
+
+[f56] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse210__mm_min_sdCslFJ5zlOYuKy_6source(s0: v2f64, s1: v2f64) -> v2f64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_minmax s0, s1, 6 -> s2: v2f64
+      Ret s2
+}
+
+[f57] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse212__mm_cmplt_sdCslFJ5zlOYuKy_6source(s0: v2f64, s1: v2f64) -> v2f64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s0, s1, 7 -> s2: v2f64
+      Ret s2
+}
+
+[f58] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse212__mm_sad_epu8CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v16i8
+      Br 
+      => bb2
+    bb4:
+      psadbw s7, s9 -> s4: v2i64
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v16i8
+      Br 
+      => bb5
+}
+
+[f59] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_cmpneq_pdCslFJ5zlOYuKy_6source(s0: v2f64, s1: v2f64) -> v2f64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s0, s1, 17 -> s2: v2f64
+      Ret s2
+}
+
+[f60] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_cmpord_pdCslFJ5zlOYuKy_6source(s0: v2f64, s1: v2f64) -> v2f64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cmp s0, s1, 29 -> s2: v2f64
+      Ret s2
+}
+
+[f61] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_sll_epi16CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v8i16
+      Br 
+      => bb2
+    bb4:
+      simd_shift s7, s9, 0 -> s4: v8i16
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v8i16
+      Br 
+      => bb5
+}
+
+[f62] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_sll_epi32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      simd_shift s7, s9, 1 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f63] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_sll_epi64CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb2
+    bb4:
+      simd_shift s0, s1, 2 -> s4: v2i64
+      Ret s4
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Br 
+      => bb5
+}
+
+[f64] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_sra_epi16CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v8i16
+      Br 
+      => bb2
+    bb4:
+      simd_shift s7, s9, 6 -> s4: v8i16
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v8i16
+      Br 
+      => bb5
+}
+
+[f65] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_sra_epi32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      simd_shift s7, s9, 7 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f66] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_srl_epi16CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v8i16
+      Br 
+      => bb2
+    bb4:
+      simd_shift s7, s9, 3 -> s4: v8i16
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v8i16
+      Br 
+      => bb5
+}
+
+[f67] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_srl_epi32CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v4i32
+      Br 
+      => bb2
+    bb4:
+      simd_shift s7, s9, 4 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v4i32
+      Br 
+      => bb5
+}
+
+[f68] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse213__mm_srl_epi64CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb2
+    bb4:
+      simd_shift s0, s1, 5 -> s4: v2i64
+      Ret s4
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Br 
+      => bb5
+}
+
+[f69] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse214__mm_madd_epi16CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v8i16
+      Br 
+      => bb2
+    bb4:
+      pmaddwd s7, s9 -> s4: v4i32
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v8i16
+      Br 
+      => bb5
+}
+
+[f70] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse215__mm_cvtps_epi32CslFJ5zlOYuKy_6source(s0: v4f32) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cvt s0, 0 -> s1: v4i32
+      Cast s1 -> s2: v2i64
+      Ret s2
+}
+
+[f71] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse216__mm_cvttps_epi32CslFJ5zlOYuKy_6source(s0: v4f32) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      simd_cvt s0, 1 -> s1: v4i32
+      Cast s1 -> s2: v2i64
+      Ret s2
+}
+
+[f72] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse29__mm_pauseCslFJ5zlOYuKy_6source() !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Pause  -> s0: Void
+      Ret 
+}
+
+[f73] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x864sse315__mm_lddqu_si128CslFJ5zlOYuKy_6source(s0: ptr) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Cast s0 -> s1: ptr
+      Load s1, 1 -> s2: v16i8
+      Cast s2 -> s3: v2i64
+      Ret s3
+}
+
+[f74] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865rdtsc6__rdtscCslFJ5zlOYuKy_6source() -> i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      rdtsc  -> s0: i64
+      Ret s0
+}
+
+[f75] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865rdtsc8___rdtscpCslFJ5zlOYuKy_6source(s0: ptr) -> i64 !internal !dso_local !dead {
+  allocas:
+    a0 = size: 4, align: 4
+  basic blocks:
+    bb0:
+      rdtscp a0 -> s1: i64
+      Load a0, 4 -> s2: i32
+      Store s2, s0, 4
+      Ret s1
+}
+
+[f76] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865sse4212__mm_crc32_u8CslFJ5zlOYuKy_6source(s0: i32, s1: i8) -> i32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      crc32 s0, s1 -> s2: i32
+      Ret s2
+}
+
+[f77] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865sse4213__mm_crc32_u16CslFJ5zlOYuKy_6source(s0: i32, s1: i16) -> i32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      crc32 s0, s1 -> s2: i32
+      Ret s2
+}
+
+[f78] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865sse4213__mm_crc32_u32CslFJ5zlOYuKy_6source(s0: i32, s1: i32) -> i32 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      crc32 s0, s1 -> s2: i32
+      Ret s2
+}
+
+[f79] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865ssse316__mm_mulhrs_epi16CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v8i16
+      Br 
+      => bb2
+    bb4:
+      pmulhrsw s7, s9 -> s4: v8i16
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v8i16
+      Br 
+      => bb5
+}
+
+[f80] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865ssse316__mm_shuffle_epi8CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v16i8
+      Br 
+      => bb2
+    bb4:
+      pshufb s7, s9 -> s4: v16i8
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v16i8
+      Br 
+      => bb5
+}
+
+[f81] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865ssse317__mm_maddubs_epi16CslFJ5zlOYuKy_6source(s0: v2i64, s1: v2i64) -> v2i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Br 
+      => bb6
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s0 -> s7: v16i8
+      Br 
+      => bb2
+    bb4:
+      pmaddubsw s7, s9 -> s4: v8i16
+      Cast s4 -> s5: v2i64
+      Ret s5
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s1 -> s9: v16i8
+      Br 
+      => bb5
+}
+
+[f82] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch3x865xsave7__xgetbvCslFJ5zlOYuKy_6source(s0: i32) -> i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      xgetbv s0 -> s1: i64
+      Ret s1
+}
+
+[f83] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch6x86_643adx13__addcarry_u64CslFJ5zlOYuKy_6source(s0: i8, s1: i64, s2: i64, s3: ptr) -> i8 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      CMPne s0, [i8 0] -> s4: Bool
+      zExt s4 -> s5: i64
+      Add s1, s2 -> s6: i64
+      Add s6, s5 -> s7: i64
+      CMPult s6, s1 -> s8: Bool
+      CMPult s7, s6 -> s9: Bool
+      Cast s8 -> s10: i8
+      Cast s9 -> s11: i8
+      Or s10, s11 -> s12: i8
+      Store s7, s3, 8
+      Ret s12
+}
+
+[f84] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch6x86_643adx14__subborrow_u64CslFJ5zlOYuKy_6source(s0: i8, s1: i64, s2: i64, s3: ptr) -> i8 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      CMPne s0, [i8 0] -> s4: Bool
+      zExt s4 -> s5: i64
+      Sub s1, s2 -> s6: i64
+      Sub s6, s5 -> s7: i64
+      CMPult s1, s2 -> s8: Bool
+      CMPult s6, s5 -> s9: Bool
+      Cast s8 -> s10: i8
+      Cast s9 -> s11: i8
+      Or s10, s11 -> s12: i8
+      Store s7, s3, 8
+      Ret s12
+}
+
+[f85] _RNvNtNtNtCs5bICpQ07Uc4_4core9core_arch6x86_645sse4213__mm_crc32_u64CslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      crc32 s0, s1 -> s2: i64
+      Ret s2
+}
+
+[f86] _RNvNvMs9_NtCs5bICpQ07Uc4_4core3numj13unchecked_add18precondition_checkCslFJ5zlOYuKy_6source(s0: i64, s1: i64, s2: ptr) !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Add s0, s1 -> s3: i64
+      CMPult s3, s0 -> s4: Bool
+      CondBr s4
+      => bb2, bb1
+    bb1:
+      Ret 
+    bb2:
+      Cast g0 -> s5: ptr
+      And [i32 1], [i32 63] -> s6: i32
+      zExt s6 -> s7: i64
+      Shl [i64 186], s7 -> s8: i64
+      Or s8, [i64 1] -> s9: i64
+      Cast s9 -> s10: ptr
+      Call f171, s5, s10, [Bool false], s2    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      Unreachable 
+}
+
+[f87] _RNvXNtNtNtCs5bICpQ07Uc4_4core4iter6traits7collectINtNtNtB8_3ops5range5RangejENtB2_12IntoIterator9into_iterCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> (i64, i64) {
+  basic blocks:
+    bb0:
+      Ret s0, s1
+}
+
+[f88] _RNvXs2J_NtNtCs5bICpQ07Uc4_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source(s0: ptr) -> ptr {
+  allocas:
+    a0 = size: 8, align: 8
+  basic blocks:
+    bb0:
+      Load s0, 8 -> s1: ptr
+      GEP s0, 1, [i64 8] -> s2: i64
+      Load s2, 8 -> s3: ptr
+      Br 
+      => bb1
+    bb1:
+      Cast s3 -> s4: ptr
+      Cast s1 -> s5: ptr
+      Cast s4 -> s6: ptr
+      CMPeq s5, s6 -> s7: Bool
+      CondBr s7
+      => bb3, bb2
+    bb2:
+      GEP s5, 1, [i64 1] -> s8: i64
+      Cast s8 -> s9: ptr
+      Store s9, s0, 8
+      Br 
+      => bb4
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Cast s1 -> s10: ptr
+      Br 
+      => bb5
+    bb5:
+      phi (bb4, s10), (bb6, [ptr 0x0]) -> p0: ptr
+      Ret p0
+    bb6:
+      Br 
+      => bb5
+    bb7:
+      Unreachable 
+    bb8:
+      Unreachable 
+    bb9:
+      Unreachable 
+    bb10:
+      Unreachable 
+    bb11:
+      Unreachable 
+}
+
+[f89] _RNvXs3_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCslFJ5zlOYuKy_6source(s0: ptr) -> (i64, i64) {
+  allocas:
+    a0 = size: 16, align: 8
+  basic blocks:
+    bb0:
+      GEP s0, 1, [i64 8] -> s1: i64
+      Br 
+      => bb6
+    bb1:
+      Br 
+      => bb3
+    bb2:
+      Load s0, 8 -> s3: i64
+      Br 
+      => bb9
+    bb3:
+      phi (bb1, [i64 0]), (bb7, [i64 1]) -> p0: i64
+      phi (bb1, [i64 0]), (bb7, s3) -> p1: i64
+      Ret p0, p1
+    bb4:
+      CondBr s13
+      => bb2, bb1
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Load s0, 8 -> s11: i64
+      Load s1, 8 -> s12: i64
+      CMPult s11, s12 -> s13: Bool
+      Br 
+      => bb5
+    bb7:
+      Store s16, s0, 8
+      Br 
+      => bb3
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Br 
+      => bb10
+    bb10:
+      Br 
+      => bb14
+    bb11:
+      Add s3, [i64 1] -> s16: i64
+      Br 
+      => bb8
+    bb12:
+      Br 
+      => bb11
+    bb13:
+      Br 
+      => bb12
+    bb14:
+      Add s3, [i64 1] -> s20: i64
+      CMPult s20, s3 -> s21: Bool
+      CondBr s21
+      => bb16, bb15
+    bb15:
+      Br 
+      => bb13
+    bb16:
+      Cast g0 -> s22: ptr
+      And [i32 1], [i32 63] -> s23: i32
+      zExt s23 -> s24: i64
+      Shl [i64 186], s24 -> s25: i64
+      Or s25, [i64 1] -> s26: i64
+      Cast s26 -> s27: ptr
+      Call f171, s22, s27, [Bool false], g1    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      Unreachable 
+}
+
+[f90] _RNvXs4_NtNtCs5bICpQ07Uc4_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCslFJ5zlOYuKy_6source(s0: ptr) -> (i64, i64) {
+  allocas:
+    a0 = size: 16, align: 8
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret p0, p1
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      GEP s0, 1, [i64 8] -> s4: i64
+      Br 
+      => bb9
+    bb4:
+      Br 
+      => bb6
+    bb5:
+      Load s0, 8 -> s6: i64
+      Br 
+      => bb12
+    bb6:
+      phi (bb4, [i64 0]), (bb10, [i64 1]) -> p0: i64
+      phi (bb4, [i64 0]), (bb10, s6) -> p1: i64
+      Br 
+      => bb2
+    bb7:
+      CondBr s16
+      => bb5, bb4
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Load s0, 8 -> s14: i64
+      Load s4, 8 -> s15: i64
+      CMPult s14, s15 -> s16: Bool
+      Br 
+      => bb8
+    bb10:
+      Store s19, s0, 8
+      Br 
+      => bb6
+    bb11:
+      Br 
+      => bb10
+    bb12:
+      Br 
+      => bb13
+    bb13:
+      Br 
+      => bb17
+    bb14:
+      Add s6, [i64 1] -> s19: i64
+      Br 
+      => bb11
+    bb15:
+      Br 
+      => bb14
+    bb16:
+      Br 
+      => bb15
+    bb17:
+      Add s6, [i64 1] -> s23: i64
+      CMPult s23, s6 -> s24: Bool
+      CondBr s24
+      => bb19, bb18
+    bb18:
+      Br 
+      => bb16
+    bb19:
+      Cast g0 -> s25: ptr
+      And [i32 1], [i32 63] -> s26: i32
+      zExt s26 -> s27: i64
+      Shl [i64 186], s27 -> s28: i64
+      Or s28, [i64 1] -> s29: i64
+      Cast s29 -> s30: ptr
+      Call f171, s25, s30, [Bool false], g1    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      Unreachable 
+}
+
+[f91] _RNvXsL_NtNtCs5bICpQ07Uc4_4core4iter5rangejNtB5_4Step17forward_uncheckedCslFJ5zlOYuKy_6source(s0: i64, s1: i64) -> i64 !internal !dso_local !dead {
+  basic blocks:
+    bb0:
+      Br 
+      => bb1
+    bb1:
+      Br 
+      => bb5
+    bb2:
+      Add s0, s1 -> s2: i64
+      Ret s2
+    bb3:
+      Br 
+      => bb2
+    bb4:
+      Br 
+      => bb3
+    bb5:
+      Add s0, s1 -> s6: i64
+      CMPult s6, s0 -> s7: Bool
+      CondBr s7
+      => bb7, bb6
+    bb6:
+      Br 
+      => bb4
+    bb7:
+      Cast g0 -> s8: ptr
+      And [i32 1], [i32 63] -> s9: i32
+      zExt s9 -> s10: i64
+      Shl [i64 186], s10 -> s11: i64
+      Or s11, [i64 1] -> s12: i64
+      Cast s12 -> s13: ptr
+      Call f171, s8, s13, [Bool false], g1    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      Unreachable 
+}
+
+[f92] _RNvXsU_NtNtCs5bICpQ07Uc4_4core3cmp5implsjNtB7_10PartialOrd2lt(s0: ptr, s1: ptr) -> Bool !internal !dso_local !always_inline !dead {
+  basic blocks:
+    bb0:
+      Load s0, 8 -> s2: i64
+      Load s1, 8 -> s3: i64
+      CMPult s2, s3 -> s4: Bool
+      Ret s4
+}
+
+[f93] _RNvXs_NtNtCs5bICpQ07Uc4_4core5slice4iterRShNtNtNtNtB8_4iter6traits7collect12IntoIterator9into_iterCslFJ5zlOYuKy_6source(s0: ptr, s1: i64) -> (ptr, ptr) {
+  allocas:
+    a0 = size: 8, align: 8
+  basic blocks:
+    bb0:
+      Cast s0 -> s2: ptr
+      Cast s2 -> s3: ptr
+      Cast s3 -> s4: ptr
+      Br 
+      => bb1
+    bb1:
+      Cast s4 -> s5: ptr
+      GEP s5, 1, s1 -> s6: i64
+      Cast s6 -> s7: ptr
+      Br 
+      => bb2
+    bb2:
+      Ret s4, s7
+    bb3:
+      Unreachable 
+}
+
+[f94] add_u256(s0: ptr !sret(40, 8), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 8
+    a1 = size: 1, align: 1
+    a2 = size: 16, align: 8
+    a3 = size: 16, align: 8
+    a4 = size: 32, align: 8
+    a5 = size: 16, align: 8
+  basic blocks:
+    bb0:
+      Call f172, a0, [i8 0], [i64 32]    @memset
+      Br 
+      => bb13
+    bb1:
+      phi (bb11, [i64 0]), (bb36, p3) -> p2: i64
+      phi (bb11, [i8 0]), (bb36, s96) -> p7: i8
+      Br 
+      => bb16
+    bb2:
+      CMPult p1, [i64 4] -> s42: Bool
+      CondBr s42
+      => bb4, bb5
+    bb3:
+      Load a0, 8 -> s13: i64
+      Store s13, a4, 8
+      GEP a0, 8, [i8 1] -> s14: i64
+      GEP a4, 8, [i8 1] -> s15: i64
+      Load s14, 8 -> s16: i64
+      Store s16, s15, 8
+      GEP s14, 8, [i8 1] -> s17: i64
+      GEP s15, 8, [i8 1] -> s18: i64
+      Load s17, 8 -> s19: i64
+      Store s19, s18, 8
+      GEP s17, 8, [i8 1] -> s20: i64
+      GEP s18, 8, [i8 1] -> s21: i64
+      Load s20, 8 -> s22: i64
+      Store s22, s21, 8
+      GEP s20, 8, [i8 1] -> s23: i64
+      GEP s21, 8, [i8 1] -> s24: i64
+      Load a4, 8 -> s26: i64
+      Store s26, s0, 8
+      GEP a4, 8, [i8 1] -> s27: i64
+      GEP s0, 8, [i8 1] -> s28: i64
+      Load s27, 8 -> s29: i64
+      Store s29, s28, 8
+      GEP s27, 8, [i8 1] -> s30: i64
+      GEP s28, 8, [i8 1] -> s31: i64
+      Load s30, 8 -> s32: i64
+      Store s32, s31, 8
+      GEP s30, 8, [i8 1] -> s33: i64
+      GEP s31, 8, [i8 1] -> s34: i64
+      Load s33, 8 -> s35: i64
+      Store s35, s34, 8
+      GEP s33, 8, [i8 1] -> s36: i64
+      GEP s34, 8, [i8 1] -> s37: i64
+      GEP s0, 1, [i64 32] -> s38: i64
+      Store p7, s38, 8
+      Ret 
+    bb4:
+      GEP s1, 8, p1 -> s43: i64
+      Load s43, 8 -> s44: i64
+      CMPult p1, [i64 4] -> s45: Bool
+      CondBr s45
+      => bb6, bb7
+    bb5:
+      Call f173, p1, [i64 4], g3    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
+    bb6:
+      GEP s2, 8, p1 -> s46: i64
+      Load s46, 8 -> s47: i64
+      CMPult p1, [i64 4] -> s48: Bool
+      CondBr s48
+      => bb8, bb9
+    bb7:
+      Call f173, p1, [i64 4], g5    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
+    bb8:
+      GEP a0, 8, p1 -> s49: i64
+      Br 
+      => bb38
+    bb9:
+      Call f173, p1, [i64 4], g6    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check
+      Unreachable 
+    bb10:
+      Unreachable 
+    bb11:
+      Br 
+      => bb1
+    bb12:
+      Br 
+      => bb11
+    bb13:
+      Br 
+      => bb12
+    bb14:
+      Trunc p0 -> s12: Bool
+      CondBr s12
+      => bb2, bb3
+    bb15:
+      Br 
+      => bb14
+    bb16:
+      Br 
+      => bb19
+    bb17:
+      Br 
+      => bb15
+    bb18:
+      Br 
+      => bb17
+    bb19:
+      Br 
+      => bb25
+    bb20:
+      Br 
+      => bb22
+    bb21:
+      Br 
+      => bb28
+    bb22:
+      phi (bb20, [i64 0]), (bb26, [i64 1]) -> p0: i64
+      phi (bb20, [i64 0]), (bb26, p2) -> p1: i64
+      phi (bb20, p2), (bb26, s72) -> p3: i64
+      Br 
+      => bb18
+    bb23:
+      CondBr s69
+      => bb21, bb20
+    bb24:
+      Br 
+      => bb23
+    bb25:
+      CMPult p2, [i64 4] -> s69: Bool
+      Br 
+      => bb24
+    bb26:
+      Br 
+      => bb22
+    bb27:
+      Br 
+      => bb26
+    bb28:
+      Br 
+      => bb29
+    bb29:
+      Br 
+      => bb33
+    bb30:
+      Add p2, [i64 1] -> s72: i64
+      Br 
+      => bb27
+    bb31:
+      Br 
+      => bb30
+    bb32:
+      Br 
+      => bb31
+    bb33:
+      Add p2, [i64 1] -> s76: i64
+      CMPult s76, p2 -> s77: Bool
+      CondBr s77
+      => bb35, bb34
+    bb34:
+      Br 
+      => bb32
+    bb35:
+      Cast g0 -> s78: ptr
+      And [i32 1], [i32 63] -> s79: i32
+      zExt s79 -> s80: i64
+      Shl [i64 186], s80 -> s81: i64
+      Or s81, [i64 1] -> s82: i64
+      Cast s82 -> s83: ptr
+      Call f171, s78, s83, [Bool false], g1    @_RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt
+      Unreachable 
+    bb36:
+      Br 
+      => bb1
+    bb37:
+      Br 
+      => bb36
+    bb38:
+      CMPne p7, [i8 0] -> s88: Bool
+      zExt s88 -> s89: i64
+      Add s44, s47 -> s90: i64
+      Add s90, s89 -> s91: i64
+      CMPult s90, s44 -> s92: Bool
+      CMPult s91, s90 -> s93: Bool
+      Cast s92 -> s94: i8
+      Cast s93 -> s95: i8
+      Or s94, s95 -> s96: i8
+      Store s91, s49, 8
+      Br 
+      => bb37
+}
+
+[f95] addcarry_u32(s0: i8, s1: i32, s2: i32) -> (i8, i32) {
+  allocas:
+    a0 = size: 4, align: 4
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s17, s12
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      CMPne s0, [i8 0] -> s9: Bool
+      zExt s9 -> s10: i32
+      Add s1, s2 -> s11: i32
+      Add s11, s10 -> s12: i32
+      CMPult s11, s1 -> s13: Bool
+      CMPult s12, s11 -> s14: Bool
+      Cast s13 -> s15: i8
+      Cast s14 -> s16: i8
+      Or s15, s16 -> s17: i8
+      Br 
+      => bb2
+}
+
+[f96] addcarry_u64(s0: i8, s1: i64, s2: i64) -> (i8, i64) {
+  allocas:
+    a0 = size: 8, align: 8
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s17, s12
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      CMPne s0, [i8 0] -> s9: Bool
+      zExt s9 -> s10: i64
+      Add s1, s2 -> s11: i64
+      Add s11, s10 -> s12: i64
+      CMPult s11, s1 -> s13: Bool
+      CMPult s12, s11 -> s14: Bool
+      Cast s13 -> s15: i8
+      Cast s14 -> s16: i8
+      Or s15, s16 -> s17: i8
+      Br 
+      => bb2
+}
+
+[f97] clmul_00(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      clmul s3, s4, 0 -> s8: v2i64
+      Br 
+      => bb2
+}
+
+[f98] clmul_01(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      clmul s3, s4, 1 -> s8: v2i64
+      Br 
+      => bb2
+}
+
+[f99] clmul_10(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      clmul s3, s4, 2 -> s8: v2i64
+      Br 
+      => bb2
+}
+
+[f100] clmul_11(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      clmul s3, s4, 3 -> s8: v2i64
+      Br 
+      => bb2
+}
+
+[f101] cmpeq_ps(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s3, s4, 0 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f102] cmple_ss(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s3, s4, 10 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f103] cmplt_ps(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s3, s4, 4 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f104] cmplt_sd(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2f64
+      Load s2, 8 -> s4: v2f64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s3, s4, 7 -> s8: v2f64
+      Br 
+      => bb2
+}
+
+[f105] cmpneq_pd(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2f64
+      Load s2, 8 -> s4: v2f64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s3, s4, 17 -> s8: v2f64
+      Br 
+      => bb2
+}
+
+[f106] cmpnle_ps(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s3, s4, 24 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f107] cmpord_pd(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2f64
+      Load s2, 8 -> s4: v2f64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s3, s4, 29 -> s8: v2f64
+      Br 
+      => bb2
+}
+
+[f108] cmpunord_ps(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cmp s4, s3, 12 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f109] crc32_bytes(s0: ptr, s1: i64) -> i32 {
+  allocas:
+    a0 = size: 4, align: 4
+    a1 = size: 16, align: 8
+    a2 = size: 8, align: 8
+    a3 = size: 8, align: 8
+    a4 = size: 8, align: 8
+  basic blocks:
+    bb0:
+      Not [i32 0] -> s2: i32
+      Br 
+      => bb7
+    bb1:
+      phi (bb5, s22), (bb25, p2) -> p1: ptr
+      phi (bb5, s2), (bb25, s41) -> p6: i32
+      Br 
+      => bb13
+    bb2:
+      Load p0, 1 -> s15: i8
+      Br 
+      => bb27
+    bb3:
+      Not p6 -> s13: i32
+      Ret s13
+    bb4:
+      Unreachable 
+    bb5:
+      Br 
+      => bb1
+    bb6:
+      Br 
+      => bb5
+    bb7:
+      Cast s0 -> s20: ptr
+      Cast s20 -> s21: ptr
+      Cast s21 -> s22: ptr
+      Br 
+      => bb8
+    bb8:
+      Cast s22 -> s23: ptr
+      GEP s23, 1, s1 -> s24: i64
+      Cast s24 -> s25: ptr
+      Br 
+      => bb9
+    bb9:
+      Br 
+      => bb6
+    bb10:
+      Unreachable 
+    bb11:
+      Cast p0 -> s8: i64
+      CMPeq s8, [i64 0] -> s9: Bool
+      Select s9, [i64 0], [i64 1] -> s10: i64
+      Trunc s10 -> s11: Bool
+      CondBr s11
+      => bb2, bb3
+    bb12:
+      Br 
+      => bb11
+    bb13:
+      Br 
+      => bb14
+    bb14:
+      Cast s25 -> s31: ptr
+      Cast p1 -> s32: ptr
+      Cast s31 -> s33: ptr
+      CMPeq s32, s33 -> s34: Bool
+      CondBr s34
+      => bb16, bb15
+    bb15:
+      GEP s32, 1, [i64 1] -> s35: i64
+      Cast s35 -> s36: ptr
+      Br 
+      => bb17
+    bb16:
+      Br 
+      => bb19
+    bb17:
+      Cast p1 -> s37: ptr
+      Br 
+      => bb18
+    bb18:
+      phi (bb17, s37), (bb19, [ptr 0x0]) -> p0: ptr
+      phi (bb17, s36), (bb19, p1) -> p2: ptr
+      Br 
+      => bb12
+    bb19:
+      Br 
+      => bb18
+    bb20:
+      Unreachable 
+    bb21:
+      Unreachable 
+    bb22:
+      Unreachable 
+    bb23:
+      Unreachable 
+    bb24:
+      Unreachable 
+    bb25:
+      Br 
+      => bb1
+    bb26:
+      Br 
+      => bb25
+    bb27:
+      crc32 p6, s15 -> s41: i32
+      Br 
+      => bb26
+}
+
+[f110] crc32_u16(s0: i32, s1: i16) -> i32 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s5
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      crc32 s0, s1 -> s5: i32
+      Br 
+      => bb2
+}
+
+[f111] crc32_u32(s0: i32, s1: i32) -> i32 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s5
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      crc32 s0, s1 -> s5: i32
+      Br 
+      => bb2
+}
+
+[f112] crc32_u64(s0: i64, s1: i64) -> i64 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s5
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      crc32 s0, s1 -> s5: i64
+      Br 
+      => bb2
+}
+
+[f113] crc32_u8(s0: i32, s1: i8) -> i32 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s5
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      crc32 s0, s1 -> s5: i32
+      Br 
+      => bb2
+}
+
+[f114] cvtps_epi32(s0: ptr !sret(16, 4), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s6, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cvt s2, 0 -> s5: v4i32
+      Cast s5 -> s6: v2i64
+      Br 
+      => bb2
+}
+
+[f115] cvtps_epi32_256(s0: ptr !sret(32, 4), s1: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v8f32
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s3: v4i64
+      Store s3, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cvt s2, 0 -> s7: v8i32
+      Store s7, a0, 32
+      Br 
+      => bb2
+}
+
+[f116] cvtps_ph_256(s0: ptr !sret(16, 2), s1: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v8f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      simd_cvt s2, 3 -> s7: v8i16
+      Cast s7 -> s8: v2i64
+      Br 
+      => bb2
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Br 
+      => bb5
+}
+
+[f117] cvtps_ph_nearest(s0: ptr !sret(16, 2), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s7, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      simd_cvt s2, 2 -> s6: v8i16
+      Cast s6 -> s7: v2i64
+      Br 
+      => bb2
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Br 
+      => bb5
+}
+
+[f118] cvtps_ph_zero(s0: ptr !sret(16, 2), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s7, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      simd_cvt s2, 14 -> s6: v8i16
+      Cast s6 -> s7: v2i64
+      Br 
+      => bb2
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Br 
+      => bb5
+}
+
+[f119] cvttps_epi32(s0: ptr !sret(16, 4), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s6, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_cvt s2, 1 -> s5: v4i32
+      Cast s5 -> s6: v2i64
+      Br 
+      => bb2
+}
+
+[f120] lddqu(s0: ptr !sret(16, 1), s1: ptr) {
+  basic blocks:
+    bb0:
+      Cast s1 -> s2: ptr
+      Br 
+      => bb3
+    bb1:
+      Store s7, s0, 1
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s2 -> s5: ptr
+      Load s5, 1 -> s6: v16i8
+      Cast s6 -> s7: v2i64
+      Br 
+      => bb2
+}
+
+[f121] lddqu_256(s0: ptr !sret(32, 1), s1: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Cast s1 -> s2: ptr
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s3: v4i64
+      Store s3, s0, 1
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Cast s2 -> s6: ptr
+      Load s6, 1 -> s7: v32i8
+      Store s7, a0, 32
+      Br 
+      => bb2
+}
+
+[f122] madd_epi16(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v2i64
+      Load s2, 2 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v8i16
+      Br 
+      => bb5
+    bb7:
+      pmaddwd s13, s15 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v8i16
+      Br 
+      => bb8
+}
+
+[f123] madd_epi16_256(s0: ptr !sret(32, 4), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+    a4 = size: 32, align: 32
+    a5 = size: 32, align: 32
+    a6 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v4i64
+      Load s2, 2 -> s4: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s5: v4i64
+      Store s5, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Load a3, 32 -> s10: v16i16
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s3, a3, 32
+      Br 
+      => bb5
+    bb7:
+      Load a5, 32 -> s12: v16i16
+      pmaddwd s10, s12 -> s13: v8i32
+      Store s13, a0, 32
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Store s4, a5, 32
+      Br 
+      => bb8
+}
+
+[f124] maddubs_epi16(s0: ptr !sret(16, 2), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 1 -> s3: v2i64
+      Load s2, 1 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v16i8
+      Br 
+      => bb5
+    bb7:
+      pmaddubsw s13, s15 -> s10: v8i16
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v16i8
+      Br 
+      => bb8
+}
+
+[f125] maddubs_epi16_256(s0: ptr !sret(32, 2), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+    a4 = size: 32, align: 32
+    a5 = size: 32, align: 32
+    a6 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 1 -> s3: v4i64
+      Load s2, 1 -> s4: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s5: v4i64
+      Store s5, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Load a3, 32 -> s10: v32i8
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s3, a3, 32
+      Br 
+      => bb5
+    bb7:
+      Load a5, 32 -> s12: v32i8
+      pmaddubsw s10, s12 -> s13: v16i16
+      Store s13, a0, 32
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Store s4, a5, 32
+      Br 
+      => bb8
+}
+
+[f126] max_pd(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2f64
+      Load s2, 8 -> s4: v2f64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 3 -> s8: v2f64
+      Br 
+      => bb2
+}
+
+[f127] max_pd_256(s0: ptr !sret(32, 8), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v4f64
+      Load s2, 8 -> s4: v4f64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 3 -> s11: v4f64
+      Br 
+      => bb2
+}
+
+[f128] max_ps(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 1 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f129] max_sd(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2f64
+      Load s2, 8 -> s4: v2f64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 7 -> s8: v2f64
+      Br 
+      => bb2
+}
+
+[f130] max_ss(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 5 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f131] min_pd(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2f64
+      Load s2, 8 -> s4: v2f64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 2 -> s8: v2f64
+      Br 
+      => bb2
+}
+
+[f132] min_ps(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 0 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f133] min_ps_256(s0: ptr !sret(32, 4), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v8f32
+      Load s2, 4 -> s4: v8f32
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 0 -> s11: v8f32
+      Br 
+      => bb2
+}
+
+[f134] min_sd(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2f64
+      Load s2, 8 -> s4: v2f64
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 6 -> s8: v2f64
+      Br 
+      => bb2
+}
+
+[f135] min_ss(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4f32
+      Load s2, 4 -> s4: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s8, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_minmax s3, s4, 4 -> s8: v4f32
+      Br 
+      => bb2
+}
+
+[f136] mulhrs_epi16(s0: ptr !sret(16, 2), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v2i64
+      Load s2, 2 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v8i16
+      Br 
+      => bb5
+    bb7:
+      pmulhrsw s13, s15 -> s10: v8i16
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v8i16
+      Br 
+      => bb8
+}
+
+[f137] mulhrs_epi16_256(s0: ptr !sret(32, 2), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+    a4 = size: 32, align: 32
+    a5 = size: 32, align: 32
+    a6 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v4i64
+      Load s2, 2 -> s4: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s5: v4i64
+      Store s5, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Load a3, 32 -> s10: v16i16
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s3, a3, 32
+      Br 
+      => bb5
+    bb7:
+      Load a5, 32 -> s12: v16i16
+      pmulhrsw s10, s12 -> s13: v16i16
+      Store s13, a0, 32
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Store s4, a5, 32
+      Br 
+      => bb8
+}
+
+[f138] pause() {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Pause  -> s0: Void
+      Br 
+      => bb2
+}
+
+[f139] rcp_ps(s0: ptr !sret(16, 4), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s5, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_approx s2, 0 -> s5: v4f32
+      Br 
+      => bb2
+}
+
+[f140] rcp_ps_256(s0: ptr !sret(32, 4), s1: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v8f32
+      Br 
+      => bb3
+    bb1:
+      Store s7, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_approx s2, 0 -> s7: v8f32
+      Br 
+      => bb2
+}
+
+[f141] rcp_ss(s0: ptr !sret(16, 4), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s5, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_approx s2, 2 -> s5: v4f32
+      Br 
+      => bb2
+}
+
+[f142] rdtsc() -> i64 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s1
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      rdtsc  -> s1: i64
+      Br 
+      => bb2
+}
+
+[f143] rdtscp() -> (i64, i32) {
+  allocas:
+    a0 = size: 4, align: 4
+    a1 = size: 4, align: 4
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s3, s4
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      rdtscp a1 -> s3: i64
+      Load a1, 4 -> s4: i32
+      Br 
+      => bb2
+}
+
+[f144] rsqrt_ps(s0: ptr !sret(16, 4), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s5, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_approx s2, 1 -> s5: v4f32
+      Br 
+      => bb2
+}
+
+[f145] rsqrt_ss(s0: ptr !sret(16, 4), s1: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s2: v4f32
+      Br 
+      => bb3
+    bb1:
+      Store s5, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      simd_approx s2, 3 -> s5: v4f32
+      Br 
+      => bb2
+}
+
+[f146] sad_epu8(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 1 -> s3: v2i64
+      Load s2, 1 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v16i8
+      Br 
+      => bb5
+    bb7:
+      psadbw s13, s15 -> s10: v2i64
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v16i8
+      Br 
+      => bb8
+}
+
+[f147] sad_epu8_256(s0: ptr !sret(32, 8), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+    a4 = size: 32, align: 32
+    a5 = size: 32, align: 32
+    a6 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 1 -> s3: v4i64
+      Load s2, 1 -> s4: v4i64
+      Br 
+      => bb3
+    bb1:
+      Store s13, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Load a3, 32 -> s10: v32i8
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s3, a3, 32
+      Br 
+      => bb5
+    bb7:
+      Load a5, 32 -> s12: v32i8
+      psadbw s10, s12 -> s13: v4i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Store s4, a5, 32
+      Br 
+      => bb8
+}
+
+[f148] sha1msg1(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 4 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s13, s15, 0 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f149] sha1msg2(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 4 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s13, s15, 1 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f150] sha1nexte(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 4 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s13, s15, 2 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f151] sha1rnds4_0(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 4 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s13, s15, 0, 3 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f152] sha1rnds4_3(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 4 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s13, s15, 3, 3 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f153] sha256msg1(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 4 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s13, s15, 4 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f154] sha256msg2(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 4 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      sha s13, s15, 5 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f155] sha256rnds2(s0: ptr !sret(16, 4), s1: ptr, s2: ptr, s3: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s4: v2i64
+      Load s2, 4 -> s5: v2i64
+      Load s3, 4 -> s6: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s15, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s4 -> s17: v4i32
+      Br 
+      => bb5
+    bb7:
+      Br 
+      => bb12
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s5 -> s19: v4i32
+      Br 
+      => bb8
+    bb10:
+      sha s17, s19, s21, 6 -> s14: v4i32
+      Cast s14 -> s15: v2i64
+      Br 
+      => bb2
+    bb11:
+      Br 
+      => bb10
+    bb12:
+      Cast s6 -> s21: v4i32
+      Br 
+      => bb11
+}
+
+[f156] shuffle_epi8(s0: ptr !sret(16, 1), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 1 -> s3: v2i64
+      Load s2, 1 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 1
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v16i8
+      Br 
+      => bb5
+    bb7:
+      pshufb s13, s15 -> s10: v16i8
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v16i8
+      Br 
+      => bb8
+}
+
+[f157] shuffle_epi8_256(s0: ptr !sret(32, 1), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+    a4 = size: 32, align: 32
+    a5 = size: 32, align: 32
+    a6 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 1 -> s3: v4i64
+      Load s2, 1 -> s4: v4i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s5: v4i64
+      Store s5, s0, 1
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Load a3, 32 -> s10: v32i8
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s3, a3, 32
+      Br 
+      => bb5
+    bb7:
+      Load a5, 32 -> s12: v32i8
+      pshufb s10, s12 -> s13: v32i8
+      Store s13, a0, 32
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Store s4, a5, 32
+      Br 
+      => bb8
+}
+
+[f158] sll_epi16(s0: ptr !sret(16, 2), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v8i16
+      Br 
+      => bb5
+    bb7:
+      simd_shift s13, s15, 0 -> s10: v8i16
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v8i16
+      Br 
+      => bb8
+}
+
+[f159] sll_epi32(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      simd_shift s13, s15, 1 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f160] sll_epi32_256(s0: ptr !sret(32, 4), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v4i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s5: v4i64
+      Store s5, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Load a2, 32 -> s10: v8i32
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s3, a2, 32
+      Br 
+      => bb5
+    bb7:
+      simd_shift s10, s17, 1 -> s12: v8i32
+      Store s12, a0, 32
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s17: v4i32
+      Br 
+      => bb8
+}
+
+[f161] sll_epi64(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s10, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Br 
+      => bb5
+    bb7:
+      simd_shift s3, s4, 2 -> s10: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Br 
+      => bb8
+}
+
+[f162] sra_epi16(s0: ptr !sret(16, 2), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v8i16
+      Br 
+      => bb5
+    bb7:
+      simd_shift s13, s15, 6 -> s10: v8i16
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v8i16
+      Br 
+      => bb8
+}
+
+[f163] sra_epi16_256(s0: ptr !sret(32, 2), s1: ptr, s2: ptr) {
+  allocas:
+    a0 = size: 32, align: 32
+    a1 = size: 32, align: 32
+    a2 = size: 32, align: 32
+    a3 = size: 32, align: 32
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v4i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Load a0, 32 -> s5: v4i64
+      Store s5, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Load a2, 32 -> s10: v16i16
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Store s3, a2, 32
+      Br 
+      => bb5
+    bb7:
+      simd_shift s10, s17, 6 -> s12: v16i16
+      Store s12, a0, 32
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s17: v8i16
+      Br 
+      => bb8
+}
+
+[f164] sra_epi32(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      simd_shift s13, s15, 7 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f165] srl_epi16(s0: ptr !sret(16, 2), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 2 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 2
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v8i16
+      Br 
+      => bb5
+    bb7:
+      simd_shift s13, s15, 3 -> s10: v8i16
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v8i16
+      Br 
+      => bb8
+}
+
+[f166] srl_epi32(s0: ptr !sret(16, 4), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 4 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s11, s0, 4
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Cast s3 -> s13: v4i32
+      Br 
+      => bb5
+    bb7:
+      simd_shift s13, s15, 4 -> s10: v4i32
+      Cast s10 -> s11: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Cast s4 -> s15: v4i32
+      Br 
+      => bb8
+}
+
+[f167] srl_epi64(s0: ptr !sret(16, 8), s1: ptr, s2: ptr) {
+  basic blocks:
+    bb0:
+      Load s1, 8 -> s3: v2i64
+      Load s2, 8 -> s4: v2i64
+      Br 
+      => bb3
+    bb1:
+      Store s10, s0, 8
+      Ret 
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      Br 
+      => bb6
+    bb4:
+      Br 
+      => bb9
+    bb5:
+      Br 
+      => bb4
+    bb6:
+      Br 
+      => bb5
+    bb7:
+      simd_shift s3, s4, 5 -> s10: v2i64
+      Br 
+      => bb2
+    bb8:
+      Br 
+      => bb7
+    bb9:
+      Br 
+      => bb8
+}
+
+[f168] subborrow_u32(s0: i8, s1: i32, s2: i32) -> (i8, i32) {
+  allocas:
+    a0 = size: 4, align: 4
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s17, s12
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      CMPne s0, [i8 0] -> s9: Bool
+      zExt s9 -> s10: i32
+      Sub s1, s2 -> s11: i32
+      Sub s11, s10 -> s12: i32
+      CMPult s1, s2 -> s13: Bool
+      CMPult s11, s10 -> s14: Bool
+      Cast s13 -> s15: i8
+      Cast s14 -> s16: i8
+      Or s15, s16 -> s17: i8
+      Br 
+      => bb2
+}
+
+[f169] subborrow_u64(s0: i8, s1: i64, s2: i64) -> (i8, i64) {
+  allocas:
+    a0 = size: 8, align: 8
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s17, s12
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      CMPne s0, [i8 0] -> s9: Bool
+      zExt s9 -> s10: i64
+      Sub s1, s2 -> s11: i64
+      Sub s11, s10 -> s12: i64
+      CMPult s1, s2 -> s13: Bool
+      CMPult s11, s10 -> s14: Bool
+      Cast s13 -> s15: i8
+      Cast s14 -> s16: i8
+      Or s15, s16 -> s17: i8
+      Br 
+      => bb2
+}
+
+[f170] xgetbv0() -> i64 {
+  basic blocks:
+    bb0:
+      Br 
+      => bb3
+    bb1:
+      Ret s2
+    bb2:
+      Br 
+      => bb1
+    bb3:
+      xgetbv [i32 0] -> s2: i64
+      Br 
+      => bb2
+}
+
+[f171] _RNvNtCs5bICpQ07Uc4_4core9panicking18panic_nounwind_fmt(s0: ptr, s1: ptr, s2: Bool !zext, s3: ptr) !extern
+
+[f172] memset(s0: ?, s1: ?, s2: ?) !extern
+
+[f173] _RNvNtCs5bICpQ07Uc4_4core9panicking18panic_bounds_check(s0: i64, s1: i64, s2: ptr) !extern
+
+[g0] size: 186 bytes, align: 1, init !internal !dso_local {
+  0000  75 6e 73 61 66 65 20 70 72 65 63 6f 6e 64 69 74  |unsafe precondit|
+  0010  69 6f 6e 28 73 29 20 76 69 6f 6c 61 74 65 64 3a  |ion(s) violated:|
+  0020  20 75 73 69 7a 65 3a 3a 75 6e 63 68 65 63 6b 65  | usize::unchecke|
+  0030  64 5f 61 64 64 20 63 61 6e 6e 6f 74 20 6f 76 65  |d_add cannot ove|
+  0040  72 66 6c 6f 77 0a 0a 54 68 69 73 20 69 6e 64 69  |rflow..This indi|
+  0050  63 61 74 65 73 20 61 20 62 75 67 20 69 6e 20 74  |cates a bug in t|
+  0060  68 65 20 70 72 6f 67 72 61 6d 2e 20 54 68 69 73  |he program. This|
+  0070  20 55 6e 64 65 66 69 6e 65 64 20 42 65 68 61 76  | Undefined Behav|
+  0080  69 6f 72 20 63 68 65 63 6b 20 69 73 20 6f 70 74  |ior check is opt|
+  0090  69 6f 6e 61 6c 2c 20 61 6e 64 20 63 61 6e 6e 6f  |ional, and canno|
+  00a0  74 20 62 65 20 72 65 6c 69 65 64 20 6f 6e 20 66  |t be relied on f|
+  00b0  6f 72 20 73 61 66 65 74 79 2e                    |or safety.|
+}
+
+[g1] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 3c 00 00 00 00 00 00 00  |........<.......|
+  0010  25 02 00 00 01 00 00 00                          |%.......|
+
+  relocations:
+    0x0 g2
+}
+
+[g2] size: 61 bytes, align: 1, init !internal !dso_local {
+  0000  2f 73 79 73 72 6f 6f 74 2f 6c 69 62 2f 72 75 73  |/sysroot/lib/rus|
+  0010  74 6c 69 62 2f 73 72 63 2f 72 75 73 74 2f 6c 69  |tlib/src/rust/li|
+  0020  62 72 61 72 79 2f 63 6f 72 65 2f 73 72 63 2f 69  |brary/core/src/i|
+  0030  74 65 72 2f 72 61 6e 67 65 2e 72 73 00           |ter/range.rs.|
+}
+
+[g3] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00  |........(.......|
+  0010  4d 00 00 00 1e 00 00 00                          |M.......|
+
+  relocations:
+    0x0 g4
+}
+
+[g4] size: 41 bytes, align: 1, init !internal !dso_local {
+  0000  74 65 73 74 73 2f 6c 69 62 5f 63 61 73 65 73 2f  |tests/lib_cases/|
+  0010  78 38 36 5f 69 6e 74 72 69 6e 73 69 63 73 2f 73  |x86_intrinsics/s|
+  0020  6f 75 72 63 65 2e 72 73 00                       |ource.rs.|
+}
+
+[g5] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00  |........(.......|
+  0010  4d 00 00 00 24 00 00 00                          |M...$...|
+
+  relocations:
+    0x0 g4
+}
+
+[g6] size: 24 bytes, align: 8, init !internal !dso_local {
+  0000  00 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00  |........(.......|
+  0010  4d 00 00 00 2f 00 00 00                          |M.../...|
+
+  relocations:
+    0x0 g4
+}
+

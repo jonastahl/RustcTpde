@@ -576,6 +576,10 @@ impl Module {
                 self.phi(phi).ty
             }
             Value::Const(v) => self.const_value(v).0,
+            Value::ConstVector(v) => self.tpde.const_vectors[v as usize].ty,
+            Value::Alloc(_) | Value::Func(_) | Value::Global(_) | Value::GlobalPtr(..) => {
+                Type::ptr
+            }
             _ => panic!("First operand of return instruction must be a value slot"),
         };
         self.add_instruction_raw_internal(bb, instr, ops, Some(FullType::Single(ret)))

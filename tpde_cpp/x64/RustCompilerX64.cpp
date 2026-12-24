@@ -483,9 +483,10 @@ namespace tpde_rust::x64 {
     auto res = this->result_ref(inst.result());
 
     const u32 parts = vector_parts(this->adaptor->type_of_ref(inst.op(0))).first;
+    auto cnt_part = cnt.part(0);
+    const AsmReg cnt_reg = cnt_part.load_to_reg();
     for (u32 i = 0; i != parts; ++i) {
       auto dst = vec.part(i).into_temporary();
-      auto cnt_reg = cnt.part(0).load_to_reg();
       switch (op) {
         case 0: ASM(SSE_PSLLWrr, dst.cur_reg(), cnt_reg); break;
         case 1: ASM(SSE_PSLLDrr, dst.cur_reg(), cnt_reg); break;
