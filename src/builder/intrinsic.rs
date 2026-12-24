@@ -821,7 +821,7 @@ impl<'tcx> IntrinsicCallBuilderMethods<'tcx> for Builder<'_, '_, 'tcx> {
             ),
             "pshufb" | "pshufb128" => self.module.borrow_mut().add_instruction_ret_first(
                 self.basic_block,
-                InstructionKind::pmulhrsw,
+                InstructionKind::pshufb,
                 &[args[0].immediate(), args[1].immediate()],
             ),
             "psadbw" => {
