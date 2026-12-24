@@ -45,11 +45,11 @@ namespace {
     }
 }
 
-bool compile_to_file(ModuleTpde& module, const rust::Str path) {
+bool compile_to_file(ModuleTpde& module, const rust::Str path, PhaseTimes& times) {
     std::vector<uint8_t> buf;
     for (unsigned i = 0, n = repeat_obj_emit(); i < n; ++i) {
         auto compiler = acquire_compiler();
-        const bool ok = compiler->compile_to_elf(module, buf);
+        const bool ok = compiler->compile_to_elf(module, buf, times);
         release_compiler(std::move(compiler));
         if (!ok) {
             return false;

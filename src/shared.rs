@@ -1,5 +1,5 @@
 #[allow(unused_imports)]
-pub use ffi::compile_to_file;
+pub use ffi::{PhaseTimes, compile_to_file};
 
 mod display;
 pub mod ir;
@@ -139,10 +139,18 @@ mod ffi {
         info2: u32,
     }
 
+    #[derive(Default)]
+    pub struct PhaseTimes {
+        enabled: bool,
+        preparation: u64,
+        analysis: u64,
+        codegen: u64,
+    }
+
     unsafe extern "C++" {
         include!("tpde_cpp/tpde.h");
 
-        pub fn compile_to_file(module: &mut ModuleTpde, path: &str) -> bool;
+        pub fn compile_to_file(module: &mut ModuleTpde, path: &str, times: &mut PhaseTimes) -> bool;
     }
 
     #[derive(Copy, Clone)]

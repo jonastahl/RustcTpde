@@ -47,8 +47,19 @@ pub fn codegen(
         EmitObj::ObjectCode(_) => {
             let _timer =
                 prof.generic_activity_with_arg("TPDE_module_codegen_emit_obj", &*module.name);
-            if !shared::compile_to_file(tpde_module, obj_out.to_str().expect("path to str")) {
+            // We can't really access the self perf timers on cpp side, so we just hand it in as extra structure
+            let mut times = shared::PhaseTimes {
+                enabled: prof.enabled(),
+                ..Default::default()
+            };
+            let obj_path = obj_out.to_str().expect("path to str");
+            if !shared::compile_to_file(tpde_module, obj_path, &mut times) {
                 panic!("Backend failed to compile to obj file, Consider falling back to llvm")
+            }
+            if times.enabled {
+                prof.artifact_size("tpde_preparation_ns", &*module.name, times.preparation);
+                prof.artifact_size("tpde_analysis_ns", &*module.name, times.analysis);
+                prof.artifact_size("tpde_codegen_ns", &*module.name, times.codegen);
             }
         }
         EmitObj::Bitcode => {

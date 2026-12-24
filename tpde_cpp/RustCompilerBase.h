@@ -1,4 +1,5 @@
 #pragma once
+#include <chrono>
 #include <optional>
 
 #include "RustAdaptor.h"
@@ -160,7 +161,28 @@ namespace tpde_rust {
 
     const Derived *derived() const { return static_cast<Derived *>(this); }
 
-    bool compile_to_elf(ModuleTpde &mod, std::vector<uint8_t> &buf) override;
+    bool compile_to_elf(ModuleTpde &mod, std::vector<uint8_t> &buf, PhaseTimes &times) override;
+
+    using Clock = std::chrono::steady_clock;
+    PhaseTimes *times = nullptr;
+    Clock::time_point phase_start;
+
+    void end_phase(u64 PhaseTimes::*phase) {
+      if (!times->enabled) return;
+      const auto now = Clock::now();
+      times->*phase += std::chrono::nanoseconds(now - phase_start).count();
+      phase_start = now;
+    }
+
+    void analysis_start() { end_phase(&PhaseTimes::preparation); }
+    void analysis_end() { end_phase(&PhaseTimes::analysis); }
+
+    bool compile_func(const typename Adaptor::IRFuncRef func, const u32 func_idx) {
+      if (times->enabled) phase_start = Clock::now();
+      const bool ok = Base::compile_func(func, func_idx);
+      end_phase(&PhaseTimes::codegen);
+      return ok;
+    }
 
     void reset() override {
       const_allocator.reset();
@@ -481,7 +503,8 @@ namespace tpde_rust {
 
   template<typename Adaptor, typename Derived, typename Config>
   bool RustCompilerBase<Adaptor, Derived, Config>::compile_to_elf(
-    ModuleTpde &mod, std::vector<uint8_t> &buf) {
+    ModuleTpde &mod, std::vector<uint8_t> &buf, PhaseTimes &phase_times) {
+    times = &phase_times;
     if (!compile(mod)) {
       return false;
     }

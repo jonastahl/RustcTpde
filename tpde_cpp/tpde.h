@@ -10,7 +10,7 @@
 #include "rustc_codegen_tpde/src/shared.rs.h"
 #include "tpde/RegisterFile.hpp"
 
-bool compile_to_file(ModuleTpde& module, rust::Str path);
+bool compile_to_file(ModuleTpde& module, rust::Str path, PhaseTimes& times);
 
 constexpr std::pair<u32, Type> vector_layout(Type type) {
     switch (type) {
